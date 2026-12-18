@@ -216,3 +216,46 @@ Teach these the same way as everything else: active practice that's actually che
 
 - My current comfort level with computers, the command line and Linux.
 - Which of the extra related topics you proposed I want.
+
+# Addendum 6: decisions from Sean's answers (recorded 2026-12-18)
+
+Recorded from Sean's answers to the questions after the third design draft. Where this disagrees with the text above, this wins.
+
+- Rattle and AnTT exercises grading only when a runner is reachable: OK.
+- The Rattle runner is a GitHub Codespace, not the laptop.
+- Using the free Codespace hours on Sean's GitHub account: OK.
+- Comfort with computers, the command line and Linux: slightly comfortable, not very technical.
+- Optional computer topics: add all of them (git, networking, compilers and interpreters, security in depth, databases and SQL, web fundamentals, C for systems).
+- Order: first-order logic first. "Lojban still comes first" in Addendum 5 does not change that.
+- Sean approved the third design draft and the Course 1 syllabus. Addendum 7 arrived with that approval and says to wait for his OK again once it's folded in, so building still waits.
+- The repo is now public (Sean changed it; confirmed through the GitHub API).
+- Level in probability and statistics: low.
+
+# Addendum 7: probabilistic logic, and a future Lojprob course
+
+(Sean titled this "Addendum 5"; it was renumbered because Addenda 5 and 6 already exist.)
+
+Add this section to the end of BRIEF.md and commit it, then fold it into your design doc. Wait for my OK before building.
+
+## What I want and why
+
+Add a probabilistic logic course. I want to reason fluently about uncertainty the way the other courses teach me to reason about truth: probability theory from zero, conditional probability, Bayes' rule and updating, independence, Bayesian networks, logics that attach probabilities to logical sentences, and probabilistic programming. Teach the difference between probabilistic logic and nearby things that get confused with it, such as fuzzy logic and many-valued logic. Teach it the same way as everything else: active practice that's actually checked, spaced review, and building real things. Include calibration practice: give probabilities for claims and get scored, so my estimates get more accurate and not just my math.
+
+## How it connects
+
+- Prolog and probability meet in probabilistic logic programming, for example ProbLog. That's a natural bridge project.
+- It's the foundation of most modern AI and NLP (machine learning, language models), so link it to those courses.
+- Lojban already has some tools for talking about likelihood and certainty, such as words for "probably" and words that mark how you know something. Teach those as a bridge lesson.
+
+## Lojprob (later)
+
+I'm having a separate project design Lojprob, a branch of Lojban built around probabilistic logic, meant to be spoken and thought in. It isn't ready yet. Design the engine so a new language course can be added later from a spec and a grammar file, the same way the Lojban course works. Don't build a Lojprob course now.
+
+## Research (verify each, and check licenses)
+
+- The best open curricula for probability and probabilistic logic, with a reason for each choice.
+- What can run and be checked in the app: probability exercises in Python or JavaScript, probabilistic programs, and calibration scoring. Leads to check: ProbLog, and probabilistic programming libraries that run in the browser or in Pyodide.
+
+## Order and done
+
+Place it after first-order logic and enough Python, unless you have a better order. Same finish line as every other course: an approved syllabus, exercises that are actually checked, cards in the shared review queue, a capstone (for example a small probabilistic reasoning program, or a Bayesian network for a real question I care about), content tests in `npm run check`, and its concepts on the subject map.
