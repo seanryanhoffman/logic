@@ -99,7 +99,7 @@ For a free, personal, non-commercial app, there are three kinds of license. CC B
 
 *JavaScript: Eloquent JavaScript, 4th edition (Haverbeke).* Text CC BY-NC, code MIT (checked on the site). Good as a second language after Python, and it covers the browser, which is where the app runs. javascript.info (CC BY-NC-SA, checked) is the reference.
 
-*Rust: The Rust Book plus Rustlings.* The book is MIT/Apache-2.0 (checked). Brown University's interactive version adds quizzes and is MIT (checked). Rustlings provides small exercises with tests, MIT (checked). It's the official path and already test-driven.
+*Rust: dropped.* BRIEF.md Addendum 4 replaces Rust with Rattle; see the Rattle section below. (For the record: the Rust Book is MIT/Apache-2.0 and Rustlings is MIT, both checked, and the Rattle course can link to them for background.)
 
 *Prolog: Learn Prolog Now! as the spine, The Power of Prolog (Triska) for modern style.* LPN is free online, but I found no open license (lpn.swi-prolog.org checked), and The Power of Prolog has none stated either. So link to both and write our own exercises. LPN is short and starts from zero, and its chapters on definite clause grammars are exactly the tool for parsing Lojban. Simply Logical (Flach) is a possible open alternative; license not confirmed.
 
@@ -125,7 +125,7 @@ For a free, personal, non-commercial app, there are three kinds of license. CC B
 
 *Higher-order logic and Lean.* No offline Lean 4 in the browser exists yet. xeus-lean claims a WebAssembly build, but discussion as recently as February 2026 calls it a roadmap item. Options: (1) our own small checker for higher-order logic, built in the style of HOL Light's kernel, which is a few hundred lines. It runs offline and its rules can be shown to you. (2) Lean 4 for the dependent-types unit, run online through the public Lean web editor or installed on your laptop. The app can't confirm a Lean proof by itself, so those exercises would be self-reported.
 
-*Rust: the Rust Playground, online.* Checked: the Playground's execute endpoint compiled and ran a test program and returned its output in under a second. No usable in-browser Rust compiler exists. Rubrc is a work-in-progress port that its authors say isn't ready, and needs special server headers. The trade-off: Rust exercises need an internet connection. Offline, the app can save your answer and run it once you're back online. For projects, install Rust on your laptop (rustup works on Windows) and run real `cargo test`. CI and these build sessions have `cargo`, so bundled Rust solutions get tested in `npm run check`.
+*Rust: dropped* in favor of Rattle; see the Rattle section below.
 
 ## MACHINE LEARNING ON YOUR OWN DEVICES
 
@@ -143,3 +143,79 @@ A Claude subscription (Pro or Max) covers claude.ai, the Claude apps and Claude 
 
 (2) Build-time content. These Claude Code sessions can draft example sentences and exercises. The content tests reject any that fail the parser or their tests, and the drafts stay labeled as generated.
 
+
+# RATTLE AND AnTT (2026-12-18)
+
+Cloned github.com/anthropics/rattle (one commit, "Initial release", dated 2026-12-17) and read the top-level README, rattle/README.md, rattle/docs/GUIDE.md, antt/README.md, antt/docs/primer.md (its sections and §1 in full), skills/rattle and skills/antt, and the lists of demos and example programs. I built AnTT here and tested it. I could not build the Rattle compiler, for the hardware reasons below.
+
+## WHAT IT IS (checked in the docs)
+
+Rattle is a Rust-like language whose functions carry `requires` and `ensures` contracts written in AnTT, a proof assistant similar to Agda or Lean. Building a crate also verifies it, and the build fails unless every proof checks. The compiler handles routine memory reasoning and leaves "goals" for you to prove, with a default tactic that closes many automatically. There's also a Rust dialect (`#![dialect(Rust)]`) where ordinary Rust-style code gets proved memory-safe with no contracts or proofs at all; the 26 programs in `rattle/tests/first_programs` (bank, tic-tac-toe, grades and so on) are written that way. Beyond Rust: types are linear by default (a value must be used exactly once unless its type implements `Drop` or `Copy`), arithmetic and indexing create proof obligations instead of run-time checks, and panics abort. License: Apache-2.0 for the code (checked), with third-party notices.
+
+## STATUS AND LIMITS (checked in the docs)
+
+"Research preview. Not maintained and not accepting contributions." There are known soundness holes in both Rattle and AnTT, listed by the authors. No package registry, no procedural macros, a standard library mostly without functional contracts ("you can't prove anything that depends on what some iterators yield"), and some valid code the compiler can't generate proofs for.
+
+Hardware: x86-64 Linux with AVX2, 16 GiB of memory, about 10 GB of disk, gcc, and Bazel. There are no prebuilt binaries in the repo: you build the compiler from source by bootstrapping, which "takes four to six hours on 12 cores with 32 GiB of memory." The first build of any crate also checks the standard library's proofs, about 5 minutes on 12 cores. It doesn't run on Windows, macOS or in a browser.
+
+## WHERE THE DOCS ARE THIN (for a learner)
+
+The guide says outright: "Rattle should feel familiar if you know Rust." It assumes Rust throughout. Ownership, borrowing, traits and lifetimes are named, never taught.
+
+The AnTT primer is titled "a primer for an agent that writes proofs." It's written for AI models, in a dense reference style, and it explains AnTT by contrast with Lean, Agda and Rocq ("what you may look for, coming from Lean…"). Nothing in it is written for someone new to proof assistants.
+
+The `skills/` folder is instructions for AI agents ("expect twenty runs or more").
+
+There are no tutorials, exercises, videos, forums or outside books. Everything a beginner needs (what a contract is, how to read a goal, how to choose a loop invariant, what separation logic is) will be written by us.
+
+AnTT uses cubical type theory, where equality is a "path." That's more advanced than the equality in Lean or Agda, and beginners will meet it the first time they prove two things equal.
+
+The demos (a verified compiler, zlib and a ray tracer) are impressive, but far beyond a course. The small `tests/programs` (cat, counter, quadratic and so on) and `tests/first_programs` are the usable examples.
+
+## AnTT, TESTED HERE
+
+Built with `cargo build --release -p antt -p antt-core` on this 4-core, 15 GB machine: 15 minutes 39 seconds (the docs say about 15 minutes and 9 GiB). Checking the primer's worked project (5 modules, 155 declarations, 38 library modules) took 1.2 seconds cold. A small beginner file (swapping "and" and "or," modus ponens, commutativity of addition, plus one deliberate hole) checked in 0.04 seconds warm. For the hole, it printed a clear goal (the hypotheses `f : A → B`, `g : B → C`, `a : A`, and the target `⊢ C`), exactly the feedback a learner needs.
+
+Offline in the browser: no. I tried compiling AnTT to WebAssembly (`wasm32-wasip1`), and it fails on Linux-only system calls (`mmap`, `getrlimit`, `mprotect`). Porting it is possible in principle, but that would mean maintaining a fork of unmaintained code. It runs on Linux only (WSL or a remote machine), but it's light: a prebuilt binary (56 MB) checks small files in well under a second.
+
+## RUNNING RATTLE EXERCISES
+
+*Your laptop through WSL.* Works only if the laptop has an x86-64 CPU with AVX2 (most Intel and AMD laptops from 2015 on) and enough memory. WSL gets half of the laptop's memory by default, so meeting Rattle's 16 GiB realistically needs a 32 GB laptop, or a 24 GB one with WSL's limit raised. Free.
+
+*A GitHub Codespace (recommended unless your laptop has 32 GB).* A cloud Linux machine that GitHub runs, opened in the browser. Free personal accounts get 120 core-hours and 15 GB-months of storage a month; a 4-core, 16 GB machine is about 30 hours a month free. With no payment method on file, use is blocked when the quota runs out, not billed. With one, overage is $0.36 an hour for 4 cores and $0.07 per GB-month (GitHub billing docs, via search). Reported caveat: stopped codespaces still use storage quota.
+
+*Building the compiler once.* The bootstrap needs 32 GiB, so neither this session's machine (15 GB) nor a standard GitHub Actions runner (16 GB) can do it. An 8-core, 32 GB Codespace can, using roughly 50 to 70 of the month's 120 free core-hours, or a few dollars of an hourly cloud VM. The result (the `rattle` and `antt` binaries) can then be stored as a release download in your repo, which Apache-2.0 allows, with the notices. Every runner after that downloads it instead of rebuilding.
+
+## AnTT VERSUS THE OTHER CHECKERS FOR HIGHER-ORDER LOGIC AND TYPE THEORY
+
+The app's own small checker: runs offline in the browser and on the phone, with notation designed for teaching. Its reliability rests on our tests. It covers the lambda calculus, simple types and higher-order logic, but not full dependent type theory.
+
+Lean 4: mature and widely used, with the best beginner material (the Natural Number Game, Theorem Proving in Lean 4). Runs natively on Windows and in an online editor. Not offline in the browser. A different syntax from the one Rattle uses.
+
+AnTT: the same checker Rattle uses, so everything learned transfers directly. Fast, with clear goals (tested above). But: a research preview, unmaintained, with author-listed soundness holes; docs written for AI agents; cubical equality; Linux only; not offline in the app.
+
+Recommendation: the app's own checker for the lambda calculus, simple types and higher-order logic (offline, on the phone), and AnTT, not Lean, for the dependent-types unit, because that unit is then also the on-ramp to Rattle. Lean is optional reading. AnTT exercises run on the same machine as Rattle's, but they're light and don't need the 16 GiB.
+
+# COMPUTERS, LINUX AND EVERYDAY SKILLS (2026-12-18)
+
+## CURRICULA
+
+*Everyday computer skills and the command line: The Missing Semester of Your CS Education (MIT).* CC BY-NC-SA (checked on the site). Covers the shell, scripting, editors, data wrangling, git, debugging and security basics, as short lessons with exercises. It assumes you already use a computer and know what a file is, so the course adds a from-zero start and Windows-specific lessons in our own words. For the Linux command line in depth: The Linux Command Line by William Shotts (CC BY-NC-ND, checked, link only). Linux Journey's site blocked automated access from here, so its license is not confirmed, and I'd use it only as a link. OverTheWire's Bandit is a free shell-skills game, good as optional practice (link only).
+
+*How computers work, from gates up: Nand2Tetris (Nisan and Schocken).* You build every chip from NAND gates up to a working CPU and computer, then an assembler, a virtual machine, a compiler and a tiny operating system. Each project is graded by its test scripts in a hardware simulator. The new web IDE (github.com/nand2tetris/web-ide) is MIT-licensed (checked) and written in TypeScript, with the simulator as a separate package and the course's project files and tests in the repo, so the app can run your chips against real tests offline. The course site's license page is a JavaScript page I couldn't read reliably; recheck the materials' license before bundling any text. The book itself isn't free, so lessons are our own words.
+
+*Operating systems: Operating Systems: Three Easy Pieces (Arpaci-Dusseau).* Free online (checked) but not openly licensed, so link only. It's the standard free OS book, organized around virtualization, concurrency and persistence, and most of its homework uses small Python simulators, which fits Pyodide.
+
+*Networking: Computer Networks: A Systems Approach (Peterson and Davie).* The site loaded; its CC BY license is not confirmed from here. Free online.
+
+*Version control: Pro Git.* CC BY-NC-SA 3.0 (checked).
+
+*Compilers: Crafting Interpreters (Nystrom).* Free online; text CC BY-NC-ND 4.0 and code MIT (checked). Plus Nand2Tetris part 2.
+
+## LINUX IN THE BROWSER: v86 OR WebVM
+
+v86: an x86 emulator in JavaScript and WebAssembly, BSD-2-Clause (checked), version 0.5.494 (November 2026). It runs a small Linux entirely inside the page, with no server. So it works offline, can be bundled with the app, can be reset to a clean state in a second, and lets a hidden check script inside the virtual machine grade the result. It emulates an older 32-bit PC, so it's slower than real hardware, but plenty for shell practice; on the phone it's usable, not fast.
+
+WebVM: faster (it runs real 64-bit-style Linux binaries through Leaning Technologies' CheerpX engine), but the engine is proprietary under a "Community License" (free for personal use; checked), and its disk images normally stream from their servers, so it's online-first.
+
+Recommendation: v86 for every shell and Linux exercise in the app: offline, open license, sandboxed, resettable, gradable. WSL on your laptop for the lessons that are about your real machine (setting up WSL itself, which Rattle needs, plus backups and settings), with step-by-step instructions and a warning before anything hard to undo.
