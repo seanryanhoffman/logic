@@ -219,3 +219,53 @@ v86: an x86 emulator in JavaScript and WebAssembly, BSD-2-Clause (checked), vers
 WebVM: faster (it runs real 64-bit-style Linux binaries through Leaning Technologies' CheerpX engine), but the engine is proprietary under a "Community License" (free for personal use; checked), and its disk images normally stream from their servers, so it's online-first.
 
 Recommendation: v86 for every shell and Linux exercise in the app: offline, open license, sandboxed, resettable, gradable. WSL on your laptop for the lessons that are about your real machine (setting up WSL itself, which Rattle needs, plus backups and settings), with step-by-step instructions and a warning before anything hard to undo.
+
+# PROBABILITY AND PROBABILISTIC LOGIC (2026-12-18)
+
+Research for BRIEF.md Addendum 7.
+
+## CURRICULA, WITH LICENSES
+
+*Probability from zero: Grinstead and Snell, Introduction to Probability.* GNU Free Documentation License (the authors' page at chance.dartmouth.edu, and the AIM and University of Minnesota open-textbook listings). It's the standard free probability textbook, with simulation built into the teaching and many exercises with answers. The license allows adapting exercises, as long as the adapted text stays under the same license with a notice. Lessons will still be in our own words, with exercises adapted where useful.
+
+*A gentler start: OpenIntro Statistics.* CC BY-SA 3.0 (openintro.org/license). Its probability chapter is easier than Grinstead and Snell, with good everyday examples.
+
+*Bayesian updating in Python: Think Bayes (Allen Downey).* Free online. The license is NonCommercial (sources disagree on which version), so link only. Its "solve it with a little code" approach fits a learner who just did the Python course.
+
+*Bayesian networks: Poole and Mackworth, Artificial Intelligence (3rd edition), chapter 9.* CC BY-NC-SA 4.0, already a source for the AI course. Its AIPython code includes variable elimination and sampling for belief networks, also CC BY-NC-SA, so link only. Using it here means the AI course later builds on the same notation.
+
+*Probabilistic logic programming: the ProbLog tutorial (KU Leuven).* The ProbLog code is Apache-2.0 (checked, LICENSE file). The tutorial pages have no stated license, so link only. Our exercises are written fresh.
+
+*Probabilistic programming: Probabilistic Models of Cognition (probmods.org, Goodman and Tenenbaum).* Free online, uses WebPPL. No license found in the repo or on the site, so link only. It's the most beginner-friendly introduction to the idea that a model is a program and inference is running it backwards.
+
+*The rigorous reference: Foundations of Probabilistic Programming (Barthe, Katoen, Silva, editors; Cambridge 2020).* CC BY 4.0, open access (Cambridge's copyright page). Too advanced for a first pass; good reading for the capstone and for Lojprob.
+
+*Fuzzy and many-valued logic, for the contrast: Open Logic's many-valued logic part.* CC BY 4.0 (checked, LICENSE.md), same project and notation as metalogic. The Stanford Encyclopedia of Philosophy entries on fuzzy logic, many-valued logic and logic and probability are free to read but not openly licensed: link only.
+
+*Not used:* Blitzstein and Hwang's Introduction to Probability (free PDF, not openly licensed; fine as optional reading). Seeing Theory (Brown): its code is Apache-2.0 but its visualizations are noncommercial and it's archived. Link only.
+
+## WHAT RUNS AND GETS CHECKED IN THE APP (TESTED HERE)
+
+*ProbLog in Pyodide: works, with a catch.* ProbLog 2.3.0 is mostly Python, and it loads in Pyodide. Its default solvers don't work there: two call outside programs (`dsharp`, `maxsatz`), which a browser can't run, and two need compiled libraries (PySDD, PyEDA) that Pyodide doesn't include. Its alternate BDD backend uses `dd.autoref` from the `dd` package (BSD-3), which has a pure-Python mode, and that works. The test model was rain (0.3) and sprinkler (0.5) making the grass wet (0.9 and 0.8), with wet observed. It returned P(rain | wet) = 0.5018, the exact answer (worked by hand: 0.282 / 0.562), in 1.6 seconds including warm-up. That's plenty for course-sized models. Large ones will be slow, which doesn't matter here.
+
+*WebPPL: works.* Version 0.9.15, MIT (checked, LICENSE.md). Last release 2022, so it's stable rather than actively developed. It runs in Node and has a browser build, 2.3 MB installed. The same rain model with exact enumeration gave 0.5018 in 0.3 seconds. Two independent engines agreeing gives the content tests a cross-check.
+
+*Probability exercises in Python and JavaScript.* Pyodide includes NumPy and SciPy, and exact fractions come with Python itself. Answers can be checked exactly as fractions where the math allows it, otherwise within a stated tolerance.
+
+*Bayesian networks.* A small exact-inference engine (enumeration and variable elimination) is a few hundred lines of TypeScript. Its tests would check it against ProbLog and WebPPL on every bundled network. It would also grade networks you build: structure, probability tables, and query answers.
+
+*Calibration scoring.* Brier score, log score and calibration curves are simple formulas, built into the engine. Evidence that practice works: in the IARPA forecasting tournaments, under an hour of probability training improved accuracy (Brier scores) by 6 to 11 percent over controls (Chang et al., 2016, Judgment and Decision Making), and training plus feedback cut overconfidence from about 3 percent to 1 percent (Moore et al., 2017, Management Science). Question sources: facts from Wikidata (CC0) turned into true-or-false and range questions at build time, each with its Wikidata ID so it can be audited; how sure you are on your own review cards; and a personal forecast journal scored when each forecast resolves.
+
+*Not tested:* cplint, the SWI-Prolog probabilistic package, which needs a compiled library that swipl-wasm doesn't include. Python probabilistic-programming libraries such as PyMC, Pyro and NumPyro aren't in Pyodide, so WebPPL plus a tiny Python one you write yourself covers that unit.
+
+## LOJBAN WORDS FOR LIKELIHOOD AND EVIDENCE (CHECKED)
+
+Checked in the lensisku dictionary, with example sentences run through camxes. `la'a` is a discursive meaning "probably" (its scale runs from probable to improbable, so `la'anai` is "improbably"). `ju'o` is the certainty scale: `ju'o` certainly, `ju'ocu'i` uncertain, `ju'onai` impossible. The evidentials mark how you know something: `ju'a` I state, `za'a` I observe, `pe'i` I opine, `ti'e` I hear (hearsay), `ka'u` cultural knowledge, `se'o` internal experience, `su'a` I generalize, `ru'a` I postulate, `ja'o` I conclude, `ca'e` I define. The predicates are `lakne` (x1, an event, is probable under conditions x2), `cumki` (possible), `birti` (x1 is certain that x2 is true) and `jetnu` (true by a standard).
+
+All of these parsed in sample sentences (for example `la'a carvi`, `ti'e carvi`, `lo nu carvi cu lakne`, `mi birti lo du'u carvi`). `la'a cu carvi` fails, as it should. One gap is worth noting for Lojprob: standard Lojban has no built-in way to say "70 percent likely." `la'a` is a scale without numbers, and `lakne` has no place for a probability value.
+
+## A FORMAT FOR ADDING LANGUAGES (FOR LOJPROB)
+
+camxes is generated from a grammar file: ilmentufa keeps the grammar as a PEG file (`camxes.peg`) and builds the JavaScript parser from it with a parser generator (`build-camxes.js`, using PEG.js). So a new language can arrive as a grammar file in the same format. The build turns it into a parser, and every check the Lojban course uses (every shipped sentence parses, a known-good and known-bad suite, a gloss for every word) runs on it unchanged. The dictionary format is the lensisku export's: word, word type, selma'o, definition, notes.
+
+*SQL in the app (for the databases course).* SQLite is public domain, and its official WebAssembly build (`@sqlite.org/sqlite-wasm`) and the older sql.js (MIT) both run it entirely in the browser. Not yet tested here; to test in that course's milestone.

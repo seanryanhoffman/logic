@@ -1,20 +1,20 @@
 # Design: one learning engine, first-order logic first
 
-Third draft for Sean's sign-off, 2026-12-18. Nothing gets built until you approve it. Sources and license checks are in `docs/RESEARCH.md`; your decisions are recorded in `BRIEF.md` Addendum 3. This draft folds in Addendum 4 (Rattle replaces Rust) and Addendum 5 (how computers work, Linux, and using computers well). The parts I'm least sure about are under WEAK SPOTS.
+Fourth draft, 2026-12-18. You approved the third draft; this one adds Addendum 7 (probabilistic logic, and a format for adding languages such as Lojprob later) and your answers in Addendum 6, so building waits for your OK on these changes. Sources and license checks are in `docs/RESEARCH.md`; your decisions are recorded in `BRIEF.md` Addenda 3 and 6. The parts I'm least sure about are under WEAK SPOTS.
 
 ## THE TIME PICTURE
 
-Twenty main courses, from first-order logic to AI, plus a small side lane of everyday computer skills, come to roughly 2,300 to 3,000 hours of study, more if you add optional topics. That's my estimate from typical course lengths, not a measured figure. At 20 minutes a day (about 120 hours a year), it's well over a decade, and longer study days shorten it. You've said that's fine, and it works with the build: each course gets built just before you reach it. Building a course takes a handful of sessions; learning it takes months, so the content stays ahead of you.
+Twenty-five main courses, from first-order logic to AI, plus a side lane of everyday computer skills, come to roughly 2,500 to 3,500 hours of study. That's my estimate from typical course lengths, not a measured figure. At 20 minutes a day (about 120 hours a year), that's 20 to 30 years; at 40 minutes a day on average, 10 to 15. The order puts what you named first early, so the later courses are the ones that wait, and any of them can be dropped or reordered later without affecting the rest. You've said that's fine, and it works with the build: each course gets built just before you reach it. Building a course takes a handful of sessions; learning it takes months, so the content stays ahead of you.
 
 Two things keep it workable day to day. First, one main course with new material at a time; earlier courses stay alive through review only. The one exception is the computer-skills side lane, which runs alongside the first two courses in small doses. Second, a daily cap on new cards, so reviews from many subjects never crowd out the whole session. The app shows a projected finish date for each course from your real pace.
 
 ## THE LEARNING METHOD
 
-*One queue, many kinds of practice.* Every subject feeds one spaced-review queue scheduled by FSRS-7, through the ts-fsrs library. Spaced retrieval is the best-supported technique in learning research, and it works for vocabulary, grammar, syntax, commands and proof rules alike. Cards come in many kinds: recall, fill-the-gap, production graded by a real checker, listening, reading, code graded by tests, proofs graded by a proof checker, chips graded by a simulator, shell tasks graded inside a sandbox, and timed drills.
+*One queue, many kinds of practice.* Every subject feeds one spaced-review queue scheduled by FSRS-7, through the ts-fsrs library. Spaced retrieval is the best-supported technique in learning research, and it works for vocabulary, grammar, syntax, commands and proof rules alike. Cards come in many kinds: recall, fill-the-gap, production graded by a real checker, listening, reading, code graded by tests, proofs graded by a proof checker, chips graded by a simulator, shell tasks graded inside a sandbox, probability estimates scored for calibration, and timed drills.
 
 *Teach, then mix.* Each new idea gets a short explicit lesson and worked examples first. Only then does it join the review queue, where it's mixed with everything else. Mixing helps retention, but for grammar the evidence says it only helps once you already know each pattern a little.
 
-*Graded by the real thing.* Logic proofs go through the app's proof checker. Lojban goes through the camxes parser. Prolog, Python and JavaScript code runs against tests inside the app. Chips you design run against the course's own test scripts in a hardware simulator inside the app. Shell tasks run in a small Linux computer simulated inside the app, and a hidden script checks the result. Rattle programs and AnTT proofs go to a Linux runner (your laptop or a cloud machine) and come back either verified or with the exact goal that didn't prove. A wrong answer shows exactly what failed, immediately.
+*Graded by the real thing.* Logic proofs go through the app's proof checker. Lojban goes through the camxes parser. Prolog, Python, JavaScript, SQL, ProbLog and WebPPL code runs against tests inside the app. Chips you design run against the course's own test scripts in a hardware simulator inside the app. Shell tasks run in a small Linux computer simulated inside the app, and a hidden script checks the result. Rattle programs and AnTT proofs go to a Linux runner (your laptop or a cloud machine) and come back either verified or with the exact goal that didn't prove. A wrong answer shows exactly what failed, immediately.
 
 *Speed is trained separately.* Knowing a rule and using it without thinking are different skills. Timed drills push what you know toward automatic: name the proof rule, translate the sentence, recall the command or library function. The app tracks answer time, and cards you answer slowly come back sooner even when you got them right.
 
@@ -32,9 +32,9 @@ Two things keep it workable day to day. First, one main course with new material
 
 ## THE COURSE SEQUENCE
 
-Your order, with the added fields placed after whatever they depend on. Each course is its own milestone and starts with a full syllabus for your approval. The first-order logic syllabus is below, so you can approve it with this doc and nothing waits.
+Your order, with the added fields placed after whatever they depend on. Each course is its own milestone and starts with a full syllabus for your approval. The first-order logic syllabus is below and approved.
 
-*The side lane: computer skills and the command line.* It starts on day one, alongside Courses 1 and 2, at about 3 minutes a day, so the practical basics come early, as Addendum 5 asks. Estimated 40 to 60 hours. It starts from zero: files and folders, what an operating system and a program are, keyboard shortcuts, finding things, installing software safely on Windows, passwords, a password manager, two-factor sign-in and spotting phishing, and backups. Then the command line in the app's Linux sandbox: moving around, files, pipes, permissions, processes, text tools and small scripts, from The Missing Semester (CC BY-NC-SA, so lessons in our own words with links) and The Linux Command Line. It ends with the one lesson on your real laptop that everything later needs: installing WSL (Linux inside Windows), step by step, with warnings. Git, if you choose it, goes at the end of the lane.
+*The side lane: computer skills, the command line and git.* It starts on day one, alongside Courses 1 and 2, at about 3 minutes a day, so the practical basics come early, as Addendum 5 asks. You said you're slightly comfortable with computers, so it starts from the beginning but moves fast through what you already know (a short check at the start of each unit lets you skip ahead). Estimated 50 to 70 hours. It covers files and folders, what an operating system and a program are, keyboard shortcuts, finding things, installing software safely on Windows, passwords, a password manager, two-factor sign-in, spotting phishing, and backups. Then the command line in the app's Linux sandbox: moving around, files, pipes, permissions, processes, text tools and small scripts, from The Missing Semester (CC BY-NC-SA, so lessons in our own words with links) and The Linux Command Line. Then the one lesson on your real laptop that everything later needs: installing WSL (Linux inside Windows), step by step, with warnings. It ends with git, from Pro Git, practised in the sandbox: saving versions of your work, undoing mistakes, and sharing on GitHub.
 
 Course 1: First-order logic, from forall x: Calgary (CC BY 4.0). Everything else in the logic, Prolog, semantics and AI chain rests on it, and it makes Lojban's grammar make sense from day one.
 
@@ -44,65 +44,73 @@ Course 3: Prolog, from Learn Prolog Now! and The Power of Prolog. It's your firs
 
 Course 4: Python, from Think Python. The general-purpose language for everything later, including NLP and AI. Runs offline in the app.
 
-Course 5: Algorithms and data structures, from Erickson's Algorithms (CC BY 4.0), taught in Python. It's what turns "can write code" into "can build real things," and every later language uses it.
+Course 5: Probability and probabilistic logic. Details in their own section below. It comes right after Python, as you suggested, because by then you have first-order logic (probabilities attach to its sentences and models), Prolog (for ProbLog) and Python (for simulation and Bayesian networks). Starting it this early also starts the calibration practice early, and calibration improves with years of practice.
 
-Course 6: How computers work, from gates to a CPU: Nand2Tetris part 1. You build every chip of a working computer, starting from a single NAND gate, through adders, memory and a CPU, then write programs in its machine language and build an assembler in Python. Every chip is graded by the course's own test scripts in the Nand2Tetris simulator, which is open source (MIT) and runs inside the app. It goes here because logic gates are truth-functional logic from Course 1, the assembler needs Python, and the next language and everything about operating systems make more sense once you know what a CPU actually does.
+Course 6: Algorithms and data structures, from Erickson's Algorithms (CC BY 4.0), taught in Python. It's what turns "can write code" into "can build real things," and every later language uses it. Randomized algorithms now build on Course 5.
 
-Course 7: JavaScript, from Eloquent JavaScript. A quick third language, and it's what the app is written in, so you can read and change your own tool.
+Course 7: Databases and SQL. How data is stored and queried, from tables and SQL to designing a database. SQL runs offline in the app (SQLite compiled to WebAssembly), and every query is checked by running it against test data. It's short, and it fits here because a database query is first-order logic over tables, and Prolog already taught you to query facts.
 
-Course 8: Automata and formal languages: regular expressions, grammars, parsing and machines. It explains how parsers like camxes and Prolog's DCGs work, and it's the on-ramp to computability.
+Course 8: How computers work, from gates to a CPU: Nand2Tetris part 1. You build every chip of a working computer, starting from a single NAND gate, through adders, memory and a CPU, then write programs in its machine language and build an assembler in Python. Every chip is graded by the course's own test scripts in the Nand2Tetris simulator, which is open source (MIT) and runs inside the app. Logic gates are truth-functional logic from Course 1, and everything about operating systems makes more sense once you know what a CPU does.
 
-Course 9: Metalogic, with set theory and computability, from Open Logic (CC BY 4.0, same notation as forall x). Soundness, completeness, Turing machines, undecidability, incompleteness: what logic, and so AI, can and can't do.
+Course 9: JavaScript and the web, from Eloquent JavaScript plus web fundamentals (HTML, CSS and how a website works). A quick third language, and it's what the app is written in, so you can read and change your own tool.
 
-Course 10: Modal and non-classical logic: modal, temporal and intuitionistic logic. forall x has a modal logic part to start from, and Open Logic covers the rest. It connects to Lojban tenses, to AI reasoning about knowledge, and through intuitionistic logic to type theory.
+Course 10: Automata and formal languages: regular expressions, grammars, parsing and machines. It explains how parsers like camxes and Prolog's DCGs work, and it's the on-ramp to computability.
 
-Course 11: Higher-order logic and type theory. Placed after metalogic and modal logic, which it builds on. Scope below. Its last unit uses AnTT, the proof assistant inside Rattle, so it doubles as the on-ramp to Course 13.
+Course 11: Metalogic, with set theory and computability, from Open Logic (CC BY 4.0, same notation as forall x). Soundness, completeness, Turing machines, undecidability, incompleteness: what logic, and so AI, can and can't do.
 
-Course 12: Operating systems and Linux internals, from Operating Systems: Three Easy Pieces (free online, link only). Processes, scheduling, memory and virtual memory, threads and concurrency, files and storage, and how Linux does each, with exercises in the sandbox and the book's Python simulators. It teaches enough C to read the examples. It goes here because it needs the CPU from Course 6, and because the memory model it teaches is exactly what Rattle's ownership rules and its unsafe code are about.
+Course 12: Modal and non-classical logic: modal, temporal, intuitionistic and many-valued logic. forall x has a modal logic part to start from, and Open Logic covers the rest. It connects to Lojban tenses, to AI reasoning about knowledge, through intuitionistic logic to type theory, and back to Course 5's contrast between probability and many-valued logic.
 
-Course 13: Rattle. Details in their own section below.
+Course 13: Higher-order logic and type theory. Scope below. Its last unit uses AnTT, the proof assistant inside Rattle, so it doubles as the on-ramp to Rattle.
 
-Course 14: Linguistics: sounds, word structure, syntax, meaning and pragmatics. Placed here because formal semantics and NLP are where it pays off. You'll have Lojban as a contrast case for every topic.
+Course 14: Operating systems and Linux internals, from Operating Systems: Three Easy Pieces (free online, link only), with the C you need taught inside it. Processes, scheduling, memory and virtual memory, threads and concurrency, files and storage, and how Linux does each, with exercises in the sandbox and the book's Python simulators. It needs the CPU from Course 8, and the memory model it teaches is exactly what Rattle's ownership rules and its unsafe code are about.
 
-Course 15: Formal semantics, from Coppock & Champollion's Invitation to Formal Semantics (free online; license still to confirm). It turns sentences into typed logic. This is the main bridge between Lojban, logic, linguistics and NLP, and it needs Course 11's lambda calculus.
+Course 15: Rattle. Details in their own section below.
 
-Course 16: Philosophy of language: Frege on sense and reference, Russell on descriptions, Tarski on truth, Kripke on names and necessity, Grice on implicature. It comes after semantics and modal logic, which make these arguments precise. Mostly reading, with checked exercises where the ideas can be formalized.
+Course 16: Compilers and interpreters: Nand2Tetris part 2 (a virtual machine, a compiler and a tiny operating system for the computer you built in Course 8), then Crafting Interpreters (code MIT, text link only). It completes the picture from gates to programs, and uses automata, type theory and everything about parsing.
 
-Course 17: Probability and statistics. Machine learning is built on it. Exercises run in Python.
+Course 17: Networking: how the internet works, from packets and addresses up to the web, DNS and encryption in transit, from Computer Networks: A Systems Approach. Exercises run in the sandbox.
 
-Course 18: Math for machine learning: the linear algebra and calculus that neural networks use, from Axler's Linear Algebra Done Right (open access) and d2l.ai. Taught through code.
+Course 18: Security in depth: how attacks work and how systems defend, beyond the everyday basics in the side lane. Placed after networking and operating systems, which it needs. All attack practice happens in the sandbox, against machines built for it.
 
-Course 19: NLP, from Jurafsky & Martin plus Zero to Hero. It covers the machine-learning basics it needs (classifiers, neural networks, transformers), since it comes before AI in your order.
+Course 19: Linguistics: sounds, word structure, syntax, meaning and pragmatics. Placed here because formal semantics and NLP are where it pays off. You'll have Lojban as a contrast case for every topic.
 
-Course 20: AI, from Poole & Mackworth and AIPython. Search, knowledge representation, reasoning under uncertainty, planning and agents, with symbolic and statistical methods side by side. It ties every earlier course together.
+Course 20: Formal semantics, from Coppock & Champollion's Invitation to Formal Semantics (free online; license still to confirm). It turns sentences into typed logic. This is the main bridge between Lojban, logic, linguistics and NLP, and it needs Course 13's lambda calculus.
 
-*What "higher-order logic" covers (Course 11).* In order: (a) the lambda calculus: functions as the basic building block, reduction, and data encoded as functions; (b) the simply typed lambda calculus, and why types stop paradoxes; (c) higher-order logic as Church's simple type theory: quantifying over properties and functions, what you gain, and what you lose (no complete proof system under standard semantics, which links back to Course 9); (d) Curry–Howard: proofs are programs and propositions are types; (e) dependent type theory in AnTT: real proofs in a proof assistant, the same one Rattle uses; (f) connections to formal semantics (Course 15) and to Rattle's contracts (Course 13). The app's own checker grades (a) to (d) offline, on the phone too. Part (e) runs on the Linux runner described below. I tested AnTT here: it checks a small beginner file in a twentieth of a second and shows the open goal clearly. I recommend it over Lean for this unit because what you learn carries straight into Rattle; Lean, which has more beginner material, is listed as optional reading.
+Course 21: Philosophy of language: Frege on sense and reference, Russell on descriptions, Tarski on truth, Kripke on names and necessity, Grice on implicature. It comes after semantics and modal logic, which make these arguments precise. Mostly reading, with checked exercises where the ideas can be formalized.
 
-## OPTIONAL COMPUTER TOPICS (YOUR PICK)
+Course 22: Statistics: estimation, testing, regression and Bayesian data analysis, building on Course 5's probability. Exercises run in Python. Machine learning is built on it.
 
-Addendum 5 asked for a bounded list. These are the related topics worth having, with my recommendation for each. Pick any; each becomes a course or a side-lane unit with its own syllabus.
+Course 23: Math for machine learning: the linear algebra and calculus that neural networks use, from Axler's Linear Algebra Done Right (open access) and d2l.ai. Taught through code.
 
-Git and version control, from Pro Git (CC BY-NC-SA). Recommended, as the last part of the side lane. It's how every programmer saves and shares work, and it's how this app's own code is managed.
+Course 24: NLP, from Jurafsky & Martin plus Zero to Hero. It covers the machine-learning basics it needs (classifiers, neural networks, transformers), since it comes before AI in your order. A language model is a probability distribution over the next word, so Course 5 is linked throughout.
 
-Networking: how the internet works, from packets and addresses up to the web, DNS and encryption in transit, from Computer Networks: A Systems Approach. Recommended, after Course 12. Exercises run in the sandbox.
+Course 25: AI, from Poole & Mackworth and AIPython. Search, knowledge representation, reasoning under uncertainty, planning and agents, with symbolic and statistical methods side by side. It ties every earlier course together, and its uncertainty chapters pick up exactly where Course 5's Bayesian networks left off.
 
-Compilers and interpreters: Nand2Tetris part 2 (a virtual machine, a compiler and a tiny operating system for the computer you built), then Crafting Interpreters. Recommended, after Rattle. It completes the gates-to-programs picture and connects to automata, type theory and parsing Lojban.
+*What "higher-order logic" covers (Course 13).* In order: (a) the lambda calculus: functions as the basic building block, reduction, and data encoded as functions; (b) the simply typed lambda calculus, and why types stop paradoxes; (c) higher-order logic as Church's simple type theory: quantifying over properties and functions, what you gain, and what you lose (no complete proof system under standard semantics, which links back to Course 11); (d) Curry–Howard: proofs are programs and propositions are types; (e) dependent type theory in AnTT: real proofs in a proof assistant, the same one Rattle uses; (f) connections to formal semantics (Course 20) and to Rattle's contracts (Course 15). The app's own checker grades (a) to (d) offline, on the phone too. Part (e) runs on your Codespace runner. I tested AnTT here: it checks a small beginner file in a twentieth of a second and shows the open goal clearly. I chose it over Lean for this unit because what you learn carries straight into Rattle; Lean, which has more beginner material, is listed as optional reading.
 
-Security and privacy in depth: how attacks work and how systems defend, beyond the everyday basics already in the side lane. Optional, after networking.
+## COURSE 5: PROBABILITY AND PROBABILISTIC LOGIC
 
-Databases and SQL. Optional, after Python. Useful, practical, and SQL is logic again (it's first-order logic over tables).
+*Goal.* Reason about uncertainty as fluently as the logic courses teach you to reason about truth, and make your own probability estimates accurate, not just your math. You said your level here is low, so it starts from zero. Estimated 90 to 120 hours. A full syllabus comes for your approval when the course is built; this is the outline.
 
-Web fundamentals: HTML, CSS and how websites are built. I'd fold this into the JavaScript course rather than make it separate.
+*Unit outline.* Unit 1, chance and counting: outcomes, events, counting, and checking answers by simulating them in Python. Unit 2, conditional probability and independence: two-way tables, base rates, and the classic traps. Unit 3, Bayes' rule and updating: the odds form, how strong a piece of evidence is, updating step by step, medical-test and courtroom problems. Unit 4, random variables and expectation: averages, spread, a few common distributions, and the law of large numbers seen by simulation. Unit 5, calibration: what it means to be well calibrated, how scoring rules (Brier and log scores) reward honest estimates, and reading your own calibration chart; this starts the calibration track. Unit 6, Bayesian networks: drawing what causes what, independence you can read off the drawing, computing answers exactly, and building networks of your own. Unit 7, logic meets probability: giving probabilities to the sentences of first-order logic, which ones are consistent (and the "Dutch book" argument for why they should be), and what follows from them. Then the contrast you asked for: fuzzy logic gives sentences degrees of truth and computes "and" from the parts; many-valued logic adds extra truth values; probability is degree of belief, and you can't get the probability of "A and B" from the probabilities of A and B alone. Unit 8, probabilistic logic programming in ProbLog: Prolog with probabilities, which is the bridge project. Unit 9, probabilistic programming: models as programs and inference as running them backwards, in WebPPL, then a tiny probabilistic programming language you write yourself in Python. Unit 10, the Lojban bridge lesson (below).
 
-C for systems programming. I'd fold the needed C into Course 12 rather than make it separate, since Rattle covers low-level programming with safety.
+*How it's checked.* Numeric answers are checked exactly as fractions where possible, otherwise within a stated tolerance. "Find a counterexample" exercises (for example, two situations where A and B have the same probabilities but "A and B" doesn't) are checked by a checker that tests your probability table against the conditions. Bayesian networks are checked by the app's own exact-inference engine: structure, tables and query answers. ProbLog programs run in the app (ProbLog works inside Pyodide; I tested it) and are graded on their query results. WebPPL programs run in the app (also tested) and are graded on the distribution they produce. Both engines gave the same exact answer on my test model, so the content tests cross-check every bundled model on both.
 
-Not recommended: distributed systems, cloud administration and hardware repair. Real topics, but far from your goals.
+*Calibration practice.* Three sources, all scored with the Brier and log scores and shown as a calibration chart over time. First, quick claims: "true or false, and how sure are you?" and "give a range you're 90 percent sure contains the answer," generated from Wikidata facts (public domain), each linked to its source. Second, your own reviews: on a few cards a day, the app asks how sure you are before showing the answer, which trains calibration about your own knowledge. Third, a forecast journal: you write predictions about your life or the news with a resolve date, and the app scores them when you mark the outcome. Short probability training like this has measurably improved forecasters' accuracy in published tournaments (details in RESEARCH.md). Calibration then continues as a light daily track after the course ends.
 
-## COURSE 13: RATTLE
+*Lojban bridge lesson.* Lojban separates how likely something is from how you know it. `la'a` means "probably," `ju'o` marks certainty (`ju'ocu'i` uncertain, `ju'onai` impossible), the evidentials mark your source (`za'a` I see it, `ti'e` I heard it, `pe'i` I think, `ja'o` I conclude), and the predicates `lakne` (probable), `cumki` (possible) and `birti` (certain) let you talk about likelihood as a claim. Every example passes camxes. The lesson also shows what's missing: standard Lojban has no built-in way to say "70 percent likely," which is the gap Lojprob is meant to fill.
+
+*Capstone.* A Bayesian network or ProbLog model for a real question you care about. I'll ask you for the question when the syllabus comes. It comes with stated assumptions, checked inference, a sensitivity check (how much the answer moves if a guess is wrong), and your calibration report so far.
+
+## ADDING LANGUAGES LATER (FOR LOJPROB)
+
+The Lojban course will be built as the first "language pack," so adding another language later means adding a folder, not changing the engine. A pack holds: a spec (what the language is, in plain words); a grammar file in the same format camxes is made from (a PEG grammar, which the build turns into a parser, exactly the way ilmentufa builds camxes); a dictionary in the same format as the Lojban dictionary; a sound table for generating audio; the lessons, cards and sentence suites; and, optionally, a note that it extends another pack, so a Lojban branch like Lojprob can reuse Lojban's dictionary and lessons and change only what differs. Every check the Lojban course gets applies to every pack automatically: every sentence it shows passes its own parser, its known-good and known-bad suites behave, every word glosses, and every sentence has audio. To prove the format really works with a second language before Lojprob exists, the tests include a tiny made-up language pack, used only as a test, never shown as a course. No Lojprob course gets built until its spec and grammar are ready and you approve a syllabus.
+
+## COURSE 15: RATTLE
 
 *What it is.* Rattle is Anthropic's research language, released 2026-12-17: Rust-like code where each function can carry a contract (what it needs and what it promises), written in AnTT, and building the program also proves the contracts. It goes further than Rust: values must be used exactly once unless their type says otherwise, arithmetic and array access must be proven safe rather than checked at run time, and a panic stops the program. Its own documentation calls it a research preview, unmaintained, with known holes in the proof checker. That matters for a course: details in WEAK SPOTS.
 
-*Placement.* You asked for it after Python, JavaScript and enough logic. I put it after Course 11 (it needs type theory to write contracts) and Course 12 (it needs the memory model to make ownership and unsafe code make sense). That's later than "enough logic" alone, but every earlier placement would mean teaching type theory and memory inside the Rattle course in a rush.
+*Placement.* You asked for it after Python, JavaScript and enough logic. I put it after Course 13 (it needs type theory to write contracts) and Course 14 (it needs the memory model to make ownership and unsafe code make sense). That's later than "enough logic" alone, but every earlier placement would mean teaching type theory and memory inside the Rattle course in a rush.
 
 *Teaching from zero.* The Rattle guide assumes you know Rust, and the AnTT primer is written for AI agents, not people. So the course teaches everything itself, in this order. Part A, Rust-style basics in Rattle's Rust dialect, where the compiler proves memory safety without you writing any proofs: variables, functions, structs, enums and matching, ownership (who owns a value and when it's freed), borrowing (lending access without giving up ownership, and why the rules stop whole classes of bugs), traits (shared behavior across types), generics, closures and iterators. Part B, plain Rattle: values that must be used, arithmetic that needs proofs, and why panics abort. Part C, contracts: writing what a function needs and promises in AnTT, reading the goals the compiler leaves, the default tactic and writing your own proofs. Part D, loops: invariants and termination measures. Part E, types with invariants, models of data structures and trait laws. Part F, unsafe code: what it is, why it exists, raw pointers, and how Rattle's separation-logic proofs make even unsafe code verified. The 26 beginner programs in Rattle's own tests are the starting examples.
 
@@ -112,17 +120,17 @@ Not recommended: distributed systems, cloud administration and hardware repair. 
 
 First, a one-time build. A build session (a cloud session like this one, with your OK) builds Rattle and AnTT once, in an 8-core, 32 GB GitHub Codespace, and stores the finished programs as a download attached to your repo, which the license allows. That uses roughly 50 to 70 of your 120 free Codespace core-hours for that month, and costs nothing as long as no payment method is on file (GitHub blocks rather than bills when the free quota runs out). AnTT alone is much lighter: I built it here in 16 minutes on 4 cores, and GitHub's own build machines can rebuild it automatically.
 
-Second, the daily runner. Either a 4-core, 16 GB Codespace, which gets about 30 hours a month free, or your laptop through WSL, but only if it has an x86-64 processor with AVX2 (almost every Intel or AMD laptop from 2015 on) and at least 24 to 32 GB of memory, because WSL gets half of the laptop's memory by default. I need your laptop's specs to say which. The Codespace works from the phone too.
+Second, the daily runner: a 4-core, 16 GB Codespace, which gets about 30 hours a month free, with no payment method on file, as you chose. It works from the phone too.
 
 *How the app hands code to the runner.* When you press Check on a Rattle exercise, the app saves the code as a job in your Supabase database (readable only by you). The runner, a small script, picks up your jobs, builds and verifies each one in a fresh folder with a time limit, and writes back the verdict, any open goals with their context, and the error messages. The app shows them like any other grade. If no runner is on, the app keeps the job queued, says so, and offers a button to start one. As a fallback, a "copy" button gives you the code and one command to paste into any Rattle terminal.
 
 *What you'll do, step by step, with the Codespace.* The first time only, you'll open a link the app gives you, sign in to GitHub, and press "Create codespace"; the runner sets itself up from the downloaded build in a few minutes. After that, each study day: write your answer in the app and press Check; if the app says the runner is off, tap "Start runner," which opens GitHub in a new tab and starts your codespace (about a minute); go back to the app, where the result appears, usually within seconds to a minute. The codespace stops itself after 30 idle minutes, which keeps you inside the free hours. Nothing here is hard to undo, and nothing costs money unless you add a payment method to GitHub, which I'd ask you about first.
 
-*Is this OK?* It means Rattle and AnTT exercises only grade when the runner is reachable: your laptop on, or a Codespace started. Reading, review cards and everything else still work offline. That's one of the questions at the end.
+*Agreed.* Rattle and AnTT exercises only grade when the Codespace is running; reading, review cards and everything else still work offline. You said that's fine.
 
 *How the course proves its own examples.* Every bundled Rattle example and AnTT proof has to verify, by the same rule as every other course. AnTT proofs are checked for real in `npm run check`, using the prebuilt AnTT program. Rattle can't run on GitHub's standard 16 GB machines reliably, so each Rattle example carries a receipt: a fingerprint of its exact code and the Rattle version, recorded when a runner verified it. `npm run check` fails if any example changed since its receipt, and a separate check (not the locked `check.yml`) re-verifies everything on a runner whenever the examples change.
 
-## COURSE 1 SYLLABUS: FIRST-ORDER LOGIC (FOR YOUR APPROVAL)
+## COURSE 1 SYLLABUS: FIRST-ORDER LOGIC (APPROVED)
 
 It follows forall x: Calgary (the October 2026 edition), parts I to VII, plus a bridge unit. Estimated 60 to 90 hours.
 
@@ -164,25 +172,31 @@ In Course 3 (Prolog): a family-tree and word-relations knowledge base, then a Lo
 
 In Course 4 (Python): a Lojban glosser and place-structure quiz generator built on the real dictionary file.
 
-In Course 6 (computer architecture): every chip you build is a truth-functional formula from Course 1; you'll prove small chips equivalent to their truth tables, then build the assembler in Python.
+In Course 5 (probability): your Course 3 knowledge base made uncertain in ProbLog, so it answers "how likely" instead of "yes or no," checked against the app's own inference engine; and the Lojban likelihood and evidentials lesson.
 
-In Course 7 (JavaScript): a proof checker for truth-functional logic, tested against the app's own checker on a set of right and wrong proofs.
+In Course 7 (databases): the Lojban dictionary loaded into SQL, queried for word families and place structures, with every query checked against Prolog answers to the same questions.
 
-In Course 8 (automata): a regular-expression engine and a small parser generator; compare your grammar's behavior with camxes.
+In Course 8 (computer architecture): every chip you build is a truth-functional formula from Course 1; you'll prove small chips equivalent to their truth tables, then build the assembler in Python.
 
-In Course 9 (metalogic): truth tables, a model checker and a resolution theorem prover in Python, then a Prolog interpreter written in Prolog.
+In Course 9 (JavaScript): a proof checker for truth-functional logic, tested against the app's own checker on a set of right and wrong proofs.
 
-In Course 11 (higher-order logic): an interpreter and type checker for the simply typed lambda calculus.
+In Course 10 (automata): a regular-expression engine and a small parser generator; compare your grammar's behavior with camxes.
 
-In Course 12 (operating systems): a tiny shell and a memory allocator in Python, tested in the sandbox, which Course 13 then revisits with proofs.
+In Course 11 (metalogic): truth tables, a model checker and a resolution theorem prover in Python, then a Prolog interpreter written in Prolog.
 
-In Course 13 (Rattle): the verified Lojban word classifier above, tested against camxes on the whole dictionary.
+In Course 13 (higher-order logic): an interpreter and type checker for the simply typed lambda calculus.
 
-In Course 15 (semantics): extend the lambda-calculus interpreter to compute meanings for a slice of Lojban and English.
+In Course 14 (operating systems): a tiny shell and a memory allocator in Python, tested in the sandbox, which Rattle then revisits with proofs.
 
-In Course 19 (NLP): an n-gram language model, then a tiny transformer, trained on the Lojban corpus. The test is what share of their generated sentences pass the parser, a direct, measured comparison of statistics and neural networks against grammar rules.
+In Course 15 (Rattle): the verified Lojban word classifier above, tested against camxes on the whole dictionary.
 
-In Course 20 (AI), the capstone of everything: a Lojban conversation agent that parses what you say, turns it into logic, reasons over a Prolog knowledge base, and answers in grammatical Lojban, with an optional language-model front end that the parser gates.
+In Course 16 (compilers): a compiler for a small Lojban-flavored programming language down to the computer you built in Course 8.
+
+In Course 20 (semantics): extend the lambda-calculus interpreter to compute meanings for a slice of Lojban and English.
+
+In Course 24 (NLP): an n-gram language model, then a tiny transformer, trained on the Lojban corpus. The test is what share of their generated sentences pass the parser, a direct, measured comparison of statistics and neural networks against grammar rules.
+
+In Course 25 (AI), the capstone of everything: a Lojban conversation agent that parses what you say, turns it into logic, reasons over a Prolog knowledge base with uncertainty from Course 5, and answers in grammatical Lojban, with an optional language-model front end that the parser gates.
 
 ## THE CONCEPT MAP
 
@@ -196,9 +210,9 @@ Each course lists its concepts with IDs, which lessons teach them, and links to 
 
 *Sync.* A free Supabase project stores the review records. You sign in with an emailed link, no password, and database rules make the records readable only by you. The free tier pauses after a week without use. The app keeps working offline while it's paused, and unpausing is one click. On iPhone, add the app to your home screen; that also protects its data from Safari's automatic cleanup.
 
-*Checkers.* The app's own proof checker and model checker for logic (and later the lambda calculus); camxes for Lojban; SWI-Prolog's WebAssembly build for Prolog; Pyodide for Python; the browser for JavaScript; the Nand2Tetris simulator for chips; v86 for the Linux sandbox; and the runner for Rattle and AnTT. Heavy parts load only when a course needs them and then stay cached for offline use.
+*Checkers.* The app's own proof checker and model checker for logic (and later the lambda calculus); camxes for Lojban; SWI-Prolog's WebAssembly build for Prolog; Pyodide for Python and ProbLog; the browser for JavaScript and WebPPL; SQLite's WebAssembly build for SQL; the app's own Bayesian-network engine and calibration scoring; the Nand2Tetris simulator for chips; v86 for the Linux sandbox; and the Codespace runner for Rattle and AnTT. Heavy parts load only when a course needs them and then stay cached for offline use.
 
-*The Linux sandbox.* v86 (open source, BSD license) simulates a small PC running Linux entirely inside the app, with no server, so it works offline and on the phone (slower there, but usable). It resets to a clean state with one tap, so deleting everything is a safe lesson. A hidden script inside it checks each task. I chose it over WebVM, which is faster but depends on a proprietary engine and streams its disk from the company's servers. Your real laptop's WSL is used only for lessons about your real laptop, and for the Rattle runner if your laptop can handle it.
+*The Linux sandbox.* v86 (open source, BSD license) simulates a small PC running Linux entirely inside the app, with no server, so it works offline and on the phone (slower there, but usable). It resets to a clean state with one tap, so deleting everything is a safe lesson. A hidden script inside it checks each task. I chose it over WebVM, which is faster but depends on a proprietary engine and streams its disk from the company's servers. Your real laptop's WSL is used only for lessons about your real laptop.
 
 *Online-only exercises (my call, as you asked).* Only Rattle and the AnTT unit need anything beyond the app itself; see the Rattle section. Everything else grades offline.
 
@@ -206,9 +220,9 @@ Each course lists its concepts with IDs, which lessons teach them, and links to 
 
 *Audio.* eSpeak NG generates the Lojban audio during the build, and the files are committed. A test checks that every bundled sentence has a matching audio file.
 
-*Hosting.* GitHub Pages, free, deployed automatically on every push to main once the repo is public.
+*Hosting.* GitHub Pages, free, deployed automatically on every push to main. The repo is public now, so this works.
 
-*What `npm run check` proves.* Unit tests for the scheduler, storage, sync merging and every checker. A known-good and known-bad suite for the proof checker and for Lojban. Content tests: every bundled proof checks, every bundled Lojban sentence parses, every bundled program passes its tests, every bundled chip passes its simulator tests, every sandbox task's check script passes on its model answer and fails on an untouched machine, every AnTT proof checks, every Rattle example has a fresh receipt, every concept-map link resolves, and every sentence has audio. Then the production build and a short browser test of the main screens. CI allows ten minutes, so slow parts run in parallel.
+*What `npm run check` proves.* Unit tests for the scheduler, storage, sync merging and every checker. A known-good and known-bad suite for the proof checker and for Lojban. Content tests: every bundled proof checks, every bundled Lojban sentence parses, every bundled program passes its tests, every bundled chip passes its simulator tests, every bundled ProbLog and WebPPL model gives its stated answer and the two engines agree with the app's own inference engine, every calibration question has an answer and a source, every sandbox task's check script passes on its model answer and fails on an untouched machine, every AnTT proof checks, every Rattle example has a fresh receipt, every concept-map link resolves, every language pack (Lojban and the made-up test pack) passes the same language checks, and every sentence has audio. Then the production build and a short browser test of the main screens. CI allows ten minutes, so slow parts run in parallel.
 
 ## WEAK SPOTS, RISKS AND ASSUMPTIONS
 
@@ -222,13 +236,21 @@ AI and Lojban: now read. The 2026 paper (Tan et al., TMLR) and the benchmark it 
 
 Rattle is the riskiest course. It was released one day ago, its authors say it's unmaintained and has known soundness holes (a proof it accepts may, rarely, be wrong), there are no tutorials, exercises or community, and its docs assume Rust or are written for AI agents. So nearly all course text is mine, checked only by the compiler accepting the examples. It could also break with new Linux versions, with nobody fixing it. To protect against that, the build pins one exact version and keeps our own copy of the built programs. If it becomes unusable, the fallback is the same syllabus in plain Rust with the Rust Playground, minus the proofs.
 
-The Rattle runner depends on GitHub's free Codespace hours (120 core-hours a month now), which GitHub could change, or on your laptop being strong enough. The one-time build may also need more disk than the free 15 GB of Codespace storage while it runs; if so, it's a few cents of storage or a short paid machine, and I'd ask first.
+The Rattle runner depends on GitHub's free Codespace hours (120 core-hours a month now), which GitHub could change. The one-time build may also need more disk than the free 15 GB of Codespace storage while it runs; if so, it's a few cents of storage or a short paid machine, and I'd ask first.
 
-AnTT uses an advanced kind of equality (cubical type theory) that will be the hardest part of Course 11's last unit. The course will introduce it slowly, but it's less well-trodden than Lean.
+AnTT uses an advanced kind of equality (cubical type theory) that will be the hardest part of Course 13's last unit. The course will introduce it slowly, but it's less well-trodden than Lean.
 
 The Nand2Tetris course materials' license page couldn't be read reliably from here. The simulator is MIT; I'll recheck the project files and tests before bundling them, and write our own if needed.
 
 v86 simulates an old 32-bit PC, so it's slow for heavy work and on the phone. It's fine for shell lessons; anything heavy runs on the runner instead.
+
+ProbLog's fast solvers don't run in a browser. The app uses its slower pure-Python solver, which handled my test model in 1.6 seconds; fine for course-sized models, too slow for big ones. WebPPL's last release was in 2022: stable, but not actively developed.
+
+The best beginner texts for probabilistic programming (probmods.org) and Bayesian updating (Think Bayes) aren't openly licensed, so they're links, and the probabilistic-logic lessons are mostly my own writing, checked by the engines but not by an outside author.
+
+Calibration questions generated from Wikidata can inherit its occasional errors. Each question links to its source, and a wrong one can be reported and removed.
+
+The language-pack format can only be fully proven by a second real language. The made-up test pack is the stand-in until Lojprob is ready; Lojprob may still need format changes, especially if its grammar can't be written in the same kind of grammar file.
 
 Synthetic audio only. eSpeak is accurate but robotic, and no freely licensed human Lojban recordings exist.
 
@@ -262,10 +284,10 @@ M5, side lane part 1 and the sandbox: everyday computer skills from zero, the v8
 
 M6, Course 1 part 2: Units 5 to 8, the capstone proof set, and the first version of the concept map.
 
-M7, Lojban writing: camxes in the app, the plain-language parse view, the glosser, and the known-good and known-bad sentence suite.
+M7, Lojban writing: the language-pack format with the made-up test pack, camxes in the app as the Lojban pack's parser, the plain-language parse view, the glosser, and the known-good and known-bad sentence suite.
 
 M8, Lojban part 1: sounds lessons, the audio pipeline, record-and-compare and shadowing, the first half of the lessons, and vocabulary and place-structure cards. Also side lane part 2: the rest of the command line and the WSL lesson.
 
 M9, Lojban part 2: the rest of la karda's coverage, reading and listening with tap-to-gloss, "think in it" and timed drills, the Claude copy-and-paste bridge, your README, and the list of what isn't done. This completes BRIEF.md's v1 done list.
 
-M10 onward: one milestone per course, in the order above. Each starts with a syllabus for your approval and ends with its capstone. The runner (job queue, runner script, the one-time Rattle and AnTT build) is built as part of Course 11's milestone, since its last unit is the first to need it.
+M10 onward: one milestone per course, in the order above, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus for your approval and ends with its capstone. Course 5's milestone adds ProbLog and WebPPL to the app, the Bayesian-network engine and the calibration track. The Codespace runner (job queue, runner script, the one-time Rattle and AnTT build) is built as part of Course 13's milestone, since its last unit is the first to need it.
