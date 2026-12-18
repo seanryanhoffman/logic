@@ -74,3 +74,66 @@ npm: ts-fsrs 6.0.1 readme
 github.com/espeak-ng/espeak-ng (jbo voice) and eSpeak NG 1.51 run locally
 arxiv.org/abs/2505.23170 (ZIPA); huggingface.co model listings for wav2vec2 phoneme models
 jmlr.org/tmlr/papers/bib/vRCGzuAhOM.bib (citation only)
+
+# ADDENDA RESEARCH (2026-12-18)
+
+Research for BRIEF.md addenda 1 and 2. "Checked" means verified directly today. A license marked "not confirmed" means I couldn't load the page or license file from here; it has to be checked before any of that text is bundled.
+
+## A NOTE ON LICENSES
+
+For a free, personal, non-commercial app, there are three kinds of license. CC BY, CC BY-SA, MIT and Apache let us adapt text and code with credit. NonCommercial licenses (NC) also allow adapting, as long as the app stays non-commercial. NC-SA additionally means the adapted lessons carry the same license. NoDerivatives (ND) and "free to read, no license" mean link only: the app teaches the same topics in its own words and exercises and links to the book.
+
+## CURRICULA
+
+*First-order logic: forall x: Calgary.* CC BY 4.0 (checked on forallx.openlogicproject.org). Built for a first logic course from zero, with Fitch-style natural deduction. Its rules are precise enough to build the app's proof checker from them. It's part of the Open Logic Project, so its notation matches the metalogic course.
+
+*Metalogic, set theory, computability: Open Logic Project, "Sets, Logic, Computation."* CC BY 4.0 (stated across the project; the build page loaded, the license file path didn't, so recheck before bundling). It covers naive set theory, induction, soundness and completeness of first-order logic, Turing machines, undecidability, and incompleteness, all in forall x's notation. It's the only fully open textbook I know that does all of that.
+
+*Python: Think Python, 3rd edition (Downey).* CC BY-NC-SA 4.0 (checked). Written for people who have never programmed, with exercises in every chapter. The official Python tutorial (PSF) works as a link-out reference.
+
+*JavaScript: Eloquent JavaScript, 4th edition (Haverbeke).* Text CC BY-NC, code MIT (checked on the site). Good as a second language after Python, and it covers the browser, which is where the app runs. javascript.info (CC BY-NC-SA, checked) is the reference.
+
+*Rust: The Rust Book plus Rustlings.* The book is MIT/Apache-2.0 (checked). Brown University's interactive version adds quizzes and is MIT (checked). Rustlings provides small exercises with tests, MIT (checked). It's the official path and already test-driven.
+
+*Prolog: Learn Prolog Now! as the spine, The Power of Prolog (Triska) for modern style.* LPN is free online, but I found no open license (lpn.swi-prolog.org checked), and The Power of Prolog has none stated either. So link to both and write our own exercises. LPN is short and starts from zero, and its chapters on definite clause grammars are exactly the tool for parsing Lojban. Simply Logical (Flach) is a possible open alternative; license not confirmed.
+
+*Higher-order logic and type theory.* Open Logic's lambda calculus material (CC BY 4.0); Theorem Proving in Lean 4 (Apache-2.0, checked); Logic and Proof (Avigad et al., Lean, Apache-2.0, checked); Programming Language Foundations in Agda (CC BY 4.0, checked) as reference; the Natural Number Game (Apache-2.0, checked) as a gentle start to Lean.
+
+*Artificial intelligence: Poole & Mackworth, Artificial Intelligence: Foundations of Computational Agents, 3rd edition (2023).* The text is CC BY-NC-ND 4.0 (checked), so link only. Its companion Python code, AIPython, is CC BY-NC-SA 4.0 (checked), so it can be adapted. It's the free textbook that covers symbolic AI (search, logic, knowledge representation, planning) and machine learning in one course, with runnable Python. Russell & Norvig is the standard but isn't free.
+
+*NLP: Jurafsky & Martin, Speech and Language Processing, 3rd edition draft.* Free online and current through transformers and large language models, but not openly licensed (the site didn't load from here; known free draft). Link only. NLTK book: CC BY-NC-ND (site checked), link only. For neural language models: Karpathy's Neural Networks: Zero to Hero (code MIT, checked), which builds a language model from scratch on a laptop.
+
+*Machine learning: Dive into Deep Learning (d2l.ai).* Text CC BY-SA 4.0, code MIT (checked). Runnable notebooks.
+
+*Candidates for the optional fields.* Formal semantics: Coppock & Champollion, Invitation to Formal Semantics (free online; license not confirmed). Linear algebra: Axler, Linear Algebra Done Right, 4th edition (open access, Creative Commons, checked). Algorithms: Erickson, Algorithms (CC BY 4.0, checked). Statistics: OpenIntro Statistics (CC BY-SA; page didn't load, not confirmed). Linguistics: Essentials of Linguistics, 2nd edition (eCampusOntario; not confirmed). Philosophy of language: the Stanford Encyclopedia of Philosophy (free, not openly licensed, link only).
+
+## RUNNING CODE AND CHECKING PROOFS
+
+*Python: Pyodide.* Checked: version 314.0.8 (December 2026), MPL-2.0. Ran `sum(x*x for x in range(10))` in Node: it returned 285, with 1.8 s startup. About 14 MB, cached for offline use. Includes numpy and scikit-learn.
+
+*JavaScript: the browser.* Run in a Web Worker with a time limit, so an infinite loop can't freeze the app.
+
+*Prolog: SWI-Prolog WebAssembly (`swipl-wasm`).* Checked: version 8.3.1 (November 2026), BSD-2-Clause. Ran a grandparent query in Node; it returned `W = ann` in 171 ms. About 14 MB. Full SWI-Prolog, including DCGs and constraint libraries. Tau Prolog is smaller but last released in 2022 and less complete. Trealla (MIT, 9.5 MB) is the backup choice.
+
+*First-order logic proofs: write our own checker.* A Fitch-style checker for forall x's rules is a few hundred lines of TypeScript, runs offline, and can be tested exhaustively. Checking whether your translation of a sentence into logic means the same as the answer can't be fully decided in general. The practical method is to evaluate both formulas on many small models: any difference proves you wrong, and no difference across thousands of models is strong evidence you're right. The app should say which of the two it is.
+
+*Higher-order logic and Lean.* No offline Lean 4 in the browser exists yet. xeus-lean claims a WebAssembly build, but discussion as recently as February 2026 calls it a roadmap item. Options: (1) our own small checker for higher-order logic, built in the style of HOL Light's kernel, which is a few hundred lines. It runs offline and its rules can be shown to you. (2) Lean 4 for the dependent-types unit, run online through the public Lean web editor or installed on your laptop. The app can't confirm a Lean proof by itself, so those exercises would be self-reported.
+
+*Rust: the Rust Playground, online.* Checked: the Playground's execute endpoint compiled and ran a test program and returned its output in under a second. No usable in-browser Rust compiler exists. Rubrc is a work-in-progress port that its authors say isn't ready, and needs special server headers. The trade-off: Rust exercises need an internet connection. Offline, the app can save your answer and run it once you're back online. For projects, install Rust on your laptop (rustup works on Windows) and run real `cargo test`. CI and these build sessions have `cargo`, so bundled Rust solutions get tested in `npm run check`.
+
+## MACHINE LEARNING ON YOUR OWN DEVICES
+
+In the browser on any device: scikit-learn and numpy through Pyodide (classic machine learning on small datasets); TensorFlow.js (4.22.0, Apache-2.0) to train small neural networks; Transformers.js (4.3.2, Apache-2.0) and ONNX Runtime Web (1.31.1, MIT) to run pre-trained models, such as small language models, without training them.
+
+On a Windows laptop with Python and PyTorch on the CPU: everything in Zero to Hero, including a character-level transformer of a few million parameters trained on the Lojban corpus in minutes to an hour. That covers the full "tiny language model" project.
+
+Needs more: training models with tens of millions of parameters or more, or fine-tuning a real pre-trained language model. Cheapest options: Kaggle Notebooks, free GPU time commonly reported at about 30 hours a week (Kaggle doesn't publish a fixed number), and Google Colab's free tier (sessions up to 12 hours, no published GPU quota). Both need a free account. Nothing on the syllabus I'd propose needs paid compute.
+
+## USING YOUR CLAUDE SUBSCRIPTION IN THE APP
+
+A Claude subscription (Pro or Max) covers claude.ai, the Claude apps and Claude Code. It doesn't include API access for your own apps. The API is a separate, pay-as-you-go Claude Console account. Upgrading the subscription doesn't change that. Two free ways to use the subscription anyway:
+
+(1) A copy-and-paste bridge. The app writes a prompt that sets your level and vocabulary. You chat in the Claude iPhone app and paste Claude's Lojban back into the app, which runs it through the parser and glosses it.
+
+(2) Build-time content. These Claude Code sessions can draft example sentences and exercises. The content tests reject any that fail the parser or their tests, and the drafts stay labeled as generated.
+
