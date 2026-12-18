@@ -259,3 +259,11 @@ I'm having a separate project design Lojprob, a branch of Lojban built around pr
 ## Order and done
 
 Place it after first-order logic and enough Python, unless you have a better order. Same finish line as every other course: an approved syllabus, exercises that are actually checked, cards in the shared review queue, a capstone (for example a small probabilistic reasoning program, or a Bayesian network for a real question I care about), content tests in `npm run check`, and its concepts on the subject map.
+
+# Addendum 8: decisions from Sean's answers (recorded 2026-12-18)
+
+Recorded from Sean's answers to the fourth design draft. Where this disagrees with the text above, this wins.
+
+- The fourth design draft (docs/DESIGN.md) is approved. Building can start.
+- The daily session is an hour, not 20 minutes, with an option for extended study sessions. The 20 to 45 minute figure in the original brief is replaced.
+- Lojprob: Sean will send all of its material when that project is finished. Don't build any Lojprob course until then; the engine just keeps the language-pack format ready for it.

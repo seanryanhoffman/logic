@@ -1,0 +1,41 @@
+# Plan
+
+The approved design is `docs/DESIGN.md` (fourth draft, approved 2026-12-18; see `BRIEF.md` Addendum 8). This file breaks it into milestones. Each milestone ends with `bash scripts/check.sh` passing, screenshots for Sean, and `PROGRESS.md` updated. Anything not in the design needs Sean's OK first.
+
+## MILESTONES
+
+M1, engine skeleton. The installable offline app, the append-only review log, FSRS-7 reviews, the daily session builder (one hour by default, quick review for short gaps, "keep going" blocks), backup export and import that merge rather than replace, the content format with its validator, a short orientation deck so there is something real to review, the check pipeline, and a GitHub Pages deploy workflow.
+
+M2, logic toolkit. The formula parser, the symbol keyboard, the truth-table checker, the model checker for translations and counter-models, and the proof checker for truth-functional and first-order logic, each with its test suite.
+
+M3, Course 1 part 1. Units 1 to 4 of the approved first-order logic syllabus. Sean can start studying here.
+
+M4, sync and progress. Supabase sign-in by emailed link, sync of the review log, and the progress page with projected finish dates.
+
+M5, side lane part 1 and the sandbox. Everyday computer skills, the v86 Linux sandbox with its task checker, and the first command-line lessons.
+
+M6, Course 1 part 2. Units 5 to 8, the capstone proof set, and the first version of the concept map.
+
+M7, Lojban writing. The language-pack format with a made-up test pack, camxes as the Lojban pack's parser, the plain-language parse view, the glosser, and the known-good and known-bad sentence suite.
+
+M8, Lojban part 1. Sounds lessons, the audio pipeline, record-and-compare and shadowing, the first half of the lessons, vocabulary and place-structure cards. Side lane part 2: the rest of the command line and the WSL lesson.
+
+M9, Lojban part 2. The rest of la karda's coverage, reading and listening with tap-to-gloss, "think in it" and timed drills, the Claude copy-and-paste bridge, Sean's README, and the list of what isn't done. This completes BRIEF.md's v1 done list.
+
+M10 onward. One milestone per course, in the design's order, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus for Sean's approval and ends with its capstone. Course 5's milestone adds ProbLog, WebPPL, the Bayesian-network engine and the calibration track. Course 13's milestone builds the Codespace runner and the one-time Rattle and AnTT build. No Lojprob course until Sean sends its material.
+
+## M1 DETAILS
+
+*Stack.* TypeScript, React, Vite, `vite-plugin-pwa` for offline use and installing, Dexie over IndexedDB, `ts-fsrs` (FSRS-7 by default). Vitest for unit tests. `playwright-core` drives an already-installed Chromium or Chrome for the browser smoke test, so CI never downloads a browser.
+
+*Data.* The review log is the source of truth: one record per review (id, card id, rating, time, answer duration, device id, scheduler version), never edited or deleted. Card schedules are recomputed by replaying the log through FSRS, so a merge can't lose anything. Settings live in a small separate table.
+
+*Backup.* Export writes the whole log and settings to one JSON file with a format name and version. Import merges by record id (a union), so importing the same file twice, or two devices' files in either order, gives the same result. Tests prove that.
+
+*Content.* Courses, decks and cards live as JSON under `content/`, with stable ids. A validator in `npm run check` rejects duplicate ids, missing fields and unknown card kinds. M1 ships one deck: how to use the app (what the rating buttons mean, why there are no streaks, how to back up).
+
+*Session builder.* Due reviews first, mixed across courses, then new cards up to the daily cap, filling the time budget from measured answer times. Quick review gives due cards only. "Keep going" adds a 25-minute block.
+
+*Check pipeline.* `npm run check` runs the type check, the unit tests, the content validator, the production build and a browser smoke test of the main screens on the built app.
+
+*Deploy.* A new workflow (not the locked `check.yml`) builds and publishes to GitHub Pages on pushes to main. Going live needs two things from Sean: an OK to merge the work into main, and Pages turned on in the repo settings if the session can't turn it on.
