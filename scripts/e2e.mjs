@@ -110,6 +110,58 @@ try {
   await phone.getByRole('button', { name: /Start today's session/ }).click();
   await phone.getByRole('button', { name: 'Show answer' }).click();
   await shot(phone, '5-answer-phone');
+  await phone.getByRole('button', { name: 'End session' }).click();
+
+  console.log('logic lab (phone)');
+  await phone.getByRole('button', { name: 'Open the logic lab' }).click();
+  const sentence = phone.getByTestId('sentence-input');
+  await sentence.click();
+  await phone.keyboard.type('P -> Q');
+  check((await sentence.inputValue()) === 'P → Q', 'typed shortcuts turn into symbols');
+  check((await phone.getByTestId('classification').textContent()).startsWith('Contingent'), 'a sentence is classified');
+  check((await phone.locator('[data-testid=truth-table] tbody tr').count()) === 4, 'its truth table has four rows');
+  await sentence.fill('');
+  await phone.keyboard.type('P ');
+  await phone.getByRole('toolbar', { name: 'Logic symbols' }).getByRole('button', { name: '∨', exact: true }).click();
+  await phone.keyboard.type(' ~P');
+  check((await sentence.inputValue()) === 'P ∨ ¬P', 'the symbol bar inserts at the cursor');
+  check((await phone.getByTestId('classification').textContent()).startsWith('A tautology'), 'a tautology is recognised');
+  await shot(phone, '6-lab-sentence-phone');
+
+  await phone.getByRole('tab', { name: 'Argument' }).click();
+  await phone.getByLabel('Premise 1').fill('\\Ex F(x)');
+  await phone.getByLabel('Conclusion').fill('\\Ax F(x)');
+  await phone.getByRole('button', { name: 'Test validity' }).click();
+  const verdict = await phone.getByTestId('verdict').textContent();
+  check(verdict.startsWith('Invalid') && verdict.includes('Domain: 1, 2'), 'an invalid FOL argument gets a counter-model');
+  await shot(phone, '7-lab-argument-phone');
+  await phone.getByLabel('Premise 1').fill('P & Q');
+  await phone.getByLabel('Conclusion').fill('Q & P');
+  await phone.getByRole('button', { name: 'Test validity' }).click();
+  check((await phone.getByTestId('verdict').textContent()).startsWith('Valid'), 'a valid TFL argument is confirmed');
+
+  await phone.getByRole('button', { name: 'Prove it' }).click();
+  check((await phone.getByLabel('Line 1 formula').inputValue()) === 'P ∧ Q', 'the proof starts from the premises');
+  await phone.getByRole('button', { name: '+ Line' }).click();
+  await phone.getByLabel('Line 2 formula').fill('Q');
+  await phone.getByLabel('Line 2 rule').click();
+  await phone.getByRole('toolbar', { name: 'Rules' }).getByRole('button', { name: '∧E', exact: true }).click();
+  await phone.keyboard.type('1');
+  check((await phone.getByLabel('Line 2 rule').inputValue()) === '∧E 1', 'the rule bar fills in the rule');
+  await phone.getByRole('button', { name: '+ Line' }).click();
+  await phone.getByLabel('Line 3 formula').fill('P');
+  await phone.getByLabel('Line 3 rule').fill('&E 1');
+  await phone.getByRole('button', { name: '+ Line' }).click();
+  await phone.getByLabel('Line 4 formula').fill('Q & P');
+  await phone.getByLabel('Line 4 rule').fill('&I 2, 3');
+  await phone.getByRole('button', { name: 'Check proof' }).click();
+  check((await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'a correct proof is accepted');
+  await shot(phone, '8-lab-proof-phone');
+  await phone.getByLabel('Line 2 formula').fill('R');
+  await phone.getByRole('button', { name: 'Check proof' }).click();
+  check(await phone.getByTestId('proof-line-2').evaluate((el) => el.classList.contains('bad')), 'a wrong step is flagged on its line');
+  check(!(await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'the proof is no longer complete');
+  await shot(phone, '9-lab-proof-mistake-phone');
 
   console.log('offline');
   await page.evaluate(() => navigator.serviceWorker.ready);

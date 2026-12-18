@@ -9,9 +9,10 @@ interface Props {
   courses: CourseDef[];
   onStart: (kind: SessionKind) => void;
   onSettings: () => void;
+  onLab: () => void;
 }
 
-export function Home({ data, cards, courses, onStart, onSettings }: Props) {
+export function Home({ data, cards, courses, onStart, onSettings, onLab }: Props) {
   const now = new Date();
   const plan = buildSession({
     cards,
@@ -67,6 +68,12 @@ export function Home({ data, cards, courses, onStart, onSettings }: Props) {
             );
           })}
         </ul>
+      </section>
+
+      <section className="panel" aria-label="Tools">
+        <h2>Tools</h2>
+        <p className="muted">Check a sentence and its truth table, test an argument, or write a proof.</p>
+        <button onClick={onLab}>Open the logic lab</button>
       </section>
 
       <p className="muted small">{data.records.length} reviews recorded on this device.</p>

@@ -1,0 +1,174 @@
+import { useState } from 'react';
+import { findCounterModel } from '../logic/models';
+import { tryParse } from '../logic/parse';
+import { print } from '../logic/print';
+import type { Problem, ProofLineInput } from '../logic/proof';
+import { isTFL, signatureOf, type Formula } from '../logic/syntax';
+import { classify, entailsTFL, lettersOf } from '../logic/truth';
+import { KeyboardProvider, LogicInput } from './logic/keyboard';
+import { ProofEditor } from './logic/ProofEditor';
+import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
+
+type Tab = 'sentence' | 'argument' | 'proof';
+
+/** A workbench for the logic tools: check a sentence, test an argument, or write a proof. */
+export function LogicLab({ onBack }: { onBack: () => void }) {
+  const [tab, setTab] = useState<Tab>('sentence');
+  const [sentence, setSentence] = useState('');
+  const [premises, setPremises] = useState<string[]>(['']);
+  const [conclusion, setConclusion] = useState('');
+  const [lines, setLines] = useState<ProofLineInput[]>([{ depth: 0, formula: '', rule: 'PR' }]);
+  const [problem, setProblem] = useState<Problem | undefined>(undefined);
+
+  const startProof = (p: Problem) => {
+    setProblem(p);
+    setLines(p.premises.length ? p.premises.map((f) => ({ depth: 0, formula: print(f), rule: 'PR' })) : [{ depth: 0, formula: '', rule: '' }]);
+    setTab('proof');
+  };
+
+  return (
+    <KeyboardProvider>
+      <main className="page lab">
+        <header className="top">
+          <h1>Logic lab</h1>
+          <button className="link" onClick={onBack}>Done</button>
+        </header>
+        <div className="tabs" role="tablist" aria-label="Tools">
+          {(['sentence', 'argument', 'proof'] as const).map((t) => (
+            <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
+              {t === 'sentence' ? 'Sentence' : t === 'argument' ? 'Argument' : 'Proof'}
+            </button>
+          ))}
+        </div>
+        {tab === 'sentence' && <SentenceTool value={sentence} onChange={setSentence} />}
+        {tab === 'argument' && (
+          <ArgumentTool premises={premises} setPremises={setPremises} conclusion={conclusion} setConclusion={setConclusion} onProve={startProof} />
+        )}
+        {tab === 'proof' && (
+          <section className="panel" aria-label="Proof">
+            {problem ? (
+              <p className="goal">
+                Goal: {problem.premises.map((f) => print(f)).join(', ')} ⊢ {print(problem.conclusion)}{' '}
+                <button className="link" onClick={() => setProblem(undefined)}>Clear goal</button>
+              </p>
+            ) : (
+              <p className="muted small">Write any proof, or set a goal on the Argument tab and press “Prove it”.</p>
+            )}
+            <ProofEditor lines={lines} onChange={setLines} problem={problem} />
+            <Help />
+          </section>
+        )}
+      </main>
+    </KeyboardProvider>
+  );
+}
+
+function SentenceTool({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const r = value.trim() ? tryParse(value) : null;
+  const f = r?.ok ? r.formula : null;
+  return (
+    <section className="panel" aria-label="Sentence">
+      <LogicInput label="Sentence" placeholder="e.g. (P → Q) ∧ P" value={value} onChange={onChange} feedback testId="sentence-input" />
+      {f && (isTFL(f) ? <TflFacts f={f} /> : <p className="muted">A first-order sentence. Truth tables only apply to TFL; test it in an argument on the Argument tab.</p>)}
+      <Help />
+    </section>
+  );
+}
+
+function TflFacts({ f }: { f: Formula }) {
+  const letters = lettersOf([f]);
+  if (letters.length > MAX_TABLE_LETTERS) return <p className="muted">That has {letters.length} sentence letters; the table would have {2 ** letters.length} rows. Up to {MAX_TABLE_LETTERS} letters are shown.</p>;
+  const c = classify(f);
+  return (
+    <>
+      <p data-testid="classification">
+        {c.kind === 'tautology' && 'A tautology: true on every row.'}
+        {c.kind === 'contradiction' && 'A contradiction: false on every row.'}
+        {c.kind === 'contingent' && `Contingent: true when ${describeRow(c.trueRow)}; false when ${describeRow(c.falseRow)}.`}
+      </p>
+      <TruthTable formula={f} />
+    </>
+  );
+}
+
+interface ArgProps {
+  premises: string[];
+  setPremises: (p: string[]) => void;
+  conclusion: string;
+  setConclusion: (c: string) => void;
+  onProve: (p: Problem) => void;
+}
+
+function ArgumentTool({ premises, setPremises, conclusion, setConclusion, onProve }: ArgProps) {
+  const [verdict, setVerdict] = useState<{ key: string; text: string[]; valid: boolean | null } | null>(null);
+  const parsedPremises = premises.filter((p) => p.trim()).map((p) => tryParse(p));
+  const parsedConclusion = conclusion.trim() ? tryParse(conclusion) : null;
+  const ready = parsedConclusion?.ok && parsedPremises.every((p) => p.ok);
+  const key = JSON.stringify([premises, conclusion]);
+  const problem = (): Problem | null => {
+    if (!ready || !parsedConclusion?.ok) return null;
+    return { premises: parsedPremises.flatMap((p) => (p.ok ? [p.formula] : [])), conclusion: parsedConclusion.formula };
+  };
+
+  const test = () => {
+    const p = problem();
+    if (!p) return;
+    const all = [...p.premises, p.conclusion];
+    if (all.every(isTFL)) {
+      const r = entailsTFL(p.premises, p.conclusion);
+      setVerdict(r.valid
+        ? { key, valid: true, text: ['Valid: no row of the truth table makes every premise true and the conclusion false.'] }
+        : { key, valid: false, text: ['Invalid. This row makes every premise true and the conclusion false:', describeRow(r.row)] });
+      return;
+    }
+    const m = findCounterModel(p.premises, p.conclusion);
+    const arities = signatureOf(all).preds;
+    setVerdict(m
+      ? { key, valid: false, text: ['Invalid. In this interpretation every premise is true and the conclusion is false:', ...describeModel(m, arities)] }
+      : { key, valid: null, text: ['No counter-model with up to 3 objects. That is evidence the argument is valid, not proof; a proof would show it.'] });
+  };
+
+  const shown = verdict?.key === key ? verdict : null;
+  return (
+    <section className="panel" aria-label="Argument">
+      <h2>Premises</h2>
+      {premises.map((p, i) => (
+        <div key={i} className="premise-row">
+          <LogicInput label={`Premise ${i + 1}`} value={p} onChange={(v) => setPremises(premises.map((x, j) => (j === i ? v : x)))} feedback />
+          {premises.length > 1 && (
+            <button type="button" className="link" aria-label={`Remove premise ${i + 1}`} onClick={() => setPremises(premises.filter((_, j) => j !== i))}>Remove</button>
+          )}
+        </div>
+      ))}
+      <button type="button" className="link" onClick={() => setPremises([...premises, ''])}>+ Add a premise</button>
+      <h2 className="spaced">Conclusion</h2>
+      <LogicInput label="Conclusion" value={conclusion} onChange={setConclusion} feedback />
+      <div className="actions">
+        <button type="button" className="primary" disabled={!ready} onClick={test}>Test validity</button>
+        <button type="button" disabled={!ready} onClick={() => { const p = problem(); if (p) onProve(p); }}>Prove it</button>
+      </div>
+      {shown && (
+        <div className={`verdict ${shown.valid === false ? 'bad' : 'ok'}`} role="status" data-testid="verdict">
+          {shown.text.map((t, i) => <p key={i}>{t}</p>)}
+        </div>
+      )}
+      <Help />
+    </section>
+  );
+}
+
+function Help() {
+  return (
+    <details className="help">
+      <summary>Typing symbols</summary>
+      <p>
+        Tap the symbol bar, or type shortcuts: <code>~</code> ¬, <code>&amp;</code> ∧, <code>|</code> ∨, <code>-&gt;</code> →, <code>&lt;-&gt;</code> ↔,{' '}
+        <code>#</code> ⊥, <code>\A</code> ∀, <code>\E</code> ∃. Names are a to r, variables s to z, predicates capital letters: <code>∀x (F(x) → G(x, a))</code>.
+      </p>
+      <p>
+        In a proof, write the rule and the lines it cites, like <code>→E 1, 2</code> or <code>→I 3–5</code>. <code>PR</code> marks a premise and{' '}
+        <code>AS</code> starts a subproof (use “+ Subproof”).
+      </p>
+    </details>
+  );
+}

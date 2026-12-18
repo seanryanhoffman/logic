@@ -39,3 +39,13 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *Check pipeline.* `npm run check` runs the type check, the unit tests, the content validator, the production build and a browser smoke test of the main screens on the built app.
 
 *Deploy.* A new workflow (not the locked `check.yml`) builds and publishes to GitHub Pages on pushes to main. Going live needs two things from Sean: an OK to merge the work into main, and Pages turned on in the repo settings if the session can't turn it on.
+
+## M2 DETAILS
+
+*Notation.* forall x: Calgary throughout: sentence letters and predicates are capitals, names a to r, variables s to z, digits as subscripts, `F(a, b)` or the older `Fab`. Outer brackets may be dropped, square brackets count as round ones, and only chains of ∧ or of ∨ may drop inner brackets. ASCII shortcuts (`~ & | -> <-> # \A \E`) turn into symbols as you type.
+
+*Checkers.* Truth tables in the book's row order with a column under each connective, graded cell by cell. TFL validity, equivalence and consistency exactly by truth table. FOL by exhaustive search of small models within a budget, then random larger ones, reported as a counter-model or as evidence (never as proof). The proof checker follows the book's appendix C: every basic and derived rule, the citation rules for lines and subproofs, and the name conditions for ∀I and ∃E. An exercise can restrict the allowed rules.
+
+*Tests.* `tests/proofs/good.txt` and `tests/proofs/bad.txt` hold proofs in a plain bar format (`| A ∧ B : PR`, `|| A : AS`). Every good proof must check as complete; every bad one must fail on the named line with a message matching a pattern. Every accepted line must follow from its premises and open assumptions, and so must every line the checker still accepts after any single change to a good proof.
+
+*UI.* A symbol bar that sits above the phone keyboard while a logic field has focus (rule names when the rule field has focus), and a Logic lab screen with Sentence, Argument and Proof tabs. Real exercises arrive with Course 1 in M3.

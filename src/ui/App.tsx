@@ -5,6 +5,7 @@ import { placeCards } from '../engine/content';
 import { applyReview, getScheduler, type CardState, type Scheduler } from '../engine/scheduler';
 import type { ReviewRecord, Settings } from '../engine/types';
 import { Home } from './Home';
+import { LogicLab } from './LogicLab';
 import { Session, type SessionKind } from './Session';
 import { SettingsScreen } from './SettingsScreen';
 
@@ -17,7 +18,7 @@ export interface AppData {
   states: Map<string, CardState>;
 }
 
-type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' };
+type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' };
 
 export function App() {
   const [data, setData] = useState<AppData | null>(null);
@@ -74,6 +75,8 @@ export function App() {
           onBack={() => setScreen({ name: 'home' })}
         />
       );
+    case 'lab':
+      return <LogicLab onBack={() => setScreen({ name: 'home' })} />;
     default:
       return (
         <Home
@@ -82,6 +85,7 @@ export function App() {
           courses={COURSES}
           onStart={(kind) => setScreen({ name: 'session', kind })}
           onSettings={() => setScreen({ name: 'settings' })}
+          onLab={() => setScreen({ name: 'lab' })}
         />
       );
   }

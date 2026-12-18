@@ -10,3 +10,4 @@
 - The review log is append-only: never add code that edits or deletes a review record, and any backup format change needs a version bump and a migration test.
 - `scripts/e2e.mjs` drives an already-installed Chrome or Chromium through `playwright-core` (`scripts/find-chrome.mjs`); never make the check download a browser.
 - ts-fsrs 6 declares Node 24 but runs on the Node 22 that CI uses; the unit tests prove it. If that ever breaks, pin ts-fsrs 5 rather than touching the locked workflow.
+- The logic toolkit (`src/logic/`) follows forall x: Calgary's notation and rules exactly. Any proof the app ships must pass `checkProof`; add new rule behaviour to `tests/proofs/good.txt` or `bad.txt`, and keep the mutation soundness test in `tests/logic-proof.test.ts` passing.

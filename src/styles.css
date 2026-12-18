@@ -81,3 +81,62 @@ button.wide { width: 100%; }
 .r2 span { color: var(--hard); }
 .r3 span { color: var(--good); }
 .r4 span { color: var(--easy); }
+
+/* Logic lab and logic inputs */
+.lab { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 1rem; }
+.tabs button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.logic-input { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.logic-input input {
+  font: inherit; font-size: max(16px, 1rem); width: 100%; padding: 0.55rem 0.6rem; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-family: "Cambria Math", "STIX Two Math", "Segoe UI Symbol", system-ui, sans-serif;
+}
+.logic-input input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.parse-note { font-size: 0.85rem; }
+.parse-note.ok { color: var(--good); }
+.parse-note.bad { color: var(--again); }
+.symbol-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--panel);
+  border-top: 1px solid var(--line); padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+}
+.symbol-bar .keys { max-width: 40rem; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 0.3rem; justify-content: center; }
+.symbol-bar button { min-width: 2.6rem; min-height: 2.6rem; padding: 0.3rem 0.5rem; font-size: 1.15rem; border-radius: 8px; }
+.symbol-bar.rule button { font-size: 0.95rem; min-width: 2.9rem; }
+.spaced { margin-top: 1rem; }
+.premise-row { display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.5rem; }
+.premise-row .logic-input { flex: 1; }
+.verdict { margin-top: 1rem; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid var(--line); }
+.verdict p { margin: 0.2rem 0; }
+.verdict.ok { border-color: var(--good); }
+.verdict.bad { border-color: var(--again); }
+.help { margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+.help summary { cursor: pointer; }
+.table-wrap { overflow-x: auto; margin-top: 0.6rem; }
+table.truth { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.truth th, table.truth td { padding: 0.2rem 0.55rem; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.truth th { font-weight: 500; font-size: 0.85rem; }
+table.truth .letter { color: var(--muted); }
+table.truth th:nth-child(1), table.truth td:nth-child(1) { border-left: none; }
+table.truth .main { font-weight: 700; color: var(--accent); }
+.goal { margin-top: 0; }
+.proof-lines { list-style: none; padding: 0; margin: 0 0 0.8rem; }
+.proof-line { padding: 0.15rem 0; }
+.proof-row { display: flex; align-items: center; gap: 0.3rem; }
+.proof-row .num { width: 1.6rem; text-align: right; color: var(--muted); font-size: 0.9rem; flex: none; }
+.proof-row .bars { display: flex; align-self: stretch; flex: none; }
+.proof-row .bar { width: 0.7rem; border-left: 2px solid var(--ink); }
+.proof-row .formula { flex: 1; }
+.proof-row .formula.hyp input { border-bottom: 2px solid var(--ink); }
+.proof-row .rule { width: 7.5rem; flex: none; }
+.proof-row .mark { width: 1.2rem; flex: none; text-align: center; font-weight: 700; }
+.proof-line.good .mark { color: var(--good); }
+.proof-line.bad .mark { color: var(--again); }
+.proof-line.current .num { color: var(--accent); font-weight: 700; }
+.line-messages { margin: 0.2rem 0 0.4rem 2.5rem; padding: 0; list-style: none; color: var(--again); font-size: 0.9rem; }
+.proof-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.proof-tools button { padding: 0.45rem 0.7rem; min-height: 2.5rem; font-size: 0.95rem; }
+button:disabled { opacity: 0.45; cursor: default; }
+.proof-status { font-weight: 600; color: var(--again); }
+.proof-status.ok { color: var(--good); }
+@media (max-width: 30rem) { .proof-row .rule { width: 5.8rem; } .proof-row .bar { width: 0.5rem; } }

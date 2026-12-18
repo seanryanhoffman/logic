@@ -8,8 +8,10 @@ A learning app for Lojban, logic, programming and the fields that connect them, 
 
 *Daily use.* "Start today's session" runs your hour: due reviews first, mixed across courses, then new cards. Rate each answer honestly: Again (didn't recall), Hard, Good, Easy. When the hour is up, "Keep going" adds a 25-minute block. "Quick review" shows only cards that are already due, for short gaps on the phone.
 
+*Logic lab.* "Open the logic lab" on the home screen checks a sentence and shows its truth table, tests whether an argument is valid (with a counterexample if it isn't), and checks a proof line by line. Type shortcuts like `->` for →, `&` for ∧, `~` for ¬, or tap the symbol bar above the keyboard.
+
 *Backups.* Settings & backup, then Export backup, saves your whole review history to one file. Keep it somewhere safe. Import backup merges a file back in: it only adds reviews that are missing and never deletes anything.
 
 ## FOR DEVELOPERS
 
-`npm install`, then `npm run dev` for a local server at http://localhost:5173/logic/. `npm run check` runs everything CI runs (see `scripts/check.sh`).
+`npm install`, then `npm run dev` for a local server at http://localhost:5173/logic/. `npm run check` runs everything CI runs (see `scripts/check.sh`). The logic toolkit is in `src/logic/` (parser, printer, truth tables, models, proof checker); its proof test suites are `tests/proofs/good.txt` and `tests/proofs/bad.txt`.

@@ -1,0 +1,139 @@
+# Known-bad proofs. Each block names the line that must be flagged and a phrase from the message.
+# "expect: <line> /<regex>/" or "expect: incomplete /<regex>/" for a status message.
+
+## ∀I on a name from a premise
+expect: 2 /premise or an assumption that is still open/
+| F(a) : PR
+| ∀x F(x) : ∀I 1
+
+## ∃E with the new name in the conclusion
+expect: 4 /must not appear in the conclusion/
+| ∃x F(x) : PR
+|| F(a) : AS
+|| F(a) : R 2
+| F(a) : ∃E 1, 2–3
+
+## ∃E with a name already in the existential
+expect: 4 /already appears in/
+| ∃x R(x, a) : PR
+|| R(a, a) : AS
+|| ∃x R(x, x) : ∃I 2
+| ∃x R(x, x) : ∃E 1, 2–3
+
+## the quantifier-shift fallacy
+expect: 5 /still open/
+| ∀x∃y R(x, y) : PR
+| ∃y R(a, y) : ∀E 1
+|| R(a, b) : AS
+|| R(a, b) : R 3
+|| ∀x R(x, b) : ∀I 4
+|| ∃y∀x R(x, y) : ∃I 5
+| ∃y∀x R(x, y) : ∃E 2, 3–6
+
+## citing a line inside a closed subproof
+expect: 4 /already closed/
+| P → Q : PR
+|| P : AS
+|| Q : →E 1, 2
+| Q : R 3
+
+## →E with the wrong antecedent
+expect: 3 /antecedent/
+| P → Q : PR
+| Q : PR
+| P : →E 1, 2
+
+## ∧E giving something that isn't a side
+expect: 2 /one side of/
+| A ∧ B : PR
+| C : ∧E 1
+
+## ∀E instantiating different names for one variable
+expect: 2 /same name/
+| ∀x R(x, x) : PR
+| R(a, b) : ∀E 1
+
+## ∃I generalizing over a name that isn't there consistently
+expect: 2 /should be/
+| R(a, b) : PR
+| ∃x R(x, x) : ∃I 1
+
+## ∀I that leaves the name behind
+expect: 2 /still appears/
+| a = a : =I
+| ∀x x = a : ∀I 1
+
+## a derived rule where only basic rules are allowed
+rules: basic-tfl
+expect: 3 /isn't allowed/
+| A ∨ B : PR
+| ¬A : PR
+| B : DS 1, 2
+
+## an assumption that isn't indented
+expect: 1 /indent it/
+| P : AS
+| P → P : →I 1–1
+
+## ending inside a subproof
+expect: incomplete /Close every subproof/
+| P : PR
+|| Q : AS
+|| P : R 1
+
+## ∨E whose subproofs end differently
+expect: 6 /Both subproofs must end/
+| A ∨ B : PR
+|| A : AS
+|| A ∨ B : ∨I 2
+|| B : AS
+|| B ∨ A : ∨I 4
+| A ∨ B : ∨E 1, 2–3, 4–5
+
+## citing a subproof by the wrong end line
+expect: 4 /ends at line 3/
+| P : PR
+|| Q : AS
+|| P : R 1
+| Q → P : →I 2–2
+
+## citing a subproof whose last line is inside a further subproof
+expect: 5 /inside a further subproof/
+| P : PR
+|| Q : AS
+||| R : AS
+||| P : R 1
+| Q → P : →I 2–4
+
+## a premise in the wrong place
+expect: 3 /at the top/
+| P : PR
+| P ∨ Q : ∨I 1
+| Q : PR
+
+## a formula with free variables
+expect: 2 /free/
+| ∀x F(x) : PR
+| F(x) : ∀E 1
+
+## =E replacing in both directions at once
+expect: 3 /replaces some occurrences/
+| a = b : PR
+| R(a, b) : PR
+| R(b, a) : =E 1, 2
+
+## a made-up rule
+expect: 2 /isn't a rule/
+| P : PR
+| P ∨ P : MAGIC 1
+
+## IP without assuming the negation
+expect: 3 /assume/
+|| P : AS
+|| ⊥ : X 1
+| P : IP 1–2
+
+## citing a later line
+expect: 1 /comes after/
+| P : R 2
+| P : PR
