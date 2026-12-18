@@ -1,0 +1,83 @@
+:root {
+  --bg: #f7f6f2;
+  --panel: #ffffff;
+  --ink: #1d2330;
+  --muted: #5d6474;
+  --line: #e2e0d8;
+  --accent: #2f5bd3;
+  --again: #b3412f;
+  --hard: #9a6b12;
+  --good: #2f7d4f;
+  --easy: #2f5bd3;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15181f;
+    --panel: #1d2230;
+    --ink: #e8e6df;
+    --muted: #a2a8b6;
+    --line: #2e3445;
+    --accent: #8aa6ff;
+    --again: #ff8a75;
+    --hard: #e8b552;
+    --good: #6fd39a;
+    --easy: #8aa6ff;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem calc(6rem + env(safe-area-inset-bottom));
+}
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+h1 { font-size: 1.4rem; margin: 0; letter-spacing: 0.02em; }
+h2 { font-size: 1.05rem; margin: 0 0 0.6rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.muted { color: var(--muted); }
+.small { font-size: 0.85rem; }
+.error { color: var(--again); }
+.notice { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.8rem; }
+.today-counts { display: flex; gap: 1.5rem; font-size: 1.1rem; margin: 0 0 0.8rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
+button, .button {
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 0.7rem 1rem; min-height: 2.75rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+button:focus-visible, .button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+@media (prefers-color-scheme: dark) { button.primary { color: #10131a; } }
+button.link { background: none; border: none; padding: 0.4rem 0; min-height: 0; color: var(--accent); }
+button.wide { width: 100%; }
+.courses { list-style: none; padding: 0; margin: 0; }
+.courses li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+.courses li:first-child { border-top: none; }
+.field { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.5rem 0; }
+.field input { width: 6rem; font: inherit; padding: 0.4rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.timebar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 1rem; }
+.timebar div { height: 100%; background: var(--accent); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem 1.2rem; min-height: 12rem; }
+.card hr { border: none; border-top: 1px solid var(--line); margin: 1.1rem 0; }
+.front { font-size: 1.2rem; margin: 0; }
+.back { font-size: 1.1rem; margin: 0; }
+.notes { color: var(--muted); font-size: 0.95rem; margin: 0.8rem 0 0; }
+.tag { display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 0.5rem; }
+.answer-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--bg) 25%);
+}
+.answer-bar > * { max-width: 40rem; margin: 0 auto; }
+.ratings { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.rate { flex-direction: column; gap: 0.1rem; padding: 0.5rem 0.2rem; font-weight: 600; }
+.rate small { font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+.r1 span { color: var(--again); }
+.r2 span { color: var(--hard); }
+.r3 span { color: var(--good); }
+.r4 span { color: var(--easy); }

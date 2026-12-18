@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest';
+import { makeBackup, mergeLogs, newRecords, parseBackup } from '../src/engine/backup';
+import { applyReview, getScheduler, previewDue, replay, SCHEDULER_ID } from '../src/engine/scheduler';
+import { buildSession, newIntroducedToday } from '../src/engine/session';
+import { formatInterval, studyDayStart } from '../src/engine/time';
+import type { PlacedCard, Rating, ReviewRecord } from '../src/engine/types';
+
+const DAY = 86_400_000;
+const T0 = new Date('2026-12-18T09:00:00').getTime();
+let n = 0;
+function rec(cardId: string, rating: Rating, at: number, device = 'dev-a'): ReviewRecord {
+  return { id: `r${++n}-${device}`, cardId, rating, reviewedAt: at, durationMs: 5000, deviceId: device, scheduler: SCHEDULER_ID };
+}
+function placed(ids: string[], courseId = 'c'): PlacedCard[] {
+  return ids.map((id, i) => ({ card: { id, kind: 'basic', front: 'f', back: 'b' }, courseId, deckId: 'd', position: i }));
+}
+
+describe('scheduler', () => {
+  it('replays a log to the same states every time, in any input order', async () => {
+    const s = await getScheduler();
+    const log = [rec('a', 3, T0), rec('b', 1, T0 + 1000), rec('a', 3, T0 + 5 * DAY), rec('b', 3, T0 + 600_000)];
+    const one = replay(s, log);
+    const two = replay(s, [...log].reverse());
+    expect([...one.entries()].map(([k, v]) => [k, v.dueAt.getTime()])).toEqual(
+      [...two.entries()].map(([k, v]) => [k, v.dueAt.getTime()]),
+    );
+  });
+  it('pushes a well-known card further out and brings a forgotten one back soon', async () => {
+    const s = await getScheduler();
+    const good = replay(s, [rec('a', 3, T0), rec('a', 3, T0 + 4 * DAY)]).get('a')!;
+    const lapsed = replay(s, [rec('a', 3, T0), rec('a', 1, T0 + 4 * DAY)]).get('a')!;
+    expect(good.dueAt.getTime() - (T0 + 4 * DAY)).toBeGreaterThan(5 * DAY);
+    expect(lapsed.dueAt.getTime() - (T0 + 4 * DAY)).toBeLessThan(DAY);
+  });
+  it('applyReview takes the same step as replay', async () => {
+    const s = await getScheduler();
+    const first = rec('a', 3, T0);
+    const second = rec('a', 2, T0 + 3 * DAY);
+    const stepped = applyReview(s, applyReview(s, undefined, first), second);
+    expect(stepped.dueAt.getTime()).toBe(replay(s, [first, second]).get('a')!.dueAt.getTime());
+  });
+  it('previews a later date for each better rating', async () => {
+    const s = await getScheduler();
+    const p = previewDue(s, replay(s, [rec('a', 3, T0)]).get('a'), new Date(T0 + 5 * DAY));
+    expect(p[1].getTime()).toBeLessThan(p[3].getTime());
+    expect(p[3].getTime()).toBeLessThan(p[4].getTime());
+  });
+});
+
+describe('backup and merging', () => {
+  const a = [rec('x', 3, T0, 'a'), rec('y', 1, T0 + 1000, 'a')];
+  const b = [rec('x', 2, T0 + DAY, 'b'), a[0]];
+  it('merging is a union: nothing lost, nothing doubled', () => {
+    const m = mergeLogs(a, b);
+    expect(m.map((r) => r.id).sort()).toEqual([...new Set([...a, ...b].map((r) => r.id))].sort());
+  });
+  it('merging is order-independent and idempotent', () => {
+    expect(mergeLogs(a, b)).toEqual(mergeLogs(b, a));
+    expect(mergeLogs(mergeLogs(a, b), b)).toEqual(mergeLogs(a, b));
+  });
+  it('newRecords returns only what is missing', () => {
+    expect(newRecords(a, b).map((r) => r.id)).toEqual([b[0].id]);
+  });
+  it('a backup survives a round trip through text', () => {
+    const backup = makeBackup(a, { deviceId: 'a', newCardsPerDay: 20, sessionMinutes: 60 }, new Date(T0));
+    const back = parseBackup(JSON.stringify(backup));
+    expect(back.reviews).toEqual(a);
+    expect(back.settings).toEqual({ newCardsPerDay: 20, sessionMinutes: 60 });
+  });
+  it('rejects files that are not backups, are too new, or are damaged', () => {
+    expect(() => parseBackup('not json')).toThrow(/valid JSON/);
+    expect(() => parseBackup('{"format":"other"}')).toThrow(/isn't a logic backup/);
+    expect(() => parseBackup(JSON.stringify({ format: 'logic-backup', version: 99, reviews: [] }))).toThrow(/newer version/);
+    const damaged = { format: 'logic-backup', version: 1, reviews: [{ ...a[0], rating: 7 }] };
+    expect(() => parseBackup(JSON.stringify(damaged))).toThrow(/damaged/);
+  });
+});
+
+describe('session builder', () => {
+  it('puts due reviews before new cards and respects the daily new-card cap', async () => {
+    const s = await getScheduler();
+    const cards = placed(['a', 'b', 'c', 'd', 'e']);
+    const log = [rec('a', 3, T0 - 10 * DAY)];
+    const plan = buildSession({ cards, states: replay(s, log), records: log, now: new Date(T0), newCardsPerDay: 2, budgetMinutes: 60 });
+    expect(plan.items[0]).toEqual({ cardId: 'a', isNew: false });
+    expect(plan.items.filter((i) => i.isNew).map((i) => i.cardId)).toEqual(['b', 'c']);
+  });
+  it('counts cards first seen today against the cap', () => {
+    const log = [rec('a', 3, T0 - 1000), rec('b', 3, T0 - 2 * DAY)];
+    expect(newIntroducedToday(log, new Date(T0))).toBe(1);
+  });
+  it('quick review shows due cards only', async () => {
+    const s = await getScheduler();
+    const log = [rec('a', 3, T0 - 10 * DAY)];
+    const plan = buildSession({ cards: placed(['a', 'b']), states: replay(s, log), records: log, now: new Date(T0), newCardsPerDay: 20, budgetMinutes: 5, dueOnly: true });
+    expect(plan.items.map((i) => i.cardId)).toEqual(['a']);
+  });
+  it('mixes due reviews across courses', async () => {
+    const s = await getScheduler();
+    const cards = [...placed(['a1', 'a2'], 'logic'), ...placed(['b1', 'b2'], 'lojban')].map((c, i) => ({ ...c, position: i }));
+    const log = cards.map((c, i) => rec(c.card.id, 3, T0 - 30 * DAY + i));
+    const plan = buildSession({ cards, states: replay(s, log), records: log, now: new Date(T0), newCardsPerDay: 0, budgetMinutes: 60 });
+    expect(plan.items.map((i) => i.cardId)).toEqual(['a1', 'b1', 'a2', 'b2']);
+  });
+  it('stops adding new cards when the time budget is full, and skips excluded cards', async () => {
+    const cards = placed(Array.from({ length: 100 }, (_, i) => `n${i}`));
+    const plan = buildSession({ cards, states: new Map(), records: [], now: new Date(T0), newCardsPerDay: 100, budgetMinutes: 5, exclude: new Set(['n0']) });
+    expect(plan.items.length).toBe(10);
+    expect(plan.items[0].cardId).toBe('n1');
+  });
+});
+
+describe('time helpers', () => {
+  it('starts the study day at 4 a.m.', () => {
+    expect(studyDayStart(new Date('2026-12-18T02:30:00')).getDate()).toBe(17);
+    expect(studyDayStart(new Date('2026-12-18T05:00:00')).getHours()).toBe(4);
+  });
+  it('formats intervals in plain words', () => {
+    const t = new Date(T0);
+    expect(formatInterval(t, new Date(T0 + 10 * 60_000))).toBe('10 min');
+    expect(formatInterval(t, new Date(T0 + DAY))).toBe('1 day');
+    expect(formatInterval(t, new Date(T0 + 4 * DAY))).toBe('4 days');
+    expect(formatInterval(t, new Date(T0 + 400 * DAY))).toBe('1.1 yr');
+  });
+});

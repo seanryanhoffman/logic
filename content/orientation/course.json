@@ -1,0 +1,86 @@
+{
+  "id": "orientation",
+  "title": "Getting started",
+  "order": 0,
+  "decks": [
+    {
+      "id": "using-the-app",
+      "title": "Using the app",
+      "cards": [
+        {
+          "id": "orientation/using-the-app/ratings",
+          "kind": "basic",
+          "front": "What do the four buttons mean after you see an answer?",
+          "back": "Again: you didn't recall it. Hard: you recalled it with real effort. Good: you recalled it normally. Easy: you knew it instantly.",
+          "notes": "Rate how the recall felt, not whether the card is important. Honest ratings are what make the schedule fit you."
+        },
+        {
+          "id": "orientation/using-the-app/again-is-fine",
+          "kind": "basic",
+          "front": "Is pressing Again a failure?",
+          "back": "No. It just tells the scheduler to show the card again soon. Forgetting and relearning is part of how long-term memory forms."
+        },
+        {
+          "id": "orientation/using-the-app/why-spacing",
+          "kind": "basic",
+          "front": "Why does a card come back days or months later instead of every day?",
+          "back": "Recalling something just as you're about to forget it strengthens the memory most. The scheduler (FSRS) predicts that moment for each card from your history."
+        },
+        {
+          "id": "orientation/using-the-app/retrieval",
+          "kind": "basic",
+          "front": "Why does the app make you answer before showing the answer?",
+          "back": "Pulling an answer out of memory strengthens it far more than rereading it. Try to answer in your head (or out loud) before you tap Show answer."
+        },
+        {
+          "id": "orientation/using-the-app/daily-hour",
+          "kind": "basic",
+          "front": "What does a standard daily session contain?",
+          "back": "About an hour: mixed reviews from every course first, then new material in your current course, then production practice and a short speed or calibration round."
+        },
+        {
+          "id": "orientation/using-the-app/keep-going",
+          "kind": "basic",
+          "front": "What does Keep going do?",
+          "back": "It adds another 25-minute block after your hour. Extra time goes to lessons, reading and projects more than new cards, so tomorrow's reviews stay manageable."
+        },
+        {
+          "id": "orientation/using-the-app/quick-review",
+          "kind": "basic",
+          "front": "When should you use Quick review?",
+          "back": "In short gaps, like on your phone: it shows only cards that are already due and adds nothing new."
+        },
+        {
+          "id": "orientation/using-the-app/no-streaks",
+          "kind": "basic",
+          "front": "Why doesn't the app count streaks?",
+          "back": "Streaks reward showing up, not learning, and losing one makes people quit. Skipped days are fine: the schedule adapts and spreads any backlog over a few days."
+        },
+        {
+          "id": "orientation/using-the-app/history",
+          "kind": "basic",
+          "front": "Can a review ever be lost when two devices are combined?",
+          "back": "No. Every review is saved as a permanent record that is never edited. Combining devices or importing a backup only adds records that are missing."
+        },
+        {
+          "id": "orientation/using-the-app/backup",
+          "kind": "basic",
+          "front": "How do you back up your review history?",
+          "back": "Open Settings and tap Export backup. Keep the file somewhere safe, like your cloud drive. Importing it later merges it in and never deletes anything."
+        },
+        {
+          "id": "orientation/using-the-app/iphone",
+          "kind": "basic",
+          "front": "How do you protect the app's data on an iPhone?",
+          "back": "Add it to your home screen from Safari's Share menu. Safari can clear data from sites you haven't visited in a while, but not from apps on your home screen."
+        },
+        {
+          "id": "orientation/using-the-app/checked",
+          "kind": "basic",
+          "front": "What does \"checked\" mean in this app?",
+          "back": "Answers are graded by the real tool: proofs by a proof checker, Lojban by the official grammar parser, code by running tests. A wrong answer shows exactly what failed."
+        }
+      ]
+    }
+  ]
+}

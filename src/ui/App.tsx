@@ -1,0 +1,88 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { COURSES } from '../content';
+import { openStore } from '../db';
+import { placeCards } from '../engine/content';
+import { applyReview, getScheduler, type CardState, type Scheduler } from '../engine/scheduler';
+import type { ReviewRecord, Settings } from '../engine/types';
+import { Home } from './Home';
+import { Session, type SessionKind } from './Session';
+import { SettingsScreen } from './SettingsScreen';
+
+const store = openStore();
+
+export interface AppData {
+  scheduler: Scheduler;
+  settings: Settings;
+  records: ReviewRecord[];
+  states: Map<string, CardState>;
+}
+
+type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' };
+
+export function App() {
+  const [data, setData] = useState<AppData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  const cards = useMemo(() => placeCards(COURSES), []);
+
+  const load = useCallback(async () => {
+    const [scheduler, settings, records] = await Promise.all([getScheduler(), store.getSettings(), store.allReviews()]);
+    const states = new Map<string, CardState>();
+    for (const r of records) states.set(r.cardId, applyReview(scheduler, states.get(r.cardId), r));
+    setData({ scheduler, settings, records, states });
+  }, []);
+
+  useEffect(() => {
+    load().catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
+    // Ask the browser not to clear this site's data under storage pressure.
+    void navigator.storage?.persist?.();
+  }, [load]);
+
+  const record = useCallback(
+    async (r: ReviewRecord) => {
+      await store.addReview(r);
+      setData((d) => {
+        if (!d) return d;
+        const states = new Map(d.states);
+        states.set(r.cardId, applyReview(d.scheduler, d.states.get(r.cardId), r));
+        return { ...d, records: [...d.records, r], states };
+      });
+    },
+    [],
+  );
+
+  if (error) return <main className="page"><p className="error">Couldn't open the app's storage: {error}</p></main>;
+  if (!data) return <main className="page"><p className="muted">Loading…</p></main>;
+
+  switch (screen.name) {
+    case 'session':
+      return (
+        <Session
+          kind={screen.kind}
+          data={data}
+          cards={cards}
+          onReview={record}
+          onExit={() => setScreen({ name: 'home' })}
+        />
+      );
+    case 'settings':
+      return (
+        <SettingsScreen
+          data={data}
+          store={store}
+          onChanged={load}
+          onBack={() => setScreen({ name: 'home' })}
+        />
+      );
+    default:
+      return (
+        <Home
+          data={data}
+          cards={cards}
+          courses={COURSES}
+          onStart={(kind) => setScreen({ name: 'session', kind })}
+          onSettings={() => setScreen({ name: 'settings' })}
+        />
+      );
+  }
+}
