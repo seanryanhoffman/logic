@@ -178,3 +178,41 @@ Place Rattle after Python and JavaScript, and after enough logic for the contrac
 ## Question to add to your batch
 
 - Whether I'm OK with Rattle exercises only working when my laptop or a remote runner is available.
+
+# Addendum 5: how computers work, Linux, and using computers well
+
+(Sean titled this "Addendum 4"; it was renumbered because Addendum 4 is the Rattle change.)
+
+## What I want and why
+
+I want to understand computers all the way down and be genuinely good at using them. That means:
+
+- How they're made and how they work, from transistors and logic gates up through the CPU, memory, storage, the operating system, networks and the internet.
+- How Linux works: the kernel, processes, the file system, permissions, the shell, package management, and how a Linux system boots and runs.
+- How to operate computers well day to day: the command line, files and folders, keyboard-driven speed, backups, security and privacy basics, troubleshooting, and keeping a machine fast and healthy. That covers both my Windows laptop and Linux.
+
+"And so on" has no natural edge, so as in Addendum 2, propose a bounded list of closely related topics worth adding (for example networking, version control with git, or how compilers work), each with a reason. I'll pick which ones go in.
+
+Teach these the same way as everything else: active practice that's actually checked, spaced review, and building real things. I'm not technical yet, so start from zero and don't assume jargon.
+
+## How it connects
+
+- Logic gates are propositional logic in hardware, so link this course to the logic courses.
+- Rattle targets x86-64 Linux, and my laptop will need WSL to run it. Make setting up and using WSL a real lesson in this course, so the Rattle setup doubles as practice.
+- Compilers, operating systems and machine code connect to the programming courses and to Rattle's verification down to the executable.
+
+## Hands-on practice (research, verify, check licenses)
+
+- Curricula leads: Nand2Tetris (building a computer from logic gates up, with its own hardware simulator and web tools), MIT's "The Missing Semester of Your CS Education" (command line, shell, git, everyday tools), Operating Systems: Three Easy Pieces (free online), and Linux Journey. Find the best current option for each part and tell me why.
+- Exercises should be graded by actually checking them, like everything else. Examples: chips I design pass the simulator's tests, and shell tasks get checked in a real Linux environment. Leads for Linux in the browser: v86 or WebVM. Otherwise use WSL on my laptop. Recommend one.
+- Practise destructive or system-level things (deleting files, permissions, installing software) only in a sandbox, never on my real files or system. For lessons that do touch my actual laptop (WSL setup, backups, settings), give me plain step-by-step instructions, and tell me before any step that's hard to undo.
+
+## Order and done
+
+- Lojban still comes first. I'd like the practical "operating computers well" and command-line basics early, because they make every other course and the Rattle setup easier. Put the deeper material (architecture, operating system internals) where it fits best after the subjects it depends on, or propose a better order with your reasoning.
+- Same finish line as every other course: an approved syllabus, exercises that are actually checked, cards in the shared review queue, a capstone (for example a working computer built from gates in the simulator, or a shell tool I wrote and use), content tests in `npm run check`, and its concepts on the subject map.
+
+## Questions to add to your batch
+
+- My current comfort level with computers, the command line and Linux.
+- Which of the extra related topics you proposed I want.
