@@ -1,4 +1,4 @@
-# Build brief: a Lojban fluency app
+# Build brief: a learning app for Lojban, logic, programming and the fields that connect them
 
 ## What I want and why
 
@@ -67,3 +67,76 @@ Decide yourself and tell me afterwards: stack, libraries, file layout, UI detail
 - At the end of each milestone, run the checks and show me screenshots of the app before moving on.
 - Back up claims with sources, and name your assumptions and weak spots instead of glossing over them.
 - If the same mistake happens twice, fix it in the system (a test, a check, or a CLAUDE.md line) rather than one instance at a time.
+
+# Addendum 1: more subjects
+
+## What I want and why
+
+Beyond Lojban, I want to fully learn these, the same way: Prolog, first-order logic, higher-order logic, Python, JavaScript and Rust. By "fully" I mean from zero to being able to read, write and reason in each one without looking things up, and to build real things in the programming languages. Same goals as for Lojban: learn as efficiently as the research allows, and remember it long term.
+
+## What changes in the design
+
+- Build one learning engine with Lojban as the first course, not a separate app per subject. Each subject is a course on the shared engine: one review queue across all of them, the same progress tracking, and the same daily session. Mixing subjects in review is fine where the research says interleaving helps.
+- Apply the same method to each subject, adapted to what it is. The parser for Lojban becomes the real thing for each subject: run my Prolog, Python, JavaScript and Rust code against tests, and check my logic proofs with a proof checker. Grade what I produce on whether it actually works, not on whether it matches an answer key.
+- "Thinking fluently" here means solving problems and writing proofs and programs without translating step by step or looking up syntax. Include speed and recall drills for syntax and core library functions, reading and explaining other people's code and proofs, and projects that get bigger as I go.
+- Connect subjects where it helps learning, not just to be clever. Lojban is built on predicate logic, so the logic courses and Lojban can reinforce each other. Prolog is logic programming, so it bridges both.
+
+## Research for these subjects (verify each, check licenses)
+
+- Curricula to base each course on: for example the Rust Book, Learn Prolog Now!, and forall x (an open-licensed logic textbook). Find the best current option for each subject and tell me why you chose it.
+- Running code and checking proofs in the app, ideally offline. Leads to check: Pyodide for Python, the browser itself for JavaScript, SWI-Prolog's WebAssembly build or Tau Prolog, and Lean or a simpler checker for proofs. Rust is the hard one, since a full Rust compiler doesn't run easily in a browser. Find the best option and spell out the trade-off, for example online-only Rust exercises or running them through my laptop.
+- What "higher-order logic" should cover for me, and in what order relative to first-order logic and type theory. Propose a scope.
+
+## Order and what done looks like
+
+- Lojban stays the first course, and v1's done list from BRIEF.md still applies to it. Don't hold it back to build the other courses.
+- Propose an order for the other subjects, with your reasoning, and make each one its own milestone.
+- A course is done when it goes from zero to the full syllabus you proposed and I approved, every exercise is graded by actually running or checking it, its cards are in the shared review queue, it ends with at least one real capstone project or proof set, and `npm run check` covers its content (every bundled program runs and passes its tests, every bundled proof checks).
+
+## Questions to add to your batch
+
+- My current level in each subject.
+- The order I want, if it differs from yours.
+- Whether online-only exercises are acceptable for anything that can't run offline.
+
+# Addendum 2: related fields, and the repo rename
+
+## Repo rename
+
+I renamed the repo from `lojban` to `logic`, because it now covers much more than Lojban. GitHub forwards the old address, but update your git remote to `https://github.com/seanryanhoffman/logic`. Also update the title in CLAUDE.md and the README so they describe the whole app.
+
+## What I want and why
+
+I want to understand how everything I'm learning connects, not just learn each subject on its own. Add courses for metalogic, natural language processing and artificial intelligence. Then propose any other closely related fields worth adding, such as set theory, computability, type theory, formal semantics, linguistics or philosophy of language. "All related fields" has no natural edge, so give me a bounded list with a short reason for each. I'll pick which ones go in, and you won't add any without my OK. Teach these the same way as the rest: active practice that's actually checked, spaced review, and building real things.
+
+## How the subjects should connect
+
+Teach the connections explicitly, because seeing how the fields fit together is a big part of what I want. A few I know of; find more and better ones:
+
+- Lojban grammar is built on predicate logic, and formal semantics translates natural language into logic. Lojban is unusually clean test material for that.
+- Prolog is logic programming, a classic of symbolic AI, and a natural tool for parsing and reasoning about language.
+- Metalogic asks what logic itself can and can't do: soundness, completeness, incompleteness and computability. That ties back into the logic courses and into the limits of AI.
+- Higher-order logic and type theory connect to the lambda calculus, to how meaning gets built up in formal semantics, and to the type systems of Rust and other languages.
+- NLP and AI span the symbolic approach (logic, rules, knowledge representation) and the statistical and neural approaches (machine learning, language models). Teach both, how they differ, and where they're combined.
+
+## What changes in the app
+
+- Add a map of all the subjects and how their concepts connect. Show where I am on it, and let lessons link across subjects.
+- Add bridge lessons and projects that use several subjects at once. For example: a Lojban-to-logic translator in Prolog, a Lojban parser in Rust, a small NLP pipeline in Python, a proof checker, or a tiny language model. Propose the best set, ordered so each one builds on what I already know.
+- Grade these like everything else. Code runs against tests, proofs go through a checker, and real Lojban gets checked by the parser.
+
+## Research (verify each, and check licenses)
+
+- The best current open curricula and textbooks for metalogic, NLP and AI, each with a reason you chose it.
+- What machine learning I can practise on my own devices, in the browser or on my laptop, without paying for compute. Tell me what needs more than that, and the cheapest way to do it.
+
+## Order and what done looks like
+
+- Lojban stays first, and v1 still ends at BRIEF.md's done list. Fit the new courses into the milestone order you proposed, after the subjects each one depends on. For example, metalogic comes after first-order logic, and NLP comes after Python plus some logic.
+- Each new course has the same finish line as in Addendum 1: a full syllabus I've approved, exercises that are actually checked, cards in the shared review queue, a capstone, and content tests in `npm run check`.
+- The map is done when every course's concepts appear on it, each link between subjects points to a real lesson, and a test confirms that no link is broken.
+
+## Questions to add to your batch
+
+- Which of the extra related fields you proposed I want.
+- My current level in metalogic, NLP and AI.
