@@ -140,3 +140,14 @@ Teach the connections explicitly, because seeing how the fields fit together is 
 
 - Which of the extra related fields you proposed I want.
 - My current level in metalogic, NLP and AI.
+
+# Addendum 3: decisions from Sean's answers (recorded 2026-12-18)
+
+Recorded from Sean's answers so later sessions follow them. Where this disagrees with the text above, this wins.
+
+- Starting level: zero in every subject.
+- Order: first-order logic first, then Lojban, Prolog, Python, JavaScript, Rust, metalogic, NLP, AI. So first-order logic, not Lojban, is now the first course. v1's done list above still applies to the Lojban course, which comes second.
+- Add every optional field proposed in docs/DESIGN.md except category theory: formal semantics, probability and statistics, math for machine learning, algorithms and data structures, automata and formal languages, linguistics, modal and non-classical logic, and philosophy of language. Claude places them in the sequence.
+- Online-only exercises (Rust, Lean): Claude decides what works best.
+- Make the repo public (approved).
+- Fine with the whole plan taking years; Sean learns each course as it gets built.
