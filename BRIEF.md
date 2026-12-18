@@ -151,3 +151,30 @@ Recorded from Sean's answers so later sessions follow them. Where this disagrees
 - Online-only exercises (Rust, Lean): Claude decides what works best.
 - Make the repo public (approved).
 - Fine with the whole plan taking years; Sean learns each course as it gets built.
+
+# Addendum 4: replace Rust with Rattle
+
+(Sean titled this "Addendum 3"; it was renumbered because Addendum 3 already records his decisions.)
+
+## What changes
+
+Remove Rust from the app completely and teach Rattle in its place: https://github.com/anthropics/rattle. Rattle is Anthropic's research-preview language. It looks like Rust, but it's dependently typed: functions carry requires/ensures contracts that get proved in AnTT, the proof assistant in the same repo. I want it because it joins programming with the logic and proof work in the rest of the app. Anything in the earlier addenda that mentions Rust now means Rattle. That includes the "Lojban parser in Rust" project idea, which becomes a Rattle project, verified if that's practical.
+
+## Read the real thing first
+
+Clone the repo and read rattle/README.md, rattle/docs/GUIDE.md, antt/docs/primer.md, the demos, and the skills/ folder before you design the course. Base the course on what those actually say, not on guesses from Rust, and tell me where the docs are thin.
+
+## Known constraints (verify each)
+
+- It's a research preview that the README says is unmaintained and closed to contributions. There's no package registry and very little outside material, so most course content will be yours. Every bundled example has to compile and verify with the real compiler, and `npm run check` has to prove that.
+- It targets x86-64 Linux only and builds with Bazel, so it won't run in a browser. My laptop runs Windows. Work out the best way for me to run exercises (for example WSL on my laptop, or a remote runner), what it costs, and how the app hands code to it and shows the results. Anything that needs me to install or set something up, give me plain step-by-step instructions.
+- Its docs probably assume you already know Rust, and there's no Rust course now. So teach the Rust-like ideas Rattle needs (ownership, borrowing, traits, unsafe) inside the Rattle course, from zero.
+- Check whether AnTT could also be the proof checker for the higher-order logic and type theory courses. Compare it with the other options on how reliable it is, how easy it is to use, and whether it can run offline, and recommend one.
+
+## Order and done
+
+Place Rattle after Python and JavaScript, and after enough logic for the contracts to make sense, unless you have a better order. Its finish line is the same as every other course: an approved syllabus, exercises checked by the real compiler and verifier, cards in the review queue, a capstone (a small verified program), and content tests in `npm run check`.
+
+## Question to add to your batch
+
+- Whether I'm OK with Rattle exercises only working when my laptop or a remote runner is available.
