@@ -96,6 +96,10 @@ try {
   await shot(page, '2-answer-desktop');
   await page.getByRole('button', { name: /Good/ }).click();
   await page.getByText(/1 done/).waitFor();
+  // The computer-skills side lane is mixed into the main course from day one, lesson first.
+  await page.getByTestId('lesson').waitFor();
+  check(await page.getByRole('heading', { name: 'Files and folders' }).isVisible(), 'the side lane starts in the first session, with its lesson');
+  await page.getByRole('button', { name: 'Start practice' }).click();
   check((await page.getByTestId('card-front').textContent()) !== front, 'the next card follows');
   await page.keyboard.press(' ');
   await page.keyboard.press('1');
@@ -259,6 +263,39 @@ try {
     const proofCards = readdirSync('content').flatMap((c) => JSON.parse(readFileSync(join('content', c, 'course.json'), 'utf8')).decks.flatMap((d) => d.cards)).filter((k) => k.kind === 'proof').length;
     check(Number(await p.getByTestId('proofs').textContent()) === proofCards, 'solved proofs (the seeded ones and the one just written) show on the progress page');
     await shot(p, '18-progress-phone');
+    await c.close();
+  }
+
+  console.log('a sandbox task (phone)');
+  {
+    const { c, p } = await seededPhone('task', ['skills/making-things/do-mkdir'], scale);
+    await p.getByRole('button', { name: /Start today's session/ }).click();
+    await p.getByText('Sandbox ready').waitFor({ timeout: 90_000 });
+    check(true, 'the sandbox boots in the browser');
+    const check1 = p.getByRole('button', { name: 'Check' });
+    await check1.click();
+    await p.getByTestId('task-message').getByText(/no folder called photos/).waitFor();
+    check(true, 'Check explains what is missing on an untouched sandbox');
+    await p.getByTestId('terminal').click();
+    await p.keyboard.type('mkdir photos\n');
+    await p.locator('.xterm-rows').getByText('mkdir photos').waitFor();
+    await p.getByRole('button', { name: 'Reset' }).click();
+    await p.locator('.xterm-rows').getByText('mkdir photos').waitFor({ state: 'detached', timeout: 30_000 });
+    await p.getByText('Sandbox ready').waitFor({ timeout: 30_000 });
+    check(!(await p.getByTestId('task-message').count()), 'Reset clears the screen and the old message');
+    await check1.click();
+    await p.getByTestId('task-message').getByText(/no folder called photos/).waitFor();
+    check(true, 'Reset puts the sandbox back (the folder is gone)');
+    await p.getByTestId('terminal').click();
+    await p.keyboard.type('mkdir photos\n');
+    await p.locator('.xterm-rows').getByText('mkdir photos').waitFor();
+    await shot(p, '20-sandbox-task-phone');
+    await check1.click();
+    await p.getByTestId('feedback').getByText('Right.').waitFor();
+    check(true, 'the task passes once it is done in the terminal');
+    await p.getByRole('button', { name: /Good/ }).click();
+    await p.getByText('1 card reviewed').waitFor();
+    check(true, 'a done task can be rated and recorded');
     await c.close();
   }
 

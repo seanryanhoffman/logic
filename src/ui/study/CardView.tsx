@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { allowedRules, fixProofAnswer, gradeSymbolize, proofProblem, ruleQuestion, startingLines, tflQuestion, type SymbolizeGrade } from '../../engine/cards';
 import type { CardDef, ChoiceCard, FixProofCard, ProofCard, Rating, RuleCard, SymbolizeCard, TflCard, TruthTableCard } from '../../engine/types';
 import { parseBarProof } from '../../logic/barproof';
@@ -11,6 +11,9 @@ import { describeModel, describeRow } from '../logic/TruthTable';
 import { ProofView } from './ProofView';
 import { Rich } from './Rich';
 import { signatureOf } from '../../logic/syntax';
+
+// The sandbox (an x86 emulator and a terminal) loads only when a task card needs it.
+const TaskView = lazy(() => import('./TaskView'));
 
 /** What the learner may rate once a card is answered. A wrong answer allows only Again. */
 export interface Outcome {
@@ -70,6 +73,12 @@ function Body(props: Props) {
       return <FixProof {...props} card={card} />;
     case 'proof':
       return <Proof {...props} card={card} />;
+    case 'task':
+      return (
+        <Suspense fallback={<p className="muted">Loading the sandbox…</p>}>
+          <TaskView card={card} outcome={props.outcome} onAnswer={props.onAnswer} />
+        </Suspense>
+      );
   }
 }
 

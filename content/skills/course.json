@@ -1,0 +1,1702 @@
+{
+  "id": "skills",
+  "title": "Computer skills",
+  "order": 90,
+  "lane": "side",
+  "source": "Written for this app. The command-line lessons draw on The Missing Semester of Your CS Education (MIT, CC BY-NC-SA 4.0) and William Shotts's The Linux Command Line (CC BY-NC-ND 3.0), in our own words; both are free online and worth reading.",
+  "units": [
+    {
+      "n": 1,
+      "title": "Everyday computer skills"
+    },
+    {
+      "n": 2,
+      "title": "The command line, part 1"
+    }
+  ],
+  "decks": [
+    {
+      "id": "files-and-folders",
+      "title": "Files and folders",
+      "unit": 1,
+      "lesson": [
+        "Everything a computer keeps is stored in *files*: a photo, a letter, a song, a program. A file has a name and some contents. *Folders* (also called *directories*) hold files and other folders, so all your files form a tree: folders inside folders, with files as the leaves.",
+        {
+          "h": "Names and extensions"
+        },
+        "The part of a file name after the last dot is its *extension*: `holiday.jpg` is a picture, `essay.docx` a Word document, `notes.txt` plain text, `setup.exe` a Windows program. Windows uses the extension to decide which program opens the file. Windows hides extensions by default; turning them on (File Explorer, View, Show, File name extensions) helps you spot a program pretending to be a document, like `invoice.pdf.exe`.",
+        {
+          "h": "Paths"
+        },
+        "A file's *path* is its address: the folders you go through to reach it. On Windows, `C:\\Users\\Sean\\Documents\\essay.docx` means: drive C, then the Users folder, then Sean, then Documents, then the file. Linux and Macs write paths with forward slashes and no drive letter, like `/home/sean/essay.txt`. You will use Linux paths a lot in the command-line lessons.",
+        {
+          "h": "Where things live on Windows"
+        },
+        {
+          "list": [
+            "Your own files: `C:\\Users\\<you>`, with Documents, Downloads, Pictures and Desktop inside.",
+            "Installed programs: `C:\\Program Files`.",
+            "Windows itself: `C:\\Windows`. Leave it alone."
+          ]
+        },
+        "File Explorer (the folder icon, or Windows key + E) is the program for looking through all of this."
+      ],
+      "cards": [
+        {
+          "id": "skills/files-and-folders/file",
+          "kind": "basic",
+          "front": "What is a file?",
+          "back": "A named piece of stored information: a document, picture, song or program."
+        },
+        {
+          "id": "skills/files-and-folders/folder",
+          "kind": "basic",
+          "front": "What is a folder (directory)?",
+          "back": "A container for files and other folders. Folders inside folders make a tree."
+        },
+        {
+          "id": "skills/files-and-folders/extension",
+          "kind": "choice",
+          "prompt": "In `report.final.pdf`, what is the extension?",
+          "choices": [
+            "report",
+            "final",
+            "pdf"
+          ],
+          "answer": 2,
+          "explain": "The extension is the part after the last dot."
+        },
+        {
+          "id": "skills/files-and-folders/fake-pdf",
+          "kind": "choice",
+          "prompt": "An email attachment is called `invoice.pdf.exe`. What is it really?",
+          "choices": [
+            "A PDF document",
+            "A program",
+            "A picture"
+          ],
+          "answer": 1,
+          "explain": "The last extension counts: `.exe` is a Windows program dressed up to look like a PDF. Don't open it."
+        },
+        {
+          "id": "skills/files-and-folders/path-meaning",
+          "kind": "choice",
+          "prompt": "What does `C:\\Users\\Sean\\Downloads\\song.mp3` tell you?",
+          "choices": [
+            "The song is in the Downloads folder in Sean's user folder on drive C",
+            "The song was downloaded by a user called C",
+            "The song is stored online"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/files-and-folders/path",
+          "kind": "basic",
+          "front": "What is a path?",
+          "back": "The address of a file or folder: the chain of folders you go through to reach it, like `C:\\Users\\Sean\\Documents\\essay.docx`."
+        },
+        {
+          "id": "skills/files-and-folders/linux-slash",
+          "kind": "choice",
+          "prompt": "Which is a Linux-style path?",
+          "choices": [
+            "`C:\\home\\sean\\notes.txt`",
+            "`/home/sean/notes.txt`",
+            "`home:sean:notes.txt`"
+          ],
+          "answer": 1,
+          "explain": "Linux uses forward slashes and has no drive letters."
+        },
+        {
+          "id": "skills/files-and-folders/explorer",
+          "kind": "basic",
+          "front": "Which keys open File Explorer on Windows?",
+          "back": "Windows key + E."
+        }
+      ]
+    },
+    {
+      "id": "os-and-programs",
+      "title": "Operating systems and programs",
+      "unit": 1,
+      "lesson": [
+        "A *program* (or *app*) is a file of instructions the computer can carry out: a browser, a game, a calculator. The *operating system* (OS) is the program that runs everything else. It starts when the computer turns on, shares out the processor and memory between programs, talks to the hardware (screen, keyboard, disk, Wi-Fi), and keeps programs from trampling on each other or on your files.",
+        {
+          "list": [
+            "Windows, macOS and Linux are operating systems for computers.",
+            "iOS (iPhone) and Android are operating systems for phones.",
+            "The *kernel* is the core of an operating system: the part that actually controls the hardware. Linux, strictly, is a kernel."
+          ]
+        },
+        {
+          "h": "Running programs"
+        },
+        "A program sitting on the disk does nothing. When you start it, the OS loads it into memory and runs it as a *process*. One program can run as several processes, and dozens of processes run in the background at any moment. On Windows, Task Manager (Ctrl + Shift + Esc) lists them, shows what is using the processor and memory, and can end a program that has frozen.",
+        {
+          "h": "Memory and storage"
+        },
+        "*Memory* (RAM) is fast working space that is wiped when the computer turns off. *Storage* (the disk or SSD) keeps files when the power is off. Saving a document copies it from memory to storage, which is why unsaved work disappears in a crash."
+      ],
+      "cards": [
+        {
+          "id": "skills/os-and-programs/os",
+          "kind": "basic",
+          "front": "What does an operating system do?",
+          "back": "It runs everything else: it shares the processor and memory between programs, talks to the hardware, and keeps programs and files separated and safe."
+        },
+        {
+          "id": "skills/os-and-programs/which-os",
+          "kind": "choice",
+          "prompt": "Which of these is not an operating system?",
+          "choices": [
+            "Windows",
+            "Linux",
+            "Chrome",
+            "iOS"
+          ],
+          "answer": 2,
+          "explain": "Chrome is a browser: a program that runs on an operating system."
+        },
+        {
+          "id": "skills/os-and-programs/process",
+          "kind": "basic",
+          "front": "What is a process?",
+          "back": "A program that is running: loaded into memory and being carried out."
+        },
+        {
+          "id": "skills/os-and-programs/task-manager",
+          "kind": "basic",
+          "front": "How do you open Task Manager on Windows, and what is it for?",
+          "back": "Ctrl + Shift + Esc. It shows the running programs and processes, what they are using, and can end one that has frozen."
+        },
+        {
+          "id": "skills/os-and-programs/ram-vs-disk",
+          "kind": "choice",
+          "prompt": "The power cuts out. What do you lose?",
+          "choices": [
+            "Files saved on the disk",
+            "Whatever was only in memory (RAM), like unsaved changes",
+            "Both"
+          ],
+          "answer": 1,
+          "explain": "Memory is wiped when the power goes; storage keeps saved files."
+        },
+        {
+          "id": "skills/os-and-programs/kernel",
+          "kind": "basic",
+          "front": "What is the kernel?",
+          "back": "The core of an operating system: the part that directly controls the hardware. Linux is a kernel."
+        }
+      ]
+    },
+    {
+      "id": "shortcuts",
+      "title": "Keyboard shortcuts",
+      "unit": 1,
+      "lesson": [
+        "A few shortcuts save more time than almost anything else you can learn. On Windows they use Ctrl; on a Mac, the same letters use Cmd.",
+        {
+          "list": [
+            "Ctrl + C copy, Ctrl + X cut, Ctrl + V paste.",
+            "Ctrl + Z undo, Ctrl + Y redo.",
+            "Ctrl + A select everything, Ctrl + S save, Ctrl + F find on the page.",
+            "Alt + Tab switch between open windows.",
+            "Windows key + E File Explorer, Windows key + L lock the computer, Windows key + D show the desktop.",
+            "Windows key + Shift + S take a screenshot of part of the screen.",
+            "Windows key + V clipboard history: everything you copied recently (turn it on the first time)."
+          ]
+        },
+        {
+          "h": "In a browser"
+        },
+        {
+          "list": [
+            "Ctrl + T new tab, Ctrl + W close the tab, Ctrl + Shift + T reopen the tab you just closed.",
+            "Ctrl + L jump to the address bar.",
+            "Ctrl + plus and Ctrl + minus zoom in and out; Ctrl + 0 resets."
+          ]
+        },
+        "Lock the computer (Windows key + L) whenever you walk away from it. It takes a second and stops anyone from using your accounts."
+      ],
+      "cards": [
+        {
+          "id": "skills/shortcuts/copy-paste",
+          "kind": "basic",
+          "front": "Copy, cut and paste on Windows?",
+          "back": "Ctrl + C, Ctrl + X, Ctrl + V."
+        },
+        {
+          "id": "skills/shortcuts/undo",
+          "kind": "basic",
+          "front": "Undo and redo?",
+          "back": "Ctrl + Z undoes; Ctrl + Y redoes."
+        },
+        {
+          "id": "skills/shortcuts/find",
+          "kind": "choice",
+          "prompt": "You want to find the word \"deadline\" in a long web page. Which keys?",
+          "choices": [
+            "Ctrl + D",
+            "Ctrl + F",
+            "Ctrl + H"
+          ],
+          "answer": 1,
+          "explain": "Ctrl + F finds text in almost every program."
+        },
+        {
+          "id": "skills/shortcuts/lock",
+          "kind": "choice",
+          "prompt": "You are stepping away from your laptop in a library. What do you press?",
+          "choices": [
+            "Windows key + L",
+            "Alt + F4",
+            "Ctrl + W"
+          ],
+          "answer": 0,
+          "explain": "Windows key + L locks the computer; you sign back in with your PIN or password."
+        },
+        {
+          "id": "skills/shortcuts/reopen-tab",
+          "kind": "basic",
+          "front": "You closed a browser tab by mistake. How do you get it back?",
+          "back": "Ctrl + Shift + T."
+        },
+        {
+          "id": "skills/shortcuts/screenshot",
+          "kind": "basic",
+          "front": "How do you screenshot part of the screen on Windows?",
+          "back": "Windows key + Shift + S, then drag over the area. The picture goes to the clipboard."
+        },
+        {
+          "id": "skills/shortcuts/alt-tab",
+          "kind": "choice",
+          "prompt": "What does Alt + Tab do?",
+          "choices": [
+            "Closes the window",
+            "Switches between open windows",
+            "Opens a new tab"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/shortcuts/clipboard-history",
+          "kind": "basic",
+          "front": "What does Windows key + V show?",
+          "back": "Clipboard history: the things you copied recently, so you can paste an older one."
+        }
+      ]
+    },
+    {
+      "id": "finding-things",
+      "title": "Finding things",
+      "unit": 1,
+      "lesson": [
+        "Most time lost on a computer is spent looking for things. Three habits fix most of it.",
+        {
+          "h": "Search instead of clicking through folders"
+        },
+        "Press the Windows key and start typing: the Start menu searches programs, settings and files at once. In File Explorer, the search box at the top right searches the folder you're in and everything inside it.",
+        {
+          "h": "Search inside things"
+        },
+        "Ctrl + F finds text in a web page, a document, a PDF or an email. Most programs with lots of settings (Windows Settings, a browser's settings page) have their own search box: type what you want to change instead of hunting through menus.",
+        {
+          "h": "Search the web precisely"
+        },
+        {
+          "list": [
+            "Put a phrase in quotes to find those exact words together: `\"spaced repetition\"`.",
+            "A minus sign leaves words out: `jaguar -car`.",
+            "`site:` searches one website: `site:wikipedia.org lojban`.",
+            "Copy an exact error message into the search box: someone has almost always had it before."
+          ]
+        },
+        "Your browser keeps a history (Ctrl + H) and downloads go to the Downloads folder unless you chose otherwise, so 'where did that file go' usually has a quick answer."
+      ],
+      "cards": [
+        {
+          "id": "skills/finding-things/start-search",
+          "kind": "choice",
+          "prompt": "Fastest way to open a program or a setting you can't find on Windows?",
+          "choices": [
+            "Look through every folder",
+            "Press the Windows key and type its name",
+            "Restart the computer"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/finding-things/quotes",
+          "kind": "choice",
+          "prompt": "Which search finds pages with the exact phrase \"first order logic\"?",
+          "choices": [
+            "first order logic",
+            "\"first order logic\"",
+            "first+order+logic"
+          ],
+          "answer": 1,
+          "explain": "Quotes keep the words together, in that order."
+        },
+        {
+          "id": "skills/finding-things/site",
+          "kind": "choice",
+          "prompt": "Which search looks for \"ts-fsrs\" only on github.com?",
+          "choices": [
+            "ts-fsrs github",
+            "site:github.com ts-fsrs",
+            "github.com/ts-fsrs?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/finding-things/minus",
+          "kind": "choice",
+          "prompt": "You want pages about the animal, not the car. Which search?",
+          "choices": [
+            "jaguar -car",
+            "jaguar +car",
+            "jaguar/car"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/finding-things/error-message",
+          "kind": "basic",
+          "front": "A program shows an error you don't understand. What is usually the quickest way to an answer?",
+          "back": "Search the web for the exact error message (in quotes)."
+        },
+        {
+          "id": "skills/finding-things/history",
+          "kind": "basic",
+          "front": "Which keys open the browser's history?",
+          "back": "Ctrl + H."
+        }
+      ]
+    },
+    {
+      "id": "installing-safely",
+      "title": "Installing software safely",
+      "unit": 1,
+      "lesson": [
+        "Installing a program gives it a lot of power over your computer, so where it comes from matters more than anything else.",
+        {
+          "h": "Get programs from the source"
+        },
+        {
+          "list": [
+            "Best: the Microsoft Store, or the program's own official website.",
+            "Type the website address yourself or use a bookmark, rather than clicking an ad in search results: ads for fake download pages are a common trick.",
+            "On download sites, ignore big green 'Download' buttons that are really adverts.",
+            "Avoid 'free' copies of paid software: they are one of the most common ways malware spreads."
+          ]
+        },
+        {
+          "h": "While installing"
+        },
+        "Read each screen of the installer. Some try to add extra programs or change your browser's home page, with the box already ticked. When Windows asks 'Do you want to allow this app to make changes to your device?' it shows the publisher's name: if you weren't expecting the prompt, or the publisher is unknown, say No.",
+        {
+          "h": "Afterwards"
+        },
+        "Keep Windows and your programs updated: most updates fix security holes that attackers already know about. Uninstall programs you no longer use (Settings, Apps, Installed apps), because every program is something else that can go wrong. Windows' built-in protection (Windows Security) is enough for most people; you don't need to buy antivirus."
+      ],
+      "cards": [
+        {
+          "id": "skills/installing-safely/where-from",
+          "kind": "choice",
+          "prompt": "Where is the safest place to get a program?",
+          "choices": [
+            "The first search result, even if it is an ad",
+            "The Microsoft Store or the program's official site",
+            "A file-sharing site with a free copy"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/installing-safely/uac",
+          "kind": "basic",
+          "front": "Windows asks \"Do you want to allow this app to make changes to your device?\" when you didn't start an install. What do you do?",
+          "back": "Say No. The prompt shows the publisher; an unexpected prompt or an unknown publisher is a warning sign."
+        },
+        {
+          "id": "skills/installing-safely/updates",
+          "kind": "choice",
+          "prompt": "Why install updates promptly?",
+          "choices": [
+            "They mostly add adverts",
+            "Many fix security holes that attackers already know about",
+            "They make the computer slower on purpose"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/installing-safely/ticked-box",
+          "kind": "choice",
+          "prompt": "An installer has a pre-ticked box: \"Also install SuperSearch Toolbar\". What do you do?",
+          "choices": [
+            "Leave it ticked",
+            "Untick it",
+            "Cancel and reinstall Windows"
+          ],
+          "answer": 1,
+          "explain": "Installers often bundle extras you didn't ask for. Read every screen."
+        },
+        {
+          "id": "skills/installing-safely/cracked",
+          "kind": "basic",
+          "front": "Why avoid \"free\" copies of paid software?",
+          "back": "They are one of the most common ways malware gets onto computers."
+        },
+        {
+          "id": "skills/installing-safely/antivirus",
+          "kind": "choice",
+          "prompt": "Do you need to buy antivirus for Windows?",
+          "choices": [
+            "Yes, always",
+            "Usually not: the built-in Windows Security is enough for most people",
+            "Only for laptops"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/installing-safely/uninstall",
+          "kind": "basic",
+          "front": "Why uninstall programs you no longer use?",
+          "back": "Each one is more that can break or be attacked, and it may keep running in the background."
+        }
+      ]
+    },
+    {
+      "id": "passwords",
+      "title": "Passwords and password managers",
+      "unit": 1,
+      "lesson": [
+        "Attackers don't usually guess your password by hand. They use lists of billions of passwords leaked from other websites, and programs that try them automatically. Two things beat that: long passwords, and a different password for every account.",
+        {
+          "h": "Why one password everywhere is the big risk"
+        },
+        "Websites get breached all the time. If you used the same password on a breached site and on your email, attackers try it on your email within hours (this is called *credential stuffing*). Your email is the master key, because it can reset every other password.",
+        {
+          "h": "Long beats clever"
+        },
+        "Length matters more than odd symbols. A *passphrase* of four or five random words, like `copper lantern ostrich velvet`, is easier to remember and harder to crack than `P@ssw0rd!`. Avoid anything about you: names, birthdays, pets, teams.",
+        {
+          "h": "A password manager"
+        },
+        "Nobody can remember a hundred different long passwords, so let a *password manager* do it: an app that creates a random password for each site, stores them encrypted, and fills them in for you. Bitwarden, 1Password and the managers built into Apple devices and browsers are common choices. You remember one strong passphrase, the *master password*, and the manager remembers the rest. Write the master password down once and keep the paper somewhere safe at home, because if you forget it nobody can recover your vault."
+      ],
+      "cards": [
+        {
+          "id": "skills/passwords/reuse",
+          "kind": "basic",
+          "front": "Why is using the same password on several sites dangerous?",
+          "back": "When one site is breached, attackers try the leaked password on your other accounts automatically (credential stuffing)."
+        },
+        {
+          "id": "skills/passwords/strongest",
+          "kind": "choice",
+          "prompt": "Which password is strongest?",
+          "choices": [
+            "`P@ssw0rd!`",
+            "`Sean1990`",
+            "`copper lantern ostrich velvet`"
+          ],
+          "answer": 2,
+          "explain": "Length wins: four random words beat short passwords with symbols."
+        },
+        {
+          "id": "skills/passwords/manager",
+          "kind": "basic",
+          "front": "What does a password manager do?",
+          "back": "Creates a different random password for each site, stores them encrypted, and fills them in. You only remember the master password."
+        },
+        {
+          "id": "skills/passwords/master",
+          "kind": "choice",
+          "prompt": "What happens if you forget your password manager's master password?",
+          "choices": [
+            "The company emails it to you",
+            "Usually nobody can recover the vault, so keep a written copy somewhere safe",
+            "You can guess it later"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/passwords/email-key",
+          "kind": "basic",
+          "front": "Why is your email password the most important one?",
+          "back": "Email can reset the passwords of almost every other account."
+        },
+        {
+          "id": "skills/passwords/personal",
+          "kind": "choice",
+          "prompt": "Is `Biscuit2019` (your dog's name and the year you got her) a good password?",
+          "choices": [
+            "Yes, it has a number",
+            "No: personal details are easy to find and guess",
+            "Yes, if you capitalise it"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "two-factor",
+      "title": "Two-factor sign-in",
+      "unit": 1,
+      "lesson": [
+        "*Two-factor authentication* (2FA) means signing in needs two different kinds of proof: something you know (your password) and something you have (your phone or a security key). A stolen password alone is then not enough.",
+        {
+          "h": "Kinds of second factor, weakest to strongest"
+        },
+        {
+          "list": [
+            "A code by text message (SMS). Much better than nothing, but a determined attacker can talk your phone company into moving your number to their SIM card.",
+            "An authenticator app (Microsoft Authenticator, Google Authenticator, or the one in your password manager) that shows a six-digit code changing every 30 seconds.",
+            "A *passkey* or hardware security key. The device proves who you are to the real website only, so it can't be tricked into signing in to a fake one."
+          ]
+        },
+        {
+          "h": "Backup codes"
+        },
+        "When you turn on 2FA, the site usually offers *backup codes*. Save them (in your password manager, or printed at home). They are how you get back in if you lose your phone.",
+        "Turn on 2FA first for your email, then your password manager, bank, Apple or Microsoft account, and GitHub. Never read a 2FA code out to anyone who contacts you: a real company will never ask for it."
+      ],
+      "cards": [
+        {
+          "id": "skills/two-factor/what-2fa",
+          "kind": "basic",
+          "front": "What is two-factor authentication?",
+          "back": "Signing in with two different kinds of proof, usually a password plus something you have, like your phone, so a stolen password alone isn't enough."
+        },
+        {
+          "id": "skills/two-factor/weakest",
+          "kind": "choice",
+          "prompt": "Which second factor is weakest?",
+          "choices": [
+            "A text-message code",
+            "An authenticator app",
+            "A passkey"
+          ],
+          "answer": 0,
+          "explain": "Text messages can be redirected by an attacker who takes over your phone number."
+        },
+        {
+          "id": "skills/two-factor/phish-proof",
+          "kind": "choice",
+          "prompt": "Which kind of sign-in can't be tricked into working on a fake website?",
+          "choices": [
+            "A text-message code",
+            "A six-digit app code",
+            "A passkey or security key"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "skills/two-factor/backup-codes",
+          "kind": "basic",
+          "front": "What are backup codes for?",
+          "back": "Getting into your account if you lose your phone or second factor. Save them somewhere safe."
+        },
+        {
+          "id": "skills/two-factor/caller",
+          "kind": "choice",
+          "prompt": "Someone calls \"from your bank\" and asks for the code just texted to you. What do you do?",
+          "choices": [
+            "Read it out",
+            "Hang up: real companies never ask for these codes",
+            "Text it back instead"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/two-factor/first-2fa",
+          "kind": "basic",
+          "front": "Which account should get 2FA first?",
+          "back": "Your email, because it can reset all the others. Then your password manager and bank."
+        }
+      ]
+    },
+    {
+      "id": "phishing",
+      "title": "Spotting phishing",
+      "unit": 1,
+      "lesson": [
+        "*Phishing* is a message pretending to be from someone you trust, to make you click a link, open an attachment, pay something, or type your password into a fake page. It arrives by email, text, phone call or social media.",
+        {
+          "h": "Warning signs"
+        },
+        {
+          "list": [
+            "Pressure: \"Your account will be closed in 24 hours\", \"Unusual sign-in, act now\".",
+            "A sender address that doesn't match the company, even if the display name does.",
+            "A link whose real address isn't the company's website.",
+            "Something you didn't expect: a parcel you didn't order, an invoice, a prize, a shared document.",
+            "A request for passwords, codes, gift cards or a bank transfer."
+          ]
+        },
+        {
+          "h": "Reading a web address"
+        },
+        "Look at the part just before the first single slash. In `https://paypal.com.account-check.net/login`, the real site is `account-check.net`; everything to its left is decoration. On a computer, hover over a link to see where it goes; on a phone, press and hold it.",
+        {
+          "h": "What to do"
+        },
+        "Don't use the link or number in the message. Open the app or type the website address yourself, and check there. If you did enter a password on a suspicious page, change it straight away (and anywhere else you used it), then report the message. Good spelling and a real logo prove nothing: phishing is often polished."
+      ],
+      "cards": [
+        {
+          "id": "skills/phishing/phishing",
+          "kind": "basic",
+          "front": "What is phishing?",
+          "back": "A message pretending to come from someone you trust, to get you to click, open, pay, or type your password into a fake page."
+        },
+        {
+          "id": "skills/phishing/real-domain",
+          "kind": "choice",
+          "prompt": "What website does `https://apple.com.id-verify.co/signin` really go to?",
+          "choices": [
+            "apple.com",
+            "id-verify.co",
+            "signin"
+          ],
+          "answer": 1,
+          "explain": "The real site is the name just before the first single slash."
+        },
+        {
+          "id": "skills/phishing/best-response",
+          "kind": "choice",
+          "prompt": "An email from \"Microsoft\" says your account will be suspended unless you sign in now. What should you do?",
+          "choices": [
+            "Click the link and sign in quickly",
+            "Go to the Microsoft site or app yourself and check there",
+            "Reply asking if it is real"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/phishing/signs",
+          "kind": "basic",
+          "front": "Name three warning signs of phishing.",
+          "back": "Any three of: urgency or threats; a sender address that doesn't match; a link to the wrong site; something you didn't expect; a request for passwords, codes, gift cards or money."
+        },
+        {
+          "id": "skills/phishing/polish",
+          "kind": "choice",
+          "prompt": "An email has perfect spelling and the real company logo. Is it safe?",
+          "choices": [
+            "Yes",
+            "Not necessarily: phishing is often polished",
+            "Only if it has an attachment"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/phishing/entered-password",
+          "kind": "basic",
+          "front": "You typed your password into a page that turned out to be fake. What now?",
+          "back": "Change that password straight away, and anywhere else you used it, then report the message. Check that 2FA is on."
+        },
+        {
+          "id": "skills/phishing/hover",
+          "kind": "basic",
+          "front": "How do you see where a link really goes before clicking?",
+          "back": "Hover over it on a computer; press and hold it on a phone."
+        }
+      ]
+    },
+    {
+      "id": "backups",
+      "title": "Backups",
+      "unit": 1,
+      "lesson": [
+        "Disks fail, laptops get stolen or dropped in the bath, and ransomware locks up files. A backup is a copy of your files somewhere else, so any of those is an annoyance instead of a disaster.",
+        {
+          "h": "The 3-2-1 rule"
+        },
+        "Keep *3* copies of anything important, on *2* different kinds of storage, with *1* of them somewhere else (another building, or the cloud). For most people that means: the files on your laptop, a copy on an external drive at home, and a copy in a cloud service.",
+        {
+          "h": "Syncing is not quite a backup"
+        },
+        "OneDrive, iCloud and Google Drive *sync*: they keep the same files everywhere. That protects you if the laptop dies, but if you delete or overwrite a file, the change syncs too. They do keep deleted files and old versions for a while (often about 30 days), so check how to restore them before you need to. A true backup also keeps older versions for longer.",
+        {
+          "h": "Make it automatic, then test it"
+        },
+        "Backups you have to remember don't happen. On Windows, File History (in Control Panel) copies your folders to an external drive every hour while it's plugged in. Once in a while, try restoring one file: a backup you've never restored from is only a hope."
+      ],
+      "cards": [
+        {
+          "id": "skills/backups/rule",
+          "kind": "basic",
+          "front": "What is the 3-2-1 backup rule?",
+          "back": "3 copies of important files, on 2 different kinds of storage, with 1 copy somewhere else."
+        },
+        {
+          "id": "skills/backups/sync",
+          "kind": "choice",
+          "prompt": "You delete a folder by mistake on a laptop synced with OneDrive. What happens?",
+          "choices": [
+            "It stays safe in OneDrive forever",
+            "The deletion syncs, though OneDrive keeps deleted files for a while",
+            "OneDrive asks your permission first"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/backups/automatic",
+          "kind": "choice",
+          "prompt": "Which backup is most likely to actually happen?",
+          "choices": [
+            "One you do by hand when you remember",
+            "One that runs automatically",
+            "One you plan to set up next month"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/backups/test",
+          "kind": "basic",
+          "front": "Why should you test restoring from a backup?",
+          "back": "A backup you have never restored from might not work; you want to find out before you need it."
+        },
+        {
+          "id": "skills/backups/offsite",
+          "kind": "choice",
+          "prompt": "Why keep one copy somewhere else?",
+          "choices": [
+            "Fire, flood or theft can take everything in one place",
+            "It is faster",
+            "It is required by law"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/backups/file-history",
+          "kind": "basic",
+          "front": "What does File History do on Windows?",
+          "back": "It automatically copies your folders to an external drive, keeping older versions, while the drive is plugged in."
+        }
+      ]
+    },
+    {
+      "id": "the-terminal",
+      "title": "The terminal",
+      "unit": 2,
+      "lesson": [
+        "So far you have used computers by pointing and clicking. The *command line* is the other way: you type a command, press Enter, and the computer answers in text. It is faster for many jobs, it can be automated, and it is how programmers and servers work. The program that reads your commands is the *shell* (here it is bash), and the window it runs in is the *terminal*.",
+        {
+          "h": "Your sandbox"
+        },
+        "These lessons use a small Linux computer that runs inside this app. Nothing you do there can touch your real laptop or phone, and Reset puts it back exactly as it started, so you can't break anything that matters. Try things.",
+        {
+          "h": "The prompt"
+        },
+        {
+          "code": [
+            "learner@sandbox:~$ "
+          ]
+        },
+        "This is the *prompt*: the shell is waiting for you. It says who you are (`learner`), the computer's name (`sandbox`) and which folder you are in (`~`, short for your home folder). The `$` marks the end. In lessons, a line starting `$ ` is something to type (without the `$`), and the lines after it are what comes back.",
+        {
+          "code": [
+            "$ whoami",
+            "learner",
+            "$ pwd",
+            "/home/learner",
+            "$ echo hello there",
+            "hello there"
+          ]
+        },
+        "`whoami` prints your user name. `pwd` (print working directory) prints the folder you are in. `echo` prints back whatever follows it. `ls` (list) shows what is in the current folder."
+      ],
+      "cards": [
+        {
+          "id": "skills/the-terminal/shell",
+          "kind": "basic",
+          "front": "What is the shell?",
+          "back": "The program that reads the commands you type and runs them. On Linux it is usually bash."
+        },
+        {
+          "id": "skills/the-terminal/prompt",
+          "kind": "basic",
+          "front": "What does the prompt `learner@sandbox:~$` tell you?",
+          "back": "You are the user learner, on the computer sandbox, in your home folder (~), and the shell is waiting for a command."
+        },
+        {
+          "id": "skills/the-terminal/pwd",
+          "kind": "basic",
+          "front": "What does `pwd` do?",
+          "back": "Prints the working directory: the full path of the folder you are in."
+        },
+        {
+          "id": "skills/the-terminal/ls",
+          "kind": "choice",
+          "prompt": "Which command lists the files in the folder you are in?",
+          "choices": [
+            "`pwd`",
+            "`ls`",
+            "`echo`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/the-terminal/dollar",
+          "kind": "choice",
+          "prompt": "A lesson shows `$ ls`. What do you type?",
+          "choices": [
+            "`$ ls`",
+            "`ls`",
+            "`$ls`"
+          ],
+          "answer": 1,
+          "explain": "The `$` stands for the prompt; you type what comes after it."
+        },
+        {
+          "id": "skills/the-terminal/do-run-pwd",
+          "kind": "task",
+          "prompt": "In the terminal below, find out which folder you are in: type `pwd` and press Enter.",
+          "check": "grep -Eq '^ *pwd *$' .bash_history 2>/dev/null || { echo \"You haven't run pwd yet. Type pwd in the terminal and press Enter.\"; exit 1; }",
+          "solution": [
+            "pwd"
+          ],
+          "hint": "Click or tap the terminal first, then type."
+        },
+        {
+          "id": "skills/the-terminal/do-run-ls",
+          "kind": "task",
+          "prompt": "List what is in your home folder with `ls`.",
+          "check": "grep -Eq '^ *ls( |$)' .bash_history 2>/dev/null || { echo \"You haven't run ls yet.\"; exit 1; }",
+          "solution": [
+            "ls"
+          ]
+        },
+        {
+          "id": "skills/the-terminal/do-run-echo",
+          "kind": "task",
+          "prompt": "Make the computer print the words `hello sandbox`.",
+          "check": "grep -Eq '^ *echo +.*hello +sandbox' .bash_history 2>/dev/null || { echo \"Use echo, followed by the words to print.\"; exit 1; }",
+          "solution": [
+            "echo hello sandbox"
+          ],
+          "hint": "`echo` prints back whatever comes after it."
+        }
+      ]
+    },
+    {
+      "id": "moving-around",
+      "title": "Moving around",
+      "unit": 2,
+      "lesson": [
+        "In the terminal you are always *in* some folder, the *working directory*. Commands act there unless you say otherwise. `cd` (change directory) moves you.",
+        {
+          "code": [
+            "$ pwd",
+            "/home/learner",
+            "$ cd projects",
+            "$ pwd",
+            "/home/learner/projects"
+          ]
+        },
+        {
+          "h": "Absolute and relative paths"
+        },
+        "A path starting with `/` is *absolute*: it starts from the very top folder, called the *root*, `/`. So `/home/learner/projects` means the same thing wherever you are. Any other path is *relative*: it starts from where you are now. From your home folder, `projects/website` and `/home/learner/projects/website` name the same folder.",
+        {
+          "h": "Shortcuts"
+        },
+        {
+          "list": [
+            "`..` is the folder one level up; `cd ..` goes up.",
+            "`.` is the folder you are in.",
+            "`~` is your home folder; `cd` on its own also takes you home.",
+            "`cd -` goes back to the folder you were in before."
+          ]
+        },
+        {
+          "code": [
+            "$ cd projects/website/images",
+            "$ cd ../..",
+            "$ pwd",
+            "/home/learner/projects",
+            "$ cd",
+            "$ pwd",
+            "/home/learner"
+          ]
+        },
+        "Folder names are case-sensitive on Linux: `Projects` and `projects` are different folders."
+      ],
+      "cards": [
+        {
+          "id": "skills/moving-around/cd",
+          "kind": "basic",
+          "front": "What does `cd` do?",
+          "back": "Changes directory: moves you into another folder."
+        },
+        {
+          "id": "skills/moving-around/absolute",
+          "kind": "choice",
+          "prompt": "Which path is absolute?",
+          "choices": [
+            "`projects/website`",
+            "`/home/learner/projects`",
+            "`../notes`"
+          ],
+          "answer": 1,
+          "explain": "Absolute paths start with `/`, the root."
+        },
+        {
+          "id": "skills/moving-around/dotdot",
+          "kind": "choice",
+          "prompt": "You are in `/home/learner/projects/website`. Where does `cd ..` take you?",
+          "choices": [
+            "`/home/learner`",
+            "`/home/learner/projects`",
+            "`/`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/moving-around/tilde",
+          "kind": "basic",
+          "front": "What does `~` mean in a path?",
+          "back": "Your home folder, here `/home/learner`."
+        },
+        {
+          "id": "skills/moving-around/cd-alone",
+          "kind": "basic",
+          "front": "What does `cd` on its own do?",
+          "back": "Takes you back to your home folder."
+        },
+        {
+          "id": "skills/moving-around/case",
+          "kind": "choice",
+          "prompt": "Are `Notes` and `notes` the same folder on Linux?",
+          "choices": [
+            "Yes",
+            "No, Linux names are case-sensitive"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/moving-around/root",
+          "kind": "basic",
+          "front": "What is `/`?",
+          "back": "The root: the top folder that contains everything else on a Linux system."
+        },
+        {
+          "id": "skills/moving-around/do-cd-projects",
+          "kind": "task",
+          "prompt": "Your home folder has a folder called `projects`. Move into it.",
+          "setup": "mkdir -p projects/website/images projects/notes && echo \"<h1>Hi</h1>\" > projects/website/index.html",
+          "check": "[ \"$SHELL_CWD\" = '/home/learner/projects' ] || { echo \"Your terminal needs to be in the projects folder. Right now it's in ${SHELL_CWD:-somewhere else}.\"; exit 1; }",
+          "solution": [
+            "cd projects"
+          ]
+        },
+        {
+          "id": "skills/moving-around/do-cd-deep",
+          "kind": "task",
+          "prompt": "Move straight into the `images` folder, which is inside `website`, which is inside `projects`, with a single `cd`.",
+          "setup": "mkdir -p projects/website/images projects/notes && echo \"<h1>Hi</h1>\" > projects/website/index.html",
+          "check": "[ \"$SHELL_CWD\" = '/home/learner/projects/website/images' ] || { echo \"Your terminal needs to be in projects/website/images. Right now it's in ${SHELL_CWD:-somewhere else}.\"; exit 1; }",
+          "solution": [
+            "cd projects/website/images"
+          ],
+          "hint": "Join the folder names with `/`."
+        },
+        {
+          "id": "skills/moving-around/do-cd-up",
+          "kind": "task",
+          "prompt": "Go into `projects/website`, then use `..` to go up one level, into `projects`.",
+          "setup": "mkdir -p projects/website/images projects/notes && echo \"<h1>Hi</h1>\" > projects/website/index.html",
+          "check": "[ \"$SHELL_CWD\" = '/home/learner/projects' ] || { echo \"Your terminal should end up in projects. Right now it's in ${SHELL_CWD:-somewhere else}.\"; exit 1; }\ngrep -Eq '^ *cd +\\.\\.' .bash_history 2>/dev/null || { echo \"Use cd .. to go up a level.\"; exit 1; }",
+          "solution": [
+            "cd projects/website",
+            "cd .."
+          ]
+        },
+        {
+          "id": "skills/moving-around/do-cd-absolute",
+          "kind": "task",
+          "prompt": "Go to the folder `/etc`, where Linux keeps its settings, using its absolute path.",
+          "check": "[ \"$SHELL_CWD\" = '/etc' ] || { echo \"Your terminal needs to be in /etc. Right now it's in ${SHELL_CWD:-somewhere else}.\"; exit 1; }",
+          "solution": [
+            "cd /etc"
+          ]
+        },
+        {
+          "id": "skills/moving-around/do-cd-home",
+          "kind": "task",
+          "prompt": "Go to `/tmp`, then come back to your home folder with the shortest command you know.",
+          "check": "grep -Eq '^ *cd +/tmp' .bash_history 2>/dev/null || { echo \"First go to /tmp.\"; exit 1; }\n[ \"$SHELL_CWD\" = '/home/learner' ] || { echo \"Then come back to your home folder. Right now it's in ${SHELL_CWD:-somewhere else}.\"; exit 1; }",
+          "solution": [
+            "cd /tmp",
+            "cd"
+          ],
+          "hint": "`cd` on its own goes home."
+        }
+      ]
+    },
+    {
+      "id": "looking-around",
+      "title": "Looking around",
+      "unit": 2,
+      "lesson": [
+        "`ls` on its own lists names. *Options* change what a command does. They start with a dash and go after the command name.",
+        {
+          "code": [
+            "$ ls -l box",
+            "-rw-r--r--    1 learner  learner         21 Dec 19 09:00 list.txt",
+            "-rw-r--r--    1 learner  learner         18 Dec 19 09:00 note.txt",
+            "drwxr-xr-x    2 learner  learner         40 Dec 19 09:00 old"
+          ]
+        },
+        "`ls -l` gives the *long* listing: a `d` at the start means a directory, then who may read and write it (a later lesson), the owner, the size in bytes, when it last changed, and the name. You can name a folder after the options to list that folder instead of the one you're in.",
+        {
+          "h": "Hidden files"
+        },
+        "Names starting with a dot, like `.secret` or `.bash_history`, are *hidden*: `ls` skips them. They are usually settings files. `ls -a` shows all files, hidden ones included. Options can be combined: `ls -la` is the same as `ls -l -a`.",
+        {
+          "h": "The whole tree"
+        },
+        "`tree` draws a folder and everything inside it, all the way down.",
+        {
+          "code": [
+            "$ tree projects",
+            "projects",
+            "|-- notes",
+            "`-- website",
+            "    |-- images",
+            "    `-- index.html",
+            "",
+            "3 directories, 1 files"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "skills/looking-around/option",
+          "kind": "basic",
+          "front": "What is an option (flag) in a command like `ls -l`?",
+          "back": "A setting that changes what the command does, written with a dash after the command name."
+        },
+        {
+          "id": "skills/looking-around/ls-l",
+          "kind": "basic",
+          "front": "What does `ls -l` show?",
+          "back": "The long listing: type (d for directory), permissions, owner, size, date changed and name of each file."
+        },
+        {
+          "id": "skills/looking-around/hidden",
+          "kind": "choice",
+          "prompt": "Which file is hidden?",
+          "choices": [
+            "`secret.txt`",
+            "`.secret`",
+            "`_secret`"
+          ],
+          "answer": 1,
+          "explain": "Names starting with a dot are hidden from plain `ls`."
+        },
+        {
+          "id": "skills/looking-around/ls-a",
+          "kind": "basic",
+          "front": "How do you list hidden files too?",
+          "back": "`ls -a`."
+        },
+        {
+          "id": "skills/looking-around/combine",
+          "kind": "choice",
+          "prompt": "`ls -la` is the same as…",
+          "choices": [
+            "`ls -l -a`",
+            "`ls --la`",
+            "`ls -l` then `ls -a` in two windows"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/looking-around/d",
+          "kind": "choice",
+          "prompt": "A line of `ls -l` starts with `d`. What is it?",
+          "choices": [
+            "A deleted file",
+            "A directory (folder)",
+            "A document"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/looking-around/do-ls-hidden",
+          "kind": "task",
+          "prompt": "The `box` folder has a hidden file in it. List everything in `box`, hidden files included.",
+          "setup": "mkdir -p box\necho \"You found it.\" > box/.secret\necho \"Shopping: eggs, rice\" > box/list.txt\necho \"Remember the milk\" > box/note.txt\nmkdir -p box/old",
+          "check": "grep -Eq '^ *ls( .*)? -[a-zA-Z]*[aA]' .bash_history 2>/dev/null || { echo \"Use ls with the option that shows hidden files, and name the box folder.\"; exit 1; }",
+          "solution": [
+            "ls -a box"
+          ]
+        },
+        {
+          "id": "skills/looking-around/do-ls-long",
+          "kind": "task",
+          "prompt": "Show the long listing of `box`, with sizes and dates.",
+          "setup": "mkdir -p box\necho \"You found it.\" > box/.secret\necho \"Shopping: eggs, rice\" > box/list.txt\necho \"Remember the milk\" > box/note.txt\nmkdir -p box/old",
+          "check": "grep -Eq '^ *ls( .*)? -[a-zA-Z]*l' .bash_history 2>/dev/null || { echo \"Use the long-listing option of ls.\"; exit 1; }",
+          "solution": [
+            "ls -l box"
+          ]
+        },
+        {
+          "id": "skills/looking-around/do-tree",
+          "kind": "task",
+          "prompt": "Draw the whole `projects` folder as a tree.",
+          "setup": "mkdir -p projects/website/images projects/notes && echo \"<h1>Hi</h1>\" > projects/website/index.html",
+          "check": "grep -Eq '^ *tree( |$)' .bash_history 2>/dev/null || { echo \"There is a command named after what it draws.\"; exit 1; }",
+          "solution": [
+            "tree projects"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "making-things",
+      "title": "Making folders and files",
+      "unit": 2,
+      "lesson": [
+        "`mkdir` (make directory) makes a folder. Give it several names to make several at once.",
+        {
+          "code": [
+            "$ mkdir photos",
+            "$ mkdir red green blue",
+            "$ ls",
+            "blue  green  photos  red"
+          ]
+        },
+        "To make folders inside folders in one go, add `-p` (parents): it makes every missing folder along the path.",
+        {
+          "code": [
+            "$ mkdir -p school/2027/maths"
+          ]
+        },
+        {
+          "h": "Empty files"
+        },
+        "`touch` makes an empty file (or, if the file exists, updates its date).",
+        {
+          "code": [
+            "$ touch notes.txt",
+            "$ ls -l notes.txt",
+            "-rw-r--r--    1 learner  learner          0 Dec 19 09:00 notes.txt"
+          ]
+        },
+        {
+          "h": "Spaces in names"
+        },
+        "The shell splits what you type at spaces, so `mkdir my photos` makes two folders, `my` and `photos`. To use a space, put the name in quotes: `mkdir \"my photos\"`. Most people just avoid spaces and use dashes: `my-photos`."
+      ],
+      "cards": [
+        {
+          "id": "skills/making-things/mkdir",
+          "kind": "basic",
+          "front": "What does `mkdir` do?",
+          "back": "Makes a new directory (folder)."
+        },
+        {
+          "id": "skills/making-things/mkdir-p",
+          "kind": "basic",
+          "front": "What does `-p` add to `mkdir`?",
+          "back": "It makes every missing folder along the path, so `mkdir -p a/b/c` works even if `a` doesn't exist."
+        },
+        {
+          "id": "skills/making-things/touch",
+          "kind": "basic",
+          "front": "What does `touch notes.txt` do?",
+          "back": "Makes an empty file called notes.txt (or updates its date if it exists)."
+        },
+        {
+          "id": "skills/making-things/spaces",
+          "kind": "choice",
+          "prompt": "What does `mkdir my photos` make?",
+          "choices": [
+            "One folder called \"my photos\"",
+            "Two folders, my and photos",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "The shell splits words at spaces. Use quotes or a dash."
+        },
+        {
+          "id": "skills/making-things/do-mkdir",
+          "kind": "task",
+          "prompt": "Make a folder called `photos` in your home folder.",
+          "check": "[ -d photos ] || { echo \"There's no folder called photos in your home folder yet.\"; exit 1; }",
+          "solution": [
+            "mkdir photos"
+          ]
+        },
+        {
+          "id": "skills/making-things/do-mkdir-many",
+          "kind": "task",
+          "prompt": "Make three folders, `red`, `green` and `blue`, with one command.",
+          "check": "[ -d red ] && [ -d green ] && [ -d blue ] || { echo \"You need all three folders, red, green and blue, in your home folder.\"; exit 1; }",
+          "solution": [
+            "mkdir red green blue"
+          ]
+        },
+        {
+          "id": "skills/making-things/do-mkdir-p",
+          "kind": "task",
+          "prompt": "Make the folder `school/2027/maths`, with all the folders on the way, in one command.",
+          "check": "[ -d school/2027/maths ] || { echo \"There is no school/2027/maths folder yet.\"; exit 1; }",
+          "solution": [
+            "mkdir -p school/2027/maths"
+          ],
+          "hint": "One option of mkdir makes the missing parent folders."
+        },
+        {
+          "id": "skills/making-things/do-touch",
+          "kind": "task",
+          "prompt": "Make an empty file called `todo.txt` inside the `notes` folder.",
+          "setup": "mkdir -p notes",
+          "check": "[ -f notes/todo.txt ] || { echo \"There's no notes/todo.txt yet.\"; exit 1; }",
+          "solution": [
+            "touch notes/todo.txt"
+          ]
+        },
+        {
+          "id": "skills/making-things/do-quotes",
+          "kind": "task",
+          "prompt": "Make one folder whose name is `my photos`, with a space in it.",
+          "check": "[ -d 'my photos' ] || { echo \"There's no folder called 'my photos' yet.\"; exit 1; }\n[ ! -d my ] || [ ! -d photos ] || { echo \"That made two folders, my and photos. Put the name in quotes.\"; exit 1; }",
+          "solution": [
+            "mkdir \"my photos\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy-move-delete",
+      "title": "Copying, moving and deleting",
+      "unit": 2,
+      "lesson": [
+        "`cp` copies, `mv` moves, `rm` removes. Each takes the file to act on first and, for `cp` and `mv`, where it should go second.",
+        {
+          "code": [
+            "$ cp report.txt report-backup.txt",
+            "$ mv draft.txt final.txt",
+            "$ mv photo.jpg pictures/",
+            "$ rm old.txt"
+          ]
+        },
+        "`mv` both moves and renames: if the second name is a folder, the file goes into it; otherwise the file is renamed. `cp` and `mv` replace a file that already has the new name, without asking.",
+        {
+          "h": "Folders"
+        },
+        "`cp` and `rm` refuse folders unless you add `-r` (recursive), which means 'and everything inside'. `rmdir` removes a folder only if it is empty, which makes it a safer choice.",
+        {
+          "code": [
+            "$ cp -r music music-copy",
+            "$ rm -r junk"
+          ]
+        },
+        {
+          "h": "No recycle bin"
+        },
+        "`rm` deletes immediately. There is no recycle bin and no undo. Check what you are about to remove, especially with `-r`. This is exactly why we practise it here.",
+        {
+          "h": "Wildcards"
+        },
+        "`*` stands for any run of characters, so `*.txt` means every name ending in `.txt`. The shell swaps it for the matching names before the command runs.",
+        {
+          "code": [
+            "$ ls",
+            "a.txt  b.txt  docs  photo.jpg",
+            "$ mv *.txt docs/",
+            "$ ls",
+            "docs  photo.jpg"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "skills/copy-move-delete/cp",
+          "kind": "basic",
+          "front": "Copy `a.txt` to a new file `b.txt`?",
+          "back": "`cp a.txt b.txt`"
+        },
+        {
+          "id": "skills/copy-move-delete/mv-rename",
+          "kind": "basic",
+          "front": "Rename `draft.txt` to `final.txt`?",
+          "back": "`mv draft.txt final.txt`"
+        },
+        {
+          "id": "skills/copy-move-delete/mv-into",
+          "kind": "choice",
+          "prompt": "`pictures` is a folder. What does `mv photo.jpg pictures` do?",
+          "choices": [
+            "Renames photo.jpg to pictures",
+            "Moves photo.jpg into the pictures folder",
+            "Copies it"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/copy-move-delete/rm-undo",
+          "kind": "choice",
+          "prompt": "You ran `rm thesis.docx` by mistake. How do you get it back?",
+          "choices": [
+            "From the recycle bin",
+            "Ctrl + Z",
+            "You can't, unless you have a backup"
+          ],
+          "answer": 2,
+          "explain": "`rm` has no undo. That is why backups matter."
+        },
+        {
+          "id": "skills/copy-move-delete/r",
+          "kind": "basic",
+          "front": "What does `-r` mean for `cp` and `rm`?",
+          "back": "Recursive: act on a folder and everything inside it."
+        },
+        {
+          "id": "skills/copy-move-delete/rmdir",
+          "kind": "basic",
+          "front": "How is `rmdir` safer than `rm -r`?",
+          "back": "`rmdir` only removes empty folders."
+        },
+        {
+          "id": "skills/copy-move-delete/star",
+          "kind": "choice",
+          "prompt": "Which files does `*.jpg` match?",
+          "choices": [
+            "Only a file named *.jpg",
+            "Every name ending in .jpg",
+            "Every file"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/copy-move-delete/do-cp",
+          "kind": "task",
+          "prompt": "Make a copy of `report.txt` called `report-backup.txt`.",
+          "setup": "printf \"Sales were up.\\n\" > report.txt",
+          "check": "[ -f report.txt ] || { echo \"report.txt should still be there: copy it, don't move it.\"; exit 1; }\n[ -f report-backup.txt ] && cmp -s report.txt report-backup.txt || { echo \"There's no copy called report-backup.txt yet.\"; exit 1; }",
+          "solution": [
+            "cp report.txt report-backup.txt"
+          ]
+        },
+        {
+          "id": "skills/copy-move-delete/do-rename",
+          "kind": "task",
+          "prompt": "Rename `draft.txt` to `final.txt`.",
+          "setup": "echo \"My essay\" > draft.txt",
+          "check": "[ ! -e draft.txt ] && [ -f final.txt ] || { echo \"draft.txt should be gone and final.txt should exist.\"; exit 1; }",
+          "solution": [
+            "mv draft.txt final.txt"
+          ]
+        },
+        {
+          "id": "skills/copy-move-delete/do-move-into",
+          "kind": "task",
+          "prompt": "Move `photo.jpg` into the `pictures` folder.",
+          "setup": "mkdir -p pictures && echo \"not really a photo\" > photo.jpg",
+          "check": "[ -f pictures/photo.jpg ] && [ ! -e photo.jpg ] || { echo \"photo.jpg should be inside pictures, and not in your home folder any more.\"; exit 1; }",
+          "solution": [
+            "mv photo.jpg pictures/"
+          ]
+        },
+        {
+          "id": "skills/copy-move-delete/do-cp-r",
+          "kind": "task",
+          "prompt": "Copy the whole `music` folder, with everything inside, to a new folder called `music-copy`.",
+          "setup": "mkdir -p music && echo la > music/song1.mp3 && echo lala > music/song2.mp3",
+          "check": "[ -f music-copy/song1.mp3 ] && [ -f music-copy/song2.mp3 ] && [ -d music ] || { echo \"music-copy should hold copies of both songs, and music should still be there.\"; exit 1; }",
+          "solution": [
+            "cp -r music music-copy"
+          ],
+          "hint": "cp needs an option to copy folders."
+        },
+        {
+          "id": "skills/copy-move-delete/do-rm-r",
+          "kind": "task",
+          "prompt": "Delete the `junk` folder and everything in it. Leave `keep.txt` alone.",
+          "setup": "mkdir -p junk/more && touch junk/a junk/b junk/more/c && echo keep > keep.txt",
+          "check": "[ -f keep.txt ] || { echo \"keep.txt is gone! Press Reset and try again, more carefully.\"; exit 1; }\n[ ! -e junk ] || { echo \"The junk folder is still there.\"; exit 1; }",
+          "solution": [
+            "rm -r junk"
+          ]
+        },
+        {
+          "id": "skills/copy-move-delete/do-wildcard",
+          "kind": "task",
+          "prompt": "Move every `.txt` file in your home folder into `docs` with one command. The `.jpg` stays where it is.",
+          "setup": "mkdir -p docs && touch a.txt b.txt c.txt photo.jpg",
+          "check": "[ -f docs/a.txt ] && [ -f docs/b.txt ] && [ -f docs/c.txt ] || { echo \"docs should hold a.txt, b.txt and c.txt.\"; exit 1; }\n[ -f photo.jpg ] || { echo \"photo.jpg should stay in your home folder.\"; exit 1; }\n! ls *.txt >/dev/null 2>&1 || { echo \"There are still .txt files in your home folder.\"; exit 1; }",
+          "solution": [
+            "mv *.txt docs/"
+          ],
+          "hint": "`*.txt` matches every name ending in .txt."
+        }
+      ]
+    },
+    {
+      "id": "reading-files",
+      "title": "Reading files",
+      "unit": 2,
+      "lesson": [
+        "`cat` prints a whole file. Its name comes from *concatenate*: give it several files and it prints them one after another.",
+        {
+          "code": [
+            "$ cat shopping.txt",
+            "eggs",
+            "rice",
+            "lemons"
+          ]
+        },
+        "For a long file, `less` shows one screen at a time: Space for the next page, `b` to go back, `/word` then Enter to search, and `q` to quit. `head` shows the first lines and `tail` the last; `-n` says how many.",
+        {
+          "code": [
+            "$ head -n 2 shopping.txt",
+            "eggs",
+            "rice",
+            "$ tail -n 1 log.txt",
+            "event 200"
+          ]
+        },
+        "`wc -l` counts the lines in a file.",
+        {
+          "code": [
+            "$ wc -l log.txt",
+            "200 log.txt"
+          ]
+        },
+        {
+          "h": "Saving output with >"
+        },
+        "Normally a command's output goes to the screen. `>` sends it into a file instead, creating the file or *replacing* what was in it. `>>` adds to the end of the file instead of replacing it.",
+        {
+          "code": [
+            "$ head -n 3 shopping.txt > first.txt",
+            "$ echo milk >> shopping.txt"
+          ]
+        },
+        "Careful: `>` empties the file before the command runs, so `cat notes.txt > notes.txt` leaves you with an empty file."
+      ],
+      "cards": [
+        {
+          "id": "skills/reading-files/cat",
+          "kind": "basic",
+          "front": "What does `cat` do?",
+          "back": "Prints files; given several, it prints them one after another (concatenates them)."
+        },
+        {
+          "id": "skills/reading-files/less",
+          "kind": "basic",
+          "front": "In `less`, how do you search and how do you quit?",
+          "back": "`/word` then Enter to search; `q` to quit."
+        },
+        {
+          "id": "skills/reading-files/head",
+          "kind": "choice",
+          "prompt": "Which command shows the first 5 lines of `log.txt`?",
+          "choices": [
+            "`tail -n 5 log.txt`",
+            "`head -n 5 log.txt`",
+            "`cat 5 log.txt`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/reading-files/wc",
+          "kind": "basic",
+          "front": "How do you count the lines in `log.txt`?",
+          "back": "`wc -l log.txt`"
+        },
+        {
+          "id": "skills/reading-files/gt",
+          "kind": "choice",
+          "prompt": "What does `echo hi > a.txt` do if `a.txt` already holds a long essay?",
+          "choices": [
+            "Adds hi to the end",
+            "Replaces the whole file with hi",
+            "Refuses"
+          ],
+          "answer": 1,
+          "explain": "`>` replaces; `>>` adds to the end."
+        },
+        {
+          "id": "skills/reading-files/gtgt",
+          "kind": "choice",
+          "prompt": "Which adds a line to the end of a file without losing what is there?",
+          "choices": [
+            "`echo milk > list.txt`",
+            "`echo milk >> list.txt`",
+            "`echo milk < list.txt`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/reading-files/do-head-save",
+          "kind": "task",
+          "prompt": "Save the first 3 lines of `shopping.txt` into a new file called `first.txt`.",
+          "setup": "printf \"eggs\\nrice\\nlemons\\nsoap\\ncoffee\\nbread\\n\" > shopping.txt",
+          "check": "[ -f first.txt ] && [ \"$(cat first.txt)\" = \"$(head -n 3 shopping.txt)\" ] || { echo \"first.txt should hold exactly the first 3 lines of shopping.txt.\"; exit 1; }",
+          "solution": [
+            "head -n 3 shopping.txt > first.txt"
+          ],
+          "hint": "`head -n 3` prints them; `>` saves output to a file."
+        },
+        {
+          "id": "skills/reading-files/do-tail-save",
+          "kind": "task",
+          "prompt": "`log.txt` has 200 lines. Save its last 5 lines into `end.txt`.",
+          "setup": "i=1\nwhile [ $i -le 200 ]; do echo \"event $i\"; i=$((i+1)); done > log.txt",
+          "check": "[ -f end.txt ] && [ \"$(cat end.txt)\" = \"$(tail -n 5 log.txt)\" ] || { echo \"end.txt should hold exactly the last 5 lines of log.txt.\"; exit 1; }",
+          "solution": [
+            "tail -n 5 log.txt > end.txt"
+          ]
+        },
+        {
+          "id": "skills/reading-files/do-count",
+          "kind": "task",
+          "prompt": "Count the lines in `log.txt` and save the answer into `count.txt`.",
+          "setup": "i=1\nwhile [ $i -le 200 ]; do echo \"event $i\"; i=$((i+1)); done > log.txt",
+          "check": "grep -q 200 count.txt 2>/dev/null || { echo \"count.txt should hold the line count (it's 200).\"; exit 1; }",
+          "solution": [
+            "wc -l log.txt > count.txt"
+          ]
+        },
+        {
+          "id": "skills/reading-files/do-concat",
+          "kind": "task",
+          "prompt": "Join `part1.txt` and `part2.txt`, in that order, into one file called `whole.txt`.",
+          "setup": "echo \"Once upon a time\" > part1.txt && echo \"the end.\" > part2.txt",
+          "check": "[ -f whole.txt ] && [ \"$(cat whole.txt)\" = \"$(cat part1.txt part2.txt)\" ] || { echo \"whole.txt should hold part1.txt followed by part2.txt.\"; exit 1; }",
+          "solution": [
+            "cat part1.txt part2.txt > whole.txt"
+          ]
+        },
+        {
+          "id": "skills/reading-files/do-append",
+          "kind": "task",
+          "prompt": "Add a line saying `milk` to the end of `shopping.txt`, keeping everything already there.",
+          "setup": "printf \"eggs\\nrice\\nlemons\\nsoap\\ncoffee\\nbread\\n\" > shopping.txt",
+          "check": "[ \"$(tail -n 1 shopping.txt)\" = milk ] && [ \"$(head -n 1 shopping.txt)\" = eggs ] && [ \"$(wc -l < shopping.txt)\" -eq 7 ] || { echo \"shopping.txt should keep its 6 items and end with milk.\"; exit 1; }",
+          "solution": [
+            "echo milk >> shopping.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shortcuts-and-help",
+      "title": "Shortcuts and getting help",
+      "unit": 2,
+      "lesson": [
+        "A few keys make the terminal much faster. On the phone, the row of keys under the terminal has the ones your keyboard lacks.",
+        {
+          "list": [
+            "*Tab* completes a name: type the first few letters of a file or folder and press Tab. Press it twice to see all the choices.",
+            "*Up arrow* brings back the previous command, to run again or change. Keep pressing for older ones.",
+            "*Ctrl-C* stops the command that is running.",
+            "`clear` (or Ctrl-L) clears the screen.",
+            "`history` lists the commands you have typed."
+          ]
+        },
+        {
+          "h": "Getting help"
+        },
+        "Almost every command explains itself if you add `--help`. On a full Linux system, `man` (manual) gives the complete documentation, like `man ls`; this small sandbox leaves the manuals out, so use `--help` here. For shell commands like `cd`, use `help cd`.",
+        {
+          "code": [
+            "$ ls --help",
+            "Usage: ls [-1AaCxdLHRFplinshrSXvctu] [-w WIDTH] [FILE]...",
+            "...",
+            "    -S    Sort by size",
+            "..."
+          ]
+        },
+        "Reading help is a skill of its own: skim for the option you need, and don't worry about the rest."
+      ],
+      "cards": [
+        {
+          "id": "skills/shortcuts-and-help/tab",
+          "kind": "basic",
+          "front": "What does Tab do in the terminal?",
+          "back": "Completes the file or folder name you have started typing; twice shows all the choices."
+        },
+        {
+          "id": "skills/shortcuts-and-help/up",
+          "kind": "basic",
+          "front": "What does the up arrow do at the prompt?",
+          "back": "Brings back your previous command (and older ones as you keep pressing)."
+        },
+        {
+          "id": "skills/shortcuts-and-help/ctrl-c",
+          "kind": "basic",
+          "front": "A command is taking forever. How do you stop it?",
+          "back": "Ctrl-C."
+        },
+        {
+          "id": "skills/shortcuts-and-help/help",
+          "kind": "choice",
+          "prompt": "How do you get a quick summary of a command's options?",
+          "choices": [
+            "`ls ?`",
+            "`ls --help`",
+            "`help me ls`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/shortcuts-and-help/man",
+          "kind": "basic",
+          "front": "What is `man`?",
+          "back": "The manual: `man ls` shows the full documentation for ls on a full Linux system."
+        },
+        {
+          "id": "skills/shortcuts-and-help/history",
+          "kind": "choice",
+          "prompt": "Which command lists what you have typed before?",
+          "choices": [
+            "`history`",
+            "`ls -h`",
+            "`back`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/shortcuts-and-help/do-tab",
+          "kind": "task",
+          "prompt": "There is a folder with a very long name in your home folder, starting `a-folder`. Move into it, letting Tab finish the name.",
+          "setup": "mkdir -p a-folder-with-a-really-long-name",
+          "check": "[ \"$SHELL_CWD\" = '/home/learner/a-folder-with-a-really-long-name' ] || { echo \"Your terminal needs to be in the folder with the long name. Right now it's in ${SHELL_CWD:-somewhere else}.\"; exit 1; }",
+          "solution": [
+            "cd a-folder-with-a-really-long-name"
+          ],
+          "hint": "Type `cd a-f` and press Tab."
+        },
+        {
+          "id": "skills/shortcuts-and-help/do-help-sort",
+          "kind": "task",
+          "prompt": "Use `ls --help` to find the option that sorts by file size, then use it to list the `big` folder, biggest first.",
+          "setup": "mkdir -p big\nhead -c 5000 /dev/zero > big/huge.bin\nhead -c 50 /dev/zero > big/tiny.bin\nhead -c 900 /dev/zero > big/medium.bin",
+          "check": "grep -Eq '^ *ls( .*)? -[a-zA-Z]*S' .bash_history 2>/dev/null || { echo \"Find the sort-by-size option in ls --help, then run ls with it on big.\"; exit 1; }",
+          "solution": [
+            "ls --help",
+            "ls -lS big"
+          ]
+        },
+        {
+          "id": "skills/shortcuts-and-help/do-help-cd",
+          "kind": "task",
+          "prompt": "Ask the shell for help with `cd`.",
+          "check": "grep -Eq '^ *(help +cd|cd +--help)' .bash_history 2>/dev/null || { echo \"cd is built into the shell, so use help followed by the command.\"; exit 1; }",
+          "solution": [
+            "help cd"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# getty runs this instead of asking for a name: the sandbox has one user, signed in already.
+exec /bin/login -f learner

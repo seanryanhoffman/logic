@@ -37,6 +37,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
             </div>
           );
         if ('table' in b) return <TruthTable key={i} formula={parse(b.table)} />;
+        if ('code' in b)
+          return (
+            <div key={i} className="code-block">
+              <pre className="commands">{b.code.join('\n')}</pre>
+              {b.note && <p className="muted small">{b.note}</p>}
+            </div>
+          );
         return (
           <div key={i} className="display">
             <ProofView lines={parseBarProof(b.proof)} />

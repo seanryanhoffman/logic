@@ -34,6 +34,14 @@ export default defineConfig({
         // Only the basic Latin font files; the others are fetched if a page ever needs them.
         globIgnores: ['**/*-vietnamese-*', '**/*-latin-ext-*'],
         navigateFallback: '/logic/index.html',
+        // The practice Linux computer (~7 MB) is only fetched once someone opens the sandbox, then kept.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/logic/sandbox/') || url.pathname.endsWith('.wasm'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'sandbox', expiration: { maxEntries: 12 } },
+          },
+        ],
       },
     }),
   ],

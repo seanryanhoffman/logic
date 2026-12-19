@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { makeBackup, mergeLogs, newRecords, parseBackup } from '../src/engine/backup';
 import { applyReview, getScheduler, previewDue, replay, SCHEDULER_ID } from '../src/engine/scheduler';
-import { buildSession, newIntroducedToday } from '../src/engine/session';
+import { pickNew, buildSession, newIntroducedToday } from '../src/engine/session';
 import { formatInterval, studyDayStart } from '../src/engine/time';
 import type { PlacedCard, Rating, ReviewRecord } from '../src/engine/types';
 
@@ -11,8 +11,8 @@ let n = 0;
 function rec(cardId: string, rating: Rating, at: number, device = 'dev-a'): ReviewRecord {
   return { id: `r${++n}-${device}`, cardId, rating, reviewedAt: at, durationMs: 5000, deviceId: device, scheduler: SCHEDULER_ID };
 }
-function placed(ids: string[], courseId = 'c'): PlacedCard[] {
-  return ids.map((id, i) => ({ card: { id, kind: 'basic', front: 'f', back: 'b' }, courseId, deckId: 'd', position: i }));
+function placed(ids: string[], courseId = 'c', lane: 'main' | 'side' = 'main', from = 0): PlacedCard[] {
+  return ids.map((id, i) => ({ card: { id, kind: 'basic', front: 'f', back: 'b' }, courseId, deckId: 'd', lane, position: from + i }));
 }
 
 describe('scheduler', () => {
@@ -121,5 +121,31 @@ describe('time helpers', () => {
     expect(formatInterval(t, new Date(T0 + DAY))).toBe('1 day');
     expect(formatInterval(t, new Date(T0 + 4 * DAY))).toBe('4 days');
     expect(formatInterval(t, new Date(T0 + 400 * DAY))).toBe('1.1 yr');
+  });
+});
+
+describe('side lane', () => {
+  const now = new Date('2026-12-19T12:00:00');
+  const main = placed(Array.from({ length: 30 }, (_, i) => `m${i}`), 'fol', 'main', 0);
+  const side = placed(Array.from({ length: 30 }, (_, i) => `s${i}`), 'skills', 'side', 100);
+  it('gets a third of the new cards, spread through the main course', () => {
+    const picked = pickNew([...main, ...side], new Map(), [], now, 20);
+    expect(picked).toHaveLength(20);
+    expect(picked.filter((c) => c.lane === 'side')).toHaveLength(7);
+    expect(picked[0].lane).toBe('main');
+    expect(picked.slice(0, 6).some((c) => c.lane === 'side')).toBe(true);
+    // Each lane keeps its own order.
+    expect(picked.filter((c) => c.lane === 'main').map((c) => c.card.id)).toEqual(main.slice(0, 13).map((c) => c.card.id));
+  });
+  it('counts what each lane already introduced today', () => {
+    const seen = Array.from({ length: 7 }, (_, i) => rec(`s${i}`, 3, now.getTime() - 1000));
+    const states = new Map(seen.map((r) => [r.cardId, {}]));
+    const picked = pickNew([...main, ...side], states, seen, now, 20);
+    expect(picked).toHaveLength(13);
+    expect(picked.every((c) => c.lane === 'main')).toBe(true);
+  });
+  it('lets one lane use the whole allowance when the other has nothing left', () => {
+    expect(pickNew(side, new Map(), [], now, 20)).toHaveLength(20);
+    expect(pickNew(main, new Map(), [], now, 20)).toHaveLength(20);
   });
 });

@@ -1,0 +1,10 @@
+# The sandbox's startup: mount the usual filesystems, run the task checker on the second serial
+# port (hidden from the learner), and log the learner straight in on the first.
+::sysinit:/bin/mount -t proc proc /proc
+::sysinit:/bin/mkdir -p /dev/pts /dev/shm
+::sysinit:/bin/mount -a
+::sysinit:/bin/hostname -F /etc/hostname
+ttyS1::respawn:/sbin/checkd
+# getty -L: a local line, so the missing carrier signal of the emulated serial port isn't read as a hang-up.
+ttyS0::respawn:/sbin/getty -L -n -l /sbin/autologin 0 ttyS0 xterm-256color
+::shutdown:/bin/umount -a -r

@@ -1,0 +1,7 @@
+9599b22ecd1d5787ad7d3b7bf0c59f312b3396d1e281175dd1f8a4014da621ff  sources/bash-5.2.37/bash-5.2.37.tar.gz
+3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4  sources/busybox-1.37.0/busybox-1.37.0.tar.bz2
+cde8bf6739be4a0777fedbbba5330b8188c55680c45a922a4dfa289cbec6f185  sources/linux-6.19.14/linux-6.19.14.tar.xz
+afd287aa672c48b8e1a93fdb6c6588453d527510d966822b687f2835f0d986e9  sources/nano-8.7/nano-8.7.tar.xz
+9796dfb0e790bac2a994a86df83adddc1a96021cbc02c44c4f2ea886069bd91d  sources/ncurses-6.6-20251231/ncurses-6.6-20251231.tar.gz
+fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc  sources/readline-8.3/readline-8.3.tar.gz
+3a340ebc386a057f5ddb24d8f4bbde07d2c013c99cebc02ac38565e2849bfda0  sources/toolchain-external-bootlin-2025.08-1/x86-i686--musl--stable-2025.08-1.tar.xz

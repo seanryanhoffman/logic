@@ -63,6 +63,8 @@ describe('content validator', () => {
       { kind: 'rule', proof: ['| P ∧ Q : PR', '| P : ∧E 1'], line: 2 },
       { kind: 'fixproof', proof: ['| P ∨ Q : PR', '| P : ∨E 1'], explain: 'Or-elimination needs two subproofs.' },
       { kind: 'proof', premises: ['P ∧ Q'], conclusion: 'Q ∧ P', rules: 'tfl-basic', solution: ['| P ∧ Q : PR', '| Q : ∧E 1', '| P : ∧E 1', '| Q ∧ P : ∧I 2, 3'] },
+      { kind: 'task', prompt: 'Make a folder called `box`.', check: '[ -d box ]', solution: ['mkdir box'] },
+      { kind: 'task', prompt: 'Delete `old.txt`.', setup: 'touch old.txt', check: '[ ! -e old.txt ]', solution: ['rm old.txt'], hint: 'rm' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
   });
@@ -80,6 +82,9 @@ describe('content validator', () => {
     expect(withCard({ kind: 'fixproof', proof: ['| P ∧ Q : PR', '| P : ∧E 1'], explain: 'x' })).toMatch(/exactly one wrong line/);
     expect(withCard({ kind: 'proof', premises: ['P ∧ Q'], conclusion: 'Q ∧ P', rules: 'tfl-basic', solution: ['| P ∧ Q : PR', '| Q ∧ P : R 1'] })).toMatch(/solution doesn't check/);
     expect(withCard({ kind: 'proof', premises: ['P ∨ Q', '¬P'], conclusion: 'Q', rules: 'tfl-basic', solution: ['| P ∨ Q : PR', '| ¬P : PR', '| Q : DS 1, 2'] })).toMatch(/isn't allowed/);
+    expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '[ -d box ]', solution: [] })).toMatch(/needs a solution/);
+    expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '', solution: ['mkdir box'] })).toMatch(/needs a check script/);
+    expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '[ -d box ]', setup: 3, solution: ['mkdir box'] })).toMatch(/setup must be a script/);
   });
 
   it('checks lesson formulas and worked proofs', () => {
@@ -88,6 +93,8 @@ describe('content validator', () => {
     expect(withCard(card, [{ formula: 'P →' }])).toMatch(/doesn't parse/);
     expect(withCard(card, [{ proof: ['| P : PR', '| Q : R 1'] }])).toMatch(/worked proof doesn't check/);
     expect(withCard(card, [{ nonsense: 1 }])).toMatch(/unknown block/);
+    expect(withCard(card, [{ code: ['$ ls', 'notes'] }])).toBe('');
+    expect(withCard(card, [{ code: [] }])).toMatch(/code block needs lines/);
   });
 
   it('rejects two courses with the same id or order', () => {

@@ -68,3 +68,11 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *Tests.* `tests/progress.test.ts`, `tests/sync.test.ts` (two devices converge, chunked push and paged pull, a late-committing insert, the cursor, sign-out, and upgrading a version-1 database), and browser checks of the Progress page and the switched-off sync message.
 
+## M5 DETAILS
+
+*The sandbox.* `sandbox/` builds the Linux image with Buildroot (`sandbox/build.sh`; licences, sources and rebuild notes in `sandbox/README.md`). `src/sandbox/machine.ts` runs it in v86: the learner's terminal on the first serial port, a root checker on the second that runs a task's check script and returns its exit code and output, with `$SHELL_CWD` set to the folder the learner's shell is in. `src/sandbox/useMachine.ts` shares one machine across the app, saves the freshly booted state in IndexedDB, and resets by restoring it (each task starts fresh; checks wait while a restore runs). `SandboxTerminal` is xterm.js with a phone key row; the service worker caches the image and v86 on first use rather than precaching them.
+
+*Side lane.* Courses can be `lane: "side"`; `pickNew` gives the side lane a third of each day's new cards, spread through the main course's, and `computeProgress` simulates both lanes for finish dates. `content/skills/course.json` is part 1: unit 1, everyday computer skills (9 lessons: files and folders, operating systems, shortcuts, finding things, installing safely, passwords and managers, two-factor sign-in, phishing, backups), and unit 2, the command line part 1 (7 lessons: the terminal, moving around, looking around, making things, copying, moving and deleting, reading files and `>`, shortcuts and help). 16 lessons and 131 cards, 30 of them sandbox tasks. A new card kind, `task`, and a `code` lesson block for terminal examples.
+
+*Tests.* `tests/sandbox.test.ts` boots the real image in Node and, for every task, proves the check fails on a fresh machine and passes once the model answer is typed at the prompt; it also checks login, history, setup ownership, reset, and that every command the lessons show exists in the image. The browser test meets the side lane's first lesson in the first session, and does a sandbox task at phone size: Check on an untouched machine, Reset, then the real answer.
+

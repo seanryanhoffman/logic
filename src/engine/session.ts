@@ -47,6 +47,7 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   truthtable: { review: 60, first: 120 },
   fixproof: { review: 45, first: 90 },
   proof: { review: 150, first: 300 },
+  task: { review: 45, first: 90 },
 };
 
 /** Median answer time of recent reviews, in seconds, or a default with no history. */
@@ -86,6 +87,51 @@ function interleave(cards: PlacedCard[]): PlacedCard[] {
   return out;
 }
 
+/** The side lane's share of each day's new cards (about 8 of the 25 minutes of new material). */
+export const SIDE_SHARE = 1 / 3;
+
+/** Today's new cards: the main course in order, with the side lane's share mixed in. A lane with
+ *  nothing left gives its share to the other. */
+export function pickNew(
+  cards: readonly PlacedCard[],
+  states: ReadonlyMap<string, unknown>,
+  records: readonly ReviewRecord[],
+  now: Date,
+  perDay: number,
+  exclude?: ReadonlySet<string>,
+): PlacedCard[] {
+  const laneOf = new Map(cards.map((c) => [c.card.id, c.lane]));
+  const start = studyDayStart(now).getTime();
+  const firstSeen = new Map<string, number>();
+  for (const r of records) {
+    const t = firstSeen.get(r.cardId);
+    if (t === undefined || r.reviewedAt < t) firstSeen.set(r.cardId, r.reviewedAt);
+  }
+  const today = { main: 0, side: 0 };
+  for (const [id, t] of firstSeen) if (t >= start && t <= now.getTime()) today[laneOf.get(id) ?? 'main']++;
+
+  const unseen = cards.filter((c) => !states.has(c.card.id) && !exclude?.has(c.card.id)).sort((a, b) => a.position - b.position);
+  const main = unseen.filter((c) => c.lane === 'main');
+  const side = unseen.filter((c) => c.lane === 'side');
+  const left = Math.max(0, perDay - today.main - today.side);
+  let sideN = Math.min(side.length, Math.max(0, Math.ceil(perDay * SIDE_SHARE) - today.side), left);
+  let mainN = Math.min(main.length, left - sideN);
+  sideN = Math.min(side.length, left - mainN); // main ran out: the side lane may use the rest
+  mainN = Math.min(main.length, left - sideN);
+  const m = main.slice(0, mainN);
+  const s = side.slice(0, sideN);
+  // Spread the side lane's cards evenly through the main course's.
+  const out: PlacedCard[] = [];
+  const every = s.length ? Math.max(1, Math.floor(m.length / s.length)) : 0;
+  let si = 0;
+  m.forEach((c, i) => {
+    out.push(c);
+    if (every && (i + 1) % every === 0 && si < s.length) out.push(s[si++]);
+  });
+  while (si < s.length) out.push(s[si++]);
+  return out;
+}
+
 export function buildSession(input: SessionInput): SessionPlan {
   const { cards, states, records, now, exclude } = input;
   const reviewSec = typicalSeconds(records, DEFAULT_REVIEW_SECONDS);
@@ -100,11 +146,7 @@ export function buildSession(input: SessionInput): SessionPlan {
     })
     .sort((a, b) => states.get(a.card.id)!.dueAt.getTime() - states.get(b.card.id)!.dueAt.getTime());
 
-  const newLeft = Math.max(0, input.newCardsPerDay - newIntroducedToday(records, now));
-  const fresh = cards
-    .filter((c) => !states.has(c.card.id) && !exclude?.has(c.card.id))
-    .sort((a, b) => a.position - b.position)
-    .slice(0, newLeft);
+  const fresh = pickNew(cards, states, records, now, input.newCardsPerDay, exclude);
 
   const items: SessionItem[] = [];
   let used = 0;

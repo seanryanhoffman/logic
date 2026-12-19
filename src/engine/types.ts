@@ -24,7 +24,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -106,11 +106,27 @@ export interface ProofCard extends CardBase {
   hint?: string;
 }
 
-export type CardDef = BasicCard | ChoiceCard | SymbolizeCard | TruthTableCard | TflCard | RuleCard | FixProofCard | ProofCard;
+/** Do something in the sandbox's terminal; a script inside the sandbox checks it. */
+export interface TaskCard extends CardBase {
+  kind: 'task';
+  /** What to do, in lesson markup. */
+  prompt: string;
+  /** Shell run as root before the task is shown, to put files in place. Must be safe to repeat. */
+  setup?: string;
+  /** Shell run as root in the learner's home folder: exit 0 when the task is done; otherwise print
+   *  a hint about what's missing. `$SHELL_CWD` holds the folder the learner's shell is in. */
+  check: string;
+  /** Commands that do the task, typed one per line at the learner's prompt. */
+  solution: string[];
+  hint?: string;
+}
+
+export type CardDef = BasicCard | ChoiceCard | SymbolizeCard | TruthTableCard | TflCard | RuleCard | FixProofCard | ProofCard | TaskCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
- * emphasis. Formulas and proofs in blocks are checked before anything ships.
+ * emphasis. Formulas and proofs in blocks are checked before anything ships; commands in code
+ * blocks are run in the sandbox by tests/sandbox.test.ts.
  */
 export type LessonBlock =
   | string
@@ -119,7 +135,9 @@ export type LessonBlock =
   | { formula: string; note?: string }
   | { example: string; formula: string }
   | { proof: string[]; note?: string }
-  | { table: string };
+  | { table: string }
+  /** Lines typed at a terminal, shown in a terminal-style box. A line starting `$ ` is a command. */
+  | { code: string[]; note?: string };
 
 export interface DeckDef {
   id: string;
@@ -139,6 +157,9 @@ export interface CourseDef {
   units?: { n: number; title: string }[];
   /** Where the material comes from and its licence, shown on the course page. */
   source?: string;
+  /** 'side' for the computer-skills side lane, which gets a small daily share of new cards
+   *  alongside whichever main course is current. Main courses come one at a time, in order. */
+  lane?: 'main' | 'side';
   decks: DeckDef[];
 }
 
@@ -147,6 +168,7 @@ export interface PlacedCard {
   card: CardDef;
   courseId: string;
   deckId: string;
+  lane: 'main' | 'side';
   /** Position across all content, used to introduce new cards in order. */
   position: number;
 }

@@ -1,4 +1,5 @@
 import type { CardState } from './scheduler';
+import { SIDE_SHARE } from './session';
 import { studyDayStart } from './time';
 import type { CourseDef, ReviewRecord } from './types';
 
@@ -94,14 +95,40 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
   const measured = span >= 7 && recentNew > 0;
   const perDay = measured ? recentNew / span : newCardsPerDay;
 
-  // One main course at a time, in order: each course's finish date comes after the ones before it.
-  let queued = 0;
-  const out: CourseProgress[] = [];
-  for (const c of [...courses].sort((a, b) => a.order - b.order)) {
-    const ids = c.decks.flatMap((d) => d.cards.map((k) => k.id));
+  // Main courses come one at a time, in order; the side lane runs alongside them with its share of
+  // each day's new cards (as pickNew deals them). Simulate the days until everything is started.
+  const sorted = [...courses].sort((a, b) => a.order - b.order);
+  const idsOf = (c: CourseDef) => c.decks.flatMap((d) => d.cards.map((k) => k.id));
+  const left = new Map(sorted.map((c) => [c.id, idsOf(c).filter((id) => !firstSeen.has(id)).length]));
+  const finishDay = new Map<string, number>();
+  const lanes = { main: sorted.filter((c) => (c.lane ?? 'main') === 'main'), side: sorted.filter((c) => c.lane === 'side') };
+  const remaining = (cs: CourseDef[]) => cs.reduce((n, c) => n + left.get(c.id)!, 0);
+  // Fractional paces carry over from day to day so that, say, 2.5 a day finishes on time.
+  const credit = { main: 0, side: 0 };
+  for (let day = 0; day < 36_500 && remaining(sorted) > 0; day++) {
+    const sideLeft = remaining(lanes.side);
+    const mainLeft = remaining(lanes.main);
+    const sideShare = sideLeft ? (mainLeft ? perDay * SIDE_SHARE : perDay) : 0;
+    const mainShare = mainLeft ? perDay - sideShare : 0;
+    for (const lane of ['main', 'side'] as const) {
+      credit[lane] += lane === 'main' ? mainShare : sideShare;
+      for (const c of lanes[lane]) {
+        const n = left.get(c.id)!;
+        if (!n) continue;
+        const take = Math.min(n, Math.floor(credit[lane] + 1e-9));
+        credit[lane] -= take;
+        left.set(c.id, n - take);
+        if (n - take === 0) finishDay.set(c.id, day);
+        else break;
+      }
+      if (!remaining(lanes[lane])) credit[lane] = 0;
+    }
+  }
+  const out: CourseProgress[] = sorted.map((c) => {
+    const ids = idsOf(c);
     const started = ids.filter((id) => firstSeen.has(id)).length;
-    queued += ids.length - started;
-    out.push({
+    const day = finishDay.get(c.id);
+    return {
       id: c.id,
       title: c.title,
       cards: ids.length,
@@ -112,9 +139,9 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
       }).length,
       lessons: c.decks.filter((d) => d.lesson?.length).length,
       lessonsStarted: c.decks.filter((d) => d.lesson?.length && d.cards.some((k) => firstSeen.has(k.id))).length,
-      finish: started === ids.length ? null : new Date(today + Math.max(0, Math.ceil(queued / perDay) - 1) * DAY),
-    });
-  }
+      finish: started === ids.length || day === undefined ? null : new Date(today + day * DAY),
+    };
+  });
 
   return {
     retention: counted ? { rate: recalled / counted, reviews: counted } : null,

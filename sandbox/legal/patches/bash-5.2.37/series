@@ -1,0 +1,2 @@
+0001-input.h-add-missing-include-on-stdio.h.patch
+0002-parse.y-fix-compilation-for-non-multibyte-builds.patch

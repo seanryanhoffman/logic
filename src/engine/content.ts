@@ -88,6 +88,7 @@ function checkBlock(b: LessonBlock, where: string): string[] {
   if (b && typeof b === 'object') {
     if ('h' in b) return text(b.h) ? [] : [`${where}: empty heading`];
     if ('list' in b) return Array.isArray(b.list) && b.list.length && b.list.every(text) ? [] : [`${where}: bad list`];
+    if ('code' in b) return Array.isArray(b.code) && b.code.length && b.code.every((l) => typeof l === 'string') ? [] : [`${where}: a code block needs lines`];
     if ('example' in b) return [...(text(b.example) ? [] : [`${where}: empty example`]), ...formulaErrors(b.formula, `${where}: formula`)];
     if ('formula' in b) return formulaErrors(b.formula, `${where}: formula`);
     if ('table' in b) {
@@ -198,6 +199,15 @@ function checkCard(card: CardDef): string[] {
         }
         break;
       }
+      case 'task': {
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!text(card.check)) e.push('needs a check script');
+        if (card.setup !== undefined && typeof card.setup !== 'string') e.push('setup must be a script');
+        if (!Array.isArray(card.solution) || !card.solution.length || card.solution.some((l) => typeof l !== 'string' || !l.trim())) e.push('needs a solution: one or more commands');
+        // Whether the check really passes on the solution and fails before it is proved by
+        // tests/sandbox.test.ts, which runs every task in the real sandbox.
+        break;
+      }
     }
   } catch (err) {
     e.push((err as Error).message);
@@ -210,7 +220,7 @@ export function placeCards(courses: readonly CourseDef[]): PlacedCard[] {
   const out: PlacedCard[] = [];
   for (const course of [...courses].sort((a, b) => a.order - b.order)) {
     for (const deck of course.decks) {
-      for (const card of deck.cards) out.push({ card, courseId: course.id, deckId: deck.id, position: out.length });
+      for (const card of deck.cards) out.push({ card, courseId: course.id, deckId: deck.id, lane: course.lane ?? 'main', position: out.length });
     }
   }
   return out;

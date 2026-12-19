@@ -77,4 +77,14 @@ describe('progress', () => {
     const p = await run([course('a', 1, 2)], [rec('gone/d/x', 1, 3)]);
     expect(p.cardsStarted).toBe(0);
   });
+  it('runs the side lane alongside the main courses at its share of the pace', async () => {
+    // 3 new a day: 2 for the main course, 1 for the side lane, until a lane runs out.
+    const side = { ...course('s', 90, 5), lane: 'side' as const };
+    const p = await run([course('a', 1, 20), side, course('b', 2, 6)], [], 3);
+    const day = (id: string) => (p.courses.find((c) => c.id === id)!.finish!.getTime() - new Date('2026-12-19T04:00:00').getTime()) / DAY;
+    expect(day('s')).toBe(4); // 1 a day for 5 days: days 0 to 4
+    // a: 2 a day for 5 days (10 cards), then 3 a day: 13, 16, 19, then day 8 takes the last one.
+    expect(day('a')).toBe(8);
+    expect(day('b')).toBe(10); // day 8 leftover 2, day 9 three, day 10 the last one
+  });
 });

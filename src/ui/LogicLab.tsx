@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { findCounterModel } from '../logic/models';
 import { tryParse } from '../logic/parse';
 import { print } from '../logic/print';
@@ -9,9 +9,12 @@ import { KeyboardProvider, LogicInput } from './logic/keyboard';
 import { ProofEditor } from './logic/ProofEditor';
 import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
 
-type Tab = 'sentence' | 'argument' | 'proof';
+type Tab = 'sentence' | 'argument' | 'proof' | 'linux';
 
-/** A workbench for the logic tools: check a sentence, test an argument, or write a proof. */
+// The sandbox (v86 and xterm) is large, so it loads only when the Linux tab is opened.
+const SandboxTerminal = lazy(() => import('../sandbox/SandboxTerminal').then((m) => ({ default: m.SandboxTerminal })));
+
+/** A workbench: check a sentence, test an argument, write a proof, or practise in the Linux sandbox. */
 export function LogicLab() {
   const [tab, setTab] = useState<Tab>('sentence');
   const [sentence, setSentence] = useState('');
@@ -30,11 +33,11 @@ export function LogicLab() {
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, or write a proof.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
-          {(['sentence', 'argument', 'proof'] as const).map((t) => (
+          {(['sentence', 'argument', 'proof', 'linux'] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
-              {t === 'sentence' ? 'Sentence' : t === 'argument' ? 'Argument' : 'Proof'}
+              {t === 'sentence' ? 'Sentence' : t === 'argument' ? 'Argument' : t === 'proof' ? 'Proof' : 'Linux'}
             </button>
           ))}
         </div>
@@ -54,6 +57,17 @@ export function LogicLab() {
             )}
             <ProofEditor lines={lines} onChange={setLines} problem={problem} />
             <Help />
+          </section>
+        )}
+        {tab === 'linux' && (
+          <section className="panel" aria-label="Linux sandbox">
+            <p className="muted small">
+              A small Linux computer running inside the app. Nothing here can touch your real files, so try anything; Reset puts it back
+              as new. The same machine is used by the command-line tasks, and each task starts it fresh.
+            </p>
+            <Suspense fallback={<p className="muted small">Loading the sandbox…</p>}>
+              <SandboxTerminal height={20} />
+            </Suspense>
           </section>
         )}
       </main>
