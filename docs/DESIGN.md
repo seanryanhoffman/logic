@@ -48,6 +48,8 @@ Course 4: Python, from Think Python. The general-purpose language for everything
 
 Course 5: Probability and probabilistic logic. Details in their own section below. It comes right after Python, as you suggested, because by then you have first-order logic (probabilities attach to its sentences and models), Prolog (for ProbLog) and Python (for simulation and Bayesian networks). Starting it this early also starts the calibration practice early, and calibration improves with years of practice.
 
+Course 5L: Lojprob, the probabilistic branch of Lojban, from the finished seanryanhoffman/lojprob material: six short lessons on saying degrees of belief, evidence and updates in decibans, aloud. It sits here because it needs Lojban (Course 2) and the updating from Course 5. Details in the Lojprob paragraph under "Adding languages later" (added 2026-12-19, Claude (delegated)).
+
 Course 6: Algorithms and data structures, from Erickson's Algorithms (CC BY 4.0), taught in Python. It's what turns "can write code" into "can build real things," and every later language uses it. Randomized algorithms now build on Course 5.
 
 Course 7: Databases and SQL. How data is stored and queried, from tables and SQL to designing a database. SQL runs offline in the app (SQLite compiled to WebAssembly), and every query is checked by running it against test data. It's short, and it fits here because a database query is first-order logic over tables, and Prolog already taught you to query facts.
@@ -107,6 +109,16 @@ Course 25: AI, from Poole & Mackworth and AIPython. Search, knowledge representa
 ## ADDING LANGUAGES LATER (FOR LOJPROB)
 
 The Lojban course will be built as the first "language pack," so adding another language later means adding a folder, not changing the engine. A pack holds: a spec (what the language is, in plain words); a grammar file in the same format camxes is made from (a PEG grammar, which the build turns into a parser, exactly the way ilmentufa builds camxes); a dictionary in the same format as the Lojban dictionary; a sound table for generating audio; the lessons, cards and sentence suites; and, optionally, a note that it extends another pack, so a Lojban branch like Lojprob can reuse Lojban's dictionary and lessons and change only what differs. Every check the Lojban course gets applies to every pack automatically: every sentence it shows passes its own parser, its known-good and known-bad suites behave, every word glosses, and every sentence has audio. To prove the format really works with a second language before Lojprob exists, the tests include a tiny made-up language pack, used only as a test, never shown as a course. No Lojprob course gets built until its spec and grammar are ready and you approve a syllabus.
+
+*Lojprob, now that its material exists (Claude (delegated), 2026-12-19).* The material is in seanryanhoffman/lojprob and is finished by its own plan. Decisions taken on Sean's behalf under BRIEF.md Addendum 9:
+
+Placement: Lojprob is a short course of its own that runs right after Course 5 (Probability & probabilistic logic) and before Course 6. It needs basic Lojban (Course 2) and is far easier once Bayes' rule and updating are familiar (Course 5), though its first lesson teaches decibans from scratch. The course numbers above stay as they are; Lojprob is listed as "Course 5L" so nothing else gets renumbered. Course 5's Lojban bridge lesson ends by pointing at it.
+
+Syllabus: the Lojprob repo's six lessons as written (the anchor table, saying the exact number, adding evidence, the overlap habit, counts as natural frequencies, traps) with its 25 drills, plus cards generated from the lexicon (each word's meaning and places, each `la'a` anchor's decibans, odds and percent) and from the corpus (read a sentence and give its English and decibans; say an English belief in Lojprob). Capstone: a short spoken-style passage that updates a belief through three or more clues, written in Lojprob, which must parse, pass the trap checker, and add up.
+
+How it's imported: Lojprob becomes the second real language pack, extending the Lojban pack. A script copies the lexicon, corpus, course file and grammar from a pinned commit of the lojprob repo into `content/packs/lojprob/`, recording the commit. The app builds a parser from `grammar/lojprob.peg` the same way it builds camxes, and the content checks redo what the lojprob repo checks: every sentence parses with the Lojprob parser and gives its recorded tree; every sentence without a new word gets the identical tree from standard camxes; every drill's answer is recomputed; every update passage adds up. The made-up test pack stays, since it proves the format for a language that is not a Lojban branch. The trap checker (`tools/lint.py`, Python) is ported to TypeScript so the app can run it on what you write; its tests come over with it.
+
+When: the Lojprob milestone comes right after Course 5's milestone, since it needs the language-pack format (M7), the Lojban course (M8, M9) and Course 5. Until then nothing from Lojprob ships in the app.
 
 ## COURSE 15: RATTLE
 

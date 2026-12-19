@@ -267,3 +267,14 @@ Recorded from Sean's answers to the fourth design draft. Where this disagrees wi
 - The fourth design draft (docs/DESIGN.md) is approved. Building can start.
 - The daily session is an hour, not 20 minutes, with an option for extended study sessions. The 20 to 45 minute figure in the original brief is replaced.
 - Lojprob: Sean will send all of its material when that project is finished. Don't build any Lojprob course until then; the engine just keeps the language-pack format ready for it.
+
+# Addendum 9: Lojprob material and working on my own (recorded 2026-12-19)
+
+Sean's message, verbatim: "https://github.com/seanryanhoffman/lojprob / here is the lojprob github. / also please stop asking me things for now, just go with the reccomended for everything and continue autonomously, I'm getting off for the night but I just want you to keep going. You can merge to main."
+
+What this means, until Sean says otherwise:
+
+- The Lojprob material is the public repo seanryanhoffman/lojprob (read at commit 007da8f): spec, grammar (camxes.peg plus two changed lines), lexicon, a 125-sentence corpus with parse trees and formal meanings, a six-lesson course with 25 checked drills, a trap checker and a translator into probability logic. Its own plan is finished. That replaces Addendum 8's "hold off on Lojprob."
+- Claude takes the recommended option wherever the design or plan says "needs Sean," marks each such decision "Claude (delegated)" in the design doc so Sean can revisit it, and keeps working through the milestones.
+- Claude may merge finished, checked milestones into main (which publishes them).
+- Still not delegated, because the brief's hard limits are about Sean's money, accounts and data: anything that costs money, creating accounts in Sean's name, deleting his data. Those wait for him and are listed in PROGRESS.md.

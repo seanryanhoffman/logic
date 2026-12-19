@@ -22,7 +22,7 @@ M8, Lojban part 1. Sounds lessons, the audio pipeline, record-and-compare and sh
 
 M9, Lojban part 2. The rest of la karda's coverage, reading and listening with tap-to-gloss, "think in it" and timed drills, the Claude copy-and-paste bridge, Sean's README, and the list of what isn't done. This completes BRIEF.md's v1 done list.
 
-M10 onward. One milestone per course, in the design's order, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus for Sean's approval and ends with its capstone. Course 5's milestone adds ProbLog, WebPPL, the Bayesian-network engine and the calibration track. Course 13's milestone builds the Codespace runner and the one-time Rattle and AnTT build. No Lojprob course until Sean sends its material.
+M10 onward. One milestone per course, in the design's order, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus for Sean's approval and ends with its capstone. Course 5's milestone adds ProbLog, WebPPL, the Bayesian-network engine and the calibration track. Course 13's milestone builds the Codespace runner and the one-time Rattle and AnTT build. Lojprob (Course 5L) gets its own milestone right after Course 5's: import the lojprob repo's lexicon, corpus, course and grammar from a pinned commit as the second language pack (extending Lojban), build its parser, port its trap checker, and generate its cards (see the design's Lojprob paragraph, decided 2026-12-19 under BRIEF.md Addendum 9).
 
 ## M1 DETAILS
 
