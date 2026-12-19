@@ -1,5 +1,5 @@
 import type { CardState } from './scheduler';
-import type { PlacedCard, ReviewRecord } from './types';
+import type { CardKind, PlacedCard, ReviewRecord } from './types';
 import { studyDayStart } from './time';
 
 // Builds a study session: due reviews first (mixed across courses), then new cards in content order
@@ -35,6 +35,19 @@ export interface SessionInput {
 
 const DEFAULT_REVIEW_SECONDS = 12;
 const DEFAULT_NEW_SECONDS = 30;
+
+// Rough minimum seconds per card kind, for planning: a whole proof takes far longer than a recall
+// card, whatever the recent median says. Planning uses the larger of this and measured time.
+const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
+  basic: { review: 0, first: 0 },
+  choice: { review: 15, first: 30 },
+  tfl: { review: 30, first: 60 },
+  rule: { review: 12, first: 25 },
+  symbolize: { review: 40, first: 75 },
+  truthtable: { review: 60, first: 120 },
+  fixproof: { review: 45, first: 90 },
+  proof: { review: 150, first: 300 },
+};
 
 /** Median answer time of recent reviews, in seconds, or a default with no history. */
 export function typicalSeconds(records: readonly ReviewRecord[], fallback: number): number {
@@ -96,16 +109,18 @@ export function buildSession(input: SessionInput): SessionPlan {
   const items: SessionItem[] = [];
   let used = 0;
   for (const c of interleave(due)) {
-    if (used + reviewSec > budgetSec && items.length > 0) break;
+    const sec = Math.max(reviewSec, KIND_SECONDS[c.card.kind]?.review ?? 0);
+    if (used + sec > budgetSec && items.length > 0) break;
     items.push({ cardId: c.card.id, isNew: false });
-    used += reviewSec;
+    used += sec;
   }
   if (!input.dueOnly) {
     for (const c of fresh) {
       // A new card is usually seen two or three times on its first day; budget for that.
-      if (used + newSec > budgetSec) break;
+      const sec = Math.max(newSec, KIND_SECONDS[c.card.kind]?.first ?? 0);
+      if (used + sec > budgetSec) break;
       items.push({ cardId: c.card.id, isNew: true });
-      used += newSec;
+      used += sec;
     }
   }
   return {

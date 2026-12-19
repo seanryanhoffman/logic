@@ -38,7 +38,8 @@ describe('content validator', () => {
   it('rejects duplicate card ids, bad kinds, empty sides and wrong prefixes', () => {
     const bad = structuredClone(good) as any;
     bad.decks[0].cards.push({ id: 'demo/d/one', kind: 'basic', front: 'Q', back: 'A' });
-    bad.decks[0].cards.push({ id: 'demo/d/two', kind: 'nope', front: '', back: 'A' });
+    bad.decks[0].cards.push({ id: 'demo/d/two', kind: 'nope', front: 'Q', back: 'A' });
+    bad.decks[0].cards.push({ id: 'demo/d/four', kind: 'basic', front: '', back: 'A' });
     bad.decks[0].cards.push({ id: 'other/d/three', kind: 'basic', front: 'Q', back: 'A' });
     const errors = validateCourses([bad]).join('\n');
     expect(errors).toMatch(/duplicate card id/);
@@ -46,6 +47,49 @@ describe('content validator', () => {
     expect(errors).toMatch(/empty front/);
     expect(errors).toMatch(/id must be "demo\/d\/<name>"/);
   });
+  const withCard = (card: object, lesson?: unknown[]) => {
+    const c = structuredClone(good) as any;
+    c.decks[0].cards = [{ id: 'demo/d/x', ...card }];
+    if (lesson) c.decks[0].lesson = lesson;
+    return validateCourses([c]).join('\n');
+  };
+
+  it('accepts one good card of every checked kind', () => {
+    const cards = [
+      { kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 1 },
+      { kind: 'symbolize', prompt: 'It rains and it pours.', key: { R: 'it rains', P: 'it pours' }, answer: 'R ∧ P' },
+      { kind: 'truthtable', formula: 'P → Q', columns: 'all' },
+      { kind: 'tfl', ask: 'valid', sentences: ['P → Q', 'P', 'Q'] },
+      { kind: 'rule', proof: ['| P ∧ Q : PR', '| P : ∧E 1'], line: 2 },
+      { kind: 'fixproof', proof: ['| P ∨ Q : PR', '| P : ∨E 1'], explain: 'Or-elimination needs two subproofs.' },
+      { kind: 'proof', premises: ['P ∧ Q'], conclusion: 'Q ∧ P', rules: 'tfl-basic', solution: ['| P ∧ Q : PR', '| Q : ∧E 1', '| P : ∧E 1', '| Q ∧ P : ∧I 2, 3'] },
+    ];
+    for (const c of cards) expect(withCard(c)).toBe('');
+  });
+
+  it('catches wrong answers and broken content in checked kinds', () => {
+    expect(withCard({ kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 2 })).toMatch(/index of a choice/);
+    expect(withCard({ kind: 'symbolize', prompt: 'x', key: { R: 'r' }, answer: 'R ∧ S' })).toMatch(/key doesn't define/);
+    expect(withCard({ kind: 'symbolize', prompt: 'x', key: { R: 'r', S: 's' }, answer: 'R' })).toMatch(/isn't used/);
+    expect(withCard({ kind: 'symbolize', prompt: 'x', key: { R: 'r' }, answer: 'R ∧' })).toMatch(/doesn't parse/);
+    expect(withCard({ kind: 'truthtable', formula: 'P ∧ Q ∧ R ∧ S' })).toMatch(/at most 3 letters/);
+    expect(withCard({ kind: 'truthtable', formula: '∀x F(x)' })).toMatch(/TFL sentence/);
+    expect(withCard({ kind: 'tfl', ask: 'equivalent', sentences: ['P'] })).toMatch(/takes 2 sentences/);
+    expect(withCard({ kind: 'rule', proof: ['| P ∧ Q : PR', '| P : ∧E 1'], line: 1 })).toMatch(/not a premise/);
+    expect(withCard({ kind: 'rule', proof: ['| P ∧ Q : PR', '| R : ∧E 1'], line: 2 })).toMatch(/must be correct/);
+    expect(withCard({ kind: 'fixproof', proof: ['| P ∧ Q : PR', '| P : ∧E 1'], explain: 'x' })).toMatch(/exactly one wrong line/);
+    expect(withCard({ kind: 'proof', premises: ['P ∧ Q'], conclusion: 'Q ∧ P', rules: 'tfl-basic', solution: ['| P ∧ Q : PR', '| Q ∧ P : R 1'] })).toMatch(/solution doesn't check/);
+    expect(withCard({ kind: 'proof', premises: ['P ∨ Q', '¬P'], conclusion: 'Q', rules: 'tfl-basic', solution: ['| P ∨ Q : PR', '| ¬P : PR', '| Q : DS 1, 2'] })).toMatch(/isn't allowed/);
+  });
+
+  it('checks lesson formulas and worked proofs', () => {
+    const card = { kind: 'basic', front: 'Q', back: 'A' };
+    expect(withCard(card, ['Text with `P → Q`.', { formula: 'P → Q' }, { proof: ['| P : PR', '| P ∨ Q : ∨I 1'] }, { table: 'P ∨ ¬P' }])).toBe('');
+    expect(withCard(card, [{ formula: 'P →' }])).toMatch(/doesn't parse/);
+    expect(withCard(card, [{ proof: ['| P : PR', '| Q : R 1'] }])).toMatch(/worked proof doesn't check/);
+    expect(withCard(card, [{ nonsense: 1 }])).toMatch(/unknown block/);
+  });
+
   it('rejects two courses with the same id or order', () => {
     expect(validateCourses([good, good]).join('\n')).toMatch(/duplicate course id/);
   });

@@ -8,9 +8,10 @@ interface Props {
   cards: PlacedCard[];
   courses: CourseDef[];
   onStart: (kind: SessionKind) => void;
+  onCourse: (id: string) => void;
 }
 
-export function Home({ data, cards, courses, onStart }: Props) {
+export function Home({ data, cards, courses, onStart, onCourse }: Props) {
   const now = new Date();
   const plan = buildSession({
     cards,
@@ -58,8 +59,10 @@ export function Home({ data, cards, courses, onStart }: Props) {
             const seen = ids.filter((p) => data.states.has(p.card.id)).length;
             return (
               <li key={c.id}>
-                <span>{c.title}</span>
-                <span className="muted">{seen} of {ids.length} cards started</span>
+                <button className="course-link" onClick={() => onCourse(c.id)}>
+                  <span>{c.title}</span>
+                  <span className="muted">{seen} of {ids.length} cards started</span>
+                </button>
               </li>
             );
           })}

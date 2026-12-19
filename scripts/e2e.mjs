@@ -2,7 +2,8 @@
 // persistence across reloads, and working offline. Runs against `vite preview` of dist/.
 // Set SCREENSHOTS=dir to also save screenshots (used at the end of each milestone).
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { findChrome } from './find-chrome.mjs';
@@ -38,6 +39,31 @@ async function shot(page, name) {
 function watch(page) {
   page.on('pageerror', (e) => errors.push(`page error: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console error: ${m.text()}`); });
+}
+
+// A fresh phone whose log already holds a review (two days ago, rated Easy) of every bundled card
+// except `unseen`, so a session starts straight at the cards under test.
+async function seededPhone(name, unseen, scale) {
+  const ids = readdirSync('content').flatMap((c) => JSON.parse(readFileSync(join('content', c, 'course.json'), 'utf8')).decks.flatMap((d) => d.cards.map((k) => k.id)));
+  const keep = (id) => !unseen.some((u) => (u.endsWith('/') ? id.startsWith(u) : id === u));
+  const at = Date.now() - 2 * 86400e3;
+  const reviews = ids.filter(keep).map((cardId) => ({ id: `seed-${cardId}`, cardId, rating: 4, reviewedAt: at, durationMs: 5000, deviceId: 'seed', scheduler: 'fsrs-7' }));
+  const file = join(tmpdir(), `logic-e2e-${name}.json`);
+  writeFileSync(file, JSON.stringify({ format: 'logic-backup', version: 1, exportedAt: new Date().toISOString(), deviceId: 'seed', settings: { newCardsPerDay: 20, sessionMinutes: 60 }, reviews }));
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale });
+  const p = await c.newPage();
+  watch(p);
+  await p.goto(URL);
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
+  await p.getByTestId('import-input').setInputFiles(file);
+  await p.getByText(/Imported:/).waitFor();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
+  return { c, p };
+}
+
+async function rateGood(p, done) {
+  await p.getByRole('button', { name: /Good/ }).click();
+  await p.getByText(new RegExp(`^${done} done`)).waitFor();
 }
 
 const browser = await (async () => {
@@ -162,6 +188,87 @@ try {
   check(await phone.getByTestId('proof-line-2').evaluate((el) => el.classList.contains('bad')), 'a wrong step is flagged on its line');
   check(!(await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'the proof is no longer complete');
   await shot(phone, '9-lab-proof-mistake-phone');
+
+  console.log('course 1 cards (phone)');
+  {
+    const { c, p } = await seededPhone('cards', [
+      'fol/negation-conjunction/barcelona', 'fol/characteristic-tables/not', 'fol/validity-by-table/modus-ponens',
+      'fol/conditional-subproofs/r-if-e', 'fol/conditional-subproofs/affirm', 'fol/biconditional/iff-mp',
+    ], scale);
+    await p.getByRole('button', { name: /Start today's session/ }).click();
+    check((await p.getByTestId('card-front').textContent()) === 'Mary is not in Barcelona.', 'a symbolize card comes first');
+    await p.getByTestId('symbolize-input').click();
+    await p.keyboard.type('P');
+    await p.getByRole('button', { name: 'Check', exact: true }).click();
+    await p.getByText(/aren't in the key|isn't in the key/).waitFor();
+    check(!(await p.getByRole('button', { name: /Good/ }).isVisible()), 'a letter outside the key is refused without counting');
+    await p.getByTestId('symbolize-input').fill('');
+    await p.getByTestId('symbolize-input').click();
+    await p.keyboard.type('~B');
+    await p.getByRole('button', { name: 'Check', exact: true }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a right symbolization is marked right');
+    check(!(await p.getByRole('button', { name: /Again/ }).isVisible()), 'a right answer can\'t be rated Again');
+    await shot(p, '10-symbolize-phone');
+    await rateGood(p, 1);
+
+    await p.getByLabel('Row 1, column 1').click();
+    await p.getByLabel('Row 1, column 1').click();
+    await p.getByLabel('Row 2, column 1').click();
+    await p.getByRole('button', { name: 'Check table' }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a filled-in truth table is graded');
+    await shot(p, '11-truthtable-phone');
+    await rateGood(p, 2);
+
+    await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'Invalid' }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Not quite'), 'a wrong validity verdict is marked wrong');
+    check((await p.locator('button.rate').count()) === 1, 'a wrong answer can only be rated Again');
+    await shot(p, '12-validity-phone');
+    await p.getByRole('button', { name: /Again/ }).click();
+    await p.getByText(/^3 done/).waitFor();
+
+    check((await p.getByTestId('card-front').textContent()) === 'Which rule justifies line 4?', 'a name-the-rule card follows');
+    await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: '→E', exact: true }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'naming the rule is graded');
+    await rateGood(p, 4);
+
+    await p.getByRole('button', { name: /^Line 3: P/ }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'tapping the wrong line of a proof is graded');
+    await shot(p, '13-fixproof-phone');
+    await rateGood(p, 5);
+
+    check((await p.getByTestId('card-front').textContent()).startsWith('Prove'), 'a proof card follows');
+    check((await p.getByLabel('Line 2 formula').inputValue()) === 'Q', 'it starts from the premises');
+    await p.getByRole('button', { name: '+ Line' }).click();
+    await p.getByLabel('Line 3 formula').fill('P');
+    await p.getByLabel('Line 3 rule').fill('<->E 1, 2');
+    await p.getByRole('button', { name: 'Check proof' }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a finished proof is marked right');
+    await shot(p, '14-proof-phone');
+    await rateGood(p, 6);
+    await c.close();
+  }
+
+  console.log('lessons and the course page (phone)');
+  {
+    const { c, p } = await seededPhone('lesson', ['fol/proofs-intro-conjunction/'], scale);
+    await p.getByRole('button', { name: /Start today's session/ }).click();
+    await p.getByTestId('lesson').waitFor();
+    check(await p.getByRole('heading', { name: 'Proofs, reiteration and conjunction' }).isVisible(), 'a new deck opens with its lesson');
+    check((await p.locator('.lesson .proof-view').count()) === 1, 'the lesson shows a worked proof');
+    await shot(p, '15-lesson-phone');
+    await p.getByRole('button', { name: 'Start practice' }).click();
+    check((await p.getByTestId('card-front').textContent()).startsWith('What is a natural deduction proof'), 'practice starts after the lesson');
+    await p.getByRole('button', { name: 'End session' }).click();
+    await p.getByRole('button', { name: /First-order logic/ }).click();
+    await p.getByRole('heading', { name: 'First-order logic' }).waitFor();
+    check(await p.getByText('Natural deduction for truth-functional logic').isVisible(), 'the course page lists its units');
+    check(await p.getByText(/forall x: Calgary/).isVisible(), 'the course page credits its source');
+    await shot(p, '16-course-phone');
+    await p.getByRole('button', { name: 'Read the lesson: Characteristic truth tables' }).click();
+    check((await p.locator('.lesson table.truth').count()) === 5, 'a lesson can be reread from the course page, tables and all');
+    await shot(p, '17-lesson-tables-phone');
+    await c.close();
+  }
 
   console.log('offline');
   await page.evaluate(() => navigator.serviceWorker.ready);

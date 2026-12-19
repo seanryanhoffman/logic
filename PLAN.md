@@ -49,3 +49,13 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *Tests.* `tests/proofs/good.txt` and `tests/proofs/bad.txt` hold proofs in a plain bar format (`| A ∧ B : PR`, `|| A : AS`). Every good proof must check as complete; every bad one must fail on the named line with a message matching a pattern. Every accepted line must follow from its premises and open assumptions, and so must every line the checker still accepts after any single change to a good proof.
 
 *UI.* A symbol bar that sits above the phone keyboard while a logic field has focus (rule names when the rule field has focus), and a Logic lab screen with Sentence, Argument and Proof tabs. Real exercises arrive with Course 1 in M3.
+
+## M3 DETAILS
+
+*Content.* `content/fol/course.json`: units 1 to 4 of Course 1 (Arguments and validity; Symbolizing in truth-functional logic; Truth tables; Natural deduction for truth-functional logic), 24 decks of one lesson each and 221 cards, adapted from forall x: Calgary (Fall 2025, CC BY 4.0) with the credit on the course page.
+
+*Card types.* basic, choice, symbolize, truthtable, tfl (classify, valid, equivalent, consistent), rule (name the rule on a line), fixproof (tap the one wrong line), proof (write it in the checker, with optional hint and a stored solution). The app grades every type except basic itself and offers only the ratings that fit: right gives Hard, Good or Easy; wrong gives Again. `src/engine/content.ts` checks every card against the logic toolkit at build time.
+
+*Study flow.* Teach, then mix: the first new card of a deck nobody has started opens its lesson, then the cards follow. Each course has a page with its units and lessons to reread. Planning uses a minimum time per card type, so proofs and truth tables don't overfill the hour.
+
+*Tests.* `tests/cards.test.ts` (grading), `tests/content.test.ts` (a good and a bad example of every card type), and the browser test, which imports a seeded backup so a session starts at the card types under test.

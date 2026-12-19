@@ -1,4 +1,10 @@
-import { CARD_KINDS, type CourseDef, type PlacedCard } from './types';
+import { parseBarProof } from '../logic/barproof';
+import { tryParse } from '../logic/parse';
+import { checkProof } from '../logic/proof';
+import { isTFL, signatureOf } from '../logic/syntax';
+import { lettersOf } from '../logic/truth';
+import { allowedRules, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
+import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard } from './types';
 
 // Course content lives as JSON under content/. This checks it before anything ships.
 
@@ -19,6 +25,7 @@ export function validateCourses(courses: readonly unknown[]): string[] {
     if (typeof c?.order !== 'number') errors.push(`${where}: missing order`);
     else if (orders.has(c.order)) errors.push(`${where}: another course has order ${c.order}`);
     else orders.add(c.order);
+    const unitNs = new Set((Array.isArray(c?.units) ? c.units : []).map((u) => u?.n));
     if (!Array.isArray(c?.decks) || c.decks.length === 0) {
       errors.push(`${where}: needs at least one deck`);
       return;
@@ -30,6 +37,11 @@ export function validateCourses(courses: readonly unknown[]): string[] {
       else if (deckIds.has(d.id)) errors.push(`${dw}: duplicate deck id`);
       else deckIds.add(d.id);
       if (typeof d?.title !== 'string' || !d.title.trim()) errors.push(`${dw}: missing title`);
+      if (d?.unit !== undefined && !unitNs.has(d.unit)) errors.push(`${dw}: unit ${String(d.unit)} isn't in the course's units`);
+      if (d?.lesson !== undefined) {
+        if (!Array.isArray(d.lesson) || d.lesson.length === 0) errors.push(`${dw}: lesson must be a list of blocks`);
+        else d.lesson.forEach((b, bi) => errors.push(...checkBlock(b, `${dw}, lesson block ${bi + 1}`)));
+      }
       if (!Array.isArray(d?.cards) || d.cards.length === 0) {
         errors.push(`${dw}: needs at least one card`);
         return;
@@ -41,14 +53,156 @@ export function validateCourses(courses: readonly unknown[]): string[] {
           errors.push(`${kw}: id must be "${prefix}<name>"`);
         } else if (cardIds.has(card.id)) errors.push(`${kw}: duplicate card id`);
         else cardIds.add(card.id);
-        if (!CARD_KINDS.includes(card?.kind)) errors.push(`${kw}: unknown kind "${String(card?.kind)}"`);
-        if (typeof card?.front !== 'string' || !card.front.trim()) errors.push(`${kw}: empty front`);
-        if (typeof card?.back !== 'string' || !card.back.trim()) errors.push(`${kw}: empty back`);
+        if (!(CARD_KINDS as readonly string[]).includes(card?.kind)) errors.push(`${kw}: unknown kind "${String(card?.kind)}"`);
+        else errors.push(...checkCard(card).map((e) => `${kw}: ${e}`));
         if (card?.notes !== undefined && typeof card.notes !== 'string') errors.push(`${kw}: notes must be text`);
       });
     });
   });
   return errors;
+}
+
+const text = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
+const MAX_TABLE_LETTERS = 3;
+
+function formulaErrors(s: unknown, what: string, opts: { tfl?: boolean } = {}): string[] {
+  if (typeof s !== 'string') return [`${what} is missing`];
+  const r = tryParse(s);
+  if (!r.ok) return [`${what} "${s}" doesn't parse: ${r.error}`];
+  if (opts.tfl && !isTFL(r.formula)) return [`${what} "${s}" must be a TFL sentence`];
+  return [];
+}
+
+function proofErrors(lines: unknown, what: string): string[] {
+  if (!Array.isArray(lines) || lines.length === 0) return [`${what} needs proof lines`];
+  try {
+    parseBarProof(lines as string[]);
+    return [];
+  } catch (e) {
+    return [`${what}: ${(e as Error).message}`];
+  }
+}
+
+function checkBlock(b: LessonBlock, where: string): string[] {
+  if (typeof b === 'string') return b.trim() ? [] : [`${where}: empty paragraph`];
+  if (b && typeof b === 'object') {
+    if ('h' in b) return text(b.h) ? [] : [`${where}: empty heading`];
+    if ('list' in b) return Array.isArray(b.list) && b.list.length && b.list.every(text) ? [] : [`${where}: bad list`];
+    if ('example' in b) return [...(text(b.example) ? [] : [`${where}: empty example`]), ...formulaErrors(b.formula, `${where}: formula`)];
+    if ('formula' in b) return formulaErrors(b.formula, `${where}: formula`);
+    if ('table' in b) {
+      const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
+      if (e.length) return e;
+      return lettersOf([tryParseOk(b.table)]).length > 4 ? [`${where}: a table with more than 4 letters is too big for a phone`] : [];
+    }
+    if ('proof' in b) {
+      const e = proofErrors(b.proof, `${where}: proof`);
+      if (e.length) return e;
+      const res = checkProof(parseBarProof(b.proof));
+      return res.complete ? [] : [`${where}: the worked proof doesn't check: ${describe(res)}`];
+    }
+  }
+  return [`${where}: unknown block`];
+}
+
+function tryParseOk(s: string) {
+  const r = tryParse(s);
+  if (!r.ok) throw new Error(r.error);
+  return r.formula;
+}
+
+function describe(res: ReturnType<typeof checkProof>): string {
+  const bad = res.lines.flatMap((r, i) => r.messages.map((m) => `line ${i + 1}: ${m}`));
+  return bad.length ? bad.join('; ') : res.status;
+}
+
+/** Checks one card of a known kind, running the logic checkers where the kind has them. */
+function checkCard(card: CardDef): string[] {
+  const e: string[] = [];
+  try {
+    switch (card.kind) {
+      case 'basic':
+        if (!text(card.front)) e.push('empty front');
+        if (!text(card.back)) e.push('empty back');
+        break;
+      case 'choice':
+        if (!text(card.prompt)) e.push('empty prompt');
+        if (!Array.isArray(card.choices) || card.choices.length < 2 || !card.choices.every(text)) e.push('needs at least two choices');
+        else if (new Set(card.choices).size !== card.choices.length) e.push('choices repeat');
+        else if (!Number.isInteger(card.answer) || card.answer < 0 || card.answer >= card.choices.length) e.push('answer must be the index of a choice');
+        if (card.show !== undefined && (!Array.isArray(card.show) || !card.show.every(text))) e.push('show must be a list of lines');
+        break;
+      case 'symbolize': {
+        if (!text(card.prompt)) e.push('empty prompt');
+        if (!card.key || typeof card.key !== 'object' || !Object.keys(card.key).length) e.push('needs a key');
+        const fe = formulaErrors(card.answer, 'answer');
+        e.push(...fe);
+        if (!fe.length && card.key) {
+          const extra = outsideKey(tryParseOk(card.answer), card.key);
+          if (extra.length) e.push(`answer uses ${extra.join(', ')}, which the key doesn't define`);
+          const used = signatureOf([tryParseOk(card.answer)]).preds;
+          for (const k of Object.keys(card.key)) if (!used.has(k.replace(/\(.*$/, ''))) e.push(`key letter ${k} isn't used in the answer`);
+        }
+        break;
+      }
+      case 'truthtable': {
+        const fe = formulaErrors(card.formula, 'formula', { tfl: true });
+        e.push(...fe);
+        if (!fe.length && lettersOf([tryParseOk(card.formula)]).length > MAX_TABLE_LETTERS) e.push(`truth-table cards use at most ${MAX_TABLE_LETTERS} letters`);
+        if (card.columns !== undefined && card.columns !== 'all' && card.columns !== 'main') e.push('columns must be "all" or "main"');
+        break;
+      }
+      case 'tfl': {
+        const need = { classify: [1, 1], valid: [2, 6], equivalent: [2, 2], consistent: [1, 6] }[card.ask];
+        if (!need) {
+          e.push(`unknown question "${String(card.ask)}"`);
+          break;
+        }
+        if (!Array.isArray(card.sentences) || card.sentences.length < need[0] || card.sentences.length > need[1]) e.push(`"${card.ask}" takes ${need[0] === need[1] ? need[0] : `${need[0]} to ${need[1]}`} sentences`);
+        else {
+          card.sentences.forEach((s, i) => e.push(...formulaErrors(s, `sentence ${i + 1}`, { tfl: true })));
+          if (!e.length) tflQuestion(card);
+        }
+        break;
+      }
+      case 'rule': {
+        const pe = proofErrors(card.proof, 'proof');
+        if (pe.length) return pe;
+        const lines = parseBarProof(card.proof);
+        const res = checkProof(lines);
+        if (!res.correct) e.push(`the proof must be correct: ${describe(res)}`);
+        if (!Number.isInteger(card.line) || card.line < 1 || card.line > lines.length) e.push('line is out of range');
+        else if (/^\s*(pr|as)\b/i.test(lines[card.line - 1].rule)) e.push('pick a line justified by a rule, not a premise or assumption');
+        else ruleQuestion(card);
+        break;
+      }
+      case 'fixproof': {
+        const pe = proofErrors(card.proof, 'proof');
+        if (pe.length) return pe;
+        if (!text(card.explain)) e.push('needs an explanation');
+        fixProofAnswer(card);
+        break;
+      }
+      case 'proof': {
+        if (!Array.isArray(card.premises)) e.push('premises must be a list');
+        else card.premises.forEach((p, i) => e.push(...formulaErrors(p, `premise ${i + 1}`)));
+        e.push(...formulaErrors(card.conclusion, 'conclusion'));
+        if (!['tfl-basic', 'tfl', 'all'].includes(card.rules)) e.push('rules must be tfl-basic, tfl or all');
+        const pe = proofErrors(card.solution, 'solution');
+        e.push(...pe);
+        if (!e.length) {
+          const res = checkProof(parseBarProof(card.solution), proofProblem(card), allowedRules(card.rules));
+          if (!res.complete) e.push(`the solution doesn't check: ${describe(res)}`);
+          const prs = parseBarProof(card.solution).filter((l) => /^\s*pr\b/i.test(l.rule)).map((l) => l.formula);
+          if (prs.length !== card.premises.length) e.push('the solution must list every premise, in order, as PR lines');
+        }
+        break;
+      }
+    }
+  } catch (err) {
+    e.push((err as Error).message);
+  }
+  return e;
 }
 
 /** Flattens courses into cards in study order. */

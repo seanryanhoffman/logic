@@ -3,7 +3,9 @@ import { previewDue, SCHEDULER_ID } from '../engine/scheduler';
 import { buildSession, REQUEUE_WINDOW_MS, type SessionItem } from '../engine/session';
 import { TopBar } from './TopBar';
 import { formatInterval } from '../engine/time';
-import type { PlacedCard, Rating, ReviewRecord } from '../engine/types';
+import type { CourseDef, PlacedCard, Rating, ReviewRecord } from '../engine/types';
+import { CardView, SELF, type Outcome } from './study/CardView';
+import { LessonView } from './study/LessonView';
 import type { AppData } from './App';
 
 export type SessionKind = 'hour' | 'quick';
@@ -12,6 +14,7 @@ interface Props {
   kind: SessionKind;
   data: AppData;
   cards: PlacedCard[];
+  courses: CourseDef[];
   onReview: (r: ReviewRecord) => Promise<void>;
   onExit: () => void;
 }
@@ -26,11 +29,13 @@ const RATINGS: { rating: Rating; label: string; key: string }[] = [
   { rating: 4, label: 'Easy', key: '4' },
 ];
 
-export function Session({ kind, data, cards, onReview, onExit }: Props) {
+export function Session({ kind, data, cards, courses, onReview, onExit }: Props) {
   const byId = useMemo(() => new Map(cards.map((c) => [c.card.id, c])), [cards]);
   const [budgetMinutes, setBudgetMinutes] = useState(kind === 'quick' ? QUICK_MINUTES : data.settings.sessionMinutes);
   const [queue, setQueue] = useState<SessionItem[]>(() => plan(kind === 'quick', budgetMinutes, new Set()));
-  const [revealed, setRevealed] = useState(false);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const revealed = outcome !== null;
+  const [lessonsShown, setLessonsShown] = useState<Set<string>>(() => new Set());
   const [done, setDone] = useState(0);
   const [breakShown, setBreakShown] = useState<'no' | 'showing' | 'dismissed'>('no');
   const startedAt = useRef(Date.now());
@@ -66,8 +71,16 @@ export function Session({ kind, data, cards, onReview, onExit }: Props) {
 
   useEffect(() => {
     shownAt.current = Date.now();
-    setRevealed(false);
+    setOutcome(null);
   }, [current?.cardId, done]);
+
+  // Teach, then mix: a deck's lesson comes before its first new card.
+  const deck = placed ? courses.find((c) => c.id === placed.courseId)?.decks.find((d) => d.id === placed.deckId) : undefined;
+  const deckKey = placed ? `${placed.courseId}/${placed.deckId}` : '';
+  const course = placed ? courses.find((c) => c.id === placed.courseId) : undefined;
+  const needsLesson = Boolean(
+    current?.isNew && deck?.lesson && !lessonsShown.has(deckKey) && !deck.cards.some((c) => data.states.has(c.id)),
+  );
 
   const preview = useMemo(
     () => (placed && revealed ? previewDue(data.scheduler, data.states.get(placed.card.id), new Date()) : null),
@@ -103,18 +116,19 @@ export function Session({ kind, data, cards, onReview, onExit }: Props) {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (!placed) return;
-      if (!revealed && (e.key === ' ' || e.key === 'Enter')) {
+      if (!placed || needsLesson) return;
+      if (e.target instanceof HTMLElement && e.target.closest('input, textarea')) return;
+      if (!outcome && placed.card.kind === 'basic' && (e.key === ' ' || e.key === 'Enter')) {
         e.preventDefault();
-        setRevealed(true);
-      } else if (revealed) {
-        const hit = RATINGS.find((x) => x.key === e.key);
+        setOutcome(SELF);
+      } else if (outcome) {
+        const hit = RATINGS.find((x) => x.key === e.key && outcome.allowed.includes(x.rating));
         if (hit) void rate(hit.rating);
       }
     }
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [placed, revealed, rate]);
+  }, [placed, outcome, rate, needsLesson]);
 
   function keepGoing() {
     const minutes = Math.ceil(elapsedMin) + EXTRA_BLOCK_MINUTES;
@@ -172,32 +186,37 @@ export function Session({ kind, data, cards, onReview, onExit }: Props) {
         </p>
       )}
 
-      <article className="card" aria-live="polite">
-        {current?.isNew && <p className="tag">New</p>}
-        <p className="front" data-testid="card-front">{card.front}</p>
-        {revealed && (
-          <>
-            <hr />
-            <p className="back" data-testid="card-back">{card.back}</p>
-            {card.notes && <p className="notes">{card.notes}</p>}
-          </>
-        )}
-      </article>
-
-      <div className="answer-bar">
-        {!revealed ? (
-          <button className="primary wide" onClick={() => setRevealed(true)}>Show answer</button>
-        ) : (
-          <div className="ratings">
-            {RATINGS.map(({ rating, label }) => (
-              <button key={rating} className={`rate r${rating}`} onClick={() => void rate(rating)}>
-                <span>{label}</span>
-                {preview && <small>{formatInterval(new Date(), preview[rating])}</small>}
+      {needsLesson && deck ? (
+        <>
+          <LessonView deck={deck} unitTitle={course?.units?.find((u) => u.n === deck.unit)?.title} />
+          <div className="answer-bar">
+            <div>
+              <button className="primary wide" onClick={() => { setLessonsShown((s) => new Set(s).add(deckKey)); shownAt.current = Date.now(); }}>
+                Start practice
               </button>
-            ))}
+            </div>
           </div>
-        )}
-      </div>
+        </>
+      ) : (
+        <>
+          <CardView key={`${placed.card.id}#${done}`} card={card} isNew={Boolean(current?.isNew)} outcome={outcome} onAnswer={setOutcome} />
+          <div className="answer-bar">
+            {!outcome && card.kind === 'basic' && (
+              <div><button className="primary wide" onClick={() => setOutcome(SELF)}>Show answer</button></div>
+            )}
+            {outcome && (
+              <div className={`ratings n${outcome.allowed.length}`}>
+                {RATINGS.filter((r) => outcome.allowed.includes(r.rating)).map(({ rating, label }) => (
+                  <button key={rating} className={`rate r${rating}`} onClick={() => void rate(rating)}>
+                    <span>{label}</span>
+                    {preview && <small>{formatInterval(new Date(), preview[rating])}</small>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </>
+      )}
     </main>
     </>
   );

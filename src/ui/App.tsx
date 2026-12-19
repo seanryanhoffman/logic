@@ -4,6 +4,7 @@ import { openStore } from '../db';
 import { placeCards } from '../engine/content';
 import { applyReview, getScheduler, type CardState, type Scheduler } from '../engine/scheduler';
 import type { ReviewRecord, Settings } from '../engine/types';
+import { CourseScreen } from './CourseScreen';
 import { Home } from './Home';
 import { LogicLab } from './LogicLab';
 import { Session, type SessionKind } from './Session';
@@ -19,7 +20,7 @@ export interface AppData {
   states: Map<string, CardState>;
 }
 
-type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' };
+type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'course'; id: string };
 
 export function App() {
   const [data, setData] = useState<AppData | null>(null);
@@ -66,6 +67,7 @@ export function App() {
           kind={screen.kind}
           data={data}
           cards={cards}
+          courses={COURSES}
           onReview={record}
           onExit={() => setScreen({ name: 'home' })}
         />
@@ -81,6 +83,11 @@ export function App() {
         />
         </>
       );
+    case 'course': {
+      const course = COURSES.find((c) => c.id === screen.id);
+      if (!course) return null;
+      return <>{bar('home')}<CourseScreen course={course} data={data} onBack={() => go('home')} /></>;
+    }
     case 'lab':
       return <>{bar('lab')}<LogicLab /></>;
     default:
@@ -92,6 +99,7 @@ export function App() {
           cards={cards}
           courses={COURSES}
           onStart={(kind) => setScreen({ name: 'session', kind })}
+          onCourse={(id) => setScreen({ name: 'course', id })}
         />
         </>
       );

@@ -1,0 +1,3031 @@
+{
+  "id": "fol",
+  "title": "First-order logic",
+  "order": 1,
+  "source": "Adapted from forall x: Calgary (Fall 2025) by P. D. Magnus, Tim Button, Robert Trueman and Richard Zach, with contributions by J. Robert Loftis and Aaron Thomas-Bolduc, CC BY 4.0. Lessons shortened and reworded; exercises new or adapted.",
+  "units": [
+    {
+      "n": 1,
+      "title": "Arguments and validity"
+    },
+    {
+      "n": 2,
+      "title": "Symbolizing in truth-functional logic"
+    },
+    {
+      "n": 3,
+      "title": "Truth tables"
+    },
+    {
+      "n": 4,
+      "title": "Natural deduction for truth-functional logic"
+    }
+  ],
+  "decks": [
+    {
+      "id": "arguments",
+      "title": "Arguments",
+      "unit": 1,
+      "lesson": [
+        "Logic is the study of arguments. In logic, an *argument* isn't a quarrel: it is a series of sentences. The last one, the *conclusion*, is meant to be supported by the others, the *premises*.",
+        {
+          "h": "An example"
+        },
+        {
+          "list": [
+            "It is raining heavily.",
+            "If you do not take an umbrella, you will get soaked.",
+            "So: you should take an umbrella."
+          ]
+        },
+        "The first two sentences are premises; the third is the conclusion. Words like *so*, *therefore*, *hence*, *thus* and *it follows that* usually mark a conclusion. Words like *because*, *since* and *given that* usually mark a premise.",
+        {
+          "h": "Sentences"
+        },
+        "Logic only deals with sentences that can be true or false. Questions (\"Are you sleepy?\"), commands (\"Wake up!\") and exclamations (\"Ouch!\") can't be, so they are never premises or conclusions. A false sentence is still a sentence in this sense: it is the kind of thing that has a truth value."
+      ],
+      "cards": [
+        {
+          "id": "fol/arguments/what-is-argument",
+          "kind": "basic",
+          "front": "What is an argument, in logic?",
+          "back": "A series of sentences: premises, and a conclusion that the premises are meant to support."
+        },
+        {
+          "id": "fol/arguments/premises",
+          "kind": "basic",
+          "front": "What are the premises of an argument?",
+          "back": "The sentences offered as reasons: the ones the conclusion is supposed to follow from."
+        },
+        {
+          "id": "fol/arguments/find-conclusion",
+          "kind": "choice",
+          "prompt": "Since the shop is closed, we will have to cook tonight. Which sentence is the conclusion?",
+          "choices": [
+            "The shop is closed.",
+            "We will have to cook tonight."
+          ],
+          "answer": 1,
+          "explain": "\"Since\" marks the premise, so the other sentence is the conclusion."
+        },
+        {
+          "id": "fol/arguments/find-conclusion-2",
+          "kind": "choice",
+          "prompt": "You should see this film. It won three awards, and everyone who saw it loved it. What is the conclusion?",
+          "choices": [
+            "You should see this film.",
+            "It won three awards.",
+            "Everyone who saw it loved it."
+          ],
+          "answer": 0,
+          "explain": "A conclusion doesn't have to come last. The other two sentences are the reasons given for it."
+        },
+        {
+          "id": "fol/arguments/conclusion-word",
+          "kind": "choice",
+          "prompt": "Which word usually marks a conclusion?",
+          "choices": [
+            "because",
+            "since",
+            "therefore",
+            "given that"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/arguments/premise-word",
+          "kind": "choice",
+          "prompt": "Which word usually marks a premise?",
+          "choices": [
+            "so",
+            "hence",
+            "because",
+            "thus"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/arguments/which-sentence",
+          "kind": "choice",
+          "prompt": "Which of these is a sentence in logic's sense, one that is true or false?",
+          "choices": [
+            "Close the door.",
+            "Is it raining?",
+            "Paris is in France.",
+            "Ouch!"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/arguments/false-sentence",
+          "kind": "choice",
+          "prompt": "\"Paris is in Spain.\" Is that a sentence in logic's sense?",
+          "choices": [
+            "Yes: it is false, and false sentences count",
+            "No: only true sentences count"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "validity",
+      "title": "Valid and sound",
+      "unit": 1,
+      "lesson": [
+        "An argument is *valid* if there is no case in which all of its premises are true and its conclusion is false. It is *invalid* otherwise.",
+        "Validity is about the link between premises and conclusion, not about whether they are actually true. This argument is valid, though both premises are false:",
+        {
+          "list": [
+            "All cats are fish.",
+            "All fish can fly.",
+            "So: all cats can fly."
+          ]
+        },
+        "If the premises were true, the conclusion would have to be true. And this argument is invalid, though its premise and conclusion are both true:",
+        {
+          "list": [
+            "Paris is in France.",
+            "So: the sky is blue."
+          ]
+        },
+        "We can describe a case where Paris is in France and the sky is not blue (at night, say), so the premise doesn't guarantee the conclusion.",
+        {
+          "h": "Sound arguments"
+        },
+        "An argument is *sound* if it is valid *and* all of its premises are true. A sound argument's conclusion must be true. A valid argument with a false conclusion must have at least one false premise.",
+        {
+          "h": "Good but not valid"
+        },
+        "\"Every swan I have seen is white, so all swans are white\" can be a reasonable inference, but it is not valid: the premise could be true and the conclusion false. Arguments like this are *inductive*. This course is about valid (deductive) arguments."
+      ],
+      "cards": [
+        {
+          "id": "fol/validity/define-valid",
+          "kind": "basic",
+          "front": "When is an argument valid?",
+          "back": "When there is no case in which all of its premises are true and its conclusion is false."
+        },
+        {
+          "id": "fol/validity/define-sound",
+          "kind": "basic",
+          "front": "When is an argument sound?",
+          "back": "When it is valid and all of its premises are true."
+        },
+        {
+          "id": "fol/validity/cats-fish",
+          "kind": "choice",
+          "prompt": "All cats are fish. All fish can fly. So all cats can fly.",
+          "choices": [
+            "Valid but not sound",
+            "Valid and sound",
+            "Invalid"
+          ],
+          "answer": 0,
+          "explain": "If the premises were true, the conclusion would have to be; but the premises are false."
+        },
+        {
+          "id": "fol/validity/paris-sky",
+          "kind": "choice",
+          "prompt": "Paris is in France. So the sky is blue. (Both sentences are true.)",
+          "choices": [
+            "Valid",
+            "Invalid"
+          ],
+          "answer": 1,
+          "explain": "There is a case where Paris is in France and the sky is not blue, so the premise doesn't guarantee the conclusion."
+        },
+        {
+          "id": "fol/validity/valid-false-conclusion",
+          "kind": "choice",
+          "prompt": "Can a valid argument have a false conclusion?",
+          "choices": [
+            "Yes, if at least one premise is false",
+            "No, never"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/validity/sound-false-conclusion",
+          "kind": "choice",
+          "prompt": "Can a sound argument have a false conclusion?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 1,
+          "explain": "Its premises are all true and it is valid, so its conclusion must be true."
+        },
+        {
+          "id": "fol/validity/swans",
+          "kind": "choice",
+          "prompt": "Every swan I have ever seen is white. So all swans are white.",
+          "choices": [
+            "Valid",
+            "Invalid, though it may be a reasonable inductive argument"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/validity/butler",
+          "kind": "choice",
+          "prompt": "Either the butler or the gardener did it. The butler didn't do it. So the gardener did it.",
+          "choices": [
+            "Valid",
+            "Invalid"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/validity/wet-street",
+          "kind": "choice",
+          "prompt": "If it rains, the street gets wet. The street is wet. So it rained.",
+          "choices": [
+            "Valid",
+            "Invalid"
+          ],
+          "answer": 1,
+          "explain": "The street could be wet for another reason, such as a street cleaner, with both premises true and the conclusion false."
+        },
+        {
+          "id": "fol/validity/invalid-means",
+          "kind": "choice",
+          "prompt": "An argument is invalid. What follows?",
+          "choices": [
+            "Its conclusion is false",
+            "There is a case in which its premises are all true and its conclusion false",
+            "One of its premises is false"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "other-notions",
+      "title": "Other logical notions",
+      "unit": 1,
+      "lesson": [
+        "A few more ideas come up again and again.",
+        {
+          "h": "Joint possibility"
+        },
+        "Sentences are *jointly possible* if there is a case where they are all true together, and *jointly impossible* otherwise. \"Jane's only brother is shorter than her\" and \"Jane's only brother is taller than her\" are jointly impossible.",
+        "An argument whose premises are jointly impossible is automatically valid: there is no case where all its premises are true, so there is certainly no case where they are true and the conclusion false.",
+        {
+          "h": "Necessary truth, falsehood and contingency"
+        },
+        {
+          "list": [
+            "A *necessary truth* is true in every case: \"Either it is raining here or it is not.\"",
+            "A *necessary falsehood* is false in every case: \"It is raining here and it is not raining here.\"",
+            "A *contingent* sentence is true in some cases and false in others: \"It is raining.\""
+          ]
+        },
+        "Something can always be true and still be contingent. \"At least seven things exist\" has always been true, but the world could have been smaller.",
+        {
+          "h": "Necessary equivalence"
+        },
+        "Two sentences are *necessarily equivalent* if they have the same truth value in every case, like \"John went to the store after he washed the dishes\" and \"John washed the dishes before he went to the store.\""
+      ],
+      "cards": [
+        {
+          "id": "fol/other-notions/jointly-possible",
+          "kind": "basic",
+          "front": "When are some sentences jointly possible?",
+          "back": "When there is a case where they are all true together."
+        },
+        {
+          "id": "fol/other-notions/contingent",
+          "kind": "basic",
+          "front": "What is a contingent sentence?",
+          "back": "One that is true in some case and false in some other case."
+        },
+        {
+          "id": "fol/other-notions/necessarily-equivalent",
+          "kind": "basic",
+          "front": "When are two sentences necessarily equivalent?",
+          "back": "When they have the same truth value in every case."
+        },
+        {
+          "id": "fol/other-notions/raining-or-not",
+          "kind": "choice",
+          "prompt": "\"Either it is raining here or it is not.\"",
+          "choices": [
+            "A necessary truth",
+            "A necessary falsehood",
+            "Contingent"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/other-notions/raining-and-not",
+          "kind": "choice",
+          "prompt": "\"It is raining here and it is not raining here.\"",
+          "choices": [
+            "A necessary truth",
+            "A necessary falsehood",
+            "Contingent"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/other-notions/seven-things",
+          "kind": "choice",
+          "prompt": "\"At least seven things exist.\"",
+          "choices": [
+            "A necessary truth",
+            "A necessary falsehood",
+            "Contingent"
+          ],
+          "answer": 2,
+          "explain": "It is true, but the world could have contained fewer things."
+        },
+        {
+          "id": "fol/other-notions/brother-taller",
+          "kind": "choice",
+          "prompt": "\"Jane's only brother is shorter than her.\" \"Jane's only brother is taller than her.\"",
+          "choices": [
+            "Jointly possible",
+            "Jointly impossible"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/other-notions/brother-younger",
+          "kind": "choice",
+          "prompt": "\"Jane's only brother is shorter than her.\" \"Jane's only brother is younger than her.\"",
+          "choices": [
+            "Jointly possible",
+            "Jointly impossible"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/other-notions/impossible-premises",
+          "kind": "choice",
+          "prompt": "An argument's premises are jointly impossible. Is it valid?",
+          "choices": [
+            "Always valid",
+            "Always invalid",
+            "It depends on the conclusion"
+          ],
+          "answer": 0,
+          "explain": "There is no case where all the premises are true, so no case where they are true and the conclusion false."
+        },
+        {
+          "id": "fol/other-notions/store-dishes",
+          "kind": "choice",
+          "prompt": "\"John went to the store after he washed the dishes.\" \"John washed the dishes before he went to the store.\"",
+          "choices": [
+            "Necessarily equivalent",
+            "Not necessarily equivalent"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "atomic-sentences",
+      "title": "Sentence letters",
+      "unit": 2,
+      "lesson": [
+        "Truth-functional logic, or *TFL*, studies arguments whose validity depends only on words like *and*, *or*, *not* and *if*. Its basic building blocks are *sentence letters*: capital letters, possibly with a number, like `A`, `P`, `R2`. A sentence letter on its own is an *atomic sentence*.",
+        "A *symbolization key* says which English sentence each letter stands for:",
+        {
+          "list": [
+            "`A`: It is raining.",
+            "`C`: Jenny is miserable."
+          ]
+        },
+        "With that key, \"It is raining and Jenny is miserable\" becomes:",
+        {
+          "formula": "A ∧ C"
+        },
+        "TFL can't see inside an atomic sentence. \"All people are mortal. Socrates is a person. So Socrates is mortal\" is valid, but in TFL its three sentences become three unrelated letters, so TFL can't show why. First-order logic, later in this course, can."
+      ],
+      "cards": [
+        {
+          "id": "fol/atomic-sentences/atomic",
+          "kind": "basic",
+          "front": "What is an atomic sentence of TFL?",
+          "back": "A sentence letter: a capital letter, possibly with a number, like A, P or R2."
+        },
+        {
+          "id": "fol/atomic-sentences/key",
+          "kind": "basic",
+          "front": "What is a symbolization key?",
+          "back": "A list saying which English sentence each sentence letter stands for."
+        },
+        {
+          "id": "fol/atomic-sentences/socrates",
+          "kind": "choice",
+          "prompt": "Why can't TFL show that \"All people are mortal; Socrates is a person; so Socrates is mortal\" is valid?",
+          "choices": [
+            "TFL sees each of these sentences only as an unanalysed letter",
+            "The argument is invalid",
+            "TFL has no symbol for \"so\""
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/atomic-sentences/rain-jenny",
+          "kind": "symbolize",
+          "prompt": "It is raining and Jenny is miserable.",
+          "key": {
+            "A": "It is raining",
+            "C": "Jenny is miserable"
+          },
+          "answer": "A ∧ C"
+        }
+      ]
+    },
+    {
+      "id": "negation-conjunction",
+      "title": "Not, and",
+      "unit": 2,
+      "lesson": [
+        "`¬` is *negation*: `¬A` says \"It is not the case that A.\" English often hides it inside a word: \"Mary is not in Barcelona,\" \"Jane is unhappy\" (careful: *unhappy* isn't always *not happy*; someone can be neither).",
+        "`∧` is *conjunction*: `A ∧ B` says \"A and B.\" Many English words become `∧`: *and*, *but*, *although*, *however*, *also*, *yet*. \"Barbara is athletic but not energetic\" is a conjunction:",
+        {
+          "example": "Barbara is athletic but not energetic.",
+          "formula": "B ∧ ¬E"
+        },
+        "Watch where the negation goes. \"Not both Adam and Barbara are athletic\" denies the conjunction; \"Neither is athletic\" denies each part:",
+        {
+          "example": "It is not the case that both Adam and Barbara are athletic.",
+          "formula": "¬(A ∧ B)"
+        },
+        {
+          "example": "Neither Adam nor Barbara is athletic.",
+          "formula": "¬A ∧ ¬B"
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/negation-conjunction/barcelona",
+          "kind": "symbolize",
+          "prompt": "Mary is not in Barcelona.",
+          "key": {
+            "B": "Mary is in Barcelona"
+          },
+          "answer": "¬B"
+        },
+        {
+          "id": "fol/negation-conjunction/adam-barbara",
+          "kind": "symbolize",
+          "prompt": "Adam is athletic, and so is Barbara.",
+          "key": {
+            "A": "Adam is athletic",
+            "B": "Barbara is athletic"
+          },
+          "answer": "A ∧ B"
+        },
+        {
+          "id": "fol/negation-conjunction/athletic-not-energetic",
+          "kind": "symbolize",
+          "prompt": "Barbara is athletic but not energetic.",
+          "key": {
+            "B": "Barbara is athletic",
+            "E": "Barbara is energetic"
+          },
+          "answer": "B ∧ ¬E",
+          "explain": "\"But\" is a conjunction in TFL; the contrast it suggests is lost."
+        },
+        {
+          "id": "fol/negation-conjunction/although",
+          "kind": "symbolize",
+          "prompt": "Although Barbara is energetic, she is not athletic.",
+          "key": {
+            "B": "Barbara is athletic",
+            "E": "Barbara is energetic"
+          },
+          "answer": "E ∧ ¬B"
+        },
+        {
+          "id": "fol/negation-conjunction/not-both",
+          "kind": "symbolize",
+          "prompt": "It is not the case that both Adam and Barbara are athletic.",
+          "key": {
+            "A": "Adam is athletic",
+            "B": "Barbara is athletic"
+          },
+          "answer": "¬(A ∧ B)"
+        },
+        {
+          "id": "fol/negation-conjunction/neither",
+          "kind": "symbolize",
+          "prompt": "Neither Adam nor Barbara is athletic.",
+          "key": {
+            "A": "Adam is athletic",
+            "B": "Barbara is athletic"
+          },
+          "answer": "¬A ∧ ¬B"
+        },
+        {
+          "id": "fol/negation-conjunction/not-both-vs-neither",
+          "kind": "choice",
+          "prompt": "Which says that Adam and Barbara are not *both* athletic?",
+          "choices": [
+            "`¬(A ∧ B)`",
+            "`¬A ∧ ¬B`"
+          ],
+          "answer": 0,
+          "explain": "`¬A ∧ ¬B` says neither is athletic, which is stronger."
+        },
+        {
+          "id": "fol/negation-conjunction/but",
+          "kind": "basic",
+          "front": "How does TFL symbolize \"but\"?",
+          "back": "As ∧. \"A but B\" is true exactly when A and B are both true; the contrast \"but\" suggests is not part of TFL."
+        }
+      ]
+    },
+    {
+      "id": "disjunction",
+      "title": "Or",
+      "unit": 2,
+      "lesson": [
+        "`∨` is *disjunction*: `A ∨ B` says \"Either A or B.\" The parts are *disjuncts*.",
+        {
+          "example": "Either Fatima will play videogames, or she will watch movies.",
+          "formula": "F ∨ M"
+        },
+        "TFL's `∨` is *inclusive*: `A ∨ B` is true when A is true, when B is true, and when both are. Sometimes English \"or\" means \"one or the other but not both\" (exclusive or). TFL writes that with more connectives:",
+        {
+          "example": "Fatima will play videogames or watch movies, but not both.",
+          "formula": "(F ∨ M) ∧ ¬(F ∧ M)"
+        },
+        "\"Neither A nor B\" can be written `¬(A ∨ B)` or, equivalently, `¬A ∧ ¬B`."
+      ],
+      "cards": [
+        {
+          "id": "fol/disjunction/games-movies",
+          "kind": "symbolize",
+          "prompt": "Either Fatima will play videogames, or she will watch movies.",
+          "key": {
+            "F": "Fatima will play videogames",
+            "M": "Fatima will watch movies"
+          },
+          "answer": "F ∨ M"
+        },
+        {
+          "id": "fol/disjunction/fatima-omar",
+          "kind": "symbolize",
+          "prompt": "Either Fatima or Omar will play videogames.",
+          "key": {
+            "F": "Fatima will play videogames",
+            "O": "Omar will play videogames"
+          },
+          "answer": "F ∨ O"
+        },
+        {
+          "id": "fol/disjunction/exclusive",
+          "kind": "symbolize",
+          "prompt": "Fatima will play videogames or watch movies, but not both.",
+          "key": {
+            "F": "Fatima will play videogames",
+            "M": "Fatima will watch movies"
+          },
+          "answer": "(F ∨ M) ∧ ¬(F ∧ M)"
+        },
+        {
+          "id": "fol/disjunction/neither-nor",
+          "kind": "symbolize",
+          "prompt": "Fatima will neither play videogames nor watch movies.",
+          "key": {
+            "F": "Fatima will play videogames",
+            "M": "Fatima will watch movies"
+          },
+          "answer": "¬(F ∨ M)"
+        },
+        {
+          "id": "fol/disjunction/wont-or-wont",
+          "kind": "symbolize",
+          "prompt": "Either Fatima won't play videogames, or she won't watch movies.",
+          "key": {
+            "F": "Fatima will play videogames",
+            "M": "Fatima will watch movies"
+          },
+          "answer": "¬F ∨ ¬M"
+        },
+        {
+          "id": "fol/disjunction/inclusive",
+          "kind": "choice",
+          "prompt": "When A and B are both true, what is `A ∨ B`?",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answer": 0,
+          "explain": "TFL's disjunction is inclusive."
+        }
+      ]
+    },
+    {
+      "id": "conditional",
+      "title": "If",
+      "unit": 2,
+      "lesson": [
+        "`→` is the *conditional*: `A → B` says \"If A, then B.\" A is the *antecedent*, B the *consequent*.",
+        "The same conditional hides behind several English forms. With `P`: Jean is in Paris, and `F`: Jean is in France, all of these are `P → F`:",
+        {
+          "list": [
+            "If Jean is in Paris, then Jean is in France.",
+            "Jean is in France if Jean is in Paris.",
+            "Jean is in Paris only if Jean is in France.",
+            "Jean's being in Paris is sufficient for Jean's being in France.",
+            "Jean's being in France is necessary for Jean's being in Paris."
+          ]
+        },
+        "The trap is *only if*. \"A only if B\" means `A → B`, not `B → A`: Jean can be in France without being in Paris, but can't be in Paris without being in France.",
+        {
+          "formula": "P → F",
+          "note": "Jean is in Paris only if Jean is in France."
+        },
+        "A rule of thumb: *if* introduces the antecedent; *only if* introduces the consequent."
+      ],
+      "cards": [
+        {
+          "id": "fol/conditional/if-then",
+          "kind": "symbolize",
+          "prompt": "If Jean is in Paris, then Jean is in France.",
+          "key": {
+            "P": "Jean is in Paris",
+            "F": "Jean is in France"
+          },
+          "answer": "P → F"
+        },
+        {
+          "id": "fol/conditional/if-after",
+          "kind": "symbolize",
+          "prompt": "Jean is in France if Jean is in Paris.",
+          "key": {
+            "P": "Jean is in Paris",
+            "F": "Jean is in France"
+          },
+          "answer": "P → F"
+        },
+        {
+          "id": "fol/conditional/only-if",
+          "kind": "symbolize",
+          "prompt": "Jean is in Paris only if Jean is in France.",
+          "key": {
+            "P": "Jean is in Paris",
+            "F": "Jean is in France"
+          },
+          "answer": "P → F",
+          "explain": "\"Only if\" introduces the consequent."
+        },
+        {
+          "id": "fol/conditional/only-if-2",
+          "kind": "symbolize",
+          "prompt": "Jean is in France only if Jean is in Paris.",
+          "key": {
+            "P": "Jean is in Paris",
+            "F": "Jean is in France"
+          },
+          "answer": "F → P"
+        },
+        {
+          "id": "fol/conditional/necessary",
+          "kind": "symbolize",
+          "prompt": "Being in France is necessary for Jean to be in Paris.",
+          "key": {
+            "P": "Jean is in Paris",
+            "F": "Jean is in France"
+          },
+          "answer": "P → F",
+          "explain": "A necessary condition is the consequent."
+        },
+        {
+          "id": "fol/conditional/sufficient",
+          "kind": "symbolize",
+          "prompt": "Jean's being in Paris is sufficient for Jean's being in France.",
+          "key": {
+            "P": "Jean is in Paris",
+            "F": "Jean is in France"
+          },
+          "answer": "P → F",
+          "explain": "A sufficient condition is the antecedent."
+        },
+        {
+          "id": "fol/conditional/dog-mammal",
+          "kind": "symbolize",
+          "prompt": "Laika is a dog only if she is a mammal.",
+          "key": {
+            "D": "Laika is a dog",
+            "M": "Laika is a mammal"
+          },
+          "answer": "D → M"
+        },
+        {
+          "id": "fol/conditional/antecedent",
+          "kind": "choice",
+          "prompt": "In `A → B`, what is A called?",
+          "choices": [
+            "The antecedent",
+            "The consequent"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/conditional/only-if-direction",
+          "kind": "choice",
+          "prompt": "\"A only if B\" is symbolized as…",
+          "choices": [
+            "`A → B`",
+            "`B → A`"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "biconditional-unless",
+      "title": "If and only if; unless",
+      "unit": 2,
+      "lesson": [
+        "`↔` is the *biconditional*: `A ↔ B` says \"A if and only if B,\" often shortened to \"A iff B.\" It is the conjunction of \"A if B\" and \"A only if B\".",
+        {
+          "example": "Laika is a dog if and only if she is a mammal.",
+          "formula": "D ↔ M"
+        },
+        "People often say *if* when they mean *if and only if* (\"You get dessert if you eat your greens\"). Interpret others charitably, but in your own writing use `↔` exactly when you mean it.",
+        {
+          "h": "Unless"
+        },
+        "\"Unless A, B\" and \"B unless A\" both mean: if not A, then B. Two equally good symbolizations, with `J`: you will wear a jacket, `D`: you will catch a cold:",
+        {
+          "example": "You will catch a cold unless you wear a jacket.",
+          "formula": "¬J → D"
+        },
+        {
+          "formula": "J ∨ D",
+          "note": "Equivalent, and usually simplest: \"unless\" can be read as \"or\"."
+        },
+        "In everyday speech, \"I'll go running unless it rains\" often also suggests I won't run if it rains. TFL's reading doesn't include that; if you mean it, write it."
+      ],
+      "cards": [
+        {
+          "id": "fol/biconditional-unless/iff",
+          "kind": "symbolize",
+          "prompt": "Laika is a dog if and only if she is a mammal.",
+          "key": {
+            "D": "Laika is a dog",
+            "M": "Laika is a mammal"
+          },
+          "answer": "D ↔ M"
+        },
+        {
+          "id": "fol/biconditional-unless/if-and-if",
+          "kind": "symbolize",
+          "prompt": "Laika is a mammal if she is a dog, and she is a dog if she is a mammal.",
+          "key": {
+            "D": "Laika is a dog",
+            "M": "Laika is a mammal"
+          },
+          "answer": "D ↔ M"
+        },
+        {
+          "id": "fol/biconditional-unless/unless-after",
+          "kind": "symbolize",
+          "prompt": "You will catch a cold unless you wear a jacket.",
+          "key": {
+            "J": "You will wear a jacket",
+            "D": "You will catch a cold"
+          },
+          "answer": "J ∨ D"
+        },
+        {
+          "id": "fol/biconditional-unless/unless-before",
+          "kind": "symbolize",
+          "prompt": "Unless you wear a jacket, you will catch a cold.",
+          "key": {
+            "J": "You will wear a jacket",
+            "D": "You will catch a cold"
+          },
+          "answer": "J ∨ D"
+        },
+        {
+          "id": "fol/biconditional-unless/running",
+          "kind": "symbolize",
+          "prompt": "I will go running unless it rains.",
+          "key": {
+            "G": "I will go running",
+            "R": "It rains"
+          },
+          "answer": "G ∨ R",
+          "explain": "TFL reads \"unless\" inclusively, as \"or\"."
+        },
+        {
+          "id": "fol/biconditional-unless/dessert",
+          "kind": "symbolize",
+          "prompt": "You get dessert if and only if you eat your greens.",
+          "key": {
+            "D": "You get dessert",
+            "G": "You eat your greens"
+          },
+          "answer": "D ↔ G"
+        },
+        {
+          "id": "fol/biconditional-unless/unless-forms",
+          "kind": "choice",
+          "prompt": "Which symbolizes \"Unless A, B\"?",
+          "choices": [
+            "`¬A → B`",
+            "`A → B`",
+            "`A ∧ B`"
+          ],
+          "answer": 0,
+          "explain": "`A ∨ B` is just as good."
+        }
+      ]
+    },
+    {
+      "id": "sentences-of-tfl",
+      "title": "Sentences of TFL",
+      "unit": 2,
+      "lesson": [
+        "Sentences of TFL are built from sentence letters by connectives: if `A` and `B` are sentences, so are `¬A`, `(A ∧ B)`, `(A ∨ B)`, `(A → B)` and `(A ↔ B)`. The *main connective* is the last one used in building the sentence: it decides what kind of sentence it is.",
+        {
+          "formula": "¬(P ∧ Q) → R",
+          "note": "Main connective: →. It is a conditional whose antecedent is ¬(P ∧ Q)."
+        },
+        {
+          "h": "Bracket conventions"
+        },
+        {
+          "list": [
+            "The outermost brackets may be dropped: `P ∧ Q` instead of `(P ∧ Q)`.",
+            "Square brackets may be used instead of round ones, to make nesting easier to read: `[(P ∧ Q) → R] ∨ S`.",
+            "A string of only `∧`s, or only `∨`s, needs no inner brackets: `P ∧ Q ∧ R`."
+          ]
+        },
+        "Mixing connectives without brackets is not allowed: `P ∧ Q ∨ R` is not a sentence, because it could mean `(P ∧ Q) ∨ R` or `P ∧ (Q ∨ R)`, which say different things. Brackets remove the ambiguity English often leaves in.",
+        {
+          "h": "Scope"
+        },
+        "The *scope* of a connective is the part of the sentence it applies to. In `¬P ∧ Q` the negation covers only `P`; in `¬(P ∧ Q)` it covers the whole conjunction."
+      ],
+      "cards": [
+        {
+          "id": "fol/sentences-of-tfl/main-1",
+          "kind": "choice",
+          "prompt": "What is the main connective of `¬(P ∧ Q) → R`?",
+          "choices": [
+            "¬",
+            "∧",
+            "→"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/sentences-of-tfl/main-2",
+          "kind": "choice",
+          "prompt": "What is the main connective of `¬(P → Q)`?",
+          "choices": [
+            "¬",
+            "→"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/sentences-of-tfl/main-3",
+          "kind": "choice",
+          "prompt": "What is the main connective of `(P ∨ Q) ∧ (R ∨ S)`?",
+          "choices": [
+            "∨",
+            "∧"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/sentences-of-tfl/main-4",
+          "kind": "choice",
+          "prompt": "What is the main connective of `¬P ∧ Q`?",
+          "choices": [
+            "¬",
+            "∧"
+          ],
+          "answer": 1,
+          "explain": "The negation's scope is only P."
+        },
+        {
+          "id": "fol/sentences-of-tfl/well-formed",
+          "kind": "choice",
+          "prompt": "Which of these is a sentence of TFL (with the bracket conventions)?",
+          "choices": [
+            "`P ∧ Q ∨ R`",
+            "`(P ∧ Q) ∨ R`",
+            "`P ¬ Q`",
+            "`∧ P Q`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/sentences-of-tfl/chain",
+          "kind": "choice",
+          "prompt": "Is `P ∧ Q ∧ R` a sentence of TFL, by the conventions?",
+          "choices": [
+            "Yes: a string of only ∧s needs no inner brackets",
+            "No: it needs brackets"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/sentences-of-tfl/scope-1",
+          "kind": "symbolize",
+          "prompt": "It is not the case that Fatima plays videogames and watches movies.",
+          "key": {
+            "F": "Fatima plays videogames",
+            "M": "Fatima watches movies"
+          },
+          "answer": "¬(F ∧ M)"
+        },
+        {
+          "id": "fol/sentences-of-tfl/scope-2",
+          "kind": "symbolize",
+          "prompt": "Fatima doesn't play videogames, but she watches movies.",
+          "key": {
+            "F": "Fatima plays videogames",
+            "M": "Fatima watches movies"
+          },
+          "answer": "¬F ∧ M"
+        },
+        {
+          "id": "fol/sentences-of-tfl/nested",
+          "kind": "symbolize",
+          "prompt": "If Fatima plays videogames and doesn't watch movies, then she reads.",
+          "key": {
+            "F": "Fatima plays videogames",
+            "M": "Fatima watches movies",
+            "R": "Fatima reads"
+          },
+          "answer": "(F ∧ ¬M) → R"
+        }
+      ]
+    },
+    {
+      "id": "use-mention",
+      "title": "Use and mention",
+      "unit": 2,
+      "lesson": [
+        "Compare \"Paris is a city\" with \"'Paris' has five letters.\" The first *uses* the word to talk about the city; the second *mentions* the word, putting it in quotation marks to talk about the word itself.",
+        "Logic needs this distinction because we constantly talk *about* sentences of TFL. The language we study (TFL) is the *object language*; the language we talk about it in (English, plus some extra symbols) is the *metalanguage*.",
+        "The book uses script letters like 𝒜 and ℬ as *metavariables*: they belong to the metalanguage and stand for any sentence of TFL. So \"𝒜 ∧ ℬ\" describes every conjunction, like `P ∧ Q` or `¬R ∧ (S ∨ T)`. In this app's lessons, plain letters in a rule (as in \"from A ∧ B infer A\") play the same role."
+      ],
+      "cards": [
+        {
+          "id": "fol/use-mention/paris-letters",
+          "kind": "choice",
+          "prompt": "Which is true?",
+          "choices": [
+            "Paris has five letters.",
+            "'Paris' has five letters."
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/use-mention/paris-capital",
+          "kind": "choice",
+          "prompt": "Is \"'Paris' is the capital of France\" true?",
+          "choices": [
+            "Yes",
+            "No: 'Paris' is a word, and a word isn't a capital city"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/use-mention/object-meta",
+          "kind": "basic",
+          "front": "What are the object language and the metalanguage?",
+          "back": "The object language is the language being studied (here TFL). The metalanguage is the language used to talk about it (English plus some symbols)."
+        },
+        {
+          "id": "fol/use-mention/metavariables",
+          "kind": "basic",
+          "front": "What does a metavariable like 𝒜 stand for?",
+          "back": "Any sentence of TFL. It belongs to the metalanguage, so it is not itself a sentence of TFL."
+        }
+      ]
+    },
+    {
+      "id": "characteristic-tables",
+      "title": "Characteristic truth tables",
+      "unit": 3,
+      "lesson": [
+        "Every sentence of TFL is either true or false; T and F are its two *truth values*. A connective is *truth-functional* when the truth value of the whole depends only on the truth values of its parts. TFL's five connectives are all truth-functional, and their *characteristic truth tables* say exactly how:",
+        {
+          "table": "¬A"
+        },
+        {
+          "table": "A ∧ B"
+        },
+        {
+          "table": "A ∨ B"
+        },
+        {
+          "table": "A → B"
+        },
+        {
+          "table": "A ↔ B"
+        },
+        "The conditional surprises people: `A → B` is false only when A is true and B is false. With a false antecedent it is true, whatever B is. That is the only truth-functional choice that makes \"if A then B\" false exactly when A happens without B.",
+        "The rows always come in the same order: the first letter's T rows first, and the last letter alternating T, F, T, F.",
+        "Not every English connective is truth-functional. Whether \"Jim is upset *because* it rained\" is true isn't settled by whether \"Jim is upset\" and \"it rained\" are true, so TFL has no symbol for *because*."
+      ],
+      "cards": [
+        {
+          "id": "fol/characteristic-tables/not",
+          "kind": "truthtable",
+          "formula": "¬P"
+        },
+        {
+          "id": "fol/characteristic-tables/and",
+          "kind": "truthtable",
+          "formula": "P ∧ Q"
+        },
+        {
+          "id": "fol/characteristic-tables/or",
+          "kind": "truthtable",
+          "formula": "P ∨ Q"
+        },
+        {
+          "id": "fol/characteristic-tables/if",
+          "kind": "truthtable",
+          "formula": "P → Q"
+        },
+        {
+          "id": "fol/characteristic-tables/iff",
+          "kind": "truthtable",
+          "formula": "P ↔ Q"
+        },
+        {
+          "id": "fol/characteristic-tables/conditional-false",
+          "kind": "choice",
+          "prompt": "When is `A → B` false?",
+          "choices": [
+            "Only when A is true and B is false",
+            "Whenever A is false",
+            "Whenever B is false"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/characteristic-tables/conditional-false-antecedent",
+          "kind": "choice",
+          "prompt": "A is false. What is `A → B`?",
+          "choices": [
+            "True, whatever B is",
+            "False, whatever B is",
+            "It depends on B"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/characteristic-tables/iff-when",
+          "kind": "choice",
+          "prompt": "When is `A ↔ B` true?",
+          "choices": [
+            "When A and B have the same truth value",
+            "When at least one of them is true",
+            "Only when both are true"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/characteristic-tables/because",
+          "kind": "choice",
+          "prompt": "Is \"because\" truth-functional?",
+          "choices": [
+            "Yes",
+            "No: the truth of \"A because B\" isn't fixed by the truth values of A and B"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "complete-tables",
+      "title": "Complete truth tables",
+      "unit": 3,
+      "lesson": [
+        "A *complete truth table* shows a sentence's truth value on every *valuation*, that is, every way of assigning T or F to its sentence letters. With n letters there are 2ⁿ rows: 2 for one letter, 4 for two, 8 for three, 16 for four.",
+        "Work from the inside out. Write a column under each connective, starting with the ones that apply to the smallest parts, and finish with the main connective, which gives the truth value of the whole sentence.",
+        {
+          "table": "(H ∧ I) → H"
+        },
+        "Here the ∧ column comes first, then the → column, which is the main connective. It is T on every row.",
+        {
+          "table": "¬(P ∨ ¬Q)"
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/complete-tables/rows-3",
+          "kind": "choice",
+          "prompt": "How many rows does a complete truth table have for a sentence with 3 sentence letters?",
+          "choices": [
+            "3",
+            "6",
+            "8",
+            "9"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/complete-tables/rows-4",
+          "kind": "choice",
+          "prompt": "How many rows for 4 sentence letters?",
+          "choices": [
+            "8",
+            "12",
+            "16"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/complete-tables/and-implies",
+          "kind": "truthtable",
+          "formula": "(P ∧ Q) → P"
+        },
+        {
+          "id": "fol/complete-tables/not-or",
+          "kind": "truthtable",
+          "formula": "¬(P ∨ Q)"
+        },
+        {
+          "id": "fol/complete-tables/not-or-not",
+          "kind": "truthtable",
+          "formula": "¬(P ∨ ¬Q)"
+        },
+        {
+          "id": "fol/complete-tables/both-ways",
+          "kind": "truthtable",
+          "formula": "(P → Q) ∧ (Q → P)"
+        },
+        {
+          "id": "fol/complete-tables/contrapositive",
+          "kind": "truthtable",
+          "formula": "¬Q → ¬P"
+        },
+        {
+          "id": "fol/complete-tables/three-letters",
+          "kind": "truthtable",
+          "formula": "P ∨ (Q ∧ R)",
+          "columns": "main"
+        },
+        {
+          "id": "fol/complete-tables/three-letters-2",
+          "kind": "truthtable",
+          "formula": "(P → Q) ∨ R",
+          "columns": "main"
+        }
+      ]
+    },
+    {
+      "id": "semantic-concepts",
+      "title": "Tautologies, equivalence, consistency",
+      "unit": 3,
+      "lesson": [
+        "Truth tables make the notions from Unit 1 exact for TFL. A \"case\" becomes a valuation, a row of the table.",
+        {
+          "list": [
+            "A *tautology* is true on every valuation (in its main column, all T).",
+            "A *contradiction* is false on every valuation (all F).",
+            "A sentence is *contingent* if it is true on some valuation and false on another.",
+            "Two sentences are *equivalent* if they have the same truth value on every valuation.",
+            "Some sentences are *jointly consistent* if some valuation makes them all true; otherwise *jointly inconsistent*."
+          ]
+        },
+        {
+          "table": "P ∨ ¬P"
+        },
+        {
+          "h": "Entailment"
+        },
+        "Sentences A₁, …, Aₙ *entail* C if no valuation makes all of A₁, …, Aₙ true and C false. We write this with the double turnstile: A₁, …, Aₙ ⊨ C. For example `P → Q, P ⊨ Q`.",
+        "`⊨` is not a symbol of TFL: it belongs to the metalanguage, and says something *about* sentences of TFL. An argument in TFL is valid exactly when its premises entail its conclusion, and A ⊨ C exactly when `A → C` is a tautology."
+      ],
+      "cards": [
+        {
+          "id": "fol/semantic-concepts/tautology",
+          "kind": "basic",
+          "front": "What is a tautology?",
+          "back": "A sentence of TFL that is true on every valuation."
+        },
+        {
+          "id": "fol/semantic-concepts/entails",
+          "kind": "basic",
+          "front": "What does \"A₁, …, Aₙ ⊨ C\" mean?",
+          "back": "No valuation makes all of A₁, …, Aₙ true and C false."
+        },
+        {
+          "id": "fol/semantic-concepts/turnstile",
+          "kind": "choice",
+          "prompt": "Is ⊨ a symbol of TFL?",
+          "choices": [
+            "Yes, like the connectives",
+            "No: it is part of the metalanguage, used to talk about TFL sentences"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/semantic-concepts/lem",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "P ∨ ¬P"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/contradiction",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "P ∧ ¬P"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/weakening",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "P → (Q → P)"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/peirce-ish",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "(P → Q) → P"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/self-negation",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "P ↔ ¬P"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/and-or",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "(P ∧ Q) → (P ∨ Q)"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/not-self-implies",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "¬(P → P)"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/contrapositive",
+          "kind": "tfl",
+          "ask": "equivalent",
+          "sentences": [
+            "P → Q",
+            "¬Q → ¬P"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/converse",
+          "kind": "tfl",
+          "ask": "equivalent",
+          "sentences": [
+            "P → Q",
+            "Q → P"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/demorgan-and",
+          "kind": "tfl",
+          "ask": "equivalent",
+          "sentences": [
+            "¬(P ∧ Q)",
+            "¬P ∨ ¬Q"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/demorgan-wrong",
+          "kind": "tfl",
+          "ask": "equivalent",
+          "sentences": [
+            "¬(P ∨ Q)",
+            "¬P ∨ ¬Q"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/unless",
+          "kind": "tfl",
+          "ask": "equivalent",
+          "sentences": [
+            "J ∨ D",
+            "¬J → D"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/inconsistent-3",
+          "kind": "tfl",
+          "ask": "consistent",
+          "sentences": [
+            "P ∨ Q",
+            "¬P",
+            "¬Q"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/consistent-3",
+          "kind": "tfl",
+          "ask": "consistent",
+          "sentences": [
+            "P → Q",
+            "¬Q",
+            "P ∨ R"
+          ]
+        },
+        {
+          "id": "fol/semantic-concepts/iff-inconsistent",
+          "kind": "tfl",
+          "ask": "consistent",
+          "sentences": [
+            "P ↔ Q",
+            "P",
+            "¬Q"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validity-by-table",
+      "title": "Testing arguments with truth tables",
+      "unit": 3,
+      "lesson": [
+        "To test an argument in TFL, look for a valuation that makes every premise true and the conclusion false. If there is one, the argument is invalid, and that row is a *counterexample*. If there is none, the argument is valid.",
+        "Some forms come up so often they have names. *Modus ponens* (`P → Q, P ⊨ Q`) and *modus tollens* (`P → Q, ¬Q ⊨ ¬P`) are valid. Two look-alikes are not:",
+        {
+          "list": [
+            "*Affirming the consequent*: from `P → Q` and `Q`, conclude `P`. Invalid: P false, Q true is a counterexample.",
+            "*Denying the antecedent*: from `P → Q` and `¬P`, conclude `¬Q`. Invalid: same counterexample."
+          ]
+        },
+        "Two odd-looking facts follow from the definition. A contradiction entails everything (no valuation makes it true), and a tautology is entailed by everything (no valuation makes it false)."
+      ],
+      "cards": [
+        {
+          "id": "fol/validity-by-table/modus-ponens",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P → Q",
+            "P",
+            "Q"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/affirming-consequent",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P → Q",
+            "Q",
+            "P"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/modus-tollens",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P → Q",
+            "¬Q",
+            "¬P"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/denying-antecedent",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P → Q",
+            "¬P",
+            "¬Q"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/disjunctive-syllogism",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P ∨ Q",
+            "¬P",
+            "Q"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/or-not-exclusive",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P ∨ Q",
+            "P",
+            "¬Q"
+          ],
+          "notes": "TFL's ∨ is inclusive, so P being true doesn't rule out Q."
+        },
+        {
+          "id": "fol/validity-by-table/chain",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P → Q",
+            "Q → R",
+            "P → R"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/explosion",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P ∧ ¬P",
+            "Q"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/tautology-conclusion",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "Q",
+            "P ∨ ¬P"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/dilemma",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P ∨ Q",
+            "P → R",
+            "Q → R",
+            "R"
+          ]
+        },
+        {
+          "id": "fol/validity-by-table/entails-tautology",
+          "kind": "choice",
+          "prompt": "A ⊨ C exactly when `A → C` is…",
+          "choices": [
+            "a tautology",
+            "a contradiction",
+            "contingent"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/validity-by-table/counterexample",
+          "kind": "choice",
+          "prompt": "What is a counterexample to an argument in TFL?",
+          "choices": [
+            "A valuation making every premise true and the conclusion false",
+            "A valuation making every premise false",
+            "A false premise"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What TFL can't see",
+      "unit": 3,
+      "lesson": [
+        "TFL only sees how sentences are built from atomic sentences by connectives. Some English arguments are valid for reasons inside the atomic sentences:",
+        {
+          "list": [
+            "Daisy has four legs.",
+            "So: Daisy has more than two legs."
+          ]
+        },
+        "In TFL this becomes `D`, so `T`: invalid, because a valuation can make D true and T false. The English argument is still valid; TFL just can't see why. So an invalid TFL symbolization doesn't prove the English argument invalid. A valid one does show the English argument is valid (if the symbolization is faithful).",
+        "Some sentences also strain TFL's truth tables. The conditional gives \"If the moon is made of cheese, then 2 + 2 = 4\" the value T, though most people wouldn't say it. TFL's conditional, the *material conditional*, captures only the truth-functional part of \"if\"."
+      ],
+      "cards": [
+        {
+          "id": "fol/limitations/invalid-symbolization",
+          "kind": "choice",
+          "prompt": "An English argument's faithful TFL symbolization is invalid. Is the English argument invalid?",
+          "choices": [
+            "Not necessarily: its validity may depend on structure inside the atomic sentences",
+            "Yes, definitely"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/limitations/valid-symbolization",
+          "kind": "choice",
+          "prompt": "An English argument's faithful TFL symbolization is valid. Is the English argument valid?",
+          "choices": [
+            "Yes",
+            "Not necessarily"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/limitations/daisy",
+          "kind": "choice",
+          "prompt": "\"Daisy has four legs. So Daisy has more than two legs.\" In TFL, with D and T as its two sentences, the argument is…",
+          "choices": [
+            "valid",
+            "invalid, though the English argument is valid"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/limitations/material",
+          "kind": "basic",
+          "front": "What is the \"material conditional\"?",
+          "back": "TFL's →: true unless the antecedent is true and the consequent false. It captures only the truth-functional part of \"if\"."
+        }
+      ]
+    },
+    {
+      "id": "shortcuts-partial",
+      "title": "Shortcuts and partial tables",
+      "unit": 3,
+      "lesson": [
+        "You rarely need every row. A few facts let you skip work:",
+        {
+          "list": [
+            "A conjunction with a false conjunct is false.",
+            "A disjunction with a true disjunct is true.",
+            "A conditional with a false antecedent, or a true consequent, is true.",
+            "A biconditional is true exactly when both sides match."
+          ]
+        },
+        "A *partial truth table* checks only the rows that matter. To show a sentence is *not* a tautology, one row where it is false is enough. To show an argument is *invalid*, one row with true premises and a false conclusion is enough.",
+        "To show a sentence *is* a tautology, or an argument *is* valid, you have to rule out every row. Often the quickest way is to assume the bad row exists and show it can't: \"suppose `P → (Q → P)` is false; then P is true and `Q → P` is false; but `Q → P` with P true is true, so no row makes it false.\""
+      ],
+      "cards": [
+        {
+          "id": "fol/shortcuts-partial/one-row",
+          "kind": "choice",
+          "prompt": "How many rows do you need to show a sentence is not a tautology?",
+          "choices": [
+            "One row where it is false",
+            "Every row"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/shortcuts-partial/show-valid",
+          "kind": "choice",
+          "prompt": "What do you need to show an argument is valid?",
+          "choices": [
+            "That no row makes the premises true and the conclusion false",
+            "One row where the premises and conclusion are all true"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/shortcuts-partial/false-row",
+          "kind": "choice",
+          "prompt": "Which valuation makes `P → (Q ∧ R)` false?",
+          "choices": [
+            "P true, Q true, R true",
+            "P true, Q false, R true",
+            "P false, Q false, R false"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/shortcuts-partial/short-and",
+          "kind": "choice",
+          "prompt": "Q is false. What is `(P ∨ R) ∧ Q`, whatever P and R are?",
+          "choices": [
+            "False",
+            "True",
+            "It depends"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/shortcuts-partial/short-if",
+          "kind": "choice",
+          "prompt": "R is true. What is `(P ∧ ¬Q) → R`?",
+          "choices": [
+            "True",
+            "False",
+            "It depends"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/shortcuts-partial/partial-1",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P → (Q ∨ R)",
+            "¬R",
+            "P → Q"
+          ]
+        },
+        {
+          "id": "fol/shortcuts-partial/partial-2",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "(P ∧ Q) → R",
+            "P",
+            "Q → R"
+          ]
+        },
+        {
+          "id": "fol/shortcuts-partial/partial-3",
+          "kind": "tfl",
+          "ask": "valid",
+          "sentences": [
+            "P ∨ (Q ∧ R)",
+            "¬P ∨ R"
+          ]
+        },
+        {
+          "id": "fol/shortcuts-partial/partial-4",
+          "kind": "tfl",
+          "ask": "classify",
+          "sentences": [
+            "(P → Q) ∨ (Q → P)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proofs-intro-conjunction",
+      "title": "Proofs, reiteration and conjunction",
+      "unit": 4,
+      "lesson": [
+        "A truth table checks an argument by looking at every valuation. A *natural deduction proof* checks it differently: it starts from the premises and reaches the conclusion in small steps, each one allowed by a rule. The system here is forall x's *Fitch-style* system.",
+        "Every line has a number, a sentence, and a justification on the right. Premises are marked PR and sit above a horizontal line. Each later line cites the rule it uses and the line numbers it uses it on.",
+        {
+          "h": "Reiteration"
+        },
+        "*R m*: you may repeat any earlier line m. It sounds useless, but it is needed later, inside subproofs.",
+        {
+          "h": "Conjunction"
+        },
+        "*∧I m, n*: from A on line m and B on line n, write `A ∧ B`. *∧E m*: from `A ∧ B` on line m, write A, or write B. Here is a whole proof that ∧ commutes:",
+        {
+          "proof": [
+            "| P ∧ Q : PR",
+            "| Q : ∧E 1",
+            "| P : ∧E 1",
+            "| Q ∧ P : ∧I 2, 3"
+          ]
+        },
+        "Line 4 cites line 2 first because Q is the left conjunct. The order of the citation matches the order in the new conjunction."
+      ],
+      "cards": [
+        {
+          "id": "fol/proofs-intro-conjunction/what-proof",
+          "kind": "basic",
+          "front": "What is a natural deduction proof?",
+          "back": "A numbered list of sentences that starts from the premises and reaches the conclusion, where every line after the premises is justified by a rule applied to earlier lines."
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/pr",
+          "kind": "choice",
+          "prompt": "What does \"PR\" mark?",
+          "choices": [
+            "A premise",
+            "A line proved by reiteration",
+            "A line that is proved"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/and-elim",
+          "kind": "choice",
+          "prompt": "From `(A ∨ B) ∧ C` on line 3, what can ∧E 3 give?",
+          "choices": [
+            "Only `A ∨ B`",
+            "Only `C`",
+            "Either `A ∨ B` or `C`",
+            "`A`"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/r-and-e",
+          "kind": "rule",
+          "proof": [
+            "| P ∧ Q : PR",
+            "| Q : ∧E 1",
+            "| P : ∧E 1",
+            "| Q ∧ P : ∧I 2, 3"
+          ],
+          "line": 2
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/r-and-i",
+          "kind": "rule",
+          "proof": [
+            "| P ∧ Q : PR",
+            "| Q : ∧E 1",
+            "| P : ∧E 1",
+            "| Q ∧ P : ∧I 2, 3"
+          ],
+          "line": 4
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/and-comm",
+          "kind": "proof",
+          "premises": [
+            "P ∧ Q"
+          ],
+          "conclusion": "Q ∧ P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ∧ Q : PR",
+            "| Q : ∧E 1",
+            "| P : ∧E 1",
+            "| Q ∧ P : ∧I 2, 3"
+          ]
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/and-assoc",
+          "kind": "proof",
+          "premises": [
+            "(P ∧ Q) ∧ R"
+          ],
+          "conclusion": "P ∧ (Q ∧ R)",
+          "rules": "tfl-basic",
+          "solution": [
+            "| (P ∧ Q) ∧ R : PR",
+            "| P ∧ Q : ∧E 1",
+            "| R : ∧E 1",
+            "| P : ∧E 2",
+            "| Q : ∧E 2",
+            "| Q ∧ R : ∧I 5, 3",
+            "| P ∧ (Q ∧ R) : ∧I 4, 6"
+          ],
+          "hint": "Take the big conjunction apart completely, then build the new one."
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/and-build",
+          "kind": "proof",
+          "premises": [
+            "P",
+            "Q"
+          ],
+          "conclusion": "(P ∧ Q) ∧ P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P : PR",
+            "| Q : PR",
+            "| P ∧ Q : ∧I 1, 2",
+            "| (P ∧ Q) ∧ P : ∧I 3, 1"
+          ]
+        },
+        {
+          "id": "fol/proofs-intro-conjunction/and-e-inner",
+          "kind": "fixproof",
+          "proof": [
+            "| A ∧ (B ∧ C) : PR",
+            "| (B ∨ C) → D : PR",
+            "| B : ∧E 1",
+            "| B ∨ C : ∨I 3",
+            "| D : →E 2, 4"
+          ],
+          "explain": "∧E only takes off the main conjunction. From line 1 it gives A or `B ∧ C`, not B. You need a step for `B ∧ C` first."
+        }
+      ]
+    },
+    {
+      "id": "conditional-subproofs",
+      "title": "Conditionals and subproofs",
+      "unit": 4,
+      "lesson": [
+        "*→E m, n*: from `A → B` on line m and A on line n, write B. This is modus ponens.",
+        "To *prove* a conditional, you make an assumption. A *subproof* starts with a line marked AS (assumption) and is drawn one bar further in. Inside it you reason as if the assumption were true.",
+        "*→I i–j*: if a subproof assumes A on line i and reaches B on line j, you may close it and write `A → B` outside it.",
+        {
+          "proof": [
+            "| P → Q : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| R : →E 2, 4",
+            "| P → R : →I 3–5"
+          ]
+        },
+        "Once a subproof is closed, its lines are off limits: no later line may cite line 3, 4 or 5 on its own. You may only cite the whole subproof, as →I 3–5 does. A proof is finished only when every subproof is closed and the conclusion is on the outermost bar.",
+        "A subproof can have just one line: assume P, and that same line is the conclusion you need, so →I gives `P → P` with no premises at all."
+      ],
+      "cards": [
+        {
+          "id": "fol/conditional-subproofs/closed",
+          "kind": "choice",
+          "prompt": "After →I 3–5, may a later line cite line 4?",
+          "choices": [
+            "No: line 4 is in a closed subproof",
+            "Yes, any earlier line can be cited"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/conditional-subproofs/as-anything",
+          "kind": "choice",
+          "prompt": "What may you assume at the start of a subproof?",
+          "choices": [
+            "Any sentence you like",
+            "Only a premise",
+            "Only something already proved"
+          ],
+          "answer": 0,
+          "explain": "Any assumption is allowed, because the subproof must be closed before its result is used, and closing it records the assumption in the conclusion."
+        },
+        {
+          "id": "fol/conditional-subproofs/r-if-e",
+          "kind": "rule",
+          "proof": [
+            "| P → Q : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| R : →E 2, 4",
+            "| P → R : →I 3–5"
+          ],
+          "line": 4
+        },
+        {
+          "id": "fol/conditional-subproofs/r-if-i",
+          "kind": "rule",
+          "proof": [
+            "| P → Q : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| R : →E 2, 4",
+            "| P → R : →I 3–5"
+          ],
+          "line": 6
+        },
+        {
+          "id": "fol/conditional-subproofs/r-if-e2",
+          "kind": "rule",
+          "proof": [
+            "| P → Q : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| R : →E 2, 4",
+            "| P → R : →I 3–5"
+          ],
+          "line": 5
+        },
+        {
+          "id": "fol/conditional-subproofs/hyp-syll",
+          "kind": "proof",
+          "premises": [
+            "P → Q",
+            "Q → R"
+          ],
+          "conclusion": "P → R",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → Q : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| R : →E 2, 4",
+            "| P → R : →I 3–5"
+          ],
+          "hint": "Assume P, then use →E twice."
+        },
+        {
+          "id": "fol/conditional-subproofs/identity",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "P → P",
+          "rules": "tfl-basic",
+          "solution": [
+            "|| P : AS",
+            "| P → P : →I 1–1"
+          ]
+        },
+        {
+          "id": "fol/conditional-subproofs/weaken",
+          "kind": "proof",
+          "premises": [
+            "P"
+          ],
+          "conclusion": "Q → P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P : PR",
+            "|| Q : AS",
+            "|| P : R 1",
+            "| Q → P : →I 2–3"
+          ],
+          "hint": "Assume Q. Then you need P inside the subproof: reiterate it."
+        },
+        {
+          "id": "fol/conditional-subproofs/import",
+          "kind": "proof",
+          "premises": [
+            "P → (Q → R)"
+          ],
+          "conclusion": "(P ∧ Q) → R",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → (Q → R) : PR",
+            "|| P ∧ Q : AS",
+            "|| P : ∧E 2",
+            "|| Q : ∧E 2",
+            "|| Q → R : →E 1, 3",
+            "|| R : →E 5, 4",
+            "| (P ∧ Q) → R : →I 2–6"
+          ]
+        },
+        {
+          "id": "fol/conditional-subproofs/export",
+          "kind": "proof",
+          "premises": [
+            "(P ∧ Q) → R"
+          ],
+          "conclusion": "P → (Q → R)",
+          "rules": "tfl-basic",
+          "solution": [
+            "| (P ∧ Q) → R : PR",
+            "|| P : AS",
+            "||| Q : AS",
+            "||| P ∧ Q : ∧I 2, 3",
+            "||| R : →E 1, 4",
+            "|| Q → R : →I 3–5",
+            "| P → (Q → R) : →I 2–6"
+          ],
+          "hint": "You need a subproof inside a subproof: assume P, then assume Q."
+        },
+        {
+          "id": "fol/conditional-subproofs/closed-cite",
+          "kind": "fixproof",
+          "proof": [
+            "| P → Q : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 2",
+            "| P → Q : →I 2–3",
+            "| Q : R 3"
+          ],
+          "explain": "Line 3 is inside the subproof that closed at line 4. Nothing after that may cite it."
+        },
+        {
+          "id": "fol/conditional-subproofs/affirm",
+          "kind": "fixproof",
+          "proof": [
+            "| P → Q : PR",
+            "| Q : PR",
+            "| P : →E 1, 2"
+          ],
+          "explain": "→E needs the antecedent P, not the consequent Q. This is affirming the consequent, which is invalid."
+        },
+        {
+          "id": "fol/conditional-subproofs/wrong-way",
+          "kind": "fixproof",
+          "proof": [
+            "| P ∧ Q : PR",
+            "|| Q : AS",
+            "|| P : ∧E 1",
+            "| P → Q : →I 2–3"
+          ],
+          "explain": "The subproof assumes Q and reaches P, so →I gives `Q → P`, not `P → Q`."
+        }
+      ]
+    },
+    {
+      "id": "biconditional",
+      "title": "The biconditional",
+      "unit": 4,
+      "lesson": [
+        "*↔I i–j, k–l*: if one subproof assumes A and reaches B, and another assumes B and reaches A, write `A ↔ B`.",
+        "*↔E m, n*: from `A ↔ B` and one side, write the other side. It works in both directions: from A get B, or from B get A.",
+        {
+          "proof": [
+            "| P ↔ Q : PR",
+            "|| Q : AS",
+            "|| P : ↔E 1, 2",
+            "|| P : AS",
+            "|| Q : ↔E 1, 4",
+            "| Q ↔ P : ↔I 2–3, 4–5"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/biconditional/iff-e",
+          "kind": "choice",
+          "prompt": "From `P ↔ Q` and `Q`, what does ↔E give?",
+          "choices": [
+            "P",
+            "Q → P",
+            "Nothing: ↔E needs the left side"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/biconditional/iff-i-needs",
+          "kind": "choice",
+          "prompt": "How many subproofs does ↔I need?",
+          "choices": [
+            "One",
+            "Two, one for each direction",
+            "None"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/biconditional/r-iff-e",
+          "kind": "rule",
+          "proof": [
+            "| P ↔ Q : PR",
+            "|| Q : AS",
+            "|| P : ↔E 1, 2",
+            "|| P : AS",
+            "|| Q : ↔E 1, 4",
+            "| Q ↔ P : ↔I 2–3, 4–5"
+          ],
+          "line": 3
+        },
+        {
+          "id": "fol/biconditional/r-iff-i",
+          "kind": "rule",
+          "proof": [
+            "| P ↔ Q : PR",
+            "|| Q : AS",
+            "|| P : ↔E 1, 2",
+            "|| P : AS",
+            "|| Q : ↔E 1, 4",
+            "| Q ↔ P : ↔I 2–3, 4–5"
+          ],
+          "line": 6
+        },
+        {
+          "id": "fol/biconditional/iff-mp",
+          "kind": "proof",
+          "premises": [
+            "P ↔ Q",
+            "Q"
+          ],
+          "conclusion": "P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ↔ Q : PR",
+            "| Q : PR",
+            "| P : ↔E 1, 2"
+          ]
+        },
+        {
+          "id": "fol/biconditional/iff-sym",
+          "kind": "proof",
+          "premises": [
+            "P ↔ Q"
+          ],
+          "conclusion": "Q ↔ P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ↔ Q : PR",
+            "|| Q : AS",
+            "|| P : ↔E 1, 2",
+            "|| P : AS",
+            "|| Q : ↔E 1, 4",
+            "| Q ↔ P : ↔I 2–3, 4–5"
+          ]
+        },
+        {
+          "id": "fol/biconditional/iff-from-ifs",
+          "kind": "proof",
+          "premises": [
+            "(P → Q) ∧ (Q → P)"
+          ],
+          "conclusion": "P ↔ Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| (P → Q) ∧ (Q → P) : PR",
+            "| P → Q : ∧E 1",
+            "| Q → P : ∧E 1",
+            "|| P : AS",
+            "|| Q : →E 2, 4",
+            "|| Q : AS",
+            "|| P : →E 3, 6",
+            "| P ↔ Q : ↔I 4–5, 6–7"
+          ]
+        },
+        {
+          "id": "fol/biconditional/iff-to-if",
+          "kind": "proof",
+          "premises": [
+            "P ↔ Q"
+          ],
+          "conclusion": "P → Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ↔ Q : PR",
+            "|| P : AS",
+            "|| Q : ↔E 1, 2",
+            "| P → Q : →I 2–3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disjunction-rules",
+      "title": "Disjunction",
+      "unit": 4,
+      "lesson": [
+        "*∨I m*: from A, write `A ∨ B` or `B ∨ A`, for any sentence B at all. If A is true, any disjunction with A in it is true.",
+        "*∨E m, i–j, k–l*: to use `A ∨ B`, show that the same conclusion C follows either way. One subproof assumes A and reaches C; another assumes B and reaches C. Then C follows from `A ∨ B`. This is *argument by cases*.",
+        {
+          "proof": [
+            "| P ∨ Q : PR",
+            "| P → R : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| R : →E 2, 4",
+            "|| Q : AS",
+            "|| R : →E 3, 6",
+            "| R : ∨E 1, 4–5, 6–7"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/disjunction-rules/or-i",
+          "kind": "choice",
+          "prompt": "From P, which can ∨I give?",
+          "choices": [
+            "`P ∨ Q` only",
+            "`P ∨ (anything)` or `(anything) ∨ P`",
+            "`P ∧ Q`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/disjunction-rules/or-e-same",
+          "kind": "choice",
+          "prompt": "In ∨E, what must the two subproofs end with?",
+          "choices": [
+            "The same sentence",
+            "The two disjuncts",
+            "A contradiction"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/disjunction-rules/r-or-e",
+          "kind": "rule",
+          "proof": [
+            "| P ∨ Q : PR",
+            "| P → R : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| R : →E 2, 4",
+            "|| Q : AS",
+            "|| R : →E 3, 6",
+            "| R : ∨E 1, 4–5, 6–7"
+          ],
+          "line": 8
+        },
+        {
+          "id": "fol/disjunction-rules/r-or-i",
+          "kind": "rule",
+          "proof": [
+            "| P : PR",
+            "| P ∨ Q : ∨I 1"
+          ],
+          "line": 2
+        },
+        {
+          "id": "fol/disjunction-rules/or-intro",
+          "kind": "proof",
+          "premises": [
+            "P"
+          ],
+          "conclusion": "P ∨ Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P : PR",
+            "| P ∨ Q : ∨I 1"
+          ]
+        },
+        {
+          "id": "fol/disjunction-rules/or-comm",
+          "kind": "proof",
+          "premises": [
+            "P ∨ Q"
+          ],
+          "conclusion": "Q ∨ P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ∨ Q : PR",
+            "|| P : AS",
+            "|| Q ∨ P : ∨I 2",
+            "|| Q : AS",
+            "|| Q ∨ P : ∨I 4",
+            "| Q ∨ P : ∨E 1, 2–3, 4–5"
+          ],
+          "hint": "Argue by cases: whichever disjunct is true, you can reach `Q ∨ P`."
+        },
+        {
+          "id": "fol/disjunction-rules/dilemma",
+          "kind": "proof",
+          "premises": [
+            "P ∨ Q",
+            "P → R",
+            "Q → R"
+          ],
+          "conclusion": "R",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ∨ Q : PR",
+            "| P → R : PR",
+            "| Q → R : PR",
+            "|| P : AS",
+            "|| R : →E 2, 4",
+            "|| Q : AS",
+            "|| R : →E 3, 6",
+            "| R : ∨E 1, 4–5, 6–7"
+          ]
+        },
+        {
+          "id": "fol/disjunction-rules/distribute-back",
+          "kind": "proof",
+          "premises": [
+            "(P ∧ Q) ∨ (P ∧ R)"
+          ],
+          "conclusion": "P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| (P ∧ Q) ∨ (P ∧ R) : PR",
+            "|| P ∧ Q : AS",
+            "|| P : ∧E 2",
+            "|| P ∧ R : AS",
+            "|| P : ∧E 4",
+            "| P : ∨E 1, 2–3, 4–5"
+          ]
+        },
+        {
+          "id": "fol/disjunction-rules/or-e-different",
+          "kind": "fixproof",
+          "proof": [
+            "| P ∨ Q : PR",
+            "|| P : AS",
+            "|| P ∨ Q : ∨I 2",
+            "|| Q : AS",
+            "|| Q ∨ P : ∨I 4",
+            "| P ∨ Q : ∨E 1, 2–3, 4–5"
+          ],
+          "explain": "The two subproofs end with different sentences (`P ∨ Q` and `Q ∨ P`). ∨E needs them to end with the same one."
+        }
+      ]
+    },
+    {
+      "id": "negation-rules",
+      "title": "Negation and contradiction",
+      "unit": 4,
+      "lesson": [
+        "The symbol ⊥ means \"contradiction\". It is a sentence that is false on every valuation.",
+        {
+          "list": [
+            "*¬E m, n*: from A and `¬A`, write ⊥. (By convention cite the negation first; the order doesn't matter.)",
+            "*¬I i–j*: if a subproof assumes A and reaches ⊥, write `¬A`.",
+            "*IP i–j* (indirect proof): if a subproof assumes `¬A` and reaches ⊥, write A.",
+            "*X m*: from ⊥, write any sentence at all."
+          ]
+        },
+        {
+          "proof": [
+            "| P → Q : PR",
+            "| ¬Q : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| ⊥ : ¬E 2, 4",
+            "| ¬P : ¬I 3–5"
+          ]
+        },
+        "¬I and IP are both *proof by contradiction*. The difference is which sentence you assume: ¬I proves a negation by assuming the unnegated sentence; IP proves anything by assuming its negation.",
+        {
+          "proof": [
+            "| ¬¬P : PR",
+            "|| ¬P : AS",
+            "|| ⊥ : ¬E 1, 2",
+            "| P : IP 2–3"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/negation-rules/bottom",
+          "kind": "choice",
+          "prompt": "What does ⊥ stand for?",
+          "choices": [
+            "A contradiction",
+            "Any sentence",
+            "The negation of the last line"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/negation-rules/neg-i",
+          "kind": "choice",
+          "prompt": "A subproof assumes Q and reaches ⊥. What does ¬I give?",
+          "choices": [
+            "¬Q",
+            "Q",
+            "⊥"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/negation-rules/ip",
+          "kind": "choice",
+          "prompt": "A subproof assumes ¬Q and reaches ⊥. Which rule gives Q?",
+          "choices": [
+            "IP",
+            "¬I",
+            "X",
+            "¬E"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/negation-rules/x",
+          "kind": "choice",
+          "prompt": "What does X let you write from ⊥?",
+          "choices": [
+            "Any sentence",
+            "Only ¬⊥",
+            "The last assumption"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/negation-rules/r-neg-e",
+          "kind": "rule",
+          "proof": [
+            "| P → Q : PR",
+            "| ¬Q : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| ⊥ : ¬E 2, 4",
+            "| ¬P : ¬I 3–5"
+          ],
+          "line": 5
+        },
+        {
+          "id": "fol/negation-rules/r-neg-i",
+          "kind": "rule",
+          "proof": [
+            "| P → Q : PR",
+            "| ¬Q : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| ⊥ : ¬E 2, 4",
+            "| ¬P : ¬I 3–5"
+          ],
+          "line": 6
+        },
+        {
+          "id": "fol/negation-rules/r-ip",
+          "kind": "rule",
+          "proof": [
+            "| ¬¬P : PR",
+            "|| ¬P : AS",
+            "|| ⊥ : ¬E 1, 2",
+            "| P : IP 2–3"
+          ],
+          "line": 4
+        },
+        {
+          "id": "fol/negation-rules/r-x",
+          "kind": "rule",
+          "proof": [
+            "| P : PR",
+            "| ¬P : PR",
+            "| ⊥ : ¬E 2, 1",
+            "| Q : X 3"
+          ],
+          "line": 4
+        },
+        {
+          "id": "fol/negation-rules/dni",
+          "kind": "proof",
+          "premises": [
+            "P"
+          ],
+          "conclusion": "¬¬P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P : PR",
+            "|| ¬P : AS",
+            "|| ⊥ : ¬E 2, 1",
+            "| ¬¬P : ¬I 2–3"
+          ]
+        },
+        {
+          "id": "fol/negation-rules/dne",
+          "kind": "proof",
+          "premises": [
+            "¬¬P"
+          ],
+          "conclusion": "P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| ¬¬P : PR",
+            "|| ¬P : AS",
+            "|| ⊥ : ¬E 1, 2",
+            "| P : IP 2–3"
+          ],
+          "hint": "Assume ¬P and use IP."
+        },
+        {
+          "id": "fol/negation-rules/explode",
+          "kind": "proof",
+          "premises": [
+            "P",
+            "¬P"
+          ],
+          "conclusion": "Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P : PR",
+            "| ¬P : PR",
+            "| ⊥ : ¬E 2, 1",
+            "| Q : X 3"
+          ]
+        },
+        {
+          "id": "fol/negation-rules/mt-basic",
+          "kind": "proof",
+          "premises": [
+            "P → Q",
+            "¬Q"
+          ],
+          "conclusion": "¬P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → Q : PR",
+            "| ¬Q : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| ⊥ : ¬E 2, 4",
+            "| ¬P : ¬I 3–5"
+          ],
+          "hint": "Assume P and aim for ⊥."
+        },
+        {
+          "id": "fol/negation-rules/self-refute",
+          "kind": "proof",
+          "premises": [
+            "P → ¬P"
+          ],
+          "conclusion": "¬P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → ¬P : PR",
+            "|| P : AS",
+            "|| ¬P : →E 1, 2",
+            "|| ⊥ : ¬E 3, 2",
+            "| ¬P : ¬I 2–4"
+          ]
+        },
+        {
+          "id": "fol/negation-rules/not-or-left",
+          "kind": "proof",
+          "premises": [
+            "¬(P ∨ Q)"
+          ],
+          "conclusion": "¬P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| ¬(P ∨ Q) : PR",
+            "|| P : AS",
+            "|| P ∨ Q : ∨I 2",
+            "|| ⊥ : ¬E 1, 3",
+            "| ¬P : ¬I 2–4"
+          ]
+        },
+        {
+          "id": "fol/negation-rules/neg-i-no-bottom",
+          "kind": "fixproof",
+          "proof": [
+            "| P → Q : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 2",
+            "| ¬P : ¬I 2–3"
+          ],
+          "explain": "¬I needs a subproof that ends in ⊥. This one ends in Q."
+        },
+        {
+          "id": "fol/negation-rules/x-no-bottom",
+          "kind": "fixproof",
+          "proof": [
+            "| P : PR",
+            "| Q : X 1"
+          ],
+          "explain": "X only works from ⊥. Line 1 is just P."
+        }
+      ]
+    },
+    {
+      "id": "strategies",
+      "title": "Proof strategies",
+      "unit": 4,
+      "lesson": [
+        "Proofs can feel like guessing. These habits from forall x make it far less so:",
+        {
+          "list": [
+            "Work backwards from the conclusion. Ask what its main connective is, and use that connective's introduction rule: to prove `A → B`, assume A and aim for B; to prove `¬A`, assume A and aim for ⊥; to prove `A ↔ B`, set up both subproofs.",
+            "Work forwards from what you have. Use elimination rules: break up conjunctions, apply →E when you have the antecedent, and plan an ∨E when you have a disjunction.",
+            "Keep a written goal for each subproof, and know which assumption each one rests on.",
+            "When nothing else works, try indirect proof: assume the negation of what you want, and aim for ⊥.",
+            "To prove a disjunction, you usually can't just pick a side with ∨I. Often you need IP or ∨E."
+          ]
+        },
+        {
+          "proof": [
+            "|| ¬(P ∨ ¬P) : AS",
+            "||| P : AS",
+            "||| P ∨ ¬P : ∨I 2",
+            "||| ⊥ : ¬E 1, 3",
+            "|| ¬P : ¬I 2–4",
+            "|| P ∨ ¬P : ∨I 5",
+            "|| ⊥ : ¬E 1, 6",
+            "| P ∨ ¬P : IP 1–7"
+          ],
+          "note": "Excluded middle with no premises: you can't prove either side, so assume the opposite and reach ⊥."
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/strategies/goal-if",
+          "kind": "choice",
+          "prompt": "Your goal is `A → B`. What is usually the first move?",
+          "choices": [
+            "Assume A and aim for B",
+            "Assume B and aim for A",
+            "Use ∨I"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/strategies/goal-neg",
+          "kind": "choice",
+          "prompt": "Your goal is `¬A`. What is usually the first move?",
+          "choices": [
+            "Assume A and aim for ⊥",
+            "Assume ¬A and aim for ⊥",
+            "Use X"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/strategies/goal-or",
+          "kind": "choice",
+          "prompt": "Your goal is `P ∨ ¬P` with no premises. Why won't ∨I alone work?",
+          "choices": [
+            "You can't prove P or ¬P on its own",
+            "Because ∨I needs two subproofs",
+            "Because it isn't a tautology"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/strategies/lem",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "P ∨ ¬P",
+          "rules": "tfl-basic",
+          "solution": [
+            "|| ¬(P ∨ ¬P) : AS",
+            "||| P : AS",
+            "||| P ∨ ¬P : ∨I 2",
+            "||| ⊥ : ¬E 1, 3",
+            "|| ¬P : ¬I 2–4",
+            "|| P ∨ ¬P : ∨I 5",
+            "|| ⊥ : ¬E 1, 6",
+            "| P ∨ ¬P : IP 1–7"
+          ],
+          "hint": "Assume ¬(P ∨ ¬P). Inside it, assume P and find a contradiction, so you get ¬P."
+        },
+        {
+          "id": "fol/strategies/not-both",
+          "kind": "proof",
+          "premises": [
+            "¬(P ∧ Q)",
+            "P"
+          ],
+          "conclusion": "¬Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| ¬(P ∧ Q) : PR",
+            "| P : PR",
+            "|| Q : AS",
+            "|| P ∧ Q : ∧I 2, 3",
+            "|| ⊥ : ¬E 1, 4",
+            "| ¬Q : ¬I 3–5"
+          ]
+        },
+        {
+          "id": "fol/strategies/ds-basic",
+          "kind": "proof",
+          "premises": [
+            "P ∨ Q",
+            "¬P"
+          ],
+          "conclusion": "Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ∨ Q : PR",
+            "| ¬P : PR",
+            "|| P : AS",
+            "|| ⊥ : ¬E 2, 3",
+            "|| Q : X 4",
+            "|| Q : AS",
+            "|| Q : R 6",
+            "| Q : ∨E 1, 3–5, 6–7"
+          ],
+          "hint": "∨E on line 1. In the P case you have a contradiction, and X gives you Q."
+        },
+        {
+          "id": "fol/strategies/demorgan-1",
+          "kind": "proof",
+          "premises": [
+            "¬P ∨ ¬Q"
+          ],
+          "conclusion": "¬(P ∧ Q)",
+          "rules": "tfl-basic",
+          "solution": [
+            "| ¬P ∨ ¬Q : PR",
+            "|| P ∧ Q : AS",
+            "|| P : ∧E 2",
+            "|| Q : ∧E 2",
+            "||| ¬P : AS",
+            "||| ⊥ : ¬E 5, 3",
+            "||| ¬Q : AS",
+            "||| ⊥ : ¬E 7, 4",
+            "|| ⊥ : ∨E 1, 5–6, 7–8",
+            "| ¬(P ∧ Q) : ¬I 2–9"
+          ]
+        },
+        {
+          "id": "fol/strategies/demorgan-2",
+          "kind": "proof",
+          "premises": [
+            "¬(P ∨ Q)"
+          ],
+          "conclusion": "¬P ∧ ¬Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| ¬(P ∨ Q) : PR",
+            "|| P : AS",
+            "|| P ∨ Q : ∨I 2",
+            "|| ⊥ : ¬E 1, 3",
+            "| ¬P : ¬I 2–4",
+            "|| Q : AS",
+            "|| P ∨ Q : ∨I 6",
+            "|| ⊥ : ¬E 1, 7",
+            "| ¬Q : ¬I 6–8",
+            "| ¬P ∧ ¬Q : ∧I 5, 9"
+          ]
+        },
+        {
+          "id": "fol/strategies/material",
+          "kind": "proof",
+          "premises": [
+            "P → Q"
+          ],
+          "conclusion": "¬P ∨ Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → Q : PR",
+            "|| ¬(¬P ∨ Q) : AS",
+            "||| P : AS",
+            "||| Q : →E 1, 3",
+            "||| ¬P ∨ Q : ∨I 4",
+            "||| ⊥ : ¬E 2, 5",
+            "|| ¬P : ¬I 3–6",
+            "|| ¬P ∨ Q : ∨I 7",
+            "|| ⊥ : ¬E 2, 8",
+            "| ¬P ∨ Q : IP 2–9"
+          ],
+          "hint": "Use IP: assume ¬(¬P ∨ Q)."
+        }
+      ]
+    },
+    {
+      "id": "derived-rules",
+      "title": "Derived rules",
+      "unit": 4,
+      "lesson": [
+        "Some patterns come up so often that forall x adds them as *derived rules*. They prove nothing new: each could be replaced by a few lines of basic rules. They just save time.",
+        {
+          "list": [
+            "*DS m, n* (disjunctive syllogism): from `A ∨ B` and `¬A`, write B; from `A ∨ B` and `¬B`, write A.",
+            "*MT m, n* (modus tollens): from `A → B` and `¬B`, write `¬A`.",
+            "*DNE m* (double negation elimination): from `¬¬A`, write A.",
+            "*LEM i–j, k–l* (excluded middle): if one subproof assumes A and reaches B, and another assumes `¬A` and reaches B, write B.",
+            "*DeM m* (De Morgan): swap `¬(A ∨ B)` with `¬A ∧ ¬B`, or `¬(A ∧ B)` with `¬A ∨ ¬B`, in either direction."
+          ]
+        },
+        "You proved MT, DNE and De Morgan from basic rules in the last two lessons. Some exercises only allow the basic rules, to make you build these patterns yourself.",
+        {
+          "proof": [
+            "| (P → Q) ∧ (P ∨ R) : PR",
+            "| ¬Q : PR",
+            "| P → Q : ∧E 1",
+            "| P ∨ R : ∧E 1",
+            "| ¬P : MT 3, 2",
+            "| R : DS 4, 5"
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/derived-rules/derived-why",
+          "kind": "choice",
+          "prompt": "Why are derived rules allowed?",
+          "choices": [
+            "Each can be replaced by basic rules, so they prove nothing new",
+            "They are stronger than the basic rules",
+            "They are only allowed in TFL truth tables"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/derived-rules/mt",
+          "kind": "choice",
+          "prompt": "From `A → B` and `¬B`, MT gives…",
+          "choices": [
+            "¬A",
+            "A",
+            "¬B → ¬A"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/derived-rules/dem",
+          "kind": "choice",
+          "prompt": "De Morgan turns `¬(A ∧ B)` into…",
+          "choices": [
+            "`¬A ∨ ¬B`",
+            "`¬A ∧ ¬B`",
+            "`A ∨ B`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/derived-rules/r-mt",
+          "kind": "rule",
+          "proof": [
+            "| P → Q : PR",
+            "| ¬Q : PR",
+            "| ¬P : MT 1, 2"
+          ],
+          "line": 3
+        },
+        {
+          "id": "fol/derived-rules/r-ds",
+          "kind": "rule",
+          "proof": [
+            "| P ∨ Q : PR",
+            "| ¬P : PR",
+            "| Q : DS 1, 2"
+          ],
+          "line": 3
+        },
+        {
+          "id": "fol/derived-rules/r-dne",
+          "kind": "rule",
+          "proof": [
+            "| ¬¬P : PR",
+            "| P : DNE 1"
+          ],
+          "line": 2
+        },
+        {
+          "id": "fol/derived-rules/r-dem",
+          "kind": "rule",
+          "proof": [
+            "| ¬(P ∨ Q) : PR",
+            "| ¬P ∧ ¬Q : DeM 1"
+          ],
+          "line": 2
+        },
+        {
+          "id": "fol/derived-rules/mt-ds",
+          "kind": "proof",
+          "premises": [
+            "(P → Q) ∧ (P ∨ R)",
+            "¬Q"
+          ],
+          "conclusion": "R",
+          "rules": "tfl",
+          "solution": [
+            "| (P → Q) ∧ (P ∨ R) : PR",
+            "| ¬Q : PR",
+            "| P → Q : ∧E 1",
+            "| P ∨ R : ∧E 1",
+            "| ¬P : MT 3, 2",
+            "| R : DS 4, 5"
+          ]
+        },
+        {
+          "id": "fol/derived-rules/lem-cases",
+          "kind": "proof",
+          "premises": [
+            "P → Q",
+            "¬P → Q"
+          ],
+          "conclusion": "Q",
+          "rules": "tfl",
+          "solution": [
+            "| P → Q : PR",
+            "| ¬P → Q : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| ¬P : AS",
+            "|| Q : →E 2, 5",
+            "| Q : LEM 3–4, 5–6"
+          ],
+          "hint": "Use LEM: one case with P, one with ¬P."
+        },
+        {
+          "id": "fol/derived-rules/not-and-not",
+          "kind": "proof",
+          "premises": [
+            "¬(P ∧ ¬Q)"
+          ],
+          "conclusion": "P → Q",
+          "rules": "tfl",
+          "solution": [
+            "| ¬(P ∧ ¬Q) : PR",
+            "|| P : AS",
+            "||| ¬Q : AS",
+            "||| P ∧ ¬Q : ∧I 2, 3",
+            "||| ⊥ : ¬E 1, 4",
+            "|| Q : IP 3–5",
+            "| P → Q : →I 2–6"
+          ]
+        },
+        {
+          "id": "fol/derived-rules/dem-use",
+          "kind": "proof",
+          "premises": [
+            "¬(P ∨ Q)",
+            "R → P"
+          ],
+          "conclusion": "¬R",
+          "rules": "tfl",
+          "solution": [
+            "| ¬(P ∨ Q) : PR",
+            "| R → P : PR",
+            "| ¬P ∧ ¬Q : DeM 1",
+            "| ¬P : ∧E 3",
+            "| ¬R : MT 2, 4"
+          ]
+        },
+        {
+          "id": "fol/derived-rules/ds-wrong",
+          "kind": "fixproof",
+          "proof": [
+            "| P ∨ Q : PR",
+            "| P : PR",
+            "| ¬Q : DS 1, 2"
+          ],
+          "explain": "DS needs the negation of one disjunct. Knowing P is true tells you nothing about Q, because ∨ is inclusive."
+        },
+        {
+          "id": "fol/derived-rules/mt-wrong",
+          "kind": "fixproof",
+          "proof": [
+            "| P → Q : PR",
+            "| ¬P : PR",
+            "| ¬Q : MT 1, 2"
+          ],
+          "explain": "MT needs ¬Q (the negated consequent) to give ¬P. From ¬P you can conclude nothing: that is denying the antecedent."
+        }
+      ]
+    },
+    {
+      "id": "proof-concepts",
+      "title": "Proof-theoretic concepts",
+      "unit": 4,
+      "lesson": [
+        "The single turnstile ⊢ is the proof version of ⊨. `A₁, …, Aₙ ⊢ C` means there is a proof of C from premises A₁, …, Aₙ.",
+        {
+          "list": [
+            "A *theorem* is a sentence you can prove with no premises at all: `⊢ A`.",
+            "Two sentences are *provably equivalent* if each can be proved from the other.",
+            "Sentences are *jointly contrary* if you can prove ⊥ from them."
+          ]
+        },
+        "The two turnstiles always agree: the system is *sound* (anything provable is entailed, so if ⊢ then ⊨) and *complete* (anything entailed is provable, so if ⊨ then ⊢). Theorems are exactly the tautologies. This is proved in metalogic, a later course.",
+        "So when you want to show an argument is valid, you can give a proof. When you want to show it is invalid, a proof won't do (failing to find one proves nothing); give a valuation instead."
+      ],
+      "cards": [
+        {
+          "id": "fol/proof-concepts/single-turnstile",
+          "kind": "basic",
+          "front": "What does \"A ⊢ C\" mean?",
+          "back": "There is a proof of C from the premise A."
+        },
+        {
+          "id": "fol/proof-concepts/theorem",
+          "kind": "basic",
+          "front": "What is a theorem?",
+          "back": "A sentence that can be proved with no premises."
+        },
+        {
+          "id": "fol/proof-concepts/sound",
+          "kind": "choice",
+          "prompt": "What does it mean that the proof system is sound?",
+          "choices": [
+            "If A ⊢ C then A ⊨ C",
+            "If A ⊨ C then A ⊢ C",
+            "Every sentence is provable"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/proof-concepts/complete",
+          "kind": "choice",
+          "prompt": "What does it mean that the proof system is complete?",
+          "choices": [
+            "If A ⊨ C then A ⊢ C",
+            "If A ⊢ C then A ⊨ C",
+            "Every proof is finished"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/proof-concepts/show-invalid",
+          "kind": "choice",
+          "prompt": "How do you show an argument in TFL is invalid?",
+          "choices": [
+            "Give a valuation with true premises and a false conclusion",
+            "Try hard to prove it and fail",
+            "Prove the negation of each premise"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/proof-concepts/theorem-and",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "(P ∧ Q) → P",
+          "rules": "tfl-basic",
+          "solution": [
+            "|| P ∧ Q : AS",
+            "|| P : ∧E 1",
+            "| (P ∧ Q) → P : →I 1–2"
+          ]
+        },
+        {
+          "id": "fol/proof-concepts/theorem-k",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "P → (Q → P)",
+          "rules": "tfl-basic",
+          "solution": [
+            "|| P : AS",
+            "||| Q : AS",
+            "||| P : R 1",
+            "|| Q → P : →I 2–3",
+            "| P → (Q → P) : →I 1–4"
+          ]
+        },
+        {
+          "id": "fol/proof-concepts/theorem-nc",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "¬(P ∧ ¬P)",
+          "rules": "tfl-basic",
+          "solution": [
+            "|| P ∧ ¬P : AS",
+            "|| P : ∧E 1",
+            "|| ¬P : ∧E 1",
+            "|| ⊥ : ¬E 3, 2",
+            "| ¬(P ∧ ¬P) : ¬I 1–4"
+          ]
+        }
+      ]
+    }
+  ]
+}

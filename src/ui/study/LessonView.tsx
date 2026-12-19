@@ -1,0 +1,64 @@
+import { parseBarProof } from '../../logic/barproof';
+import { parse } from '../../logic/parse';
+import { print } from '../../logic/print';
+import type { DeckDef, LessonBlock } from '../../engine/types';
+import { TruthTable } from '../logic/TruthTable';
+import { ProofView } from './ProofView';
+import { Rich } from './Rich';
+
+/** A deck's lesson: short explanation and worked examples, read before its cards. */
+export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: string }) {
+  return (
+    <article className="lesson" data-testid="lesson">
+      {unitTitle && <p className="label">{unitTitle}</p>}
+      <h2 className="lesson-title">{deck.title}</h2>
+      {groupTables(deck.lesson ?? []).map((b, i) => {
+        if (Array.isArray(b))
+          return (
+            <div key={i} className="table-row">
+              {b.map((t, k) => <TruthTable key={k} formula={parse(t.table)} />)}
+            </div>
+          );
+        if (typeof b === 'string') return <p key={i}><Rich text={b} /></p>;
+        if ('h' in b) return <h3 key={i}>{b.h}</h3>;
+        if ('list' in b) return <ul key={i}>{b.list.map((x, k) => <li key={k}><Rich text={x} /></li>)}</ul>;
+        if ('example' in b)
+          return (
+            <div key={i} className="example">
+              <p className="en">{b.example}</p>
+              <p className="math big">{print(parse(b.formula))}</p>
+            </div>
+          );
+        if ('formula' in b)
+          return (
+            <div key={i} className="display">
+              <p className="math big">{print(parse(b.formula))}</p>
+              {b.note && <p className="muted small">{b.note}</p>}
+            </div>
+          );
+        if ('table' in b) return <TruthTable key={i} formula={parse(b.table)} />;
+        return (
+          <div key={i} className="display">
+            <ProofView lines={parseBarProof(b.proof)} />
+            {b.note && <p className="muted small">{b.note}</p>}
+          </div>
+        );
+      })}
+    </article>
+  );
+}
+
+type TableBlock = { table: string };
+const isTable = (b: LessonBlock): b is TableBlock => typeof b !== 'string' && 'table' in b;
+
+/** Runs of two or more truth tables sit side by side, wrapping on narrow screens. */
+function groupTables(blocks: readonly LessonBlock[]): (LessonBlock | TableBlock[])[] {
+  const out: (LessonBlock | TableBlock[])[] = [];
+  for (const b of blocks) {
+    const last = out[out.length - 1];
+    if (isTable(b) && Array.isArray(last)) last.push(b);
+    else if (isTable(b)) out.push([b]);
+    else out.push(b);
+  }
+  return out.map((b) => (Array.isArray(b) && b.length === 1 ? b[0] : b));
+}

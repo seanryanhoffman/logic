@@ -21,20 +21,113 @@ export interface ReviewRecord {
   scheduler: string;
 }
 
-export type CardKind = 'basic';
-export const CARD_KINDS: readonly CardKind[] = ['basic'];
+// Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
+// valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
+// question and the app computes the answer, so a typo in the content can't teach a wrong answer.
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof'] as const;
+export type CardKind = (typeof CARD_KINDS)[number];
 
-export interface CardDef {
+interface CardBase {
   id: string;
-  kind: CardKind;
-  front: string;
-  back: string;
+  /** Shown after the answer, whatever it was. */
   notes?: string;
 }
+
+/** Recall: think of the answer, reveal it, rate yourself. */
+export interface BasicCard extends CardBase {
+  kind: 'basic';
+  front: string;
+  back: string;
+}
+
+/** Pick one. `answer` is the index of the right choice. `show` is an optional proof or formulas to look at. */
+export interface ChoiceCard extends CardBase {
+  kind: 'choice';
+  prompt: string;
+  choices: string[];
+  answer: number;
+  show?: string[];
+  explain?: string;
+}
+
+/** Write an English sentence in logic. Graded by meaning, so any equivalent formula counts. */
+export interface SymbolizeCard extends CardBase {
+  kind: 'symbolize';
+  prompt: string;
+  /** What each sentence letter or predicate stands for. */
+  key: Record<string, string>;
+  answer: string;
+  explain?: string;
+}
+
+/** Fill in a truth table, cell by cell. */
+export interface TruthTableCard extends CardBase {
+  kind: 'truthtable';
+  formula: string;
+  /** Every connective's column (the book's complete table) or only the main connective's. */
+  columns?: 'all' | 'main';
+}
+
+/**
+ * A yes-or-no question about TFL sentences, answered by the app's truth tables:
+ * classify (one sentence), valid (premises then conclusion), equivalent (two), consistent (any number).
+ */
+export interface TflCard extends CardBase {
+  kind: 'tfl';
+  ask: 'classify' | 'valid' | 'equivalent' | 'consistent';
+  sentences: string[];
+  prompt?: string;
+}
+
+/** Name the rule used on one line of a correct proof. Proofs are written "| A ∧ B : PR" (see logic/barproof.ts). */
+export interface RuleCard extends CardBase {
+  kind: 'rule';
+  proof: string[];
+  /** The line to name, counted from 1. */
+  line: number;
+}
+
+/** Find the one wrong line in a proof. The checker decides which line it is. */
+export interface FixProofCard extends CardBase {
+  kind: 'fixproof';
+  proof: string[];
+  explain: string;
+}
+
+/** Write a whole proof; the proof checker grades it line by line. */
+export interface ProofCard extends CardBase {
+  kind: 'proof';
+  premises: string[];
+  conclusion: string;
+  /** Which rules may be used. */
+  rules: 'tfl-basic' | 'tfl' | 'all';
+  /** A proof that the checker accepts, shown on request. */
+  solution: string[];
+  hint?: string;
+}
+
+export type CardDef = BasicCard | ChoiceCard | SymbolizeCard | TruthTableCard | TflCard | RuleCard | FixProofCard | ProofCard;
+
+/**
+ * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
+ * emphasis. Formulas and proofs in blocks are checked before anything ships.
+ */
+export type LessonBlock =
+  | string
+  | { h: string }
+  | { list: string[] }
+  | { formula: string; note?: string }
+  | { example: string; formula: string }
+  | { proof: string[]; note?: string }
+  | { table: string };
 
 export interface DeckDef {
   id: string;
   title: string;
+  /** The unit this deck belongs to, counted from 1, if the course has units. */
+  unit?: number;
+  /** Taught before this deck's first new card is shown. */
+  lesson?: LessonBlock[];
   cards: CardDef[];
 }
 
@@ -43,6 +136,9 @@ export interface CourseDef {
   title: string;
   /** Position in the course sequence; lower comes first. */
   order: number;
+  units?: { n: number; title: string }[];
+  /** Where the material comes from and its licence, shown on the course page. */
+  source?: string;
   decks: DeckDef[];
 }
 

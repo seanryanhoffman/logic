@@ -8,10 +8,14 @@ interface Props {
   onChange: (lines: ProofLineInput[]) => void;
   problem?: Problem;
   allowed?: readonly string[];
+  /** Called with each check's result. */
+  onCheck?: (result: ProofResult) => void;
+  /** Read-only once the proof is done. */
+  locked?: boolean;
 }
 
 /** A line-by-line Fitch proof editor, built for a phone first. */
-export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES }: Props) {
+export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onCheck, locked }: Props) {
   const [focus, setFocus] = useState(0);
   const [checked, setChecked] = useState<{ lines: ProofLineInput[]; result: ProofResult } | null>(null);
   const formulaRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -30,11 +34,11 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES }: P
     setFocus(i + 1);
     setPendingFocus(i + 1);
   };
-  const cur = lines[Math.min(focus, lines.length - 1)];
-  const at = Math.min(focus, lines.length - 1);
-
   // Which lines start a subproof or end the premises, to draw the Fitch bar under them.
   const lastPremise = lines.reduce((acc, l, i) => (/^\s*pr\b/i.test(l.rule) ? i : acc), -1);
+  // New lines go after the current line, but never in among the premises.
+  const at = Math.max(Math.min(focus, lines.length - 1), lastPremise);
+  const cur = lines[at];
 
   return (
     <div className="proof">
@@ -78,6 +82,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES }: P
         })}
       </ol>
 
+      {!locked && <>
       <div className="proof-tools" role="group" aria-label={`Edit around line ${at + 1}`}>
         <button type="button" onClick={() => insertAfter(at, { depth: cur.depth, formula: '', rule: '' })}>+ Line</button>
         <button type="button" onClick={() => insertAfter(at, { depth: cur.depth + 1, formula: '', rule: 'AS' })}>+ Subproof</button>
@@ -95,10 +100,19 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES }: P
       </div>
 
       <div className="actions">
-        <button type="button" className="primary" onClick={() => setChecked({ lines, result: checkProof(lines, problem, allowed) })}>
+        <button
+          type="button"
+          className="primary"
+          onClick={() => {
+            const result = checkProof(lines, problem, allowed);
+            setChecked({ lines, result });
+            onCheck?.(result);
+          }}
+        >
           Check proof
         </button>
       </div>
+      </>}
       {result && (
         <p className={`proof-status ${result.complete ? 'ok' : ''}`} role="status" data-testid="proof-status">
           {result.complete

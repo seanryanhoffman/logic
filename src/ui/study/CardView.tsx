@@ -1,0 +1,366 @@
+import { useMemo, useState } from 'react';
+import { allowedRules, fixProofAnswer, gradeSymbolize, proofProblem, ruleQuestion, startingLines, tflQuestion, type SymbolizeGrade } from '../../engine/cards';
+import type { CardDef, ChoiceCard, FixProofCard, ProofCard, Rating, RuleCard, SymbolizeCard, TflCard, TruthTableCard } from '../../engine/types';
+import { parseBarProof } from '../../logic/barproof';
+import { parse } from '../../logic/parse';
+import { print } from '../../logic/print';
+import { connectiveColumns, evalTFL, lettersOf, mainColumn, valuations } from '../../logic/truth';
+import { KeyboardProvider, LogicInput } from '../logic/keyboard';
+import { ProofEditor } from '../logic/ProofEditor';
+import { describeModel, describeRow } from '../logic/TruthTable';
+import { ProofView } from './ProofView';
+import { Rich } from './Rich';
+import { signatureOf } from '../../logic/syntax';
+
+/** What the learner may rate once a card is answered. A wrong answer allows only Again. */
+export interface Outcome {
+  allowed: Rating[];
+}
+
+export const RIGHT: Outcome = { allowed: [2, 3, 4] };
+export const WRONG: Outcome = { allowed: [1] };
+export const SELF: Outcome = { allowed: [1, 2, 3, 4] };
+
+interface Props {
+  card: CardDef;
+  isNew: boolean;
+  /** Set once answered; the card then shows its feedback. */
+  outcome: Outcome | null;
+  onAnswer: (o: Outcome) => void;
+}
+
+/** One card in a study session, whatever its kind. */
+export function CardView(props: Props) {
+  const { card } = props;
+  return (
+    <article className={`card kind-${card.kind}`} aria-live="polite">
+      {props.isNew && <p className="tag">New</p>}
+      <Body {...props} />
+      {props.outcome && card.notes && <p className="notes"><Rich text={card.notes} /></p>}
+    </article>
+  );
+}
+
+function Body(props: Props) {
+  const { card } = props;
+  switch (card.kind) {
+    case 'basic':
+      return (
+        <>
+          <p className="front" data-testid="card-front">{card.front}</p>
+          {props.outcome && (
+            <>
+              <hr />
+              <p className="back" data-testid="card-back">{card.back}</p>
+            </>
+          )}
+        </>
+      );
+    case 'choice':
+      return <Choice {...props} card={card} />;
+    case 'tfl':
+      return <Tfl {...props} card={card} />;
+    case 'rule':
+      return <RuleName {...props} card={card} />;
+    case 'symbolize':
+      return <Symbolize {...props} card={card} />;
+    case 'truthtable':
+      return <TableCard {...props} card={card} />;
+    case 'fixproof':
+      return <FixProof {...props} card={card} />;
+    case 'proof':
+      return <Proof {...props} card={card} />;
+  }
+}
+
+// ---------- multiple choice (choice, tfl, rule) ----------
+
+function Options({ options, answer, picked, onPick }: { options: string[]; answer: number; picked: number | null; onPick: (i: number) => void }) {
+  return (
+    <div className="options" role="group" aria-label="Choices">
+      {options.map((o, i) => {
+        const state = picked === null ? '' : i === answer ? ' right' : i === picked ? ' wrong' : ' dim';
+        return (
+          <button key={i} type="button" className={`option${state}`} disabled={picked !== null} onClick={() => onPick(i)}>
+            {o}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Verdict({ right, children }: { right: boolean; children?: React.ReactNode }) {
+  return (
+    <div className={`feedback ${right ? 'right' : 'wrong'}`} role="status" data-testid="feedback">
+      <p className="verdict-line">{right ? 'Right.' : 'Not quite.'}</p>
+      {children}
+    </div>
+  );
+}
+
+function Choice({ card, outcome, onAnswer }: Props & { card: ChoiceCard }) {
+  const [picked, setPicked] = useState<number | null>(null);
+  const showLines = useMemo(() => (card.show && card.show.every((s) => s.trim().startsWith('|')) ? parseBarProof(card.show) : null), [card.show]);
+  return (
+    <>
+      <p className="front" data-testid="card-front"><Rich text={card.prompt} /></p>
+      {showLines && <ProofView lines={showLines} />}
+      {card.show && !showLines && card.show.map((s, i) => <p key={i} className="math big">{s}</p>)}
+      <Options
+        options={card.choices}
+        answer={card.answer}
+        picked={picked}
+        onPick={(i) => {
+          setPicked(i);
+          onAnswer(i === card.answer ? RIGHT : WRONG);
+        }}
+      />
+      {outcome && picked !== null && (
+        <Verdict right={picked === card.answer}>{card.explain && <p><Rich text={card.explain} /></p>}</Verdict>
+      )}
+    </>
+  );
+}
+
+function Tfl({ card, outcome, onAnswer }: Props & { card: TflCard }) {
+  const q = useMemo(() => tflQuestion(card), [card]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const why = (() => {
+    if (!q.row) {
+      switch (card.ask) {
+        case 'classify': return q.answer === 0 ? 'It is true on every row.' : q.answer === 1 ? 'It is false on every row.' : null;
+        case 'valid': return 'No row makes every premise true and the conclusion false.';
+        case 'equivalent': return 'They match on every row.';
+        case 'consistent': return 'No row makes them all true.';
+      }
+    }
+    const r = describeRow(q.row);
+    switch (card.ask) {
+      case 'classify': return `It is false when ${r}.`;
+      case 'valid': return `When ${r}, every premise is true and the conclusion false.`;
+      case 'equivalent': return `They differ when ${r}.`;
+      case 'consistent': return `All are true together when ${r}.`;
+    }
+  })();
+  return (
+    <>
+      <p className="front" data-testid="card-front">{q.question}</p>
+      <Options
+        options={q.options}
+        answer={q.answer}
+        picked={picked}
+        onPick={(i) => {
+          setPicked(i);
+          onAnswer(i === q.answer ? RIGHT : WRONG);
+        }}
+      />
+      {outcome && picked !== null && (
+        <Verdict right={picked === q.answer}>
+          <p>{q.options[q.answer]}.{why ? ` ${why}` : ''}</p>
+        </Verdict>
+      )}
+    </>
+  );
+}
+
+function RuleName({ card, outcome, onAnswer }: Props & { card: RuleCard }) {
+  const q = useMemo(() => ruleQuestion(card), [card]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const answer = q.choices.indexOf(q.rule);
+  return (
+    <>
+      <p className="front" data-testid="card-front">Which rule justifies line {card.line}?</p>
+      <ProofView lines={q.lines} mark={{ line: card.line - 1, tone: 'focus' }} hideRule={outcome ? undefined : card.line - 1} />
+      <Options
+        options={q.choices}
+        answer={answer}
+        picked={picked}
+        onPick={(i) => {
+          setPicked(i);
+          onAnswer(i === answer ? RIGHT : WRONG);
+        }}
+      />
+      {outcome && picked !== null && <Verdict right={picked === answer}><p>Line {card.line} is {q.lines[card.line - 1].rule}.</p></Verdict>}
+    </>
+  );
+}
+
+// ---------- symbolize ----------
+
+function Symbolize({ card, outcome, onAnswer }: Props & { card: SymbolizeCard }) {
+  const [value, setValue] = useState('');
+  const [grade, setGrade] = useState<SymbolizeGrade | null>(null);
+  const check = () => {
+    const g = gradeSymbolize(card, value);
+    setGrade(g);
+    if (g.kind === 'right') onAnswer(RIGHT);
+    else if (g.kind === 'wrong') onAnswer(WRONG);
+  };
+  const arities = useMemo(() => signatureOf([parse(card.answer)]).preds, [card.answer]);
+  return (
+    <KeyboardProvider>
+      <p className="front" data-testid="card-front">{card.prompt}</p>
+      <dl className="key">
+        {Object.entries(card.key).map(([k, v]) => (
+          <div key={k}><dt className="math">{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+      <div className="answer-row">
+        <LogicInput label="Your formula" value={value} onChange={(v) => { setValue(v); if (grade?.kind === 'unreadable') setGrade(null); }} testId="symbolize-input" />
+        {!outcome && <button type="button" className="primary" onClick={check}>Check</button>}
+      </div>
+      {grade?.kind === 'unreadable' && <p className="error small" role="alert">{grade.message}</p>}
+      {grade?.kind === 'right' && <Verdict right>{print(parse(value)) !== print(parse(card.answer)) && <p>The book's version: <span className="math">{print(parse(card.answer))}</span></p>}{card.explain && <p><Rich text={card.explain} /></p>}</Verdict>}
+      {grade?.kind === 'wrong' && (
+        <Verdict right={false}>
+          <p>A right answer: <span className="math">{print(parse(grade.answer))}</span></p>
+          <p className="small">
+            {grade.why}
+            {grade.row ? ` when ${describeRow(grade.row)}.` : ' in this interpretation: '}
+            {grade.model && describeModel(grade.model, arities).join('; ')}
+          </p>
+          {card.explain && <p><Rich text={card.explain} /></p>}
+        </Verdict>
+      )}
+    </KeyboardProvider>
+  );
+}
+
+// ---------- truth table ----------
+
+type Cell = boolean | null;
+
+function TableCard({ card, outcome, onAnswer }: Props & { card: TruthTableCard }) {
+  const f = useMemo(() => parse(card.formula), [card.formula]);
+  const letters = useMemo(() => lettersOf([f]), [f]);
+  const rows = useMemo(() => valuations(letters), [letters]);
+  const allCols = useMemo(() => connectiveColumns(f), [f]);
+  const main = mainColumn(f);
+  // With "main", only the main connective's column is asked (a bare letter has no connective column).
+  const asked = card.columns === 'main' || allCols.length === 0 ? [main] : allCols.map((_, k) => k);
+  const [cells, setCells] = useState<Cell[][]>(() => rows.map(() => asked.map(() => null)));
+  const truth = (r: number, k: number) => (asked[k] === -1 ? evalTFL(f, rows[r]) : evalTFL(allCols[asked[k]].sub, rows[r]));
+  const wrong = outcome ? cells.map((row, r) => row.map((c, k) => c !== truth(r, k))) : null;
+  const cycle = (r: number, k: number) => {
+    if (outcome) return;
+    setCells((cs) => cs.map((row, i) => (i !== r ? row : row.map((c, j) => (j !== k ? c : c === null ? true : c ? false : null)))));
+  };
+  const filled = cells.every((row) => row.every((c) => c !== null));
+  const nWrong = wrong ? wrong.flat().filter(Boolean).length : 0;
+  return (
+    <>
+      <p className="front" data-testid="card-front">
+        Complete the truth table for <span className="math">{print(f)}</span>
+        {card.columns === 'main' && allCols.length > 1 ? ' (the main connective’s column only)' : ''}.
+      </p>
+      <p className="muted small">Tap a cell to cycle T, F, blank.</p>
+      <div className="table-wrap">
+        <table className="truth fill" data-testid="fill-table">
+          <thead>
+            <tr>
+              {letters.map((l) => <th key={l}>{l}</th>)}
+              {asked.map((k, j) => <th key={j} className={k === main ? 'main' : ''}>{k === -1 ? print(f) : allCols[k].label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((v, r) => (
+              <tr key={r}>
+                {letters.map((l) => <td key={l} className="letter">{v.get(l) ? 'T' : 'F'}</td>)}
+                {asked.map((_, k) => (
+                  <td key={k} className={wrong?.[r][k] ? 'cell-wrong' : outcome ? 'cell-right' : ''}>
+                    <button type="button" className="cell" aria-label={`Row ${r + 1}, column ${k + 1}`} onClick={() => cycle(r, k)}>
+                      {outcome && wrong?.[r][k] ? (truth(r, k) ? 'T' : 'F') : cells[r][k] === null ? '' : cells[r][k] ? 'T' : 'F'}
+                    </button>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {!outcome && (
+        <div className="actions">
+          <button type="button" className="primary" disabled={!filled} onClick={() => onAnswer(cells.every((row, r) => row.every((c, k) => c === truth(r, k))) ? RIGHT : WRONG)}>
+            Check table
+          </button>
+        </div>
+      )}
+      {outcome && <Verdict right={nWrong === 0}>{nWrong > 0 && <p>{nWrong === 1 ? '1 cell was wrong; it now shows the right value, marked.' : `${nWrong} cells were wrong; they now show the right values, marked.`}</p>}</Verdict>}
+    </>
+  );
+}
+
+// ---------- find the mistake ----------
+
+function FixProof({ card, outcome, onAnswer }: Props & { card: FixProofCard }) {
+  const a = useMemo(() => fixProofAnswer(card), [card]);
+  const [picked, setPicked] = useState<number | null>(null);
+  return (
+    <>
+      <p className="front" data-testid="card-front">One line of this proof is wrong. Tap it.</p>
+      <ProofView
+        lines={a.lines}
+        onPick={outcome ? undefined : (i) => {
+          setPicked(i);
+          onAnswer(i === a.wrong ? RIGHT : WRONG);
+        }}
+        mark={picked === null ? undefined : { line: a.wrong, tone: 'bad' }}
+      />
+      {outcome && picked !== null && (
+        <Verdict right={picked === a.wrong}>
+          <p>Line {a.wrong + 1}: <Rich text={card.explain} /></p>
+          <p className="muted small">The checker says: {a.message}</p>
+        </Verdict>
+      )}
+    </>
+  );
+}
+
+// ---------- write a proof ----------
+
+function Proof({ card, outcome, onAnswer }: Props & { card: ProofCard }) {
+  const problem = useMemo(() => proofProblem(card), [card]);
+  const [lines, setLines] = useState(() => startingLines(card));
+  const [failed, setFailed] = useState(0);
+  const [gaveUp, setGaveUp] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const rules = allowedRules(card.rules);
+  return (
+    <KeyboardProvider>
+      <p className="front" data-testid="card-front">
+        Prove: {card.premises.length ? `${card.premises.map((p) => print(parse(p))).join(', ')} ` : ''}⊢ {print(problem.conclusion)}
+      </p>
+      <p className="muted small">
+        {card.rules === 'tfl-basic' ? 'Basic rules only (no DS, MT, DNE, LEM or DeM).' : card.rules === 'tfl' ? 'Basic and derived TFL rules.' : 'Any rule.'}
+      </p>
+      {!gaveUp && (
+        <ProofEditor
+          lines={lines}
+          onChange={setLines}
+          problem={problem}
+          allowed={rules}
+          locked={outcome !== null}
+          onCheck={(res) => {
+            if (outcome) return;
+            if (res.complete) onAnswer(failed === 0 ? RIGHT : { allowed: [1, 2] });
+            else setFailed((n) => n + 1);
+          }}
+        />
+      )}
+      {!outcome && (
+        <div className="actions">
+          {card.hint && !showHint && <button type="button" className="link" onClick={() => setShowHint(true)}>Hint</button>}
+          <button type="button" className="link" onClick={() => { setGaveUp(true); onAnswer(WRONG); }}>Show a solution</button>
+        </div>
+      )}
+      {showHint && card.hint && <p className="hint"><Rich text={card.hint} /></p>}
+      {outcome && (
+        <Verdict right={!gaveUp && failed === 0}>
+          {gaveUp ? <p>Here is one solution:</p> : failed > 0 ? <p>Done, after {failed} {failed === 1 ? 'check' : 'checks'} that found a mistake.</p> : <p>Proof complete.</p>}
+          {gaveUp && <ProofView lines={parseBarProof(card.solution)} />}
+        </Verdict>
+      )}
+    </KeyboardProvider>
+  );
+}
