@@ -1,0 +1,133 @@
+import type { CardState } from './scheduler';
+import { studyDayStart } from './time';
+import type { CourseDef, ReviewRecord } from './types';
+
+// The progress page's numbers, all worked out from the review log and the bundled courses.
+// No streaks (the design rules them out): everything here is about what you know and how fast
+// the courses are moving, not about unbroken days.
+
+const DAY = 86_400_000;
+/** A card counts as solid once the scheduler expects you to still recall it in three weeks. */
+export const SOLID_DAYS = 21;
+/** Pace is measured over this many study days back from today. */
+export const PACE_WINDOW_DAYS = 14;
+
+export interface CourseProgress {
+  id: string;
+  title: string;
+  cards: number;
+  started: number;
+  solid: number;
+  lessons: number;
+  lessonsStarted: number;
+  /** The day this course's last new card is expected, or null if it's already fully started. */
+  finish: Date | null;
+}
+
+export interface Progress {
+  /** Share of reviews in the last 30 days (not counting each card's first sight) that you recalled. */
+  retention: { rate: number; reviews: number } | null;
+  cardsStarted: number;
+  cardsSolid: number;
+  /** Proofs written that the checker accepted: distinct cards, and every accepted attempt. */
+  proofsSolved: number;
+  proofsWritten: number;
+  /** Minutes spent answering, over the last 7 study days. */
+  minutesLast7: number;
+  /** Days with any review in the last 30 study days. */
+  daysStudiedLast30: number;
+  /** New cards per day used for the projections, and whether it comes from your history. */
+  pace: { perDay: number; measured: boolean };
+  courses: CourseProgress[];
+}
+
+export interface ProgressInput {
+  courses: readonly CourseDef[];
+  records: readonly ReviewRecord[];
+  states: ReadonlyMap<string, CardState>;
+  now: Date;
+  /** The daily cap on new cards, used for the pace until there is a week of history. */
+  newCardsPerDay: number;
+}
+
+function isSolid(s: CardState): boolean {
+  if (!s.lastReviewAt) return false;
+  return (s.dueAt.getTime() - new Date(s.lastReviewAt).getTime()) / DAY >= SOLID_DAYS;
+}
+
+export function computeProgress({ courses, records, states, now, newCardsPerDay }: ProgressInput): Progress {
+  const today = studyDayStart(now).getTime();
+  const dayOf = (t: number) => Math.floor((t - today) / DAY); // 0 today, -1 yesterday, ...
+  const kinds = new Map<string, string>();
+  for (const c of courses) for (const d of c.decks) for (const k of d.cards) kinds.set(k.id, k.kind);
+
+  // First sight of each card, and the retention and proof counts.
+  const firstSeen = new Map<string, number>();
+  let recalled = 0;
+  let counted = 0;
+  const proofsSolved = new Set<string>();
+  let proofsWritten = 0;
+  let msLast7 = 0;
+  const studyDays = new Set<number>();
+  for (const r of [...records].sort((a, b) => a.reviewedAt - b.reviewedAt)) {
+    if (!kinds.has(r.cardId)) continue; // a card that no longer ships
+    const day = dayOf(r.reviewedAt);
+    const first = !firstSeen.has(r.cardId);
+    if (first) firstSeen.set(r.cardId, r.reviewedAt);
+    if (!first && day > -30) {
+      counted++;
+      if (r.rating > 1) recalled++;
+    }
+    if (kinds.get(r.cardId) === 'proof' && r.rating > 1) {
+      proofsSolved.add(r.cardId);
+      proofsWritten++;
+    }
+    if (day > -7) msLast7 += r.durationMs;
+    if (day > -30) studyDays.add(day);
+  }
+
+  // Pace: new cards introduced per day over the recent window, counted from the first study day
+  // inside it, once there is a week of history. Before that, the daily cap.
+  const firstDay = firstSeen.size ? dayOf(Math.min(...firstSeen.values())) : 0;
+  const span = Math.min(PACE_WINDOW_DAYS, 1 - firstDay);
+  const recentNew = [...firstSeen.values()].filter((t) => dayOf(t) > -PACE_WINDOW_DAYS).length;
+  const measured = span >= 7 && recentNew > 0;
+  const perDay = measured ? recentNew / span : newCardsPerDay;
+
+  // One main course at a time, in order: each course's finish date comes after the ones before it.
+  let queued = 0;
+  const out: CourseProgress[] = [];
+  for (const c of [...courses].sort((a, b) => a.order - b.order)) {
+    const ids = c.decks.flatMap((d) => d.cards.map((k) => k.id));
+    const started = ids.filter((id) => firstSeen.has(id)).length;
+    queued += ids.length - started;
+    out.push({
+      id: c.id,
+      title: c.title,
+      cards: ids.length,
+      started,
+      solid: ids.filter((id) => {
+        const s = states.get(id);
+        return s ? isSolid(s) : false;
+      }).length,
+      lessons: c.decks.filter((d) => d.lesson?.length).length,
+      lessonsStarted: c.decks.filter((d) => d.lesson?.length && d.cards.some((k) => firstSeen.has(k.id))).length,
+      finish: started === ids.length ? null : new Date(today + Math.max(0, Math.ceil(queued / perDay) - 1) * DAY),
+    });
+  }
+
+  return {
+    retention: counted ? { rate: recalled / counted, reviews: counted } : null,
+    cardsStarted: firstSeen.size,
+    cardsSolid: [...firstSeen.keys()].filter((id) => {
+      const s = states.get(id);
+      return s ? isSolid(s) : false;
+    }).length,
+    proofsSolved: proofsSolved.size,
+    proofsWritten,
+    minutesLast7: Math.round(msLast7 / 60_000),
+    daysStudiedLast30: studyDays.size,
+    pace: { perDay, measured },
+    courses: out,
+  };
+}

@@ -10,15 +10,33 @@ interface SettingRow {
   value: Settings;
 }
 
+/** Sync bookkeeping, never review data: which records the server has, and the pull cursor. */
+interface PushedRow {
+  id: string;
+}
+interface MetaRow {
+  key: 'syncCursor';
+  value: number;
+}
+
 class LogicDB extends Dexie {
   reviews!: Table<ReviewRecord, string>;
   settings!: Table<SettingRow, string>;
+  pushed!: Table<PushedRow, string>;
+  meta!: Table<MetaRow, string>;
 
   constructor(name = 'logic') {
     super(name);
     this.version(1).stores({
       reviews: '&id, cardId, reviewedAt',
       settings: '&key',
+    });
+    // Version 2 adds sync bookkeeping; reviews and settings carry over unchanged.
+    this.version(2).stores({
+      reviews: '&id, cardId, reviewedAt',
+      settings: '&key',
+      pushed: '&id',
+      meta: '&key',
     });
   }
 }
@@ -56,6 +74,25 @@ export function openStore(name = 'logic') {
         const fresh = newRecords(existing, incoming);
         await db.reviews.bulkAdd(fresh);
         return fresh.length;
+      });
+    },
+    async pushedIds(): Promise<Set<string>> {
+      return new Set((await db.pushed.toCollection().primaryKeys()) as string[]);
+    },
+    async markPushed(ids: readonly string[]): Promise<void> {
+      await db.pushed.bulkPut(ids.map((id) => ({ id })));
+    },
+    async getCursor(): Promise<number> {
+      return (await db.meta.get('syncCursor'))?.value ?? 0;
+    },
+    async setCursor(seq: number): Promise<void> {
+      await db.meta.put({ key: 'syncCursor', value: seq });
+    },
+    /** Forgets what the server has (on sign-out), so another account starts clean. Reviews stay. */
+    async resetSync(): Promise<void> {
+      await db.transaction('rw', db.pushed, db.meta, async () => {
+        await db.pushed.clear();
+        await db.meta.clear();
       });
     },
   };

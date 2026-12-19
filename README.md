@@ -6,14 +6,16 @@ A learning app for Lojban, logic, programming and the fields that connect them, 
 
 *Opening it.* The app lives at https://seanryanhoffman.github.io/logic/. On the Windows laptop, open it in Chrome or Edge and choose "Install" from the address bar. On the iPhone, open it in Safari, tap Share, then "Add to Home Screen." After the first visit it works offline.
 
-*Finding your way.* The top bar has Today (your session and courses), Lab (the logic checker) and Settings (backups and session length). Tap a course on Today to see its units and reread any lesson.
+*Finding your way.* The top bar has Today (your session and courses), Progress (what you know and when each course should be done), Lab (the logic checker) and Settings (sync, backups and session length). Tap a course on Today to see its units and reread any lesson.
 
 *Daily use.* "Start today's session" runs your hour: due reviews first, mixed across courses, then new cards. The first time you reach a new topic, its short lesson comes first; then the cards. Most cards grade themselves (a symbolization counts if it means the same as the answer, however it's written), and then you rate how hard it felt: Again (didn't recall), Hard, Good, Easy. A wrong answer only offers Again. When the hour is up, "Keep going" adds a 25-minute block. "Quick review" shows only cards that are already due, for short gaps on the phone.
 
 *Logic lab.* Lab checks a sentence and shows its truth table, tests whether an argument is valid (with a counterexample if it isn't), and checks a proof line by line. Type shortcuts like `->` for →, `&` for ∧, `~` for ¬, or tap the symbol bar above the keyboard.
 
+*Sync.* Once it's switched on (see `docs/SYNC_SETUP.md`), Settings, then Sync: sign in with your email on each device and your reviews stay the same everywhere. Syncing only ever adds reviews; it can't overwrite or delete one.
+
 *Backups.* Settings, then Export backup, saves your whole review history to one file. Keep it somewhere safe. Import backup merges a file back in: it only adds reviews that are missing and never deletes anything.
 
 ## FOR DEVELOPERS
 
-`npm install`, then `npm run dev` for a local server at http://localhost:5173/logic/. `npm run check` runs everything CI runs (see `scripts/check.sh`). The logic toolkit is in `src/logic/` (parser, printer, truth tables, models, proof checker); its proof test suites are `tests/proofs/good.txt` and `tests/proofs/bad.txt`. Course content is `content/<course>/course.json`; `src/engine/content.ts` checks every lesson and card (proofs must check, symbolizations must use their key, and so on) and `tests/content.test.ts` runs it on every course.
+`npm install`, then `npm run dev` for a local server at http://localhost:5173/logic/. `npm run check` runs everything CI runs (see `scripts/check.sh`). The logic toolkit is in `src/logic/` (parser, printer, truth tables, models, proof checker); its proof test suites are `tests/proofs/good.txt` and `tests/proofs/bad.txt`. Course content is `content/<course>/course.json`; `src/engine/content.ts` checks every lesson and card (proofs must check, symbolizations must use their key, and so on) and `tests/content.test.ts` runs it on every course. Sync lives in `src/sync/` (the algorithm in `sync.ts` is server-agnostic and tested with a fake server); the Supabase table is `supabase/migrations/0001_logic_reviews.sql`.

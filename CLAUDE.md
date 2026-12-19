@@ -12,3 +12,4 @@
 - ts-fsrs 6 declares Node 24 but runs on the Node 22 that CI uses; the unit tests prove it. If that ever breaks, pin ts-fsrs 5 rather than touching the locked workflow.
 - The logic toolkit (`src/logic/`) follows forall x: Calgary's notation and rules exactly. Any proof the app ships must pass `checkProof`; add new rule behaviour to `tests/proofs/good.txt` or `bad.txt`, and keep the mutation soundness test in `tests/logic-proof.test.ts` passing.
 - Course content: every card kind has a check in `src/engine/content.ts`; a new kind needs one there, a good and a bad example in `tests/content.test.ts`, and a step in `scripts/e2e.mjs`. Lessons adapted from forall x keep the CC BY 4.0 credit in the course's `source`.
+- Sync (`src/sync/`) may only add records on either side. The Supabase table `logic_reviews` has no update or delete policy; keep it that way. Changing Sean's Supabase project (migrations, settings) needs his go-ahead; see `docs/SYNC_SETUP.md`.

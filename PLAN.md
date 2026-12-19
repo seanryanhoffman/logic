@@ -59,3 +59,12 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *Study flow.* Teach, then mix: the first new card of a deck nobody has started opens its lesson, then the cards follow. Each course has a page with its units and lessons to reread. Planning uses a minimum time per card type, so proofs and truth tables don't overfill the hour.
 
 *Tests.* `tests/cards.test.ts` (grading), `tests/content.test.ts` (a good and a bad example of every card type), and the browser test, which imports a seeded backup so a session starts at the card types under test.
+
+## M4 DETAILS
+
+*Progress.* `src/engine/progress.ts` works everything out from the log and the bundled courses: retention over 30 days (first sights excluded), cards studied, solid cards (the scheduler expects recall in three weeks or more), proofs the checker accepted, minutes in the last 7 days, days studied in the last 30, and per course cards and lessons started with a finish date. Finish dates use the last 14 days' pace of new cards once there is a week of history (before that, the daily cap) and queue the courses in order, one main course at a time. No streaks.
+
+*Sync.* `src/sync/sync.ts` is the algorithm: push every local record the server lacks, then pull everything after a cursor, merging by id. The cursor only moves past records settled for five minutes, so a slow insert that commits after a later one is still pulled. `src/sync/supabase.ts` is the real server, loaded only when sync is used; `supabase/migrations/0001_logic_reviews.sql` is the table, with row-level security and no update or delete. Sign-in is by emailed link or the 6-digit code in the same email (the iPhone home-screen app needs the code). Local storage gained two bookkeeping tables (Dexie version 2); reviews and the backup format are unchanged. Switching it on is in `docs/SYNC_SETUP.md`.
+
+*Tests.* `tests/progress.test.ts`, `tests/sync.test.ts` (two devices converge, chunked push and paged pull, a late-committing insert, the cursor, sign-out, and upgrading a version-1 database), and browser checks of the Progress page and the switched-off sync message.
+

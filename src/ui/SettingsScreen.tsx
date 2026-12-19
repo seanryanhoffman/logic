@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
 import type { Store } from '../db';
 import { makeBackup, parseBackup } from '../engine/backup';
+import type { SyncController } from '../sync/useSync';
 import type { AppData } from './App';
+import { SyncPanel } from './SyncPanel';
 
 interface Props {
   data: AppData;
   store: Store;
   onChanged: () => Promise<void>;
+  sync: SyncController;
 }
 
-export function SettingsScreen({ data, store, onChanged }: Props) {
+export function SettingsScreen({ data, store, onChanged, sync }: Props) {
   const [newPerDay, setNewPerDay] = useState(data.settings.newCardsPerDay);
   const [minutes, setMinutes] = useState(data.settings.sessionMinutes);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
@@ -59,9 +62,11 @@ export function SettingsScreen({ data, store, onChanged }: Props) {
   return (
     <main className="page">
       <h1>Settings</h1>
-      <p className="lede">Backups and how much you study each day.</p>
+      <p className="lede">Sync, backups and how much you study each day.</p>
 
       {message && <p className={message.kind === 'ok' ? 'notice' : 'error'} role="status">{message.text}</p>}
+
+      <SyncPanel sync={sync} />
 
       <section className="panel" aria-label="Backup">
         <h2>Backup</h2>

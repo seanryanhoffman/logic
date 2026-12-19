@@ -110,8 +110,17 @@ try {
   await page.getByText('2 reviews recorded on this device.').waitFor();
   check(true, 'reviews survive a reload');
 
+  console.log('progress');
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
+  await page.getByRole('heading', { name: 'Progress' }).waitFor();
+  check((await page.getByTestId('cards-started').textContent()) === '2', 'progress counts the two cards studied');
+  check((await page.getByTestId('retention').textContent()) === '–', 'retention waits for real reviews (first sights don\'t count)');
+  check(/done about/.test(await page.getByTestId('progress-fol').textContent()), 'each course has a projected finish date');
+  check(!(await page.getByText(/streak/i).count()), 'no streaks');
+
   console.log('backup export');
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
+  check(await page.getByTestId('sync-off').isVisible(), 'sync says plainly that it is switched off');
   await shot(page, '3-settings-desktop');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
   const file = await download.path();
@@ -245,6 +254,11 @@ try {
     check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a finished proof is marked right');
     await shot(p, '14-proof-phone');
     await rateGood(p, 6);
+    await p.getByRole('button', { name: 'End session' }).click();
+    await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
+    const proofCards = readdirSync('content').flatMap((c) => JSON.parse(readFileSync(join('content', c, 'course.json'), 'utf8')).decks.flatMap((d) => d.cards)).filter((k) => k.kind === 'proof').length;
+    check(Number(await p.getByTestId('proofs').textContent()) === proofCards, 'solved proofs (the seeded ones and the one just written) show on the progress page');
+    await shot(p, '18-progress-phone');
     await c.close();
   }
 

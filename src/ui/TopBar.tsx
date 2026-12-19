@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 
-export type NavTarget = 'home' | 'lab' | 'settings';
+export type NavTarget = 'home' | 'progress' | 'lab' | 'settings';
 
 const ITEMS: [NavTarget, string][] = [
   ['home', 'Today'],
+  ['progress', 'Progress'],
   ['lab', 'Lab'],
   ['settings', 'Settings'],
 ];

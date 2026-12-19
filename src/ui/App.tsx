@@ -7,9 +7,11 @@ import type { ReviewRecord, Settings } from '../engine/types';
 import { CourseScreen } from './CourseScreen';
 import { Home } from './Home';
 import { LogicLab } from './LogicLab';
+import { ProgressScreen } from './ProgressScreen';
 import { Session, type SessionKind } from './Session';
 import { SettingsScreen } from './SettingsScreen';
 import { TopBar, type NavTarget } from './TopBar';
+import { useSync } from '../sync/useSync';
 
 const store = openStore();
 
@@ -20,7 +22,7 @@ export interface AppData {
   states: Map<string, CardState>;
 }
 
-type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'course'; id: string };
+type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'progress' } | { name: 'course'; id: string };
 
 export function App() {
   const [data, setData] = useState<AppData | null>(null);
@@ -34,6 +36,9 @@ export function App() {
     for (const r of records) states.set(r.cardId, applyReview(scheduler, states.get(r.cardId), r));
     setData({ scheduler, settings, records, states });
   }, []);
+
+  const reload = useCallback(() => { void load(); }, [load]);
+  const sync = useSync(store, reload);
 
   useEffect(() => {
     load().catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
@@ -69,7 +74,7 @@ export function App() {
           cards={cards}
           courses={COURSES}
           onReview={record}
-          onExit={() => setScreen({ name: 'home' })}
+          onExit={() => { setScreen({ name: 'home' }); void sync.syncNow(); }}
         />
       );
     case 'settings':
@@ -80,6 +85,7 @@ export function App() {
           data={data}
           store={store}
           onChanged={load}
+          sync={sync}
         />
         </>
       );
@@ -90,6 +96,8 @@ export function App() {
     }
     case 'lab':
       return <>{bar('lab')}<LogicLab /></>;
+    case 'progress':
+      return <>{bar('progress')}<ProgressScreen data={data} courses={COURSES} /></>;
     default:
       return (
         <>
