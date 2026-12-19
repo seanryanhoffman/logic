@@ -7,10 +7,9 @@ interface Props {
   data: AppData;
   store: Store;
   onChanged: () => Promise<void>;
-  onBack: () => void;
 }
 
-export function SettingsScreen({ data, store, onChanged, onBack }: Props) {
+export function SettingsScreen({ data, store, onChanged }: Props) {
   const [newPerDay, setNewPerDay] = useState(data.settings.newCardsPerDay);
   const [minutes, setMinutes] = useState(data.settings.sessionMinutes);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
@@ -59,10 +58,8 @@ export function SettingsScreen({ data, store, onChanged, onBack }: Props) {
 
   return (
     <main className="page">
-      <header className="top">
-        <button className="link" onClick={onBack}>← Home</button>
-        <h1>Settings &amp; backup</h1>
-      </header>
+      <h1>Settings</h1>
+      <p className="lede">Backups and how much you study each day.</p>
 
       {message && <p className={message.kind === 'ok' ? 'notice' : 'error'} role="status">{message.text}</p>}
 

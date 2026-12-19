@@ -8,6 +8,7 @@ import { Home } from './Home';
 import { LogicLab } from './LogicLab';
 import { Session, type SessionKind } from './Session';
 import { SettingsScreen } from './SettingsScreen';
+import { TopBar, type NavTarget } from './TopBar';
 
 const store = openStore();
 
@@ -55,6 +56,9 @@ export function App() {
   if (error) return <main className="page"><p className="error">Couldn't open the app's storage: {error}</p></main>;
   if (!data) return <main className="page"><p className="muted">Loading…</p></main>;
 
+  const go = (to: NavTarget) => setScreen({ name: to } as Screen);
+  const bar = (current: NavTarget) => <TopBar current={current} onNav={go} />;
+
   switch (screen.name) {
     case 'session':
       return (
@@ -68,25 +72,28 @@ export function App() {
       );
     case 'settings':
       return (
+        <>
+        {bar('settings')}
         <SettingsScreen
           data={data}
           store={store}
           onChanged={load}
-          onBack={() => setScreen({ name: 'home' })}
         />
+        </>
       );
     case 'lab':
-      return <LogicLab onBack={() => setScreen({ name: 'home' })} />;
+      return <>{bar('lab')}<LogicLab /></>;
     default:
       return (
+        <>
+        {bar('home')}
         <Home
           data={data}
           cards={cards}
           courses={COURSES}
           onStart={(kind) => setScreen({ name: 'session', kind })}
-          onSettings={() => setScreen({ name: 'settings' })}
-          onLab={() => setScreen({ name: 'lab' })}
         />
+        </>
       );
   }
 }

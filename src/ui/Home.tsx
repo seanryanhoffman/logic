@@ -8,11 +8,9 @@ interface Props {
   cards: PlacedCard[];
   courses: CourseDef[];
   onStart: (kind: SessionKind) => void;
-  onSettings: () => void;
-  onLab: () => void;
 }
 
-export function Home({ data, cards, courses, onStart, onSettings, onLab }: Props) {
+export function Home({ data, cards, courses, onStart }: Props) {
   const now = new Date();
   const plan = buildSession({
     cards,
@@ -27,13 +25,11 @@ export function Home({ data, cards, courses, onStart, onSettings, onLab }: Props
 
   return (
     <main className="page">
-      <header className="top">
-        <h1>logic</h1>
-        <button className="link" onClick={onSettings}>Settings &amp; backup</button>
-      </header>
+      <h1>Today</h1>
+      <p className="lede">{now.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' })}</p>
 
-      <section className="panel" aria-label="Today">
-        <h2>Today</h2>
+      <section className="panel" aria-label="Today's session">
+        <h2>Your session</h2>
         <p className="today-counts">
           <span><strong data-testid="due-count">{plan.dueCount}</strong> due</span>
           <span><strong data-testid="new-count">{plan.newAvailableToday}</strong> new</span>
@@ -68,12 +64,6 @@ export function Home({ data, cards, courses, onStart, onSettings, onLab }: Props
             );
           })}
         </ul>
-      </section>
-
-      <section className="panel" aria-label="Tools">
-        <h2>Tools</h2>
-        <p className="muted">Check a sentence and its truth table, test an argument, or write a proof.</p>
-        <button onClick={onLab}>Open the logic lab</button>
       </section>
 
       <p className="muted small">{data.records.length} reviews recorded on this device.</p>

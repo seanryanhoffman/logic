@@ -12,7 +12,7 @@ import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './log
 type Tab = 'sentence' | 'argument' | 'proof';
 
 /** A workbench for the logic tools: check a sentence, test an argument, or write a proof. */
-export function LogicLab({ onBack }: { onBack: () => void }) {
+export function LogicLab() {
   const [tab, setTab] = useState<Tab>('sentence');
   const [sentence, setSentence] = useState('');
   const [premises, setPremises] = useState<string[]>(['']);
@@ -29,10 +29,8 @@ export function LogicLab({ onBack }: { onBack: () => void }) {
   return (
     <KeyboardProvider>
       <main className="page lab">
-        <header className="top">
-          <h1>Logic lab</h1>
-          <button className="link" onClick={onBack}>Done</button>
-        </header>
+        <h1>Lab</h1>
+        <p className="lede">Check a sentence and its truth table, test an argument, or write a proof.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {(['sentence', 'argument', 'proof'] as const).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>

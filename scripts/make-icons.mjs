@@ -9,7 +9,7 @@ const browser = await chromium.launch({ executablePath: findChrome() });
 for (const [size, name] of [[192, 'icon-192.png'], [512, 'icon-512.png'], [180, 'apple-touch-icon.png']]) {
   const page = await browser.newPage({ viewport: { width: size, height: size } });
   // The maskable and iPhone icons are cropped by the system, so the full square is filled.
-  await page.setContent(`<style>html,body{margin:0;background:#1d2330}svg{width:${size}px;height:${size}px;display:block}</style>${svg.replace('rx="96"', 'rx="0"')}`);
+  await page.setContent(`<style>html,body{margin:0;background:#121212}svg{width:${size}px;height:${size}px;display:block}</style>${svg.replace('rx="96"', 'rx="0"')}`);
   await page.screenshot({ path: new URL(`../public/${name}`, import.meta.url).pathname });
   await page.close();
 }

@@ -53,7 +53,7 @@ try {
 
   console.log('home');
   await page.goto(URL);
-  await page.getByRole('heading', { name: 'logic' }).waitFor();
+  await page.getByRole('heading', { name: 'Today' }).waitFor();
   check((await page.getByTestId('due-count').textContent()) === '0', 'nothing is due on a fresh install');
   check(Number(await page.getByTestId('new-count').textContent()) > 0, 'new cards are available');
   check(await page.getByText('Getting started').isVisible(), 'the orientation course is listed');
@@ -85,7 +85,7 @@ try {
   check(true, 'reviews survive a reload');
 
   console.log('backup export');
-  await page.getByRole('button', { name: 'Settings & backup' }).click();
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
   await shot(page, '3-settings-desktop');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
   const file = await download.path();
@@ -97,14 +97,14 @@ try {
   const phone = await ctx2.newPage();
   watch(phone);
   await phone.goto(URL);
-  await phone.getByRole('button', { name: 'Settings & backup' }).click();
+  await phone.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
   await phone.getByTestId('import-input').setInputFiles(file);
   await phone.getByText(/Imported: 2 new reviews added, 0 already here/).waitFor();
   check(true, 'import adds the reviews');
   await phone.getByTestId('import-input').setInputFiles(file);
   await phone.getByText(/Imported: 0 new reviews added, 2 already here/).waitFor();
   check(true, 'importing the same file again adds nothing');
-  await phone.getByRole('button', { name: '← Home' }).click();
+  await phone.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
   await phone.getByText('2 reviews recorded on this device.').waitFor();
   await shot(phone, '4-home-phone');
   await phone.getByRole('button', { name: /Start today's session/ }).click();
@@ -113,7 +113,7 @@ try {
   await phone.getByRole('button', { name: 'End session' }).click();
 
   console.log('logic lab (phone)');
-  await phone.getByRole('button', { name: 'Open the logic lab' }).click();
+  await phone.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
   const sentence = phone.getByTestId('sentence-input');
   await sentence.click();
   await phone.keyboard.type('P -> Q');
@@ -168,7 +168,7 @@ try {
   await page.reload();
   await ctx.setOffline(true);
   await page.reload();
-  await page.getByRole('heading', { name: 'logic' }).waitFor({ timeout: 5000 });
+  await page.getByRole('heading', { name: 'Today' }).waitFor({ timeout: 5000 });
   check(true, 'the app opens with the network off');
   await ctx.setOffline(false);
 

@@ -218,6 +218,9 @@ Each course lists its concepts with IDs, which lessons teach them, and links to 
 
 ## TECH STACK, IN PLAIN LANGUAGE
 
+*Look (Sean's request, 2026-12-19).* The app matches the visual style of Sean's knowledge app (seanryanhoffman/knowledge): dark only, near-black greys (#121212 background, #171717 panels), the Newsreader serif for headings and an italic serif wordmark, pill-shaped buttons and section switcher, small uppercase labels. Newsreader (SIL Open Font License) is bundled with the app so it works offline.
+
+
 *The app.* A website that installs like an app and works offline, built with TypeScript, React and Vite. These are the most widely used tools for this, which means future build sessions make fewer mistakes. Data lives on each device in the browser's database (IndexedDB, through Dexie).
 
 *Your history can't be lost by a merge.* Every review is saved as a permanent record that is never edited, only added to, and card schedules are recomputed from those records. Syncing two devices means combining their records, which can't overwrite anything. The backup file is the same records in one file, and importing it combines rather than replaces.

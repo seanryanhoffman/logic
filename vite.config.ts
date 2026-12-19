@@ -18,8 +18,8 @@ export default defineConfig({
         name: 'logic',
         short_name: 'logic',
         description: 'Lojban, logic and programming, on one spaced-review engine.',
-        theme_color: '#1d2330',
-        background_color: '#f7f6f2',
+        theme_color: '#121212',
+        background_color: '#121212',
         display: 'standalone',
         start_url: '/logic/',
         scope: '/logic/',
@@ -30,7 +30,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest,woff2}'],
+        // Only the basic Latin font files; the others are fetched if a page ever needs them.
+        globIgnores: ['**/*-vietnamese-*', '**/*-latin-ext-*'],
         navigateFallback: '/logic/index.html',
       },
     }),

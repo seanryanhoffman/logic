@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { previewDue, SCHEDULER_ID } from '../engine/scheduler';
 import { buildSession, REQUEUE_WINDOW_MS, type SessionItem } from '../engine/session';
+import { TopBar } from './TopBar';
 import { formatInterval } from '../engine/time';
 import type { PlacedCard, Rating, ReviewRecord } from '../engine/types';
 import type { AppData } from './App';
@@ -125,6 +126,8 @@ export function Session({ kind, data, cards, onReview, onExit }: Props) {
   if (!placed) {
     const more = plan(false, EXTRA_BLOCK_MINUTES, new Set(queue.map((i) => i.cardId))).length + queue.length > 0;
     return (
+      <>
+      <TopBar right={<button className="link" onClick={onExit}>Back to Today</button>} />
       <main className="page">
         <section className="panel" aria-label="Session finished">
           <h2>{done === 0 ? 'Nothing to study right now' : 'Session done'}</h2>
@@ -142,22 +145,22 @@ export function Session({ kind, data, cards, onReview, onExit }: Props) {
             {kind === 'hour' && more && (
               <button className="primary" onClick={keepGoing}>Keep going ({EXTRA_BLOCK_MINUTES} min)</button>
             )}
-            <button onClick={onExit}>Back to home</button>
+            <button onClick={onExit}>Back to Today</button>
           </div>
         </section>
       </main>
+      </>
     );
   }
 
   const { card } = placed;
   return (
+    <>
+    <TopBar right={<button className="link" onClick={onExit}>End session</button>} />
     <main className="page session">
-      <header className="top">
-        <button className="link" onClick={onExit}>End session</button>
-        <span className="muted small" aria-label="Progress">
-          {done} done · {queue.length} left · {Math.floor(elapsedMin)} of {budgetMinutes} min
-        </span>
-      </header>
+      <p className="session-meta" aria-label="Progress">
+        {done} done · {queue.length} left · {Math.floor(elapsedMin)} of {budgetMinutes} min
+      </p>
       <div className="timebar" aria-hidden="true">
         <div style={{ width: `${Math.min(100, (elapsedMin / budgetMinutes) * 100)}%` }} />
       </div>
@@ -196,5 +199,6 @@ export function Session({ kind, data, cards, onReview, onExit }: Props) {
         )}
       </div>
     </main>
+    </>
   );
 }
