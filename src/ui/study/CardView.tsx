@@ -52,11 +52,11 @@ function Body(props: Props) {
     case 'basic':
       return (
         <>
-          <p className="front" data-testid="card-front">{card.front}</p>
+          <p className="front" data-testid="card-front"><Rich text={card.front} /></p>
           {props.outcome && (
             <>
               <hr />
-              <p className="back" data-testid="card-back">{card.back}</p>
+              <p className="back" data-testid="card-back"><Rich text={card.back} /></p>
             </>
           )}
         </>
@@ -105,7 +105,7 @@ function Options({ options, answer, picked, onPick }: { options: string[]; answe
         const state = picked === null ? '' : i === answer ? ' right' : i === picked ? ' wrong' : ' dim';
         return (
           <button key={i} type="button" className={`option${state}`} disabled={picked !== null} onClick={() => onPick(i)}>
-            {o}
+            <Rich text={o} />
           </button>
         );
       })}
@@ -227,7 +227,7 @@ function Symbolize({ card, outcome, onAnswer }: Props & { card: SymbolizeCard })
       <dl className="key">
         {card.domain && <div><dt>domain</dt><dd>{card.domain}</dd></div>}
         {Object.entries(card.key).map(([k, v]) => (
-          <div key={k}><dt className="math">{k}</dt><dd>{v}</dd></div>
+          <div key={k}><dt className="math">{k}</dt><dd><Rich text={v} /></dd></div>
         ))}
       </dl>
       <div className="answer-row">

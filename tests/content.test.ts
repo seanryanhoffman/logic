@@ -26,8 +26,13 @@ describe('bundled content', () => {
     }
   });
   it('shows only Lojban that the camxes parser accepts', () => {
-    const bad = lojbanSpans(courses).filter((s) => !parseLojban(s.text).ok).map((s) => `${s.where}: «${s.text}» ${(parseLojban(s.text) as { error: string }).error}`);
-    expect(bad).toEqual([]);
+    const spans = lojbanSpans(courses);
+    const bad = spans.filter((s) => !parseLojban(s.text).ok);
+    // A single word named on its own, like «cu» or «poi», can't always parse alone; it passes when
+    // some sentence the content shows (which does parse) uses it.
+    const used = new Set(spans.filter((s) => /\s/.test(s.text.trim()) && parseLojban(s.text).ok).flatMap((s) => s.text.trim().split(/\s+/)));
+    const unexplained = bad.filter((s) => /\s/.test(s.text.trim()) || !used.has(s.text.trim()));
+    expect(unexplained.map((s) => `${s.where}: «${s.text}» ${(parseLojban(s.text) as { error: string }).error}`)).toEqual([]);
   });
   it('finds Lojban spans anywhere in a course, and camxes rejects broken ones', () => {
     const spans = lojbanSpans([{ id: 'x', title: 'X', order: 9, decks: [{ id: 'd', title: 'D', lesson: ['Say «mi klama».'], cards: [{ id: 'x/d/a', kind: 'basic', front: '«mi klama le»', back: 'b' }] }] }]);

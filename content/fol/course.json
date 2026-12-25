@@ -27,6 +27,14 @@
     {
       "n": 6,
       "title": "Interpretations"
+    },
+    {
+      "n": 7,
+      "title": "Natural deduction for first-order logic"
+    },
+    {
+      "n": 8,
+      "title": "Bridge to Lojban"
     }
   ],
   "decks": [
@@ -5022,6 +5030,1575 @@
           ],
           "conclusion": "∀x∀y (R(x, y) → R(y, x))",
           "prompt": "Show that a transitive relation needn't be symmetric."
+        }
+      ]
+    },
+    {
+      "id": "forall-e-exists-i",
+      "title": "Universal elimination and existential introduction",
+      "unit": 7,
+      "lesson": [
+        "FOL keeps every TFL rule and adds two rules for each quantifier, plus two for identity. The two easiest come first.",
+        {
+          "h": "∀E: universal elimination"
+        },
+        "If everything is F, then any particular thing is F. From `∀x A(…x…)` you may write `A(…c…)`, replacing *every* occurrence of the variable by the *same* name, any name you like.",
+        {
+          "proof": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| F(a) : PR",
+            "| F(a) → G(a) : ∀E 1",
+            "| G(a) : →E 3, 2"
+          ]
+        },
+        {
+          "h": "∃I: existential introduction"
+        },
+        "If a particular thing is F, then something is F. From `A(…c…)` you may write `∃x A(…x…)`, replacing *some or all* occurrences of the name by a new variable.",
+        {
+          "proof": [
+            "| R(a, a) : PR",
+            "| ∃x R(x, a) : ∃I 1",
+            "| ∃x R(x, x) : ∃I 1"
+          ]
+        },
+        "Both lines 2 and 3 are fine: ∃I may replace just one occurrence of `a` or both. ∀E has no such freedom: from `∀x R(x, x)` you get `R(a, a)`, never `R(a, b)`."
+      ],
+      "cards": [
+        {
+          "id": "fol/forall-e-exists-i/forall-e",
+          "kind": "basic",
+          "front": "What does ∀E let you do?",
+          "back": "From ∀x A(…x…), write A(…c…), with every occurrence of x replaced by the same name c."
+        },
+        {
+          "id": "fol/forall-e-exists-i/exists-i",
+          "kind": "basic",
+          "front": "What does ∃I let you do?",
+          "back": "From A(…c…), write ∃x A(…x…), replacing some or all occurrences of c by x."
+        },
+        {
+          "id": "fol/forall-e-exists-i/forall-e-q",
+          "kind": "choice",
+          "prompt": "From `∀x R(x, x)`, which can ∀E give?",
+          "choices": [
+            "`R(a, b)`",
+            "`R(a, a)`",
+            "Both"
+          ],
+          "answer": 1,
+          "explain": "Every occurrence of x gets the same name."
+        },
+        {
+          "id": "fol/forall-e-exists-i/exists-i-q",
+          "kind": "choice",
+          "prompt": "From `R(a, a)`, which can ∃I give?",
+          "choices": [
+            "`∃x R(x, a)`",
+            "`∃x R(x, x)`",
+            "Both"
+          ],
+          "answer": 2,
+          "explain": "∃I may replace some or all occurrences."
+        },
+        {
+          "id": "fol/forall-e-exists-i/r-ue",
+          "kind": "rule",
+          "proof": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| F(a) : PR",
+            "| F(a) → G(a) : ∀E 1",
+            "| G(a) : →E 3, 2"
+          ],
+          "line": 3
+        },
+        {
+          "id": "fol/forall-e-exists-i/r-ei",
+          "kind": "rule",
+          "proof": [
+            "| F(a) ∧ G(a) : PR",
+            "| ∃x (F(x) ∧ G(x)) : ∃I 1"
+          ],
+          "line": 2
+        },
+        {
+          "id": "fol/forall-e-exists-i/socrates",
+          "kind": "proof",
+          "premises": [
+            "∀x (H(x) → M(x))",
+            "H(a)"
+          ],
+          "conclusion": "M(a)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (H(x) → M(x)) : PR",
+            "| H(a) : PR",
+            "| H(a) → M(a) : ∀E 1",
+            "| M(a) : →E 3, 2"
+          ],
+          "hint": "Instantiate the universal with a, then use →E."
+        },
+        {
+          "id": "fol/forall-e-exists-i/something-f",
+          "kind": "proof",
+          "premises": [
+            "∀x F(x)"
+          ],
+          "conclusion": "∃x F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x F(x) : PR",
+            "| F(a) : ∀E 1",
+            "| ∃x F(x) : ∃I 2"
+          ],
+          "hint": "Any name will do for ∀E. Domains are never empty."
+        },
+        {
+          "id": "fol/forall-e-exists-i/both",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) ∧ G(x))"
+          ],
+          "conclusion": "∃x G(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) ∧ G(x)) : PR",
+            "| F(b) ∧ G(b) : ∀E 1",
+            "| G(b) : ∧E 2",
+            "| ∃x G(x) : ∃I 3"
+          ]
+        },
+        {
+          "id": "fol/forall-e-exists-i/loves-someone",
+          "kind": "proof",
+          "premises": [
+            "∀x L(x, a)"
+          ],
+          "conclusion": "∃y L(y, y)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x L(x, a) : PR",
+            "| L(a, a) : ∀E 1",
+            "| ∃y L(y, y) : ∃I 2"
+          ],
+          "hint": "Pick the name for ∀E carefully."
+        },
+        {
+          "id": "fol/forall-e-exists-i/chain",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "∀x (G(x) → H(x))",
+            "F(a)"
+          ],
+          "conclusion": "∃x H(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ∀x (G(x) → H(x)) : PR",
+            "| F(a) : PR",
+            "| F(a) → G(a) : ∀E 1",
+            "| G(a) : →E 4, 3",
+            "| G(a) → H(a) : ∀E 2",
+            "| H(a) : →E 6, 5",
+            "| ∃x H(x) : ∃I 7"
+          ]
+        },
+        {
+          "id": "fol/forall-e-exists-i/ue-two-names",
+          "kind": "fixproof",
+          "proof": [
+            "| ∀x R(x, x) : PR",
+            "| R(a, b) : ∀E 1"
+          ],
+          "explain": "∀E must put the same name in for every occurrence of x. From line 1 you get `R(a, a)` or `R(b, b)`, not `R(a, b)`."
+        }
+      ]
+    },
+    {
+      "id": "forall-i",
+      "title": "Universal introduction",
+      "unit": 7,
+      "lesson": [
+        "How can you prove that *everything* is F? Show that an arbitrary thing is F, a thing you assumed nothing special about.",
+        {
+          "h": "∀I"
+        },
+        "From `A(…c…)` you may write `∀x A(…x…)`, replacing *every* occurrence of c, provided that the name c does not occur in any premise or in any assumption still open at that point. Then c really was arbitrary: the reasoning would work for any object.",
+        {
+          "proof": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ∀x F(x) : PR",
+            "| F(a) → G(a) : ∀E 1",
+            "| F(a) : ∀E 2",
+            "| G(a) : →E 3, 4",
+            "| ∀x G(x) : ∀I 5"
+          ]
+        },
+        "Here `a` appears in no premise, so line 6 is allowed.",
+        {
+          "h": "What goes wrong without the restriction"
+        },
+        "From the premise `F(a)` (*Ann is French*) you may not conclude `∀x F(x)` (*everyone is French*). The name a appears in a premise, so it isn't arbitrary."
+      ],
+      "cards": [
+        {
+          "id": "fol/forall-i/forall-i",
+          "kind": "basic",
+          "front": "What does ∀I let you do, and what is the restriction?",
+          "back": "From A(…c…), write ∀x A(…x…), replacing every c; c must not occur in any premise or open assumption."
+        },
+        {
+          "id": "fol/forall-i/forall-i-why",
+          "kind": "choice",
+          "prompt": "Why can't you get `∀x F(x)` from the premise `F(a)` by ∀I?",
+          "choices": [
+            "∀I needs two premises",
+            "a occurs in a premise, so it isn't arbitrary",
+            "You can"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/forall-i/r-ui",
+          "kind": "rule",
+          "proof": [
+            "| ∀x (F(x) ∧ G(x)) : PR",
+            "| F(a) ∧ G(a) : ∀E 1",
+            "| F(a) : ∧E 2",
+            "| ∀x F(x) : ∀I 3"
+          ],
+          "line": 4
+        },
+        {
+          "id": "fol/forall-i/dist-and",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) ∧ G(x))"
+          ],
+          "conclusion": "∀x F(x) ∧ ∀x G(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) ∧ G(x)) : PR",
+            "| F(a) ∧ G(a) : ∀E 1",
+            "| F(a) : ∧E 2",
+            "| G(a) : ∧E 2",
+            "| ∀x F(x) : ∀I 3",
+            "| ∀x G(x) : ∀I 4",
+            "| ∀x F(x) ∧ ∀x G(x) : ∧I 5, 6"
+          ]
+        },
+        {
+          "id": "fol/forall-i/barbara",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "∀x (G(x) → H(x))"
+          ],
+          "conclusion": "∀x (F(x) → H(x))",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ∀x (G(x) → H(x)) : PR",
+            "|| F(a) : AS",
+            "|| F(a) → G(a) : ∀E 1",
+            "|| G(a) : →E 4, 3",
+            "|| G(a) → H(a) : ∀E 2",
+            "|| H(a) : →E 6, 5",
+            "| F(a) → H(a) : →I 3–7",
+            "| ∀x (F(x) → H(x)) : ∀I 8"
+          ],
+          "hint": "Assume F(a) for a fresh a, reach H(a), discharge, then generalize."
+        },
+        {
+          "id": "fol/forall-i/all-g",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "∀x F(x)"
+          ],
+          "conclusion": "∀x G(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ∀x F(x) : PR",
+            "| F(a) → G(a) : ∀E 1",
+            "| F(a) : ∀E 2",
+            "| G(a) : →E 3, 4",
+            "| ∀x G(x) : ∀I 5"
+          ]
+        },
+        {
+          "id": "fol/forall-i/swap-forall",
+          "kind": "proof",
+          "premises": [
+            "∀x∀y R(x, y)"
+          ],
+          "conclusion": "∀y∀x R(x, y)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x∀y R(x, y) : PR",
+            "| ∀y R(a, y) : ∀E 1",
+            "| R(a, b) : ∀E 2",
+            "| ∀x R(x, b) : ∀I 3",
+            "| ∀y∀x R(x, y) : ∀I 4"
+          ]
+        },
+        {
+          "id": "fol/forall-i/ui-premise",
+          "kind": "fixproof",
+          "proof": [
+            "| F(a) : PR",
+            "| ∀x F(x) : ∀I 1"
+          ],
+          "explain": "The name a occurs in a premise, so it isn't arbitrary and ∀I can't generalize on it."
+        },
+        {
+          "id": "fol/forall-i/ui-assumption",
+          "kind": "fixproof",
+          "proof": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "|| F(a) : AS",
+            "|| F(a) → G(a) : ∀E 1",
+            "|| G(a) : →E 3, 2",
+            "|| ∀x G(x) : ∀I 4",
+            "| F(a) → ∀x G(x) : →I 2–5"
+          ],
+          "explain": "At line 5 the assumption F(a) is still open and mentions a, so ∀I may not generalize on a there."
+        }
+      ]
+    },
+    {
+      "id": "exists-e",
+      "title": "Existential elimination",
+      "unit": 7,
+      "lesson": [
+        "If you know *something* is F, you don't know which thing. ∃E lets you give it a temporary name and reason about it, as long as nothing you conclude depends on which name you chose.",
+        {
+          "h": "∃E"
+        },
+        "From `∃x A(…x…)` and a subproof that assumes `A(…c…)` and ends with B, you may write B, provided that c is a new name: it doesn't occur in any earlier line (premises, assumptions, the existential itself), and it doesn't occur in B.",
+        {
+          "proof": [
+            "| ∃x F(x) : PR",
+            "| ∀x (F(x) → G(x)) : PR",
+            "|| F(c) : AS",
+            "|| F(c) → G(c) : ∀E 2",
+            "|| G(c) : →E 4, 3",
+            "|| ∃x G(x) : ∃I 5",
+            "| ∃x G(x) : ∃E 1, 3–6"
+          ]
+        },
+        "The citation `∃E 1, 3–6` names the existential and then the whole subproof. Notice the subproof ends with `∃x G(x)`, which doesn't mention c. Ending with `G(c)` and leaving the subproof would be a mistake: c was only a placeholder.",
+        {
+          "h": "A habit"
+        },
+        "When a premise is existential, open the ∃E subproof early, with a fresh name, and do the rest of the work inside it."
+      ],
+      "cards": [
+        {
+          "id": "fol/exists-e/exists-e",
+          "kind": "basic",
+          "front": "What does ∃E need?",
+          "back": "An existential ∃x A(…x…) and a subproof assuming A(…c…) that ends in B, where c is new and doesn't occur in B. Then you may write B."
+        },
+        {
+          "id": "fol/exists-e/exists-e-why",
+          "kind": "choice",
+          "prompt": "Why must the name in an ∃E subproof be new?",
+          "choices": [
+            "To save space",
+            "Because you don't know which object is the F, so you can't assume it is one you already named",
+            "It doesn't have to be"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/exists-e/exists-e-end",
+          "kind": "choice",
+          "prompt": "In an ∃E subproof assuming `F(c)`, which ending lets you close it?",
+          "choices": [
+            "`G(c)`",
+            "`∃x G(x)`",
+            "Either"
+          ],
+          "answer": 1,
+          "explain": "The result must not mention c."
+        },
+        {
+          "id": "fol/exists-e/r-ee",
+          "kind": "rule",
+          "proof": [
+            "| ∃x F(x) : PR",
+            "|| F(c) : AS",
+            "|| ∃y F(y) : ∃I 2",
+            "| ∃y F(y) : ∃E 1, 2–3"
+          ],
+          "line": 4
+        },
+        {
+          "id": "fol/exists-e/ee-basic",
+          "kind": "proof",
+          "premises": [
+            "∃x F(x)",
+            "∀x (F(x) → G(x))"
+          ],
+          "conclusion": "∃x G(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x F(x) : PR",
+            "| ∀x (F(x) → G(x)) : PR",
+            "|| F(c) : AS",
+            "|| F(c) → G(c) : ∀E 2",
+            "|| G(c) : →E 4, 3",
+            "|| ∃x G(x) : ∃I 5",
+            "| ∃x G(x) : ∃E 1, 3–6"
+          ],
+          "hint": "Open a subproof assuming F(c) for a fresh c."
+        },
+        {
+          "id": "fol/exists-e/ee-and",
+          "kind": "proof",
+          "premises": [
+            "∃x (F(x) ∧ G(x))"
+          ],
+          "conclusion": "∃x F(x) ∧ ∃x G(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x (F(x) ∧ G(x)) : PR",
+            "|| F(a) ∧ G(a) : AS",
+            "|| F(a) : ∧E 2",
+            "|| G(a) : ∧E 2",
+            "|| ∃x F(x) : ∃I 3",
+            "|| ∃x G(x) : ∃I 4",
+            "|| ∃x F(x) ∧ ∃x G(x) : ∧I 5, 6",
+            "| ∃x F(x) ∧ ∃x G(x) : ∃E 1, 2–7"
+          ]
+        },
+        {
+          "id": "fol/exists-e/shift",
+          "kind": "proof",
+          "premises": [
+            "∃x∀y R(x, y)"
+          ],
+          "conclusion": "∀y∃x R(x, y)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x∀y R(x, y) : PR",
+            "|| ∀y R(a, y) : AS",
+            "|| R(a, b) : ∀E 2",
+            "|| ∃x R(x, b) : ∃I 3",
+            "| ∃x R(x, b) : ∃E 1, 2–4",
+            "| ∀y∃x R(x, y) : ∀I 5"
+          ],
+          "hint": "Do ∃E first, ending with ∃x R(x, b); then generalize on b outside."
+        },
+        {
+          "id": "fol/exists-e/ee-or",
+          "kind": "proof",
+          "premises": [
+            "∃x (F(x) ∨ G(x))",
+            "∀x ¬G(x)"
+          ],
+          "conclusion": "∃x F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x (F(x) ∨ G(x)) : PR",
+            "| ∀x ¬G(x) : PR",
+            "|| F(c) ∨ G(c) : AS",
+            "|| ¬G(c) : ∀E 2",
+            "||| F(c) : AS",
+            "||| F(c) : R 5",
+            "||| G(c) : AS",
+            "||| ⊥ : ¬E 4, 7",
+            "||| F(c) : X 8",
+            "|| F(c) : ∨E 3, 5–6, 7–9",
+            "|| ∃x F(x) : ∃I 10",
+            "| ∃x F(x) : ∃E 1, 3–11"
+          ]
+        },
+        {
+          "id": "fol/exists-e/ee-old-name",
+          "kind": "fixproof",
+          "proof": [
+            "| ∃x F(x) : PR",
+            "| G(a) : PR",
+            "|| F(a) : AS",
+            "|| F(a) ∧ G(a) : ∧I 3, 2",
+            "|| ∃x (F(x) ∧ G(x)) : ∃I 4",
+            "| ∃x (F(x) ∧ G(x)) : ∃E 1, 3–5"
+          ],
+          "explain": "The name a already occurs in line 2, so it isn't new. The thing that is F might not be a."
+        },
+        {
+          "id": "fol/exists-e/ee-escape",
+          "kind": "fixproof",
+          "proof": [
+            "| ∃x F(x) : PR",
+            "|| F(c) : AS",
+            "|| F(c) : R 2",
+            "| F(c) : ∃E 1, 2–3"
+          ],
+          "explain": "The conclusion of ∃E may not mention the placeholder name c. All line 1 tells you is that something is F, not that c is."
+        }
+      ]
+    },
+    {
+      "id": "fol-strategies",
+      "title": "Proof strategies with quantifiers",
+      "unit": 7,
+      "lesson": [
+        "The TFL strategies still hold: work backwards from the conclusion, and forwards from the premises. Quantifiers add a few rules of thumb.",
+        {
+          "list": [
+            "Conclusion `∀x A`: aim for `A(…c…)` with a fresh c, then ∀I.",
+            "Conclusion `∃x A`: find some name c for which you can prove `A(…c…)`, then ∃I.",
+            "Premise `∃x A`: open an ∃E subproof straight away, with a fresh name.",
+            "Premise `∀x A`: use ∀E with whichever names the rest of the proof is about.",
+            "Stuck: try indirect proof. Assume the negation of the goal and aim for ⊥."
+          ]
+        },
+        "Order matters when both are needed: do ∃E before ∀I. Pick the ∃E name first, then the names for ∀E can follow it.",
+        {
+          "proof": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ¬∃x G(x) : PR",
+            "|| F(a) : AS",
+            "||| G(a) : AS",
+            "||| ∃x G(x) : ∃I 4",
+            "||| ⊥ : ¬E 2, 5",
+            "|| ¬G(a) : ¬I 4–6",
+            "|| F(a) → G(a) : ∀E 1",
+            "|| G(a) : →E 8, 3",
+            "|| ⊥ : ¬E 7, 9",
+            "| ¬F(a) : ¬I 3–10",
+            "| ∀x ¬F(x) : ∀I 11"
+          ],
+          "note": "Working backwards: the goal ∀x ¬F(x) needs ¬F(a) for a fresh a, and that needs a subproof from F(a) to ⊥."
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/fol-strategies/strat-forall",
+          "kind": "choice",
+          "prompt": "Your goal is `∀x (F(x) → G(x))`. What is the usual plan?",
+          "choices": [
+            "Assume `∀x F(x)`",
+            "Prove `F(a) → G(a)` for a fresh a, then ∀I",
+            "Use ∃E"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/fol-strategies/strat-exists-prem",
+          "kind": "choice",
+          "prompt": "A premise is `∃x F(x)`. What should you usually do first?",
+          "choices": [
+            "∀I on it",
+            "Open an ∃E subproof assuming `F(c)` for a fresh c",
+            "Use ∃I"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/fol-strategies/nobody",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "¬∃x G(x)"
+          ],
+          "conclusion": "∀x ¬F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ¬∃x G(x) : PR",
+            "|| F(a) : AS",
+            "||| G(a) : AS",
+            "||| ∃x G(x) : ∃I 4",
+            "||| ⊥ : ¬E 2, 5",
+            "|| ¬G(a) : ¬I 4–6",
+            "|| F(a) → G(a) : ∀E 1",
+            "|| G(a) : →E 8, 3",
+            "|| ⊥ : ¬E 7, 9",
+            "| ¬F(a) : ¬I 3–10",
+            "| ∀x ¬F(x) : ∀I 11"
+          ]
+        },
+        {
+          "id": "fol/fol-strategies/not-exists-to-all-not",
+          "kind": "proof",
+          "premises": [
+            "¬∃x F(x)"
+          ],
+          "conclusion": "∀x ¬F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ¬∃x F(x) : PR",
+            "|| F(a) : AS",
+            "|| ∃x F(x) : ∃I 2",
+            "|| ⊥ : ¬E 1, 3",
+            "| ¬F(a) : ¬I 2–4",
+            "| ∀x ¬F(x) : ∀I 5"
+          ],
+          "hint": "Assume F(a) and reach a contradiction with the premise."
+        },
+        {
+          "id": "fol/fol-strategies/all-not-to-not-exists",
+          "kind": "proof",
+          "premises": [
+            "∀x ¬F(x)"
+          ],
+          "conclusion": "¬∃x F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x ¬F(x) : PR",
+            "|| ∃x F(x) : AS",
+            "||| F(c) : AS",
+            "||| ¬F(c) : ∀E 1",
+            "||| ⊥ : ¬E 4, 3",
+            "|| ⊥ : ∃E 2, 3–5",
+            "| ¬∃x F(x) : ¬I 2–6"
+          ]
+        },
+        {
+          "id": "fol/fol-strategies/exists-not",
+          "kind": "proof",
+          "premises": [
+            "∃x ¬F(x)"
+          ],
+          "conclusion": "¬∀x F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x ¬F(x) : PR",
+            "|| ∀x F(x) : AS",
+            "||| ¬F(c) : AS",
+            "||| F(c) : ∀E 2",
+            "||| ⊥ : ¬E 3, 4",
+            "|| ⊥ : ∃E 1, 3–5",
+            "| ¬∀x F(x) : ¬I 2–6"
+          ]
+        },
+        {
+          "id": "fol/fol-strategies/everyone-loves-someone",
+          "kind": "proof",
+          "premises": [
+            "∀x L(x, a)"
+          ],
+          "conclusion": "∀x∃y L(x, y)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x L(x, a) : PR",
+            "| L(b, a) : ∀E 1",
+            "| ∃y L(b, y) : ∃I 2",
+            "| ∀x∃y L(x, y) : ∀I 3"
+          ]
+        },
+        {
+          "id": "fol/fol-strategies/dist-or",
+          "kind": "proof",
+          "premises": [
+            "∀x F(x) ∨ ∀x G(x)"
+          ],
+          "conclusion": "∀x (F(x) ∨ G(x))",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x F(x) ∨ ∀x G(x) : PR",
+            "|| ∀x F(x) : AS",
+            "|| F(a) : ∀E 2",
+            "|| F(a) ∨ G(a) : ∨I 3",
+            "|| ∀x G(x) : AS",
+            "|| G(a) : ∀E 5",
+            "|| F(a) ∨ G(a) : ∨I 6",
+            "| F(a) ∨ G(a) : ∨E 1, 2–4, 5–7",
+            "| ∀x (F(x) ∨ G(x)) : ∀I 8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cq",
+      "title": "Conversion of quantifiers",
+      "unit": 7,
+      "lesson": [
+        "The last four proofs of the strategies deck showed that `¬∃x A` and `∀x ¬A` prove each other, and so do `¬∀x A` and `∃x ¬A`. Since these come up all the time, forall x adds them as a derived rule, *CQ* (conversion of quantifiers). Any of these lines lets you write its partner:",
+        {
+          "list": [
+            "`∀x ¬A` and `¬∃x A`",
+            "`∃x ¬A` and `¬∀x A`"
+          ]
+        },
+        {
+          "proof": [
+            "| ¬∃x F(x) : PR",
+            "| ∀x ¬F(x) : CQ 1",
+            "| ¬F(a) : ∀E 2"
+          ]
+        },
+        "CQ is a shortcut, not a new power: anything you prove with it you could prove with the basic rules. Cards in this deck allow every rule, CQ and the TFL derived rules (like MT and DS) included."
+      ],
+      "cards": [
+        {
+          "id": "fol/cq/cq",
+          "kind": "basic",
+          "front": "What does CQ let you do?",
+          "back": "Swap ∀x ¬A with ¬∃x A, and ∃x ¬A with ¬∀x A, in either direction."
+        },
+        {
+          "id": "fol/cq/cq-q",
+          "kind": "choice",
+          "prompt": "Which can CQ give from `¬∀x F(x)`?",
+          "choices": [
+            "`∀x ¬F(x)`",
+            "`∃x ¬F(x)`",
+            "`¬∃x F(x)`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/cq/r-cq",
+          "kind": "rule",
+          "proof": [
+            "| ¬∃x F(x) : PR",
+            "| ∀x ¬F(x) : CQ 1",
+            "| ¬F(a) : ∀E 2"
+          ],
+          "line": 2
+        },
+        {
+          "id": "fol/cq/cq-mt",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "¬∀x G(x)"
+          ],
+          "conclusion": "∃x ¬F(x)",
+          "rules": "all",
+          "solution": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ¬∀x G(x) : PR",
+            "| ∃x ¬G(x) : CQ 2",
+            "|| ¬G(d) : AS",
+            "|| F(d) → G(d) : ∀E 1",
+            "|| ¬F(d) : MT 5, 4",
+            "|| ∃x ¬F(x) : ∃I 6",
+            "| ∃x ¬F(x) : ∃E 3, 4–7"
+          ],
+          "hint": "Convert the second premise to an existential, then work inside ∃E."
+        },
+        {
+          "id": "fol/cq/cq-none",
+          "kind": "proof",
+          "premises": [
+            "¬∃x (F(x) ∧ G(x))",
+            "F(a)"
+          ],
+          "conclusion": "¬G(a)",
+          "rules": "all",
+          "solution": [
+            "| ¬∃x (F(x) ∧ G(x)) : PR",
+            "| F(a) : PR",
+            "| ∀x ¬(F(x) ∧ G(x)) : CQ 1",
+            "| ¬(F(a) ∧ G(a)) : ∀E 3",
+            "|| G(a) : AS",
+            "|| F(a) ∧ G(a) : ∧I 2, 5",
+            "|| ⊥ : ¬E 4, 6",
+            "| ¬G(a) : ¬I 5–7"
+          ]
+        },
+        {
+          "id": "fol/cq/cq-ds",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) ∨ G(x))",
+            "¬∃x G(x)"
+          ],
+          "conclusion": "∀x F(x)",
+          "rules": "all",
+          "solution": [
+            "| ∀x (F(x) ∨ G(x)) : PR",
+            "| ¬∃x G(x) : PR",
+            "| ∀x ¬G(x) : CQ 2",
+            "| F(a) ∨ G(a) : ∀E 1",
+            "| ¬G(a) : ∀E 3",
+            "| F(a) : DS 4, 5",
+            "| ∀x F(x) : ∀I 6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identity-rules",
+      "title": "Rules for identity",
+      "unit": 7,
+      "lesson": [
+        "Two rules handle `=`.",
+        {
+          "h": "=I"
+        },
+        "You may write `c = c` for any name c, at any point, citing nothing. Everything is identical to itself.",
+        {
+          "h": "=E"
+        },
+        "From `a = b` and a line containing a, you may write that line with *some or all* occurrences of a replaced by b, or of b replaced by a. Cite the identity first: `=E 1, 2`. If a and b are the same thing, whatever is true of one is true of the other.",
+        {
+          "proof": [
+            "| a = b : PR",
+            "| a = a : =I",
+            "| b = a : =E 1, 2"
+          ]
+        },
+        "That three-line proof shows identity is symmetric: line 3 replaces the first a in line 2 by b. One =E step replaces in one direction only."
+      ],
+      "cards": [
+        {
+          "id": "fol/identity-rules/id-i",
+          "kind": "basic",
+          "front": "What does =I let you write?",
+          "back": "c = c, for any name c, citing nothing."
+        },
+        {
+          "id": "fol/identity-rules/id-e",
+          "kind": "basic",
+          "front": "What does =E let you do?",
+          "back": "From a = b and a line mentioning one of them, replace some or all occurrences of one by the other."
+        },
+        {
+          "id": "fol/identity-rules/r-ide",
+          "kind": "rule",
+          "proof": [
+            "| a = b : PR",
+            "| F(a) : PR",
+            "| F(b) : =E 1, 2"
+          ],
+          "line": 3
+        },
+        {
+          "id": "fol/identity-rules/r-idi",
+          "kind": "rule",
+          "proof": [
+            "| a = b : PR",
+            "| a = a : =I",
+            "| b = a : =E 1, 2"
+          ],
+          "line": 2
+        },
+        {
+          "id": "fol/identity-rules/id-sym",
+          "kind": "proof",
+          "premises": [
+            "a = b"
+          ],
+          "conclusion": "b = a",
+          "rules": "fol-basic",
+          "solution": [
+            "| a = b : PR",
+            "| a = a : =I",
+            "| b = a : =E 1, 2"
+          ],
+          "hint": "Start from a = a."
+        },
+        {
+          "id": "fol/identity-rules/id-trans",
+          "kind": "proof",
+          "premises": [
+            "a = b",
+            "b = c"
+          ],
+          "conclusion": "a = c",
+          "rules": "fol-basic",
+          "solution": [
+            "| a = b : PR",
+            "| b = c : PR",
+            "| a = c : =E 2, 1"
+          ]
+        },
+        {
+          "id": "fol/identity-rules/id-sub",
+          "kind": "proof",
+          "premises": [
+            "F(a)",
+            "¬F(b)"
+          ],
+          "conclusion": "¬a = b",
+          "rules": "fol-basic",
+          "solution": [
+            "| F(a) : PR",
+            "| ¬F(b) : PR",
+            "|| a = b : AS",
+            "|| F(b) : =E 3, 1",
+            "|| ⊥ : ¬E 2, 4",
+            "| ¬a = b : ¬I 3–5"
+          ],
+          "hint": "Assume a = b and aim for ⊥."
+        },
+        {
+          "id": "fol/identity-rules/id-self",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "∀x x = x",
+          "rules": "fol-basic",
+          "solution": [
+            "| a = a : =I",
+            "| ∀x x = x : ∀I 1"
+          ]
+        },
+        {
+          "id": "fol/identity-rules/id-exists",
+          "kind": "proof",
+          "premises": [
+            "F(a)"
+          ],
+          "conclusion": "∃x (F(x) ∧ x = a)",
+          "rules": "fol-basic",
+          "solution": [
+            "| F(a) : PR",
+            "| a = a : =I",
+            "| F(a) ∧ a = a : ∧I 1, 2",
+            "| ∃x (F(x) ∧ x = a) : ∃I 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fol-soundness",
+      "title": "Soundness and completeness",
+      "unit": 7,
+      "lesson": [
+        "Two facts tie FOL's proofs to its models.",
+        {
+          "list": [
+            "*Soundness*: if you can prove C from some premises, then C is true in every model where they are true. Proofs never lead you astray.",
+            "*Completeness* (Gödel, 1929): if C is true in every model where the premises are true, then there is a proof of C from them. Every valid argument can be proved."
+          ]
+        },
+        "Together they mean `⊢` (provable) and `⊨` (valid) agree for FOL. That's why there are two ways to answer *is this valid?*: find a proof (shows yes) or find a counter-model (shows no).",
+        {
+          "h": "But no algorithm"
+        },
+        "Unlike TFL, there is no mechanical test that always says *valid* or *invalid* in the end (Church and Turing, 1936). If an argument is valid, a search for proofs will eventually find one; if it isn't, the search may run forever. This app's counter-model finder only tries small domains, which is why every counter-model card uses an argument with a small counter-model."
+      ],
+      "cards": [
+        {
+          "id": "fol/fol-soundness/soundness",
+          "kind": "basic",
+          "front": "What does soundness of FOL say?",
+          "back": "Whatever can be proved from some premises is true in every model where the premises are true."
+        },
+        {
+          "id": "fol/fol-soundness/completeness",
+          "kind": "basic",
+          "front": "What does completeness of FOL say?",
+          "back": "Every valid argument has a proof."
+        },
+        {
+          "id": "fol/fol-soundness/decidable",
+          "kind": "choice",
+          "prompt": "Is there an algorithm that always decides whether an FOL argument is valid?",
+          "choices": [
+            "Yes, truth tables",
+            "No (Church and Turing)",
+            "Yes, but it is slow"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/fol-soundness/two-ways",
+          "kind": "choice",
+          "prompt": "You found a counter-model to an argument. What follows?",
+          "choices": [
+            "It is invalid, and no proof of it exists",
+            "It is invalid, but it might still have a proof",
+            "Nothing"
+          ],
+          "answer": 0,
+          "explain": "By soundness, a provable argument has no counter-model."
+        }
+      ]
+    },
+    {
+      "id": "jbo-places",
+      "title": "Lojban predicates have places",
+      "unit": 8,
+      "lesson": [
+        "Lojban is a spoken language built on predicate logic. Course 2 teaches it properly; this unit shows how much of it you already know.",
+        {
+          "h": "Predicates with places"
+        },
+        "A Lojban root word like «prami» is a predicate, just like `P(x, y)`. Its dictionary entry lists its places: «prami» means *x1 loves x2*. Other words have more places. «klama» has five: *x1 goes to x2 from x3 by route x4 using x5*.",
+        {
+          "h": "A first sentence"
+        },
+        "You fill the places in order: first place before the predicate, the rest after it. The little word «cu» marks where the predicate starts (it is often optional).",
+        {
+          "list": [
+            "«la .alis. cu prami la .bob.»: Alice loves Bob. In FOL, `P(a, b)`.",
+            "«mi prami do»: I love you. «mi» is *I or me*, «do» is *you*.",
+            "«mi dunda lo cukta do»: I give a book to you. «dunda» is *x1 gives x2 to x3*."
+          ]
+        },
+        "«la» turns a name into something that fills a place, like a name `a` in FOL. Names end in a consonant and are set off with dots: «la .alis.», «la .bob.».",
+        {
+          "h": "Empty places"
+        },
+        "You can leave places out. «mi klama lo zarci» says I go to a market, and says nothing about where from, by which route, or how. Unfilled places just mean *something or other*."
+      ],
+      "cards": [
+        {
+          "id": "fol/jbo-places/places",
+          "kind": "basic",
+          "front": "In Lojban, what are the places of a predicate word?",
+          "back": "The numbered roles its dictionary entry lists, like the argument places of an FOL predicate: «prami» is x1 loves x2."
+        },
+        {
+          "id": "fol/jbo-places/cu",
+          "kind": "basic",
+          "front": "What does «cu» do in «la .alis. cu prami la .bob.»?",
+          "back": "It marks where the predicate starts, after the first place."
+        },
+        {
+          "id": "fol/jbo-places/la",
+          "kind": "basic",
+          "front": "What does «la» do?",
+          "back": "It turns a name into something that can fill a place, like a name in FOL."
+        },
+        {
+          "id": "fol/jbo-places/who-loves",
+          "kind": "choice",
+          "prompt": "In «la .bob. cu prami la .alis.», who loves whom?",
+          "choices": [
+            "Alice loves Bob",
+            "Bob loves Alice"
+          ],
+          "answer": 1,
+          "explain": "The first place, before the predicate, is the lover."
+        },
+        {
+          "id": "fol/jbo-places/dunda-places",
+          "kind": "choice",
+          "prompt": "«dunda» is x1 gives x2 to x3. What does «mi dunda lo cukta do» say?",
+          "choices": [
+            "You give me a book",
+            "I give you a book",
+            "I give a book, and you are a book"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/jbo-places/empty",
+          "kind": "choice",
+          "prompt": "What does «mi klama lo zarci» leave unsaid?",
+          "choices": [
+            "Who goes",
+            "Where to",
+            "Where from, by which route and by what means"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/jbo-places/alis-bob",
+          "kind": "symbolize",
+          "prompt": "«la .alis. cu prami la .bob.»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "P(a, b)"
+        },
+        {
+          "id": "fol/jbo-places/bob-alis",
+          "kind": "symbolize",
+          "prompt": "«la .bob. cu prami la .alis.»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "P(b, a)"
+        },
+        {
+          "id": "fol/jbo-places/mi-do",
+          "kind": "symbolize",
+          "prompt": "«mi prami do»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "m": "«mi» (me)",
+            "d": "«do» (you)"
+          },
+          "answer": "P(m, d)"
+        },
+        {
+          "id": "fol/jbo-places/gift",
+          "kind": "symbolize",
+          "prompt": "«la .alis. cu dunda lo cukta la .bob.» (with the book as c)",
+          "key": {
+            "D(x, y, z)": "«dunda»: x gives y to z",
+            "c": "the book",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "D(a, c, b)"
+        }
+      ]
+    },
+    {
+      "id": "jbo-conversion",
+      "title": "Swapping and tagging places",
+      "unit": 8,
+      "lesson": [
+        "FOL needs a new predicate to say *Bob is loved by Alice*. Lojban has a built-in way to reorder places.",
+        {
+          "h": "Conversion: se, te, ve, xe"
+        },
+        "Put «se» before a predicate to swap its first and second places. «se prami» means *x1 is loved by x2*. So «la .bob. cu se prami la .alis.» says the same as «la .alis. cu prami la .bob.».",
+        "«te» swaps the first and third places, «ve» the first and fourth, «xe» the first and fifth. «te dunda» is *x1 receives x2 from x3*: «mi te dunda lo cukta» says I receive a book.",
+        {
+          "list": [
+            "«lo dargu cu ve klama fo mi»: the road is the route I take (with «ve», the old x1, the goer, is now x4, so it gets «fo»).",
+            "«lo karce cu xe klama fu mi»: the car is how I travel (with «xe», the goer is now x5)."
+          ]
+        },
+        {
+          "h": "Place tags: fa, fe, fi, fo, fu"
+        },
+        "Or keep the predicate as it is and label each filler with its place number: «fa» for x1, «fe» for x2, «fi» x3, «fo» x4, «fu» x5. Then order doesn't matter:",
+        {
+          "list": [
+            "«fe la .bob. cu prami fa la .alis.»: Alice loves Bob.",
+            "«fa mi klama fi lo zdani»: I go from a home (x3, the origin), destination unsaid."
+          ]
+        },
+        "In FOL terms, «se prami» is the converse relation: `P(y, x)` where «prami» is `P(x, y)`."
+      ],
+      "cards": [
+        {
+          "id": "fol/jbo-conversion/se",
+          "kind": "basic",
+          "front": "What does «se» do to a predicate?",
+          "back": "Swaps its first and second places: «se prami» is x1 is loved by x2."
+        },
+        {
+          "id": "fol/jbo-conversion/te",
+          "kind": "basic",
+          "front": "What does «te» do to a predicate?",
+          "back": "Swaps its first and third places."
+        },
+        {
+          "id": "fol/jbo-conversion/fa-fe",
+          "kind": "basic",
+          "front": "What are «fa», «fe», «fi», «fo», «fu»?",
+          "back": "Place tags: they label a filler as x1, x2, x3, x4 or x5, so the order can change."
+        },
+        {
+          "id": "fol/jbo-conversion/se-q",
+          "kind": "choice",
+          "prompt": "Which says the same as «la .alis. cu prami la .bob.»?",
+          "choices": [
+            "«la .bob. cu se prami la .alis.»",
+            "«la .bob. cu prami la .alis.»",
+            "«la .alis. cu se prami la .bob.»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/jbo-conversion/fe-q",
+          "kind": "choice",
+          "prompt": "In «fe mi cu prami fa do», who loves whom?",
+          "choices": [
+            "I love you",
+            "You love me"
+          ],
+          "answer": 1,
+          "explain": "«fe» marks «mi» as x2, the one loved; «fa» marks «do» as x1, the lover."
+        },
+        {
+          "id": "fol/jbo-conversion/te-q",
+          "kind": "choice",
+          "prompt": "«te dunda» is x1 receives x2 from x3. What does «mi te dunda lo cukta» say?",
+          "choices": [
+            "I give a book",
+            "I receive a book",
+            "A book receives me"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/jbo-conversion/se-prami",
+          "kind": "symbolize",
+          "prompt": "«la .bob. cu se prami la .alis.»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "P(a, b)",
+          "explain": "«se» swaps the places back: Alice is the lover."
+        },
+        {
+          "id": "fol/jbo-conversion/fe-fa",
+          "kind": "symbolize",
+          "prompt": "«fe la .alis. cu prami fa la .bob.»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "P(b, a)"
+        },
+        {
+          "id": "fol/jbo-conversion/se-do",
+          "kind": "symbolize",
+          "prompt": "«do se prami mi»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "m": "«mi» (me)",
+            "d": "«do» (you)"
+          },
+          "answer": "P(m, d)"
+        }
+      ]
+    },
+    {
+      "id": "jbo-quantifiers",
+      "title": "Quantifiers in Lojban",
+      "unit": 8,
+      "lesson": [
+        "Lojban has FOL's variables and quantifiers as ordinary words.",
+        {
+          "h": "Variables"
+        },
+        "«da», «de» and «di» are variables, like `x`, `y` and `z`. On their own they are existentially quantified: «da prami mi» says *something loves me*, `∃x P(x, m)`.",
+        {
+          "h": "Quantifier words"
+        },
+        "Put «ro» (*every*), «su'o» (*at least one*) or «no» (*none*) before a variable. «poi» adds a restriction, like the left side of the arrow:",
+        {
+          "list": [
+            "«ro da poi gerku cu blabi»: every x that is a dog is white. `∀x (G(x) → B(x))`",
+            "«su'o da poi gerku cu blabi»: some x that is a dog is white. `∃x (G(x) ∧ B(x))`",
+            "«no da poi gerku cu blabi»: no x that is a dog is white. `¬∃x (G(x) ∧ B(x))`"
+          ]
+        },
+        "Notice that Lojban never needs you to choose between `→` and `∧`: «poi» does the right thing for each quantifier.",
+        {
+          "h": "The prenex"
+        },
+        "For several quantifiers, list them up front and close the list with «zo'u». Order matters exactly as in FOL:",
+        {
+          "list": [
+            "«ro da su'o de zo'u da prami de»: `∀x∃y P(x, y)`, everyone loves someone.",
+            "«su'o de ro da zo'u da prami de»: `∃y∀x P(x, y)`, someone is loved by everyone."
+          ]
+        },
+        {
+          "h": "One difference"
+        },
+        "Lojban's reference grammar takes «ro da poi gerku» to also claim that there is at least one dog (*existential import*). FOL's `∀` makes no such claim. These cards translate the FOL way."
+      ],
+      "cards": [
+        {
+          "id": "fol/jbo-quantifiers/da",
+          "kind": "basic",
+          "front": "What are «da», «de» and «di»?",
+          "back": "Variables, like x, y and z. On their own they are existentially quantified."
+        },
+        {
+          "id": "fol/jbo-quantifiers/ro-suho",
+          "kind": "basic",
+          "front": "What do «ro», «su'o» and «no» mean?",
+          "back": "Every, at least one, and none."
+        },
+        {
+          "id": "fol/jbo-quantifiers/poi",
+          "kind": "basic",
+          "front": "What does «poi» do in «ro da poi gerku»?",
+          "back": "It restricts the variable: every x such that x is a dog."
+        },
+        {
+          "id": "fol/jbo-quantifiers/zohu",
+          "kind": "basic",
+          "front": "What does «zo'u» do?",
+          "back": "It ends the prenex, the list of quantified variables at the front of the sentence."
+        },
+        {
+          "id": "fol/jbo-quantifiers/all-dogs",
+          "kind": "choice",
+          "prompt": "Which says `∀x (G(x) → B(x))`, with «gerku» G and «blabi» B?",
+          "choices": [
+            "«su'o da poi gerku cu blabi»",
+            "«ro da poi gerku cu blabi»",
+            "«no da poi gerku cu blabi»"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/jbo-quantifiers/order",
+          "kind": "choice",
+          "prompt": "Which says `∃y∀x P(x, y)`?",
+          "choices": [
+            "«ro da su'o de zo'u da prami de»",
+            "«su'o de ro da zo'u da prami de»"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/jbo-quantifiers/da-alone",
+          "kind": "choice",
+          "prompt": "What does «da prami mi» say?",
+          "choices": [
+            "Everything loves me",
+            "Something loves me",
+            "Nothing loves me"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/jbo-quantifiers/ro-gerku",
+          "kind": "symbolize",
+          "prompt": "«ro da poi gerku cu blabi»",
+          "key": {
+            "G(x)": "«gerku»: x is a dog",
+            "B(x)": "«blabi»: x is white"
+          },
+          "domain": "animals",
+          "answer": "∀x (G(x) → B(x))"
+        },
+        {
+          "id": "fol/jbo-quantifiers/suho-gerku",
+          "kind": "symbolize",
+          "prompt": "«su'o da poi gerku cu blabi»",
+          "key": {
+            "G(x)": "«gerku»: x is a dog",
+            "B(x)": "«blabi»: x is white"
+          },
+          "domain": "animals",
+          "answer": "∃x (G(x) ∧ B(x))"
+        },
+        {
+          "id": "fol/jbo-quantifiers/no-gerku",
+          "kind": "symbolize",
+          "prompt": "«no da poi gerku cu blabi»",
+          "key": {
+            "G(x)": "«gerku»: x is a dog",
+            "B(x)": "«blabi»: x is white"
+          },
+          "domain": "animals",
+          "answer": "¬∃x (G(x) ∧ B(x))"
+        },
+        {
+          "id": "fol/jbo-quantifiers/da-mi",
+          "kind": "symbolize",
+          "prompt": "«da prami mi»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "m": "«mi» (me)"
+          },
+          "domain": "people",
+          "answer": "∃x P(x, m)"
+        },
+        {
+          "id": "fol/jbo-quantifiers/prenex-1",
+          "kind": "symbolize",
+          "prompt": "«ro da su'o de zo'u da prami de»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y"
+          },
+          "domain": "people",
+          "answer": "∀x∃y P(x, y)"
+        },
+        {
+          "id": "fol/jbo-quantifiers/prenex-2",
+          "kind": "symbolize",
+          "prompt": "«su'o de ro da zo'u da prami de»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y"
+          },
+          "domain": "people",
+          "answer": "∃y∀x P(x, y)"
+        },
+        {
+          "id": "fol/jbo-quantifiers/self",
+          "kind": "symbolize",
+          "prompt": "«ro da zo'u da prami da»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y"
+          },
+          "domain": "people",
+          "answer": "∀x P(x, x)"
+        },
+        {
+          "id": "fol/jbo-quantifiers/hunt",
+          "kind": "symbolize",
+          "prompt": "«ro da poi gerku cu kalte su'o de poi mlatu»",
+          "key": {
+            "G(x)": "«gerku»: x is a dog",
+            "M(x)": "«mlatu»: x is a cat",
+            "H(x, y)": "«kalte»: x hunts y"
+          },
+          "domain": "animals",
+          "answer": "∀x (G(x) → ∃y (M(y) ∧ H(x, y)))"
+        }
+      ]
+    },
+    {
+      "id": "jbo-connectives",
+      "title": "Negation and connectives in Lojban",
+      "unit": 8,
+      "lesson": [
+        "Lojban's connectives are truth-functional, so TFL carries over directly.",
+        {
+          "h": "Negation"
+        },
+        "«na» before the predicate denies the whole claim. «la .alis. na blabi»: it is not the case that Alice is white, `¬B(a)`. «naku» at the front of a prenex negates everything after it: «naku ro da zo'u da blabi» is `¬∀x B(x)`.",
+        {
+          "h": "Connecting places"
+        },
+        "Between two names: «.e» is *and*, «.a» is *and/or* (inclusive), «.o» is *if and only if*.",
+        {
+          "list": [
+            "«la .alis. .e la .bob. cu blabi»: `B(a) ∧ B(b)`",
+            "«la .alis. .a la .bob. cu blabi»: `B(a) ∨ B(b)`",
+            "«la .alis. .o la .bob. cu blabi»: `B(a) ↔ B(b)`"
+          ]
+        },
+        {
+          "h": "Connecting sentences"
+        },
+        "Join whole sentences with «.i je» (*and*), or put a connective in front: «ganai» A «gi» B is *if A then B*.",
+        {
+          "list": [
+            "«la .alis. cu blabi .i je la .bob. cu blabi»: `B(a) ∧ B(b)`",
+            "«ganai la .alis. cu blabi gi la .bob. cu blabi»: `B(a) → B(b)`"
+          ]
+        },
+        "The vowels line up with the truth tables: e is and, a is or, o is iff. Course 2 covers the whole system, including «ja», «jo» and the negated forms."
+      ],
+      "cards": [
+        {
+          "id": "fol/jbo-connectives/na",
+          "kind": "basic",
+          "front": "What does «na» before the predicate do?",
+          "back": "Denies the whole claim: «la .alis. na blabi» is ¬B(a)."
+        },
+        {
+          "id": "fol/jbo-connectives/e-a-o",
+          "kind": "basic",
+          "front": "What do «.e», «.a» and «.o» mean between names?",
+          "back": "And, inclusive or, and if and only if."
+        },
+        {
+          "id": "fol/jbo-connectives/ganai",
+          "kind": "basic",
+          "front": "What does «ganai» A «gi» B mean?",
+          "back": "If A then B."
+        },
+        {
+          "id": "fol/jbo-connectives/a-q",
+          "kind": "choice",
+          "prompt": "What does «la .alis. .a la .bob. cu blabi» say?",
+          "choices": [
+            "Both are white",
+            "At least one is white",
+            "Exactly one is white"
+          ],
+          "answer": 1,
+          "explain": "«.a» is inclusive or."
+        },
+        {
+          "id": "fol/jbo-connectives/o-q",
+          "kind": "choice",
+          "prompt": "Which connective is `↔`?",
+          "choices": [
+            "«.e»",
+            "«.a»",
+            "«.o»"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "fol/jbo-connectives/naku-q",
+          "kind": "choice",
+          "prompt": "Which says `¬∀x B(x)`?",
+          "choices": [
+            "«naku ro da zo'u da blabi»",
+            "«ro da zo'u da blabi»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/jbo-connectives/na-blabi",
+          "kind": "symbolize",
+          "prompt": "«la .alis. na blabi»",
+          "key": {
+            "B(x)": "«blabi»: x is white",
+            "a": "«la .alis.» (Alice)"
+          },
+          "answer": "¬B(a)"
+        },
+        {
+          "id": "fol/jbo-connectives/e-blabi",
+          "kind": "symbolize",
+          "prompt": "«la .alis. .e la .bob. cu blabi»",
+          "key": {
+            "B(x)": "«blabi»: x is white",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "B(a) ∧ B(b)"
+        },
+        {
+          "id": "fol/jbo-connectives/a-blabi",
+          "kind": "symbolize",
+          "prompt": "«la .alis. .a la .bob. cu blabi»",
+          "key": {
+            "B(x)": "«blabi»: x is white",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "B(a) ∨ B(b)"
+        },
+        {
+          "id": "fol/jbo-connectives/o-blabi",
+          "kind": "symbolize",
+          "prompt": "«la .alis. .o la .bob. cu blabi»",
+          "key": {
+            "B(x)": "«blabi»: x is white",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "B(a) ↔ B(b)"
+        },
+        {
+          "id": "fol/jbo-connectives/ganai-blabi",
+          "kind": "symbolize",
+          "prompt": "«ganai la .alis. cu blabi gi la .bob. cu blabi»",
+          "key": {
+            "B(x)": "«blabi»: x is white",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "answer": "B(a) → B(b)"
+        },
+        {
+          "id": "fol/jbo-connectives/na-prami",
+          "kind": "symbolize",
+          "prompt": "«mi na prami do»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "m": "«mi» (me)",
+            "d": "«do» (you)"
+          },
+          "answer": "¬P(m, d)"
+        },
+        {
+          "id": "fol/jbo-connectives/naku-all",
+          "kind": "symbolize",
+          "prompt": "«naku ro da zo'u da blabi»",
+          "key": {
+            "B(x)": "«blabi»: x is white"
+          },
+          "domain": "things",
+          "answer": "¬∀x B(x)"
         }
       ]
     }
