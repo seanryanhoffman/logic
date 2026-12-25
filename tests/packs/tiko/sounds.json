@@ -1,0 +1,53 @@
+{
+ "voice": "none",
+ "letters": {
+  "p": {
+   "ipa": "p",
+   "like": "p"
+  },
+  "t": {
+   "ipa": "t",
+   "like": "t"
+  },
+  "k": {
+   "ipa": "k",
+   "like": "k"
+  },
+  "m": {
+   "ipa": "m",
+   "like": "m"
+  },
+  "n": {
+   "ipa": "n",
+   "like": "n"
+  },
+  "s": {
+   "ipa": "s",
+   "like": "s"
+  },
+  "l": {
+   "ipa": "l",
+   "like": "l"
+  },
+  "a": {
+   "ipa": "a",
+   "like": "a in father"
+  },
+  "i": {
+   "ipa": "i",
+   "like": "ee in see"
+  },
+  "u": {
+   "ipa": "u",
+   "like": "oo in cool"
+  },
+  "e": {
+   "ipa": "e",
+   "like": "e in get"
+  },
+  "o": {
+   "ipa": "o",
+   "like": "o in more"
+  }
+ }
+}

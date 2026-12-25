@@ -82,6 +82,14 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *Card types.* evaluate (is this sentence true in the model; the app works out the answer) and countermodel (build a model; graded by the model checker, refused at build time if no model of up to four objects exists).
 
-*Lojban in content.* Written «like this» anywhere in a course. `lojbanSpans` finds every one and `tests/content.test.ts` parses it with the vendored camxes (`src/lojban/camxes.js`). A single word that can't stand alone, such as «cu», passes only if a sentence shown elsewhere uses it.
+*Lojban in content.* Written «like this» anywhere in a course. `lojbanSpans` finds every one and `tests/content.test.ts` parses it with the Lojban pack's parser (`packs/lojban/parser.js`). A single word that can't stand alone, such as «cu», passes only if a sentence shown elsewhere uses it.
 
 *Concept map.* `content/<course>/concepts.json` lists a course's concepts, the decks that teach each, what it needs and what is the same idea elsewhere; "used by" is worked out. `content/subjects.json` lists every planned course and what it builds on. `src/engine/concepts.ts` checks both; `src/ui/map/` draws them. A concept counts as known when 80 percent of its cards are solid.
+
+## M7 DETAILS
+
+*Language packs.* A pack is a folder in `packs/<id>/`: `pack.json` (manifest, including an optional `extends`), `spec.md`, `grammar.peg`, the `parser.js` built from it, `dictionary.json`, `glosses.json`, `sounds.json` and `suite/`. `src/lang/pack.ts` describes the format and puts a pack together with the one it extends. `scripts/build-packs.mjs` builds the parsers with ilmentufa's own converter and pegjs 0.8, and a test rebuilds each one and compares. Two made-up packs in `tests/packs/` prove the format: Tiko, and a dialect that extends it.
+
+*The Lojban pack.* camxes unchanged (ilmentufa commit 778ea13), 18,999 words from lensisku (public domain, imported by `scripts/import-dictionary.mjs`), hand-written plain glosses for the little words, a sound table for M8, 284 sentences that must parse (each cited to The Complete Lojban Language), 96 that must not (each with a reason), and 49 with the places each word fills.
+
+*Parse view.* `src/lang/lojban/view.ts` follows the reference grammar's place rules. `src/lang/lojban/diagnose.ts` explains a sentence that doesn't parse; every change it offers has been run through the parser first. The Lab's Lojban tab uses both.

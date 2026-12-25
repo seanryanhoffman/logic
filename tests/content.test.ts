@@ -2,8 +2,11 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lojbanSpans, placeCards, validateCourses } from '../src/engine/content';
-import { parseLojban } from '../src/lojban/parse';
 import type { CourseDef } from '../src/engine/types';
+import { loadLanguage } from './packs';
+
+const lojban = await loadLanguage('packs/lojban');
+const parseLojban = (text: string) => lojban.parse(text);
 
 const root = join(__dirname, '..', 'content');
 const courses = readdirSync(root, { withFileTypes: true })
@@ -32,7 +35,13 @@ describe('bundled content', () => {
     // some sentence the content shows (which does parse) uses it.
     const used = new Set(spans.filter((s) => /\s/.test(s.text.trim()) && parseLojban(s.text).ok).flatMap((s) => s.text.trim().split(/\s+/)));
     const unexplained = bad.filter((s) => /\s/.test(s.text.trim()) || !used.has(s.text.trim()));
-    expect(unexplained.map((s) => `${s.where}: «${s.text}» ${(parseLojban(s.text) as { error: string }).error}`)).toEqual([]);
+    expect(unexplained.map((s) => `${s.where}: «${s.text}»`)).toEqual([]);
+  });
+  it('shows only Lojban words the dictionary has', () => {
+    for (const s of lojbanSpans(courses)) {
+      const r = parseLojban(s.text);
+      if (r.ok) for (const w of lojban.words(r.tree)) if (!['cmevla', 'foreign'].includes(w.cls)) expect(lojban.gloss(w.text), `${w.text} (${s.where})`).toBeTruthy();
+    }
   });
   it('finds Lojban spans anywhere in a course, and camxes rejects broken ones', () => {
     const spans = lojbanSpans([{ id: 'x', title: 'X', order: 9, decks: [{ id: 'd', title: 'D', lesson: ['Say «mi klama».'], cards: [{ id: 'x/d/a', kind: 'basic', front: '«mi klama le»', back: 'b' }] }] }]);

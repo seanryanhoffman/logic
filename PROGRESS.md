@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-25, after M6)
+## WHERE THINGS STAND (2026-12-25, after M7)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -18,6 +18,8 @@ M5, side lane part 1 and the Linux sandbox, is done. A small Linux computer now 
 
 M6, Course 1 part 2, is done, and with it the whole of Course 1. Units 5 to 8 add the language of first-order logic, interpretations, natural deduction with quantifiers and identity, and a first bridge to Lojban; unit 9 is the capstone: 30 proofs, 40 translations (six of them from Lojban) and 10 counter-models. The course now has 52 lessons and 524 cards. Two new card types: decide whether a sentence is true in a given model, and build a counter-model by tapping (the app checks it and says which premise fails). Every Lojban phrase in any course is marked «like this» and must pass the camxes parser in the tests. The Map screen shows every concept of every built course, coloured by what you know, with what it needs, what uses it, the same idea elsewhere, and its lesson; "All subjects" shows the planned courses too. A test fails if a link is broken or a lesson isn't on the map. Fixed on the way: formulas in multiple-choice options and flashcards showed raw backquotes, a sandbox message could outlive a Reset, and grading a first-order translation is about five times faster. Tests: 168 unit tests; the browser test answers both new card types, a Lojban translation and uses the map at phone size.
 
+M7, Lojban writing, is done. The Lab has a Lojban tab: type a sentence and it says at once whether it's grammatical, glosses every word, and shows what the sentence says as the dictionary definition with your words in the right places. A sentence that doesn't parse gets the spot marked, the likely reason, and suggested changes that have been tested with the parser. Words missing from the dictionary get near matches. The page says plainly that it checks grammar, not meaning. Underneath is the language-pack format: Lojban is now a folder (`packs/lojban/`) with its grammar, an 18,999-word dictionary, sound table and sentence suites, and two made-up test languages prove that a new language, or a branch of one, needs only a folder. The rules for which word fills which place are checked against 49 worked examples from the reference grammar, and the view was run over all 1,603 examples from that book that parse, without a crash. It all works offline. Tests: 201 unit tests; the browser test writes a good and a bad Lojban sentence at phone size, and one with the network off.
+
 Lojprob (Sean's add-on language, github.com/seanryanhoffman/lojprob at commit 007da8f) is placed as Course 5L, right after Course 5, with its own milestone then (`docs/DESIGN.md`, ADDING LANGUAGES LATER).
 
 ## OPEN ITEMS
@@ -30,6 +32,8 @@ The unit-start "skip ahead" check from the design isn't built yet; it's planned 
 
 Known limits: the whole log is replayed on every app start (fine now; needs a cache before tens of thousands of reviews). No undo for a mis-tapped rating yet (needs a "void" record; planned for M4). ts-fsrs 6 declares Node 24 while CI uses Node 22; it works and the tests would catch a break. The first-order model search only looks at small domains within a budget, so "no counter-model found" is evidence, not proof, and the app says so. The lab doesn't save its contents between visits. A proof card doesn't save a half-written proof if you leave the session.
 
+Known Lojban limits: the glosses and place labels are a reading aid, not a translation. The dictionary's definitions are the community's own wording and some are stiff. The suggested fixes cover common slips only, and some sentences get none. The place examples were checked against the reference grammar by Claude, not by a fluent speaker.
+
 Known sandbox limits: the first boot takes a few seconds (longer on the phone), and the image has no manual pages or network. nano is installed but the phone key row has no Ctrl key yet, so editor lessons wait for part 2.
 
-Next: M7, Lojban writing (the language-pack format, camxes as the Lojban pack's parser, the plain-language parse view, the glosser and the sentence suites).
+Next: M8, Lojban part 1 (sounds lessons, the audio pipeline, record-and-compare and shadowing, the first half of the lessons, vocabulary and place-structure cards) and side lane part 2.

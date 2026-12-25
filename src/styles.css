@@ -104,8 +104,8 @@ button:disabled, button:disabled:hover { opacity: 0.4; cursor: default; border-c
 
 /* Logic lab and logic inputs */
 .lab { padding-bottom: calc(9rem + env(safe-area-inset-bottom)); }
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.tabs button { border: 0; min-height: 2.3rem; padding: 0.3rem 0.6rem; color: var(--muted); }
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: auto; gap: 2px; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.tabs button { border: 0; min-height: 2.3rem; padding: 0.3rem 0.4rem; font-size: 14px; color: var(--muted); }
 .tabs button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 500; }
 .logic-input { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
 .logic-input input {
@@ -317,3 +317,35 @@ pre.commands { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font
 .map-links { margin-top: 10px; display: grid; gap: 6px; }
 .map-links .chip { font-size: 13.5px; min-height: 2.1rem; background: var(--panel3); }
 @media (max-width: 27rem) { .hdr .seg button { padding: 4px 9px; font-size: 13px; } }
+
+/* Lojban tab */
+.lojban textarea { font: inherit; font-size: max(16px, 1.1rem); width: 100%; padding: 0.55rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); resize: vertical; }
+.lojban p { overflow-wrap: anywhere; }
+.lojban h2 { margin-top: 18px; }
+.examples button { min-height: 2.2rem; padding: 0.2rem 0.8rem; font-size: 14px; }
+.lojban .verdict-line { margin: 12px 0 8px; font-weight: 600; }
+.lojban .verdict-line.good { color: var(--green); }
+.lojban .verdict-line.bad { color: var(--warm); }
+.stuck-line { font-size: 17px; }
+.stuck-line mark { background: none; color: var(--warm); text-decoration: underline wavy; text-underline-offset: 4px; }
+.fix { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.fix p { margin: 0; }
+.fix button { flex: none; min-height: 2.2rem; }
+.lojban .notice { margin: 0 0 8px; }
+.lojban .notice p { margin: 0 0 4px; }
+.word-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.word-strip button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 0; padding: 5px 10px; border-radius: 10px; background: var(--panel2); max-width: 11rem; text-align: left; }
+.word-strip button.on { border-color: var(--accent); }
+.word-strip .jbo { font-size: 16px; }
+.word-strip .gloss { font-size: 12px; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.claim { border-left: 2px solid var(--line); padding-left: 12px; margin: 8px 0 12px; }
+.claim p { margin: 0 0 6px; }
+.claim-head .jbo { font-size: 17px; }
+.slot { color: var(--muted2); }
+.slot.full { color: inherit; border-bottom: 1px solid var(--accent); }
+.slot sub { font-size: 10px; color: var(--muted2); margin-left: 1px; }
+.pieces { list-style: none; margin: 6px 0 0; padding: 0; }
+.pieces > li { padding: 5px 0; border-top: 1px solid var(--line-soft); }
+.say { color: var(--ink2); }
+.role { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted2); }
+.lojban-note { margin: 18px 0 0; border-top: 1px solid var(--line-soft); padding-top: 10px; }

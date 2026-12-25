@@ -1,0 +1,34 @@
+{
+ "source": {
+  "name": "Made up for these tests",
+  "url": "",
+  "license": "Public domain",
+  "retrieved": "2026-12-25"
+ },
+ "words": [
+  {
+   "word": "sela",
+   "type": "noun",
+   "definition": "x1 is the moon.",
+   "gloss": [
+    "moon"
+   ]
+  },
+  {
+   "word": "lapo",
+   "type": "noun",
+   "definition": "x1 is a tent (the dialect's word for any dwelling).",
+   "gloss": [
+    "tent"
+   ]
+  },
+  {
+   "word": "ti",
+   "type": "particle",
+   "definition": "says the sentence is about the past",
+   "gloss": [
+    "before"
+   ]
+  }
+ ]
+}

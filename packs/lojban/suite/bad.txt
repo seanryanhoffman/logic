@@ -1,0 +1,111 @@
+# Sentences that must not parse, each with the reason. Written for this suite; the parser itself
+# is the judge, and the reasons follow the reference grammar.
+# Stopping short
+mi klama le # an article needs a description after it
+mi klama lo
+la # needs a name or a description
+mi se # se needs a predicate
+lo zarci cu # cu needs a predicate
+mi djica lo nu # an abstraction needs a claim inside
+lo gerku poi # a relative clause needs a claim
+lo gerku pe # needs what it's connected with
+mi klama be # be needs a thing to link
+mi na'e # needs a predicate
+li # needs a number
+ge mi klama # ge needs its gi half
+ge mi gi klama lo zarci
+zo # needs a word to quote
+ro da poi gerku zo'u mi prami da cu
+# cu
+cu klama # cu needs something before it
+mi cu cu klama # only one cu
+mi cu mi klama # cu goes right before the predicate
+mi klama cu
+le gerku cu mi batci
+mi cu lo zarci klama
+klama cu mi
+klama mi cu
+mi klama cu lo zarci
+lo cu gerku
+# Terminators with nothing to end
+mi ku klama
+mi klama kei
+klama ku lo zarci
+mi klama ke'e
+mi li'u klama
+mi cusku lu mi tatpi li'u li'u
+mi klama be'o lo zarci
+lo gerku ku ku barda
+# Things in the wrong order
+lo ci mi gerku cu bajra # the owner comes before the number
+mi klama pu cadzu lo ku
+lo poi gerku cu barda # a relative clause needs something to describe
+mi lo klama se
+mi prami se do # se goes on predicates
+mi se do prami
+be lo zarci mi klama
+lo gerku be cu barda
+mi bei do klama
+# Joining words of the wrong kind
+mi je do klama # je joins predicates; things take .e
+mi gi'e do klama
+mi citka lo plise je lo badna
+ti blanu .e cmalu # .e joins things; predicates take je
+ti blanu .e barda zdani
+mi klama gi do cadzu # gi needs ge first
+mi klama .e
+mi .e klama
+.e mi klama
+mi gi'e klama
+mi klama gi'e
+mi e e do klama
+# Tense and tags
+pu mi klama cu
+mi pu pu'o lo cu klama
+mi klama roi # roi needs a number
+mi nai klama # nai follows certain little words only
+mi klama na
+na mi klama lo
+# Numbers and letters
+li mi # li takes a number, not a thing
+mi klama li
+li pa su'i # an operator needs a second number
+li su'i pa re cu
+mi moi # moi needs a number
+mi mei
+pa klama re mi cu
+# Quotation
+mi cusku lu mi klama le li'u # the quoted text has to be whole
+mi cusku lu mi cu cu klama li'u
+mi cusku zoi gy. hello
+mi cusku lo'u mi le # lo'u needs le'u
+# Names
+mi klama djan # a name can't stand on its own as a thing
+mi prami djan cu
+la cu klama
+mi nelci alis do
+# Words that aren't Lojban words
+hello world
+the dog runs fast
+mi klama the zarci
+mi qlama do
+mi klama wa
+mi bbajra
+mi tcklama
+mi xkula
+mi ddjica do
+skunri'a mi do
+# Attitudes and vocatives
+coi do'u do'u
+mi klama toi
+# Abstractions
+mi djica nu do klama kei kei
+mi djica nu do klama lo
+lo nu cu xamgu
+lo nu kei cu xamgu
+mi djica lo nu nu
+mi djuno lo du'u cu
+# Prenexes
+zo'u mi klama
+ro da zo'u zo'u da klama
+mi klama zo'u cu

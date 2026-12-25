@@ -33,6 +33,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest,woff2}'],
         // Only the basic Latin font files; the others are fetched if a page ever needs them.
         globIgnores: ['**/*-vietnamese-*', '**/*-latin-ext-*'],
+        // The Lojban parser and dictionary are 2 to 3 MB each before compression (about 760 KB together after).
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: '/logic/index.html',
         // The practice Linux computer (~7 MB) is only fetched once someone opens the sandbox, then kept.
         runtimeCaching: [

@@ -1,0 +1,287 @@
+# Sentences that must parse. Examples from The Complete Lojban Language (Logical Language Group),
+# the reference grammar, cited by section and example; its square brackets around optional words are
+# dropped. Chosen so that together they use every part of the grammar the book's examples use.
+mi klama le zarci  # CLL 1.1.1
+mi tavla do zo'e zo'e  # CLL 2.5.5
+do tavla mi ta  # CLL 2.5.9
+mi tavla do ti  # CLL 2.7.1
+mi cu sutra klama la meris.  # CLL 2.9.8
+la tam. cu se tavla melbi la meris.  # CLL 2.9.13
+le sutra cu tavla  # CLL 2.10.5
+ta cu blari'o  # CLL 2.11.2
+ti cu pluka mi  # CLL 2.12.2
+ko kurji ko  # CLL 2.14.8
+ma cu tavla ma  # CLL 2.15.4
+xu do kanro  # CLL 2.15.11
+.ei mi cu klama  # CLL 2.16.2
+pe'i do cu melbi  # CLL 2.16.7
+la djan. ca klama le zarci  # CLL 2.17.5
+sairgoi  # CLL 3.9.4
+le re nobli prenu  # CLL 3.9.14
+.e'o ko ko kurji  # CLL 4.2.6
+le re nanmu  # CLL 4.2.7
+bridi zei valsi  # CLL 4.6.12
+xy. zei kantu  # CLL 4.6.13
+kulnr,farsi zei lolgai  # CLL 4.6.14
+na'e zei .a zei na'e zei by. livgyterbilma  # CLL 4.6.15
+.cerman. zei jamkarce  # CLL 4.6.16
+me la'o ly. spaghetti .ly.  # CLL 4.7.1
+do mamta mi  # CLL 5.1.1
+ta cmalu nixli ckule  # CLL 5.3.6
+ta melbi ke cmalu nixli ke'e ckule  # CLL 5.5.4
+barda je pelxu xunre gerku  # CLL 5.6.6
+ti blanu joi xunre bolci  # CLL 5.6.20
+gu'e barda gi xunre gerku  # CLL 5.6.23
+ti xamgu be do bei mi be'o zdani  # CLL 5.7.2
+ta blanu be ga'a mi be'o zdani  # CLL 5.7.9
+ta nixli bo ckule co cmalu  # CLL 5.8.5
+ckule co melbi nixli  # CLL 5.8.7
+mi jimpe tu'a loi nu'a su'i nabmi  # CLL 5.9.5
+re me le ci nolraitru me'u .e la djan. cu blabi  # CLL 5.10.9
+la .alis. cu na'e ke cadzu klama ke'e le zarci  # CLL 5.12.1
+mi na'e ke sutra cadzu be fi le birka be'o ke'e klama le zarci  # CLL 5.12.5
+la djonz. na pamoi cusku  # CLL 5.13.2
+melbi je cmalu je nixli je ckule  # CLL 5.16.8
+melbi je cmalu bo nixli ckule  # CLL 5.16.19
+melbi je cmalu jebo nixli bo ckule  # CLL 5.16.30
+e'osai ko sarji la lojban.  # CLL 6.1.2
+lo nanmu cu ninmu  # CLL 6.2.5
+lo remna pu finti le lisri  # CLL 6.2.11
+lai cribe pu finti le vi cukta  # CLL 6.3.6
+le'e xelso merko cu gusta ponse  # CLL 6.5.3
+ro do cadzu le bisli  # CLL 6.6.4
+re le ci gerku cu blabi  # CLL 6.7.2
+mi ponse su'o ci lo cutci  # CLL 6.8.2
+pa le re le ci cribe cu bunre  # CLL 6.9.5
+mi troci tu'a le vorme  # CLL 6.10.6
+mi nelci loi glare cidja  # CLL 6.10.11
+doi djan. ko klama mi  # CLL 6.11.10
+le cribe goi ko'a cu xekri .i ko'a citka le smacu  # CLL 6.13.2
+mi viska le mlatu ku poi zo'e zbasu ke'a  # CLL 6.13.9
+mi cusku lo'u li mi le'u  # CLL 6.14.2
+mi'e djan. doi frank. mi cusku lu mi bajra li'u do  # CLL 7.2.1
+mi viska le prenu poi prami ko  # CLL 7.2.6
+do na nelci loi mlatu .i di'u jitfa jufra  # CLL 7.4.2
+mi prami la djein. .i mi nelci la'e di'u  # CLL 7.4.6
+la .alis. goi ko'a klama le zarci .i ko'a cu blanu  # CLL 7.5.4
+mi klama cei brode le zarci .i do brode  # CLL 7.5.6
+le ninmu goi la sam. cu klama le zarci  # CLL 7.5.9
+la djan. viska le tricu .i ri se jadni le ri jimca  # CLL 7.6.4
+mi klama le zarci .i do go'i  # CLL 7.6.9
+mi se pluka le nu do pensi  # CLL 7.6.14
+mi go'i ra'o  # CLL 7.6.18
+mi klama le bartu be le zdani le nenri be le zdani  # CLL 7.7.1
+zi'o zbasu le dinju loi mudri  # CLL 7.7.5
+mi klama le zarci vo'e  # CLL 7.8.2
+mi prami do soi vo'a  # CLL 7.8.4
+ma cmene do  # CLL 7.9.3
+le ka ce'u gleki  # CLL 7.11.1
+ti cu barda  # CLL 8.1.1
+ta poi mi djica le nu mi ponse ke'a kei ku'o cu bloti  # CLL 8.1.6
+le gerku noi blanu cu barda  # CLL 8.2.2
+le stizu pe mi cu blanu  # CLL 8.3.1
+le botpi po mi cu spofu  # CLL 8.3.7
+le tcadu po'u la nu,iork  # CLL 8.3.12
+le nanmu no'u la djim. cu terpemci  # CLL 8.3.17
+mi ba zutse le stizu pe mi zi'e po do  # CLL 8.4.4
+mi ba citka le dembi pe mi  # CLL 8.4.5
+le poi blabi ku'o gerku cu klama  # CLL 8.6.2
+re le mu prenu ku poi ninmu cu klama le zarci  # CLL 8.6.7
+mi ponse re karce ku poi xekri  # CLL 8.6.12
+le mi noi sipna vau karce cu na klama  # CLL 8.7.6
+la'e poi tolcitno vau lu le xunre cmaxirma li'u  # CLL 8.8.3
+la frank. .e la djordj. noi nanmu cu klama le zdani  # CLL 8.8.5
+la frank. .e la djordj. vu'o noi nanmu cu klama le zdani  # CLL 8.8.6
+coi. frank. poi xunre se bende  # CLL 8.9.5
+mi cu klama la bastn. la .atlantas. le dargu le karce  # CLL 9.2.1
+mi klama la bastn. la .atlantas. le karce  # CLL 9.2.6
+le karce le dargu la .atlantas. la bastn. cu klama mi  # CLL 9.3.5
+fi'a do dunda fe le vi rozgu  # CLL 9.3.10
+le xe klama  # CLL 9.4.7
+mi cadzu seka'a la bratfyd.  # CLL 9.6.3
+le spati cu banro ri'a le nu do djacu dunda fi le spati  # CLL 9.7.1
+le spati cu banro .iri'abo do djacu dunda fi le spati  # CLL 9.7.7
+mi jgari ri'agi le kabri gi lei djacu  # CLL 9.8.4
+mi le cukta mu'igi viska gi lebna  # CLL 9.8.9
+li ny. du li ni'igi vei re su'i re ve'o gi vo  # CLL 9.8.11
+mi bai tavla bau la lojban.  # CLL 9.9.5
+mi fi'o kanla fe'u viska do  # CLL 9.9.7
+la frank. nelci la meiris. seme'a la betis.  # CLL 9.10.9
+mi nelci do .eki'ubo la djein.  # CLL 9.11.4
+mi jai se krinu le nu mi viska le cukta kei  # CLL 9.12.4
+mi nelci do mu'inai le nu do nelci mi  # CLL 9.13.1
+mi cu pu klama le zarci  # CLL 10.1.2
+le nanmu ca'uvi ni'ava ri'uvu ne'i  # CLL 10.3.5
+mi ca ze'ica cusku dei  # CLL 10.5.4
+le verba ve'a vi'a cadzu le bisli  # CLL 10.7.1
+mi mo'i ca'uvu citka le mi sanmi  # CLL 10.8.5
+mi puzu ze'u di'i velckule  # CLL 10.9.2
+mi ba ta'e klama le zarci  # CLL 10.9.3
+mi ba co'a citka le mi sanmi  # CLL 10.10.4
+mi fe'e ciroi tervecnu lo selsalta  # CLL 10.11.2
+le bloti pu za'o xelklama  # CLL 10.12.10
+mi pu klama le ba'o zarci  # CLL 10.13.10
+puzuki ku ne'iki le kevna  # CLL 10.14.1
+le verba cu cadzu le bisli zu'a le nu le nanmu cu batci le gerku  # CLL 10.16.1
+la teris. satre le mlatu gi'ebabo satre le ractu  # CLL 10.17.5
+mi na'e pu klama le zarci  # CLL 10.18.5
+la frank. pu'i viska  # CLL 10.19.8
+ta ka'e jelca  # CLL 10.19.13
+la djordj. ca'o co'a ciska  # CLL 10.21.2
+le nu mi nelci do cu balvi le nu do nelci mi  # CLL 10.23.4
+le nanmu cu'e batci le gerku  # CLL 10.24.3
+.a'o do pu seju ba roroi ca'o fe'e su'oroi jimpe  # CLL 10.26.1
+nu mi klama le zarci kei  # CLL 11.1.2
+le nu klama  # CLL 11.2.6
+mi nelci le nu mi limna  # CLL 11.2.10
+le mu'e la djan. catra la djim. cu zekri  # CLL 11.3.1
+la djan. cu ckaji  # CLL 11.4.2
+ka zo'e prami mi kei  # CLL 11.4.6
+la djan. cu zmadu la djordj. le ka mi prami ce'u  # CLL 11.4.9
+le ka zo'e dunda  # CLL 11.4.13
+le pixra cu cenba le ni ce'u blanu kei  # CLL 11.5.5
+mi djuno le nu la frank. cu bebna kei  # CLL 11.7.2
+mi kucli le jei la frank. cu bebna kei  # CLL 11.7.6
+mi morji le li'i mi verba  # CLL 11.9.1
+le su'u mi klama kei be lo fasnu  # CLL 11.9.5
+tu'a le vorme lu'u ki'a  # CLL 11.10.5
+le jai rinka  # CLL 11.10.9
+ti fagri festi  # CLL 12.1.1
+la blabi zdani cu gerku be fa la spot. bei la sankt. berNARD. be'o  # CLL 12.2.3
+la mon. rePOS. zdani la spat. noi gerku  # CLL 12.6.3
+la mon. rePOS. zdani la spat. noi ke'a gerku la sankt. berNARD.  # CLL 12.6.5
+di'e jdaselsku la dong.  # CLL 12.7.1
+la djak. cu se blakanla  # CLL 12.10.2
+bakni ke rectu panlo ke'e  # CLL 12.11.2
+ke zekri nenri ke'e klama  # CLL 12.11.4
+ke xamsi calku ke'e curnu  # CLL 12.11.6
+mi jaxri'a le nu do morsi  # CLL 12.12.8
+ke minde xance ke'e pilno  # CLL 12.14.10
+mi citmau do lo nanca be li xa  # CLL 12.15.3
+mi ca tsamau  # CLL 12.15.7
+la djudis. cu citrai lo'i lobypli  # CLL 12.15.13
+.ui la djan klama  # CLL 13.1.2
+.ua mi facki fi le mi mapku  # CLL 13.2.1
+.ue la djan. klama  # CLL 13.2.7
+.o'ecu'i la djan. klama  # CLL 13.2.13
+.a'enai do ranji bacru  # CLL 13.3.2
+.e'a do sazri le karce  # CLL 13.3.8
+.ie mi na cusku lu'e le tcika  # CLL 13.3.15
+.eicai  # CLL 13.4.2
+ga'i le xarju pu citka  # CLL 13.7.4
+le bloti .iidai .uu pu klama le xasloi  # CLL 13.10.10
+za'a do tatpi  # CLL 13.11.4
+mi darxi le mi tamne fo le nazbi po'o  # CLL 13.12.4
+la rik. .e la .alis. nerkla le kafybarja  # CLL 13.15.1
+.i sei la rik. cusku se'u mi'e .rik. doi terpreti  # CLL 13.15.6
+.i sei la fred. cusku se'u .uinaicairo'i  # CLL 13.15.8
+.i sei la rik. cusku se'u ki'e .pam.  # CLL 13.15.15
+la djan. nanmu .ija la djeimyz. ninmu  # CLL 14.4.1
+la djan. nanmu .iseju la djeimyz. ninmu  # CLL 14.4.11
+ganai la djan. nanmu ginai la djeimyz. ninmu  # CLL 14.5.11
+mi nelci la djan. .ije mi nelci la martas. .ija mi nelci la meris.  # CLL 14.7.4
+tu'e mi dotco .ijo mi ricfu tu'u  # CLL 14.8.10
+klama le zarci gi'e dzukla le briju  # CLL 14.9.9
+mi na ge klama le zarci gi dzukla le zdani  # CLL 14.10.8
+ge klama le zarci gi dzukla le briju  # CLL 14.10.10
+mi pe'e ja do ce'e le zarci cu klama le briju  # CLL 14.11.4
+la .alis. cu blanu je zdani prenu  # CLL 14.12.6
+xu la faidon. gerku  # CLL 14.13.2
+la djeimyz. bruna la djordj.  # CLL 14.14.8
+lo'i ricfu ku ku'a lo'i dotco cu cmalu  # CLL 14.15.2
+nu'i joigi mi bau la lojban gi do bau la gliban. nu'u casnu  # CLL 14.15.8
+mi cadzu ca la pacac. bi'o la recac.  # CLL 14.16.2
+le jbama pu daspo la .uacintyn. mi'i lo minli be li muno  # CLL 14.16.4
+vei ci .a vo ve'o prenu cu klama le zarci  # CLL 14.17.1
+li no ga'o bi'i ke'i pa  # CLL 14.17.5
+mi dzukla le zarci .epuke le zdani .a le ckule ke'e  # CLL 14.18.8
+mi jinvi le du'u loi jmive cu zvati gi'onai na zvati vau la .iupiter.  # CLL 14.19.3
+mi na klama le zarci  # CLL 15.2.4
+ti na barda prenu co melbi mi  # CLL 15.2.7
+ti barda prenu co melbi mi  # CLL 15.2.12
+mi na'e klama le zarci  # CLL 15.4.2
+mi cadzu na'e klama le zarci  # CLL 15.4.6
+mi na'eke sutra cadzu ke'e lemi birka  # CLL 15.4.10
+lo ca nolraitru be le fasygu'e cu na'e krecau  # CLL 15.4.16
+le stizu cu na'e xunre skari  # CLL 15.5.3
+le stizu cu na'e xunre be ci'e lo'i skari  # CLL 15.5.6
+ta no'e melbi  # CLL 15.5.11
+mi klama to'ebo la bastn.  # CLL 15.6.3
+la djan. cu na pu klama la paris. .e la rom.  # CLL 15.8.3
+la djan. cu ba na klama la paris. .e la rom.  # CLL 15.8.7
+mi ja'a klama le zarci  # CLL 15.9.6
+mi viska le nanmu  # CLL 16.1.6
+da zo'u le da gerku cu viska mi  # CLL 16.2.7
+da zo'u da viska la djim.  # CLL 16.4.1
+ro da poi prenu ku'o de poi gerku ku'o zo'u de batci da  # CLL 16.5.3
+re da zo'u da viska mi  # CLL 16.6.2
+re da poi prenu zo'u da viska mi  # CLL 16.6.8
+ro da poi klama le zarci cu cadzu le foldi  # CLL 16.8.2
+naku zo'u la djan. klama  # CLL 16.9.2
+naku su'ode roda zo'u da prami de  # CLL 16.9.8
+naku naku su'oda rode zo'u da prami de  # CLL 16.9.15
+su'oda zo'u mi prami da  # CLL 16.10.6
+naku roda poi verba cu klama su'ode poi ckule  # CLL 16.11.7
+su'oda poi verba ku'o naku  # CLL 16.11.10
+mi naku naku le zarci cu klama  # CLL 16.11.15
+ga la paris. gi la rom. naku se klama la djan.  # CLL 16.12.10
+ty. .abu ny. ry. .ubu  # CLL 17.2.1
+mi cy. claxu  # CLL 17.2.3
+tau sy.  # CLL 17.3.3
+ky.bu .ubu .abu cy. ky.  # CLL 17.5.1
+zai .katakan. bu  # CLL 17.5.3
+ce'a .xancisk. bu  # CLL 17.5.6
+tei .ebu .akut. bu foi ty. tei .akut. bu .ebu foi  # CLL 17.6.1
+.y'y.bu .abu ny. vo zy. .ibu vo  # CLL 17.8.1
+le gerku goi gy. cu xekri .i gy. klama le zdani  # CLL 17.9.2
+.abu boi dunda by. boi cy. boi  # CLL 17.9.6
+.abu. cu lerfu  # CLL 17.10.1
+lu .abu li'u cu lerfu  # CLL 17.10.4
+li .abu du li by. su'i cy.  # CLL 17.11.1
+li .y.bu du li ma'o fy. boi xy.  # CLL 17.11.2
+vei ny. ve'o lo prenu  # CLL 17.11.6
+la dyny'am. .i la ny'aty'om.  # CLL 17.12.2
+la cribe cu ciska  # CLL 17.12.5
+pa re ci  # CLL 18.2.1
+pa ki'o re ci ki'o vo  # CLL 18.3.8
+levi sfani cu grake li ci  # CLL 18.5.3
+li ci su'i vo bi'e pi'i mu du li reci  # CLL 18.5.9
+li py. su'i va'a ny. ku'e su'i zy du li xy.  # CLL 18.6.2
+li zy du li pe'o ma'o fy.boi xy. ku'e  # CLL 18.6.6
+mi catlu ro prenu  # CLL 18.8.2
+mi citka pino'o lei nanba  # CLL 18.8.10
+mi viska le rore gerku  # CLL 18.8.18
+mi catlu su'o re prenu  # CLL 18.9.7
+ci pi'e rere pi'e vono  # CLL 18.10.5
+le'i ratcu poi zvati le panka cu se so'imei  # CLL 18.11.4
+ta ny.moi le'i mi ratcu  # CLL 18.11.12
+ta me li ny. su'i pa me'u moi le'i mi ratcu  # CLL 18.11.13
+li tu'o va'a ny. du li no vu'u ny.  # CLL 18.14.1
+li jo'i paboi reboi te'u su'i jo'i ciboi voboi du  # CLL 18.15.1
+li fu'a ciboi muboi vu'u du  # CLL 18.16.3
+li pimu su'i ni'upimu bi'o ma'upimu  # CLL 18.17.9
+li re na'u nu'a su'i re du li vo  # CLL 18.19.6
+pamai  # CLL 18.19.7
+li ci se vu'u vo du li pa  # CLL 18.21.1
+li mo'e voboi renomei te'u su'i ze  # CLL 18.22.3
+mi klama le zarci .i do cadzu le bisli  # CLL 19.2.1
+roda poi prenu ku'o su'ode zo'u de patfu da  # CLL 19.4.7
+loi jdini zo'u tu'e do ponse .inaja do djica tu'u  # CLL 19.4.9
+xu do klama le zarci  # CLL 19.5.1
+ma fa'u ma klama ma fa'u ma  # CLL 19.5.7
+mi cu klama le zarci le zdani le dargu le karce  # CLL 19.6.1
+fu le dargu fo le zdani fe mi fa la'edi'u  # CLL 19.6.6
+daxivo  # CLL 19.6.7
+mi ja'a xipimu ganra  # CLL 19.6.12
+mi viska le .ia blanu zdani ku  # CLL 19.8.3
+mi viska le fu'e .ia blanu zdani fu'o ponse  # CLL 19.8.6
+lo'u mi du do du la djan. le'u na tergerna la lojban.  # CLL 19.9.2
+zoi gy. John is a man .gy. cu glico jufra  # CLL 19.10.2
+zo .bab. cmene la'e zo .bab.  # CLL 19.10.7
+mi viska la ba'e .djordj.  # CLL 19.11.4
+mi viska ba'e la djordj.  # CLL 19.11.5
+la frank. cusku lu mi prami do to'isa'a do du la djein. toi li'u  # CLL 19.12.2
+la frank. prami sei la frank. gleki la djein.  # CLL 19.12.3
+lu seisa'a la djan. cusku be dei mi klama le zarci  # CLL 19.12.8
+mi cusku zoi fy. gy. .fy. si si si si zo .djan  # CLL 19.13.5
+mi viska le blanu zdan. sa le xekri zdani  # CLL 19.13.9

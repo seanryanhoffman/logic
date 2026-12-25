@@ -1,0 +1,43 @@
+# Tiko: a made-up language for testing language packs. See spec.md.
+
+text <- spaces? clause (stop clause)* stop? EOF
+
+clause <- verb_part subject? object? question?
+
+verb_part <- (NOT spaces)? VERB spaces?
+
+subject <- thing
+
+object <- thing
+
+thing <- (NAME / NOUN) spaces? owner?
+
+owner <- OF spaces thing
+
+question <- ASK spaces?
+
+NOT <- 'ne' !letter #: LEAF
+
+ASK <- 'ka' !letter #: LEAF
+
+OF <- 'li' !letter #: LEAF
+
+VERB <- (consonant vowel)+ 'n' !letter #: LEAF
+
+NOUN <- !particle consonant vowel (consonant vowel)+ !letter #: LEAF
+
+NAME <- [A-Z] letter+ #: LEAF
+
+particle <- ('ne' / 'ka' / 'li') !letter
+
+letter <- [a-z] #: JOIN
+
+consonant <- [ptkmnsl] #: JOIN
+
+vowel <- [aiueo] #: JOIN
+
+stop <- '.' spaces?
+
+spaces <- ' '+ #: LEAF
+
+EOF <- !.

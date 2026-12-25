@@ -1,0 +1,31 @@
+{
+ "format": 1,
+ "id": "tiko-sela",
+ "name": "Tiko, Sela dialect",
+ "version": "1.0.0",
+ "about": "A made-up branch of the made-up test language: one new particle, one new word and one changed word.",
+ "source": "Made up for this repo's tests.",
+ "extends": "tiko",
+ "start": "text",
+ "view": {
+  "kind": "tree",
+  "words": [
+   "VERB",
+   "NOUN",
+   "NAME",
+   "NOT",
+   "ASK",
+   "OF",
+   "PAST"
+  ],
+  "labels": {
+   "clause": "sentence",
+   "verb_part": "what happens",
+   "subject": "who or what does it",
+   "object": "who or what it's done to",
+   "owner": "whose",
+   "question": "question",
+   "past": "when"
+  }
+ }
+}

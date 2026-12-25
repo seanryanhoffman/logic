@@ -1,0 +1,82 @@
+{
+ "source": {
+  "name": "Made up for these tests",
+  "url": "",
+  "license": "Public domain",
+  "retrieved": "2026-12-25"
+ },
+ "words": [
+  {
+   "word": "pakan",
+   "type": "verb",
+   "definition": "x1 sees x2.",
+   "gloss": [
+    "see"
+   ]
+  },
+  {
+   "word": "sulan",
+   "type": "verb",
+   "definition": "x1 shines on x2.",
+   "gloss": [
+    "shine"
+   ]
+  },
+  {
+   "word": "teman",
+   "type": "verb",
+   "definition": "x1 loves x2.",
+   "gloss": [
+    "love"
+   ]
+  },
+  {
+   "word": "mika",
+   "type": "noun",
+   "definition": "x1 is a cat.",
+   "gloss": [
+    "cat"
+   ]
+  },
+  {
+   "word": "suna",
+   "type": "noun",
+   "definition": "x1 is the sun.",
+   "gloss": [
+    "sun"
+   ]
+  },
+  {
+   "word": "lapo",
+   "type": "noun",
+   "definition": "x1 is a house.",
+   "gloss": [
+    "house"
+   ]
+  },
+  {
+   "word": "ne",
+   "type": "particle",
+   "definition": "denies the verb that follows",
+   "gloss": [
+    "not"
+   ]
+  },
+  {
+   "word": "ka",
+   "type": "particle",
+   "definition": "turns the sentence into a yes-or-no question",
+   "gloss": [
+    "is it so?"
+   ]
+  },
+  {
+   "word": "li",
+   "type": "particle",
+   "definition": "joins a thing to its owner",
+   "gloss": [
+    "of"
+   ]
+  }
+ ]
+}

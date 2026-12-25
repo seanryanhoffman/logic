@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "id": "lojban",
+  "name": "Lojban",
+  "version": "1.0.0",
+  "about": "A constructed language whose grammar is based on predicate logic and can be checked by a program.",
+  "source": "Grammar: camxes.peg from ilmentufa (github.com/lojban/ilmentufa, commit 778ea13, MIT). Dictionary: lensisku.lojban.org (public domain). Example sentences: The Complete Lojban Language, cited one by one.",
+  "start": "text",
+  "view": { "kind": "lojban" },
+  "courses": []
+}

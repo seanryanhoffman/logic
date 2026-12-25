@@ -1,0 +1,52 @@
+# Which words fill which places, for sentences whose places are known from the reference grammar
+# (The Complete Lojban Language). Places are the dictionary's, before «se» and the like swap them.
+# Format: sentence | predicate: place=words, place=words ; next predicate: … # source
+mi cu klama la bastn. la .atlantas. le dargu le karce | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.2.1
+mi la bastn. la .atlantas. le dargu le karce cu klama | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.2.2
+mi la bastn. cu klama la .atlantas. le dargu le karce | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.2.3
+klama la bastn. la .atlantas. le dargu le karce | klama: 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.2.4
+mi klama la bastn. la .atlantas. | klama: 1=mi, 2=la bastn, 3=la .atlantas # CLL 9.2.5
+mi klama la bastn. la .atlantas. le karce | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le karce # CLL 9.2.6
+mi klama la bastn. la .atlantas. zo'e le karce | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=zo'e, 5=le karce # CLL 9.2.7
+fa mi cu klama fe la bastn. fi la .atlantas. fo le dargu fu le karce | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.3.1
+fa mi klama fe le zdani be mi be'o poi nurma vau fi la .bastn. | klama: 1=mi, 2=le zdani be mi be'o poi nurma vau, 3=la .bastn # CLL 9.3.2, with another city
+klama fa mi fi la .atlantas. fu le karce fe la bastn. fo le dargu | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.3.3
+fu le karce fo le dargu fi la .atlantas. fe la bastn. cu klama fa mi | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.3.4
+le karce le dargu la .atlantas. la bastn. cu klama mi | klama: 1=le karce, 2=le dargu, 3=la .atlantas, 4=la bastn, 5=mi # CLL 9.3.5
+klama fi la .atlantas. fe la bastn. fu le karce | klama: 2=la bastn, 3=la .atlantas, 5=le karce # CLL 9.3.6
+klama fa mi la bastn. la .atlantas. le dargu le karce | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.3.7
+mi klama fi la .atlantas. le dargu fe la bastn. le karce | klama: 1=mi, 2=la bastn, 3=la .atlantas, 4=le dargu, 5=le karce # CLL 9.3.8
+la bastn. cu se klama mi | klama: 1=mi, 2=la bastn # CLL 9.4.1
+fe la bastn. cu klama fa mi | klama: 1=mi, 2=la bastn # CLL 9.4.2
+mi se ke blanu zdani ke'e ti | zdani: 1=ti, 2=mi # CLL 9.4.8
+mi prami do | prami: 1=mi, 2=do # CLL 5.11.1
+do se prami mi | prami: 1=mi, 2=do # CLL 5.11.2
+la .alis. cu cadzu klama le zarci | klama: 1=la .alis, 2=le zarci # CLL 5.11.3
+le zarci cu se ke cadzu klama la .alis. | klama: 1=la .alis, 2=le zarci # CLL 5.11.4
+le zarci cu se cadzu klama la .alis. | klama: 1=le zarci, 2=la .alis # CLL 5.11.5
+le zarci cu cadzu se klama la .alis. | klama: 1=la .alis, 2=le zarci # CLL 5.11.6
+la tam. cu melbi tavla la meris. | tavla: 1=la tam, 2=la meris # CLL 2.9.10
+la meris. cu melbi se tavla la tam. | tavla: 1=la tam, 2=la meris # CLL 2.9.11
+la tam. cu tavla melbi la meris. | melbi: 1=la tam, 2=la meris # CLL 2.9.12
+ti xamgu zdani | zdani: 1=ti # CLL 5.7.1
+ti xamgu be do bei mi be'o zdani | zdani: 1=ti ; xamgu: 2=do, 3=mi # CLL 5.7.2
+mi klama be le zarci bei le zdani | klama: 1=mi, 2=le zarci, 3=le zdani # CLL 5.7.4
+mi klama le zarci le zdani | klama: 1=mi, 2=le zarci, 3=le zdani # CLL 5.7.5
+ti xamgu be fi mi bei fe do be'o zdani | zdani: 1=ti ; xamgu: 2=do, 3=mi # CLL 5.7.7
+ti xamgu be fi mi be'o zdani | zdani: 1=ti ; xamgu: 3=mi # CLL 5.7.8
+mi klama be le zarci bei le zdani be'o troci | troci: 1=mi ; klama: 2=le zarci, 3=le zdani # CLL 5.8.3
+mi troci co klama le zarci le zdani | troci: 1=mi ; klama: 2=le zarci, 3=le zdani # CLL 5.8.4
+mi klama be le zarci be'o co sutra | klama: 1=mi, 2=le zarci ; sutra: # CLL 5.8.13
+ta blanu zdani | zdani: 1=ta # CLL 5.8.1
+ta zdani co blanu | zdani: 1=ta ; blanu: # CLL 5.8.2
+mi klama le zarci gi'e nelci la djan. | klama: 1=mi, 2=le zarci ; nelci: 1=mi, 2=la djan # CLL 14.9.2
+mi ricfu gi'e klama le zarci | ricfu: 1=mi ; klama: 1=mi, 2=le zarci # CLL 14.9.3
+fi do fa mi dunda le cukta gi'e lebna lo rupnu | dunda: 1=mi, 2=le cukta, 3=do ; lebna: 1=mi, 2=lo rupnu, 3=do # CLL 14.9.5
+mi dunda le cukta gi'e lebna lo rupnu vau do | dunda: 1=mi, 2=le cukta, 3=do ; lebna: 1=mi, 2=lo rupnu, 3=do # CLL 14.9.6
+klama le zarci gi'e dzukla le briju | klama: 2=le zarci ; dzukla: 2=le briju # CLL 14.9.9
+ti poi ke'a prenu ku'o cu barda | prenu: 1=ke'a ; barda: 1=ti poi ke'a prenu ku'o # CLL 8.1.2
+tu poi le mlatu pu lacpu ke'a ku'o cu ratcu | lacpu: 1=le mlatu, 2=ke'a ; ratcu: 1=tu poi le mlatu pu lacpu ke'a ku'o # CLL 8.1.5
+ti poi nazbi cu barda | nazbi: 1=ke'a ; barda: 1=ti poi nazbi # CLL 8.1.7: an unspoken ke'a is taken as place 1
+tu poi le mlatu pu lacpu cu ratcu | lacpu: 1=le mlatu, 2=ke'a ; ratcu: 1=tu poi le mlatu pu lacpu # CLL 8.1.8: place 1 is taken, so ke'a is place 2
+mi cusku bau la lojban. | cusku: 1=mi # CLL 9.12.1: a tagged thing takes no numbered place
+mi nelci le nu mi limna | nelci: 1=mi, 2=le nu mi limna ; limna: 1=mi # CLL 11.2.10

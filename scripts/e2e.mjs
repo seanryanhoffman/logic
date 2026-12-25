@@ -205,6 +205,28 @@ try {
   check(!(await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'the proof is no longer complete');
   await shot(phone, '9-lab-proof-mistake-phone');
 
+  console.log('lojban lab (phone)');
+  await phone.getByRole('tab', { name: 'Lojban' }).click();
+  const jbo = phone.getByTestId('lojban-input');
+  const jboVerdict = phone.getByTestId('lojban-verdict');
+  await jbo.fill('.ui mi dunda lo cukta poi xunre ku lo cmalu nixli');
+  await jboVerdict.getByText('Grammatical.', { exact: true }).waitFor({ timeout: 30_000 });
+  const jboView = phone.getByTestId('lojban-view');
+  check((await jboView.locator('.meaning').first().textContent()).startsWith('mi1 [donor] gives/donates gift/present lo cukta poi xunre ku2'), 'a Lojban sentence reads as its definition with the words in place');
+  check(await phone.getByText('This checks grammar, not meaning.').isVisible(), 'the page says it checks grammar, not meaning');
+  await phone.getByRole('group', { name: 'Words' }).getByRole('button', { name: /dunda/ }).click();
+  check((await phone.getByTestId('word-card').textContent()).includes('root word'), 'tapping a word shows its dictionary entry');
+  await shot(phone, '30-lojban-phone');
+  await jbo.fill('mi klana lo zarci');
+  check((await phone.getByTestId('lojban-unknown').textContent()).includes('klama'), 'a word that isn\'t in the dictionary gets near matches');
+  await jbo.fill('mi citka lo plise je lo badna');
+  await jboVerdict.getByText('Not grammatical yet.').waitFor();
+  await phone.getByRole('button', { name: 'Use mi citka lo plise .e lo badna' }).waitFor();
+  await shot(phone, '31-lojban-mistake-phone');
+  await phone.getByRole('button', { name: 'Use mi citka lo plise .e lo badna' }).click();
+  await jboVerdict.getByText('Grammatical.', { exact: true }).waitFor();
+  check(true, 'a mistake is located, and a suggested fix parses');
+
   console.log('course 1 cards (phone)');
   {
     const { c, p } = await seededPhone('cards', [
@@ -399,6 +421,11 @@ try {
   await page.reload();
   await page.getByRole('heading', { name: 'Today' }).waitFor({ timeout: 5000 });
   check(true, 'the app opens with the network off');
+  await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await page.getByRole('tab', { name: 'Lojban' }).click();
+  await page.getByTestId('lojban-input').fill('mi klama lo zarci');
+  await page.getByTestId('lojban-verdict').getByText('Grammatical.', { exact: true }).waitFor({ timeout: 15_000 });
+  check(true, 'Lojban is checked with the network off');
   await ctx.setOffline(false);
 
   const real = errors.filter((e) => !/net::ERR_INTERNET_DISCONNECTED/.test(e));

@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "id": "tiko",
+  "name": "Tiko",
+  "version": "1.0.0",
+  "about": "A tiny made-up language used only to test the language-pack format. It is not Lojban and not a course.",
+  "source": "Made up for this repo's tests.",
+  "start": "text",
+  "view": {
+    "kind": "tree",
+    "words": ["VERB", "NOUN", "NAME", "NOT", "ASK", "OF"],
+    "labels": { "clause": "sentence", "verb_part": "what happens", "subject": "who or what does it", "object": "who or what it's done to", "owner": "whose", "question": "question" }
+  }
+}
