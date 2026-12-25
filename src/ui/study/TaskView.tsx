@@ -15,8 +15,9 @@ export default function TaskView({ card, outcome, onAnswer }: { card: TaskCard; 
   const setUp = useRef(false);
   const generation = useGeneration();
 
-  // A reset makes any earlier message out of date.
-  useEffect(() => setMessage(null), [generation]);
+  // A reset makes any earlier message out of date, from the moment it starts.
+  const resetting = status.phase === 'resetting';
+  useEffect(() => setMessage(null), [generation, resetting]);
 
   // Every task starts on a freshly reset machine with its own files in place.
   useEffect(() => {

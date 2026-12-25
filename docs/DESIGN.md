@@ -216,6 +216,8 @@ In Course 25 (AI), the capstone of everything: a Lojban conversation agent that 
 
 Each course lists its concepts with IDs, which lessons teach them, and links to other courses' concepts: "needs," "is the same idea as" and "is used by." The app draws these as a map, colors what you know (from your review data), and jumps to a lesson from any node. A test in `npm run check` fails if any link points at a concept or lesson that doesn't exist, or if a course concept is missing from the map.
 
+*Map details (Claude (delegated), 2026-12-25).* On a phone a free-floating web of 45 ideas is unreadable, so concepts sit in rows by unit with lines to what they need, and tapping one lights up only its own links and opens a panel with its lesson. Gold lines go to what it needs, blue lines to what uses it. "Known" means 80 percent of a concept's cards are solid (the scheduler expects you to recall them in three weeks). An "All subjects" view shows all the planned courses and how they build on each other, with unbuilt ones dashed. Links between ideas in different courses are added as each course is built, since a link may only point at something that exists.
+
 ## TECH STACK, IN PLAIN LANGUAGE
 
 *Look (Sean's request, 2026-12-19).* The app matches the visual style of Sean's knowledge app (seanryanhoffman/knowledge): dark only, near-black greys (#121212 background, #171717 panels), the Newsreader serif for headings and an italic serif wordmark, pill-shaped buttons and section switcher, small uppercase labels. Newsreader (SIL Open Font License) is bundled with the app so it works offline.

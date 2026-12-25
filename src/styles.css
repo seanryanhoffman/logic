@@ -275,10 +275,10 @@ pre.commands { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { min-width: 2.6rem; min-height: 2.4rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--panel2); color: var(--ink); font-size: 15px; }
 .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.mb-grid { border-collapse: collapse; }
+.mb-grid { border-collapse: collapse; width: auto; justify-self: start; }
 .mb-grid th { font-weight: 400; color: var(--muted); font-size: 13px; padding: 2px 6px; }
-.mb-grid td { padding: 2px; }
-.mb-grid .cell { width: 2.4rem; height: 2.4rem; min-height: 0; padding: 0; border-radius: 8px; background: var(--panel2); color: var(--green); font-size: 16px; }
+.mb-grid td { padding: 2px; vertical-align: middle; }
+.mb-grid .cell { display: block; line-height: 1; width: 2.4rem; height: 2.4rem; min-height: 0; padding: 0; border-radius: 8px; background: var(--panel2); color: var(--green); font-size: 16px; }
 .mb-grid .cell.on { background: rgba(124, 201, 154, 0.15); border-color: #3d6b50; }
 .hint-toggle summary { cursor: pointer; color: var(--muted); }
 /* Lojban in lesson text. */
@@ -302,7 +302,7 @@ pre.commands { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font
 .graph-row { position: relative; padding: 14px 0; }
 .graph-row .label { margin: 0 0 10px; }
 .graph-nodes { display: flex; flex-wrap: wrap; gap: 14px 10px; }
-.gnode { position: relative; min-height: 2.4rem; padding: 0.3rem 0.85rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--ink2); font-size: 14px; line-height: 1.25; }
+.gnode { position: relative; scroll-margin: 90px 0 calc(48vh + 40px); min-height: 2.4rem; padding: 0.3rem 0.85rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--ink2); font-size: 14px; line-height: 1.25; }
 .gnode.known { background: #1c2b22; border-color: #3d6b50; color: var(--ink); }
 .gnode.learning { background: #17232d; border-color: #2f5673; color: var(--ink); }
 .gnode.planned { border-style: dashed; color: var(--muted); }

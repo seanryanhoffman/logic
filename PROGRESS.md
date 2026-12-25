@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-19, after M5)
+## WHERE THINGS STAND (2026-12-25, after M6)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -16,6 +16,8 @@ M4, sync and progress, is done except for switching sync on. The Progress page (
 
 M5, side lane part 1 and the Linux sandbox, is done. A small Linux computer now runs inside the app (v86 with a 4.8 MB image built from `sandbox/`), with no server, offline once loaded, and on the phone. The computer-skills side lane runs alongside the main course from the first session, at a third of each day's new cards. Part 1 has 16 lessons and 131 cards: everyday computer skills (files, operating systems, shortcuts, searching, installing safely, passwords, two-factor sign-in, phishing, backups) and the first command-line unit, whose 30 tasks are done in the sandbox's terminal and checked inside it. Each task starts on a fresh machine; Reset restores it in about a second. The Lab has a Linux tab for free practice. Tests: 153 unit tests, including booting the real image and proving every task's check fails untouched and passes on its model answer; the browser test does a real sandbox task at phone size.
 
+M6, Course 1 part 2, is done, and with it the whole of Course 1. Units 5 to 8 add the language of first-order logic, interpretations, natural deduction with quantifiers and identity, and a first bridge to Lojban; unit 9 is the capstone: 30 proofs, 40 translations (six of them from Lojban) and 10 counter-models. The course now has 52 lessons and 524 cards. Two new card types: decide whether a sentence is true in a given model, and build a counter-model by tapping (the app checks it and says which premise fails). Every Lojban phrase in any course is marked «like this» and must pass the camxes parser in the tests. The Map screen shows every concept of every built course, coloured by what you know, with what it needs, what uses it, the same idea elsewhere, and its lesson; "All subjects" shows the planned courses too. A test fails if a link is broken or a lesson isn't on the map. Fixed on the way: formulas in multiple-choice options and flashcards showed raw backquotes, a sandbox message could outlive a Reset, and grading a first-order translation is about five times faster. Tests: 168 unit tests; the browser test answers both new card types, a Lojban translation and uses the map at phone size.
+
 Lojprob (Sean's add-on language, github.com/seanryanhoffman/lojprob at commit 007da8f) is placed as Course 5L, right after Course 5, with its own milestone then (`docs/DESIGN.md`, ADDING LANGUAGES LATER).
 
 ## OPEN ITEMS
@@ -30,4 +32,4 @@ Known limits: the whole log is replayed on every app start (fine now; needs a ca
 
 Known sandbox limits: the first boot takes a few seconds (longer on the phone), and the image has no manual pages or network. nano is installed but the phone key row has no Ctrl key yet, so editor lessons wait for part 2.
 
-Next: M6, Course 1 part 2 (units 5 to 8 of first-order logic, the capstone and the concept map).
+Next: M7, Lojban writing (the language-pack format, camxes as the Lojban pack's parser, the plain-language parse view, the glosser and the sentence suites).

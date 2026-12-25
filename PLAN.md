@@ -76,3 +76,12 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *Tests.* `tests/sandbox.test.ts` boots the real image in Node and, for every task, proves the check fails on a fresh machine and passes once the model answer is typed at the prompt; it also checks login, history, setup ownership, reset, and that every command the lessons show exists in the image. The browser test meets the side lane's first lesson in the first session, and does a sandbox task at phone size: Check on an untouched machine, Reset, then the real answer.
 
+## M6 DETAILS
+
+*Content.* `content/fol/course.json` units 5 to 9: 28 decks and 303 cards, adapted from forall x: Calgary parts V to VII except unit 8 (the bridge to Lojban), which is original. Quantifier proofs before the CQ lesson allow basic first-order rules plus the derived TFL rules (`fol-basic`).
+
+*Card types.* evaluate (is this sentence true in the model; the app works out the answer) and countermodel (build a model; graded by the model checker, refused at build time if no model of up to four objects exists).
+
+*Lojban in content.* Written «like this» anywhere in a course. `lojbanSpans` finds every one and `tests/content.test.ts` parses it with the vendored camxes (`src/lojban/camxes.js`). A single word that can't stand alone, such as «cu», passes only if a sentence shown elsewhere uses it.
+
+*Concept map.* `content/<course>/concepts.json` lists a course's concepts, the decks that teach each, what it needs and what is the same idea elsewhere; "used by" is worked out. `content/subjects.json` lists every planned course and what it builds on. `src/engine/concepts.ts` checks both; `src/ui/map/` draws them. A concept counts as known when 80 percent of its cards are solid.

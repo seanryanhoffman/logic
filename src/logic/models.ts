@@ -28,19 +28,23 @@ function lookup(I: { names: Record<string, number> }, env: Env, t: Term): number
 interface Compiled {
   size: number;
   names: Record<string, number>;
-  ext: Map<string, Set<string>>;
+  /** Extensions as sets of tuple codes: a tuple read as a number in base `size`. */
+  ext: Map<string, Set<number>>;
 }
 
 function compile(I: Interpretation): Compiled {
-  const ext = new Map<string, Set<string>>();
-  for (const [p, tuples] of Object.entries(I.preds)) ext.set(p, new Set(tuples.map((t) => t.join(','))));
+  const ext = new Map<string, Set<number>>();
+  for (const [p, tuples] of Object.entries(I.preds)) ext.set(p, new Set(tuples.map((t) => t.reduce((n, d) => n * I.size + d, 0))));
   return { size: I.size, names: I.names, ext };
 }
 
 function ev(f: Formula, I: Compiled, env: Env): boolean {
   switch (f.k) {
-    case 'pred':
-      return I.ext.get(f.p)?.has(f.args.map((t) => lookup(I, env, t)).join(',')) ?? false;
+    case 'pred': {
+      let code = 0;
+      for (const t of f.args) code = code * I.size + lookup(I, env, t);
+      return I.ext.get(f.p)?.has(code) ?? false;
+    }
     case 'eq':
       return lookup(I, env, f.l) === lookup(I, env, f.r);
     case 'bot': return false;
@@ -51,12 +55,20 @@ function ev(f: Formula, I: Compiled, env: Env): boolean {
     case 'iff': return ev(f.a, I, env) === ev(f.b, I, env);
     case 'all':
     case 'ex': {
+      // The variable's outer value, if any, comes back once this quantifier is done.
+      const outer = env.get(f.v);
+      const stopAt = f.k === 'ex';
+      let result = !stopAt;
       for (let d = 0; d < I.size; d++) {
-        const r = ev(f.a, I, new Map(env).set(f.v, d));
-        if (f.k === 'all' && !r) return false;
-        if (f.k === 'ex' && r) return true;
+        env.set(f.v, d);
+        if (ev(f.a, I, env) === stopAt) {
+          result = stopAt;
+          break;
+        }
       }
-      return f.k === 'all';
+      if (outer === undefined) env.delete(f.v);
+      else env.set(f.v, outer);
+      return result;
     }
   }
 }
@@ -118,6 +130,13 @@ function allTuples(size: number, arity: number): number[][] {
   return out;
 }
 
+const tupleCache = new Map<string, readonly number[][]>();
+function tuplesOf(size: number, arity: number): readonly number[][] {
+  const key = `${size},${arity}`;
+  if (!tupleCache.has(key)) tupleCache.set(key, allTuples(size, arity));
+  return tupleCache.get(key)!;
+}
+
 /** How many interpretations of this signature a domain of `size` has (may be Infinity). */
 function countModels(size: number, preds: Map<string, number>, names: number): number {
   let n = size ** names;
@@ -146,7 +165,7 @@ function sample(size: number, preds: [string, number][], names: string[], next: 
   const nameMap: Record<string, number> = {};
   for (const n of names) nameMap[n] = Math.floor(next() * size);
   const ext: Record<string, number[][]> = {};
-  for (const [p, a] of preds) ext[p] = allTuples(size, a).filter(() => next() < 0.5);
+  for (const [p, a] of preds) ext[p] = tuplesOf(size, a).filter(() => next() < 0.5);
   return { size, names: nameMap, preds: ext };
 }
 
@@ -177,8 +196,9 @@ export function compare(a: Formula, b: Formula, opts: { maxSize?: number; budget
   let exhaustiveUpTo = 0;
   const test = (I: Interpretation): Comparison | null => {
     checked++;
-    const x = isTrue(a, I);
-    return x !== isTrue(b, I) ? { verdict: 'different', model: I, firstTrue: x } : null;
+    const c = compile(I);
+    const x = ev(a, c, new Map());
+    return x !== ev(b, c, new Map()) ? { verdict: 'different', model: I, firstTrue: x } : null;
   };
   for (let size = 1; size <= maxSize; size++) {
     if (countModels(size, preds, nameList.length) <= budget) {

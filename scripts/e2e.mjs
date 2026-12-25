@@ -285,7 +285,8 @@ try {
     await p.getByRole('button', { name: 'Reset' }).click();
     await p.locator('.xterm-rows').getByText('mkdir photos').waitFor({ state: 'detached', timeout: 30_000 });
     await p.getByText('Sandbox ready').waitFor({ timeout: 30_000 });
-    check(!(await p.getByTestId('task-message').count()), 'Reset clears the screen and the old message');
+    await p.getByTestId('task-message').waitFor({ state: 'detached', timeout: 30_000 });
+    check(true, 'Reset clears the screen and the old message');
     await check1.click();
     await p.getByTestId('task-message').getByText(/no folder called photos/).waitFor();
     check(true, 'Reset puts the sandbox back (the folder is gone)');
@@ -335,7 +336,8 @@ try {
     await options.getByRole('button', { name: '∀x (D(x) → B(x))', exact: true }).click();
     await rateGood(p, 1);
 
-    check(await p.getByRole('list', { name: 'The model' }).getByText(/H.*: Ann, Bo/).isVisible(), 'an evaluate card shows its model');
+    await p.getByRole('list', { name: 'The model' }).getByText(/H.*: Ann, Bo/).waitFor();
+    check(true, 'an evaluate card shows its model');
     await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'False' }).click();
     check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'the truth value is graded by the model checker');
     await shot(p, '25-evaluate-phone');
@@ -355,13 +357,13 @@ try {
 
     check((await p.locator('.front .jbo').textContent()) === 'ro da poi gerku cu blabi', 'a Lojban sentence is shown as Lojban');
     await p.getByTestId('symbolize-input').click();
-    await p.keyboard.type('Ax (G(x) -> B(x))');
+    await p.keyboard.type('\\Ax (G(x) -> B(x))');
     await p.getByRole('button', { name: 'Check', exact: true }).click();
     check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'its translation into logic is graded');
     await shot(p, '27-lojban-phone');
     await p.getByRole('button', { name: /Good/ }).click();
     await p.getByText('4 cards reviewed').waitFor();
-    await p.getByRole('button', { name: /Today|Done/ }).click();
+    await p.getByRole('region', { name: 'Session finished' }).getByRole('button', { name: 'Back to Today' }).click();
 
     await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Map' }).click();
     await p.getByRole('heading', { name: 'Map', exact: true }).waitFor();
@@ -371,7 +373,12 @@ try {
     const panel = p.getByTestId('map-panel');
     check(await panel.getByText('Used by').isVisible(), 'a concept shows what uses it');
     check((await p.locator('.graph-lines path.needs').count()) === 2, 'the lines to what it needs light up');
-    await shot(p, '28-map-phone');
+    await p.waitForFunction(() => {
+      const node = document.querySelector('.gnode.on').getBoundingClientRect();
+      return node.bottom <= document.querySelector('.map-panel').getBoundingClientRect().top;
+    });
+    check(true, 'the panel leaves the chosen concept in view');
+    if (shots) await p.screenshot({ path: join(shots, '28-map-phone.png') });
     await panel.getByRole('button', { name: 'Multiple generality' }).click();
     check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a link jumps to the other concept');
     await panel.getByRole('button', { name: 'Read: More than one quantifier' }).click();
@@ -381,7 +388,7 @@ try {
     await p.getByRole('button', { name: 'All subjects' }).click();
     await p.getByRole('button', { name: /^2\. Lojban, not built yet/ }).click();
     check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
-    await shot(p, '29-subjects-phone');
+    if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
     await c.close();
   }
 

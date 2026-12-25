@@ -223,9 +223,9 @@ function Symbolize({ card, outcome, onAnswer }: Props & { card: SymbolizeCard })
   const arities = useMemo(() => signatureOf([parse(card.answer)]).preds, [card.answer]);
   return (
     <KeyboardProvider>
-      <p className="front" data-testid="card-front">{card.prompt}</p>
+      <p className="front" data-testid="card-front"><Rich text={card.prompt} /></p>
       <dl className="key">
-        {card.domain && <div><dt>domain</dt><dd>{card.domain}</dd></div>}
+        {card.domain && <div><dt>domain</dt><dd><Rich text={card.domain} /></dd></div>}
         {Object.entries(card.key).map(([k, v]) => (
           <div key={k}><dt className="math">{k}</dt><dd><Rich text={v} /></dd></div>
         ))}

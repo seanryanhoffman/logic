@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export interface GraphNode {
   id: string;
@@ -59,6 +59,11 @@ export function GraphView({ rows, selected, onSelect }: { rows: { label?: string
     void document.fonts?.ready.then(measure);
     return () => ro.disconnect();
   }, [measure]);
+
+  // Keep the chosen node clear of the top bar and of the panel that opens at the bottom.
+  useEffect(() => {
+    if (selected) box.current?.querySelector(`[data-node="${CSS.escape(selected)}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [selected, rows.length]);
 
   const near = new Set<string>();
   if (selected) for (const l of lines) if (l.from === selected || l.to === selected) near.add(l.from).add(l.to);

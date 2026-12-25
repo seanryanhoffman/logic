@@ -20,12 +20,12 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
             </div>
           );
         if (typeof b === 'string') return <p key={i}><Rich text={b} /></p>;
-        if ('h' in b) return <h3 key={i}>{b.h}</h3>;
+        if ('h' in b) return <h3 key={i}><Rich text={b.h} /></h3>;
         if ('list' in b) return <ul key={i}>{b.list.map((x, k) => <li key={k}><Rich text={x} /></li>)}</ul>;
         if ('example' in b)
           return (
             <div key={i} className="example">
-              <p className="en">{b.example}</p>
+              <p className="en"><Rich text={b.example} /></p>
               <p className="math big">{print(parse(b.formula))}</p>
             </div>
           );
@@ -33,7 +33,7 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="display">
               <p className="math big">{print(parse(b.formula))}</p>
-              {b.note && <p className="muted small">{b.note}</p>}
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );
         if ('table' in b) return <TruthTable key={i} formula={parse(b.table)} />;
@@ -41,13 +41,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <pre className="commands">{b.code.join('\n')}</pre>
-              {b.note && <p className="muted small">{b.note}</p>}
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );
         return (
           <div key={i} className="display">
             <ProofView lines={parseBarProof(b.proof)} />
-            {b.note && <p className="muted small">{b.note}</p>}
+            {b.note && <p className="muted small"><Rich text={b.note} /></p>}
           </div>
         );
       })}

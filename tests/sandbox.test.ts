@@ -14,7 +14,7 @@ const buf = (p: string) => {
   return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 };
 
-const courses = readdirSync('content').map((d) => JSON.parse(readFileSync(join('content', d, 'course.json'), 'utf8')) as CourseDef);
+const courses = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => JSON.parse(readFileSync(join('content', d.name, 'course.json'), 'utf8')) as CourseDef);
 const tasks = courses.flatMap((c) => c.decks.flatMap((d) => d.cards)).filter((c): c is TaskCard => c.kind === 'task');
 const lessonCommands = [
   ...new Set(
