@@ -50,5 +50,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // Many tests go through every card or sentence, which can take over 5 s on GitHub's slower, busier machines.
+    testTimeout: 60_000,
   },
 });

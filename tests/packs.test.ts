@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildParser } from '../scripts/peg/build.mjs';
-import type { Language } from '../src/lang/pack';
+import type { Language, ParseResult } from '../src/lang/pack';
 import { readSuite } from '../src/lang/suite';
 import { textOf } from '../src/lang/tree';
 import { treeView } from '../src/lang/treeView';
@@ -13,6 +13,13 @@ import { loadLanguage, PACK_DIRS } from './packs';
 
 describe.each(PACK_DIRS)('language pack %s', (dir) => {
   let lang: Language;
+  // Several checks read the same good sentences, and parsing is the slow part, so each is parsed once.
+  const parsed = new Map<string, ParseResult>();
+  const parse = (text: string) => {
+    const r = parsed.get(text) ?? lang.parse(text);
+    parsed.set(text, r);
+    return r;
+  };
   const read = (f: string) => readFileSync(join(dir, f), 'utf8');
   beforeAll(async () => {
     lang = await loadLanguage(dir);
@@ -38,7 +45,7 @@ describe.each(PACK_DIRS)('language pack %s', (dir) => {
     const squash = (s: string) => s.replace(/[\s.,?!]/g, '').toLowerCase();
     for (const { text, note } of lines) {
       expect(note, `${text}: say where it comes from`).toBeTruthy();
-      const r = lang.parse(text);
+      const r = parse(text);
       expect(r.ok, `should parse: ${text}`).toBe(true);
       if (!r.ok) continue;
       expect(squash(textOf(r.tree)), text).toBe(squash(text));
@@ -52,7 +59,7 @@ describe.each(PACK_DIRS)('language pack %s', (dir) => {
     const lines = readSuite(read('suite/bad.txt'));
     expect(lines.length).toBeGreaterThan(1);
     for (const { text } of lines) {
-      const r = lang.parse(text);
+      const r = parse(text);
       expect(r.ok, `should not parse: ${text}`).toBe(false);
       if (!r.ok) expect(r.at).toBeLessThanOrEqual(text.length);
     }
@@ -61,7 +68,7 @@ describe.each(PACK_DIRS)('language pack %s', (dir) => {
   it('has a sound for every letter it uses', () => {
     const letters = new Set(Object.keys(lang.sounds.letters));
     for (const { text } of readSuite(read('suite/good.txt'))) {
-      const r = lang.parse(text);
+      const r = parse(text);
       if (!r.ok) continue;
       for (const w of lang.words(r.tree)) if (w.cls !== 'foreign') for (const c of w.text.toLowerCase().replace(/[\d,]/g, '')) expect(letters.has(c) || c === 'h', `${c} in ${w.text}`).toBe(true);
     }
