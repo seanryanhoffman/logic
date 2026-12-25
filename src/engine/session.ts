@@ -48,6 +48,8 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   fixproof: { review: 45, first: 90 },
   proof: { review: 150, first: 300 },
   task: { review: 45, first: 90 },
+  evaluate: { review: 20, first: 40 },
+  countermodel: { review: 90, first: 180 },
 };
 
 /** Median answer time of recent reviews, in seconds, or a default with no history. */

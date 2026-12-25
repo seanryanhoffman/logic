@@ -3,7 +3,7 @@ import { tryParse } from '../logic/parse';
 import { checkProof } from '../logic/proof';
 import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
-import { allowedRules, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
+import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
 import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard } from './types';
 
 // Course content lives as JSON under content/. This checks it before anything ships.
@@ -136,13 +136,17 @@ function checkCard(card: CardDef): string[] {
       case 'symbolize': {
         if (!text(card.prompt)) e.push('empty prompt');
         if (!card.key || typeof card.key !== 'object' || !Object.keys(card.key).length) e.push('needs a key');
+        if (card.domain !== undefined && !text(card.domain)) e.push('domain must be text');
         const fe = formulaErrors(card.answer, 'answer');
         e.push(...fe);
         if (!fe.length && card.key) {
           const extra = outsideKey(tryParseOk(card.answer), card.key);
           if (extra.length) e.push(`answer uses ${extra.join(', ')}, which the key doesn't define`);
-          const used = signatureOf([tryParseOk(card.answer)]).preds;
-          for (const k of Object.keys(card.key)) if (!used.has(k.replace(/\(.*$/, ''))) e.push(`key letter ${k} isn't used in the answer`);
+          const sig = signatureOf([tryParseOk(card.answer)]);
+          for (const k of Object.keys(card.key)) {
+            const sym = k.replace(/\(.*$/, '').trim();
+            if (!sig.preds.has(sym) && !sig.names.has(sym)) e.push(`key letter ${k} isn't used in the answer`);
+          }
         }
         break;
       }
@@ -188,7 +192,7 @@ function checkCard(card: CardDef): string[] {
         if (!Array.isArray(card.premises)) e.push('premises must be a list');
         else card.premises.forEach((p, i) => e.push(...formulaErrors(p, `premise ${i + 1}`)));
         e.push(...formulaErrors(card.conclusion, 'conclusion'));
-        if (!['tfl-basic', 'tfl', 'all'].includes(card.rules)) e.push('rules must be tfl-basic, tfl or all');
+        if (!['tfl-basic', 'tfl', 'fol-basic', 'all'].includes(card.rules)) e.push('rules must be tfl-basic, tfl, fol-basic or all');
         const pe = proofErrors(card.solution, 'solution');
         e.push(...pe);
         if (!e.length) {
@@ -208,6 +212,19 @@ function checkCard(card: CardDef): string[] {
         // tests/sandbox.test.ts, which runs every task in the real sandbox.
         break;
       }
+      case 'evaluate': {
+        e.push(...formulaErrors(card.sentence, 'sentence'));
+        if (!card.model || typeof card.model !== 'object') e.push('needs a model');
+        if (!e.length) evaluateAnswer(card); // throws, with a reason, if the model doesn't fit the sentence
+        break;
+      }
+      case 'countermodel': {
+        if (!Array.isArray(card.premises)) e.push('premises must be a list');
+        else card.premises.forEach((p, i) => e.push(...formulaErrors(p, `premise ${i + 1}`)));
+        e.push(...formulaErrors(card.conclusion, 'conclusion'));
+        if (!e.length) counterModelProblem(card); // throws if the argument has no small counter-model
+        break;
+      }
     }
   } catch (err) {
     e.push((err as Error).message);
@@ -223,5 +240,18 @@ export function placeCards(courses: readonly CourseDef[]): PlacedCard[] {
       for (const card of deck.cards) out.push({ card, courseId: course.id, deckId: deck.id, lane: course.lane ?? 'main', position: out.length });
     }
   }
+  return out;
+}
+
+/** Every «Lojban» span in the courses' text, with where it is. tests/content.test.ts parses each
+ *  with camxes (kept out of this module, which the app loads, because the parser is large). */
+export function lojbanSpans(courses: readonly CourseDef[]): { where: string; text: string }[] {
+  const out: { where: string; text: string }[] = [];
+  const walk = (v: unknown, where: string) => {
+    if (typeof v === 'string') for (const m of v.matchAll(/«([^»]+)»/g)) out.push({ where, text: m[1] });
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}[${i}]`));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${where}.${k}`);
+  };
+  for (const c of courses) walk(c, c.id);
   return out;
 }

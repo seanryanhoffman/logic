@@ -14,6 +14,8 @@ import { signatureOf } from '../../logic/syntax';
 
 // The sandbox (an x86 emulator and a terminal) loads only when a task card needs it.
 const TaskView = lazy(() => import('./TaskView'));
+const EvaluateView = lazy(() => import('./ModelCards').then((m) => ({ default: m.EvaluateView })));
+const CounterModelView = lazy(() => import('./ModelCards').then((m) => ({ default: m.CounterModelView })));
 
 /** What the learner may rate once a card is answered. A wrong answer allows only Again. */
 export interface Outcome {
@@ -77,6 +79,18 @@ function Body(props: Props) {
       return (
         <Suspense fallback={<p className="muted">Loading the sandbox…</p>}>
           <TaskView card={card} outcome={props.outcome} onAnswer={props.onAnswer} />
+        </Suspense>
+      );
+    case 'evaluate':
+      return (
+        <Suspense fallback={null}>
+          <EvaluateView card={card} outcome={props.outcome} onAnswer={props.onAnswer} />
+        </Suspense>
+      );
+    case 'countermodel':
+      return (
+        <Suspense fallback={null}>
+          <CounterModelView card={card} outcome={props.outcome} onAnswer={props.onAnswer} />
         </Suspense>
       );
   }
@@ -211,6 +225,7 @@ function Symbolize({ card, outcome, onAnswer }: Props & { card: SymbolizeCard })
     <KeyboardProvider>
       <p className="front" data-testid="card-front">{card.prompt}</p>
       <dl className="key">
+        {card.domain && <div><dt>domain</dt><dd>{card.domain}</dd></div>}
         {Object.entries(card.key).map(([k, v]) => (
           <div key={k}><dt className="math">{k}</dt><dd>{v}</dd></div>
         ))}

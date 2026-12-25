@@ -19,6 +19,14 @@
     {
       "n": 4,
       "title": "Natural deduction for truth-functional logic"
+    },
+    {
+      "n": 5,
+      "title": "The language of first-order logic"
+    },
+    {
+      "n": 6,
+      "title": "Interpretations"
     }
   ],
   "decks": [
@@ -3024,6 +3032,1996 @@
             "|| ⊥ : ¬E 3, 2",
             "| ¬(P ∧ ¬P) : ¬I 1–4"
           ]
+        }
+      ]
+    },
+    {
+      "id": "fol-building-blocks",
+      "title": "Names, predicates and domains",
+      "unit": 5,
+      "lesson": [
+        "Truth-functional logic treats a sentence like *Rudolf is a logician* as one unbreakable letter. That hides what makes arguments like this one valid:",
+        {
+          "list": [
+            "Rudolf is a logician.",
+            "All logicians wear funny hats.",
+            "So: Rudolf wears funny hats."
+          ]
+        },
+        "In TFL these are three unrelated letters, and the argument looks invalid. *First-order logic* (FOL) looks inside sentences. Its building blocks are names, predicates and quantifiers.",
+        {
+          "h": "Names"
+        },
+        "A *name* picks out exactly one object. In FOL names are lowercase letters from `a` to `r`. Each name names exactly one thing, but one thing can have several names (like *Mark Twain* and *Samuel Clemens*).",
+        {
+          "h": "Predicates"
+        },
+        "A *predicate* is what's left of a sentence when you take the names out: *___ is a logician*, *___ loves ___*. FOL writes predicates as capital letters followed by their places in brackets. A symbolization key says what each one means, using variables to mark the places:",
+        {
+          "list": [
+            "`L(x)`: x is a logician",
+            "`H(x)`: x wears a funny hat",
+            "`R(x, y)`: x is taller than y"
+          ]
+        },
+        "Then *Rudolf is a logician* is `L(r)`, with `r` for Rudolf, and *Rudolf is taller than Quine* is `R(r, q)`. Order matters: `R(q, r)` says Quine is taller than Rudolf.",
+        {
+          "h": "The domain"
+        },
+        "Every key also fixes a *domain*: the collection of things we are talking about, such as people, or numbers. Quantifiers will range over it, and every name must name something in it.",
+        {
+          "example": "Rudolf is a logician but Quine is not.",
+          "formula": "L(r) ∧ ¬L(q)"
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/fol-building-blocks/why-fol",
+          "kind": "basic",
+          "front": "What can first-order logic express that truth-functional logic can't?",
+          "back": "What is inside a sentence: which object it is about and what is said of it, and claims about all or some things."
+        },
+        {
+          "id": "fol/fol-building-blocks/name",
+          "kind": "basic",
+          "front": "What is a name in FOL?",
+          "back": "A lowercase letter from a to r that picks out exactly one object in the domain."
+        },
+        {
+          "id": "fol/fol-building-blocks/predicate",
+          "kind": "basic",
+          "front": "What is a predicate?",
+          "back": "What remains of a sentence when the names are taken out, like \"x loves y\", written as a capital letter with places: L(x, y)."
+        },
+        {
+          "id": "fol/fol-building-blocks/domain",
+          "kind": "basic",
+          "front": "What is the domain of a symbolization key?",
+          "back": "The collection of things the quantifiers range over; every name must name something in it."
+        },
+        {
+          "id": "fol/fol-building-blocks/order",
+          "kind": "choice",
+          "prompt": "With `T(x, y)`: x is taller than y, what does `T(b, a)` say?",
+          "choices": [
+            "a is taller than b",
+            "b is taller than a",
+            "a and b are the same height"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/fol-building-blocks/one-name",
+          "kind": "choice",
+          "prompt": "Can one object have two names in FOL?",
+          "choices": [
+            "No, each object has exactly one name",
+            "Yes; but each name names exactly one object",
+            "Only if the domain is large"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/fol-building-blocks/willard",
+          "kind": "symbolize",
+          "prompt": "Rudolf is a logician.",
+          "key": {
+            "L(x)": "x is a logician",
+            "r": "Rudolf"
+          },
+          "domain": "people",
+          "answer": "L(r)"
+        },
+        {
+          "id": "fol/fol-building-blocks/quine-taller",
+          "kind": "symbolize",
+          "prompt": "Quine is taller than Rudolf.",
+          "key": {
+            "T(x, y)": "x is taller than y",
+            "q": "Quine",
+            "r": "Rudolf"
+          },
+          "domain": "people",
+          "answer": "T(q, r)"
+        },
+        {
+          "id": "fol/fol-building-blocks/not-hat",
+          "kind": "symbolize",
+          "prompt": "Quine is a logician but doesn't wear a funny hat.",
+          "key": {
+            "L(x)": "x is a logician",
+            "H(x)": "x wears a funny hat",
+            "q": "Quine"
+          },
+          "domain": "people",
+          "answer": "L(q) ∧ ¬H(q)"
+        },
+        {
+          "id": "fol/fol-building-blocks/loves-back",
+          "kind": "symbolize",
+          "prompt": "Imre loves Karl, but Karl doesn't love Imre.",
+          "key": {
+            "L(x, y)": "x loves y",
+            "i": "Imre",
+            "k": "Karl"
+          },
+          "domain": "people",
+          "answer": "L(i, k) ∧ ¬L(k, i)"
+        },
+        {
+          "id": "fol/fol-building-blocks/if-taller",
+          "kind": "symbolize",
+          "prompt": "If Ann is taller than Bo, then Bo is not taller than Ann.",
+          "key": {
+            "T(x, y)": "x is taller than y",
+            "a": "Ann",
+            "b": "Bo"
+          },
+          "domain": "people",
+          "answer": "T(a, b) → ¬T(b, a)"
+        }
+      ]
+    },
+    {
+      "id": "one-quantifier",
+      "title": "Sentences with one quantifier",
+      "unit": 5,
+      "lesson": [
+        "To say something about *all* or *some* things without naming them, FOL uses *variables* (lowercase `s` to `z`) and two *quantifiers*.",
+        {
+          "list": [
+            "`∀x` means *for every x* (in the domain): `∀x H(x)` says everything wears a funny hat.",
+            "`∃x` means *there is at least one x*: `∃x H(x)` says something wears a funny hat."
+          ]
+        },
+        "The variable itself means nothing; it just marks which places the quantifier governs. `∀x H(x)` and `∀y H(y)` say the same thing.",
+        {
+          "h": "The four classic forms"
+        },
+        "With a domain of people, `L(x)`: x is a logician and `H(x)`: x wears a funny hat:",
+        {
+          "example": "Every logician wears a funny hat.",
+          "formula": "∀x (L(x) → H(x))"
+        },
+        {
+          "example": "Some logician wears a funny hat.",
+          "formula": "∃x (L(x) ∧ H(x))"
+        },
+        {
+          "example": "No logician wears a funny hat.",
+          "formula": "∀x (L(x) → ¬H(x))"
+        },
+        {
+          "example": "Not every logician wears a funny hat.",
+          "formula": "¬∀x (L(x) → H(x))"
+        },
+        {
+          "h": "The two classic mistakes"
+        },
+        "`∀x (L(x) ∧ H(x))` says *everyone* is a logician and wears a funny hat, far too strong. `∃x (L(x) → H(x))` is true as soon as there is one non-logician, far too weak. Rule of thumb: `∀` goes with `→`, and `∃` goes with `∧`.",
+        {
+          "h": "Quantifiers and negation"
+        },
+        "*Nobody wears a hat* can be written `¬∃x H(x)` or `∀x ¬H(x)`; they are equivalent. Likewise *not everyone* `¬∀x H(x)` is equivalent to *someone doesn't* `∃x ¬H(x)`.",
+        {
+          "h": "Empty predicates"
+        },
+        "If there are no logicians at all, *every logician wears a hat* comes out true (there is no logician to be a counterexample), while *some logician wears a hat* is false. FOL's `∀` makes no claim that anything exists."
+      ],
+      "cards": [
+        {
+          "id": "fol/one-quantifier/forall",
+          "kind": "basic",
+          "front": "What does `∀x` mean?",
+          "back": "For every x in the domain."
+        },
+        {
+          "id": "fol/one-quantifier/exists",
+          "kind": "basic",
+          "front": "What does `∃x` mean?",
+          "back": "There is at least one x in the domain."
+        },
+        {
+          "id": "fol/one-quantifier/all-form",
+          "kind": "choice",
+          "prompt": "With `D(x)`: x is a dog and `B(x)`: x barks, which says \"all dogs bark\"?",
+          "choices": [
+            "`∀x (D(x) ∧ B(x))`",
+            "`∀x (D(x) → B(x))`",
+            "`∃x (D(x) → B(x))`"
+          ],
+          "answer": 1,
+          "explain": "`∀` goes with `→`. The first says everything is a barking dog."
+        },
+        {
+          "id": "fol/one-quantifier/some-form",
+          "kind": "choice",
+          "prompt": "Which says \"some dog barks\"?",
+          "choices": [
+            "`∃x (D(x) ∧ B(x))`",
+            "`∃x (D(x) → B(x))`",
+            "`∀x (D(x) ∧ B(x))`"
+          ],
+          "answer": 0,
+          "explain": "`∃x (D(x) → B(x))` is made true by anything that isn't a dog."
+        },
+        {
+          "id": "fol/one-quantifier/no-form",
+          "kind": "choice",
+          "prompt": "Which says \"no dog barks\"?",
+          "choices": [
+            "`∀x (D(x) → ¬B(x))`",
+            "`∃x (D(x) ∧ ¬B(x))`",
+            "`¬∀x (D(x) → B(x))`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/one-quantifier/vacuous",
+          "kind": "choice",
+          "prompt": "There are no unicorns. Is \"every unicorn is purple\", `∀x (U(x) → P(x))`, true?",
+          "choices": [
+            "True",
+            "False",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "With nothing to be a counterexample, the universal claim is (vacuously) true."
+        },
+        {
+          "id": "fol/one-quantifier/not-all",
+          "kind": "choice",
+          "prompt": "`¬∀x H(x)` is equivalent to…",
+          "choices": [
+            "`∀x ¬H(x)`",
+            "`∃x ¬H(x)`",
+            "`¬∃x H(x)`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/one-quantifier/everyone-hat",
+          "kind": "symbolize",
+          "prompt": "Everyone wears a funny hat.",
+          "key": {
+            "H(x)": "x wears a funny hat"
+          },
+          "domain": "people",
+          "answer": "∀x H(x)"
+        },
+        {
+          "id": "fol/one-quantifier/someone-logician",
+          "kind": "symbolize",
+          "prompt": "Someone is a logician.",
+          "key": {
+            "L(x)": "x is a logician"
+          },
+          "domain": "people",
+          "answer": "∃x L(x)"
+        },
+        {
+          "id": "fol/one-quantifier/logicians-hats",
+          "kind": "symbolize",
+          "prompt": "Every logician wears a funny hat.",
+          "key": {
+            "L(x)": "x is a logician",
+            "H(x)": "x wears a funny hat"
+          },
+          "domain": "people",
+          "answer": "∀x (L(x) → H(x))"
+        },
+        {
+          "id": "fol/one-quantifier/some-logician-hat",
+          "kind": "symbolize",
+          "prompt": "Some logician wears a funny hat.",
+          "key": {
+            "L(x)": "x is a logician",
+            "H(x)": "x wears a funny hat"
+          },
+          "domain": "people",
+          "answer": "∃x (L(x) ∧ H(x))"
+        },
+        {
+          "id": "fol/one-quantifier/no-logician-hat",
+          "kind": "symbolize",
+          "prompt": "No logician wears a funny hat.",
+          "key": {
+            "L(x)": "x is a logician",
+            "H(x)": "x wears a funny hat"
+          },
+          "domain": "people",
+          "answer": "∀x (L(x) → ¬H(x))"
+        },
+        {
+          "id": "fol/one-quantifier/nobody-hat",
+          "kind": "symbolize",
+          "prompt": "Nobody wears a funny hat.",
+          "key": {
+            "H(x)": "x wears a funny hat"
+          },
+          "domain": "people",
+          "answer": "¬∃x H(x)"
+        },
+        {
+          "id": "fol/one-quantifier/only-logicians",
+          "kind": "symbolize",
+          "prompt": "Only logicians wear funny hats.",
+          "key": {
+            "L(x)": "x is a logician",
+            "H(x)": "x wears a funny hat"
+          },
+          "domain": "people",
+          "answer": "∀x (H(x) → L(x))",
+          "explain": "\"Only Ls are H\" means every H is an L."
+        },
+        {
+          "id": "fol/one-quantifier/willard-or",
+          "kind": "symbolize",
+          "prompt": "If Rudolf wears a funny hat, then some logician does.",
+          "key": {
+            "L(x)": "x is a logician",
+            "H(x)": "x wears a funny hat",
+            "r": "Rudolf"
+          },
+          "domain": "people",
+          "answer": "H(r) → ∃x (L(x) ∧ H(x))"
+        },
+        {
+          "id": "fol/one-quantifier/not-every",
+          "kind": "symbolize",
+          "prompt": "Not every logician wears a funny hat.",
+          "key": {
+            "L(x)": "x is a logician",
+            "H(x)": "x wears a funny hat"
+          },
+          "domain": "people",
+          "answer": "∃x (L(x) ∧ ¬H(x))"
+        }
+      ]
+    },
+    {
+      "id": "multiple-generality",
+      "title": "More than one quantifier",
+      "unit": 5,
+      "lesson": [
+        "Two-place predicates let quantifiers stack up, and then their *order* matters. With a domain of people and `L(x, y)`: x loves y:",
+        {
+          "example": "Everyone loves someone (each has someone, maybe different).",
+          "formula": "∀x∃y L(x, y)"
+        },
+        {
+          "example": "There is someone whom everyone loves.",
+          "formula": "∃y∀x L(x, y)"
+        },
+        "The second is much stronger: one person loved by all. The first only needs each person to love somebody. Swapping `∀` and `∃` changes the meaning; swapping two quantifiers of the same kind (`∀x∀y` and `∀y∀x`) doesn't.",
+        {
+          "h": "Building it up in steps"
+        },
+        "Translate from the outside in, paraphrasing halfway. *Every dog chases some cat*: for every x, if x is a dog then x chases some cat. And *x chases some cat* is `∃y (C(y) ∧ H(x, y))`. So:",
+        {
+          "formula": "∀x (D(x) → ∃y (C(y) ∧ H(x, y)))"
+        },
+        {
+          "h": "Same variable, different places"
+        },
+        "`∀x L(x, x)` says everyone loves themselves. To talk about two possibly different people, use two variables: `∀x∀y L(x, y)` says everyone loves everyone (themselves included).",
+        {
+          "example": "Someone loves everyone who loves them.",
+          "formula": "∃x∀y (L(y, x) → L(x, y))"
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/multiple-generality/order-1",
+          "kind": "choice",
+          "prompt": "Which says \"there is someone whom everyone loves\"?",
+          "choices": [
+            "`∀x∃y L(x, y)`",
+            "`∃y∀x L(x, y)`",
+            "`∃x∀y L(x, y)`"
+          ],
+          "answer": 1,
+          "explain": "`∃x∀y L(x, y)` says someone loves everyone."
+        },
+        {
+          "id": "fol/multiple-generality/order-2",
+          "kind": "choice",
+          "prompt": "Does `∃y∀x L(x, y)` entail `∀x∃y L(x, y)`?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "If one person is loved by everybody, then everybody loves somebody (that person). The converse fails."
+        },
+        {
+          "id": "fol/multiple-generality/same-kind",
+          "kind": "choice",
+          "prompt": "Do `∀x∀y L(x, y)` and `∀y∀x L(x, y)` say the same thing?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Swapping two quantifiers of the same kind changes nothing."
+        },
+        {
+          "id": "fol/multiple-generality/loves-someone",
+          "kind": "symbolize",
+          "prompt": "Everyone loves someone.",
+          "key": {
+            "L(x, y)": "x loves y"
+          },
+          "domain": "people",
+          "answer": "∀x∃y L(x, y)"
+        },
+        {
+          "id": "fol/multiple-generality/loved-by-all",
+          "kind": "symbolize",
+          "prompt": "There is someone whom everyone loves.",
+          "key": {
+            "L(x, y)": "x loves y"
+          },
+          "domain": "people",
+          "answer": "∃y∀x L(x, y)"
+        },
+        {
+          "id": "fol/multiple-generality/loves-all",
+          "kind": "symbolize",
+          "prompt": "Someone loves everyone.",
+          "key": {
+            "L(x, y)": "x loves y"
+          },
+          "domain": "people",
+          "answer": "∃x∀y L(x, y)"
+        },
+        {
+          "id": "fol/multiple-generality/self-love",
+          "kind": "symbolize",
+          "prompt": "Everyone loves themselves.",
+          "key": {
+            "L(x, y)": "x loves y"
+          },
+          "domain": "people",
+          "answer": "∀x L(x, x)"
+        },
+        {
+          "id": "fol/multiple-generality/dog-cat",
+          "kind": "symbolize",
+          "prompt": "Every dog chases some cat.",
+          "key": {
+            "D(x)": "x is a dog",
+            "C(x)": "x is a cat",
+            "H(x, y)": "x chases y"
+          },
+          "domain": "animals",
+          "answer": "∀x (D(x) → ∃y (C(y) ∧ H(x, y)))"
+        },
+        {
+          "id": "fol/multiple-generality/cat-chased",
+          "kind": "symbolize",
+          "prompt": "Some cat is chased by every dog.",
+          "key": {
+            "D(x)": "x is a dog",
+            "C(x)": "x is a cat",
+            "H(x, y)": "x chases y"
+          },
+          "domain": "animals",
+          "answer": "∃y (C(y) ∧ ∀x (D(x) → H(x, y)))"
+        },
+        {
+          "id": "fol/multiple-generality/no-dog-cat",
+          "kind": "symbolize",
+          "prompt": "No dog chases any cat.",
+          "key": {
+            "D(x)": "x is a dog",
+            "C(x)": "x is a cat",
+            "H(x, y)": "x chases y"
+          },
+          "domain": "animals",
+          "answer": "∀x (D(x) → ∀y (C(y) → ¬H(x, y)))"
+        },
+        {
+          "id": "fol/multiple-generality/imre-loves",
+          "kind": "symbolize",
+          "prompt": "Imre loves everyone who loves him.",
+          "key": {
+            "L(x, y)": "x loves y",
+            "i": "Imre"
+          },
+          "domain": "people",
+          "answer": "∀x (L(x, i) → L(i, x))"
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Identity",
+      "unit": 5,
+      "lesson": [
+        "FOL has one predicate with a fixed meaning: *identity*, written `=`. `a = b` says that a and b are the very same object (two names for one thing). Not being identical is written `¬a = b`.",
+        {
+          "h": "Other than"
+        },
+        {
+          "example": "Pavel owes money to everyone other than Hikaru.",
+          "formula": "∀x (¬x = h → O(p, x))"
+        },
+        {
+          "h": "At least, at most, exactly"
+        },
+        "Identity lets FOL count.",
+        {
+          "example": "There are at least two apples.",
+          "formula": "∃x∃y (A(x) ∧ A(y) ∧ ¬x = y)"
+        },
+        {
+          "example": "There is at most one apple.",
+          "formula": "∀x∀y ((A(x) ∧ A(y)) → x = y)"
+        },
+        {
+          "example": "There is exactly one apple.",
+          "formula": "∃x (A(x) ∧ ∀y (A(y) → x = y))"
+        },
+        "*At least two* needs `¬x = y`, because `∃x∃y (A(x) ∧ A(y))` is made true by a single apple (x and y can both be it). *At most one* says any two apples are the same apple. *Exactly one* is *at least one* plus *at most one*.",
+        {
+          "h": "Only"
+        },
+        {
+          "example": "Only Hikaru can beat Pavel.",
+          "formula": "B(h, p) ∧ ∀x (B(x, p) → x = h)"
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/identity/identity",
+          "kind": "basic",
+          "front": "What does `a = b` say?",
+          "back": "That a and b are the same object: two names for one thing."
+        },
+        {
+          "id": "fol/identity/at-least-two-why",
+          "kind": "choice",
+          "prompt": "Why doesn't `∃x∃y (A(x) ∧ A(y))` say there are at least two apples?",
+          "choices": [
+            "It says there are none",
+            "x and y can be the same apple",
+            "It needs a ∀"
+          ],
+          "answer": 1,
+          "explain": "Add `¬x = y` to force two different things."
+        },
+        {
+          "id": "fol/identity/at-most",
+          "kind": "choice",
+          "prompt": "Which says \"there is at most one apple\"?",
+          "choices": [
+            "`∀x∀y ((A(x) ∧ A(y)) → x = y)`",
+            "`∃x∃y (A(x) ∧ A(y) ∧ x = y)`",
+            "`∃x A(x)`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/identity/other-than",
+          "kind": "symbolize",
+          "prompt": "Pavel owes money to everyone other than Hikaru.",
+          "key": {
+            "O(x, y)": "x owes money to y",
+            "p": "Pavel",
+            "h": "Hikaru"
+          },
+          "domain": "people",
+          "answer": "∀x (¬x = h → O(p, x))"
+        },
+        {
+          "id": "fol/identity/at-least-two",
+          "kind": "symbolize",
+          "prompt": "There are at least two apples.",
+          "key": {
+            "A(x)": "x is an apple"
+          },
+          "domain": "things on the table",
+          "answer": "∃x∃y (A(x) ∧ A(y) ∧ ¬x = y)"
+        },
+        {
+          "id": "fol/identity/at-most-one",
+          "kind": "symbolize",
+          "prompt": "There is at most one apple.",
+          "key": {
+            "A(x)": "x is an apple"
+          },
+          "domain": "things on the table",
+          "answer": "∀x∀y ((A(x) ∧ A(y)) → x = y)"
+        },
+        {
+          "id": "fol/identity/exactly-one",
+          "kind": "symbolize",
+          "prompt": "There is exactly one apple.",
+          "key": {
+            "A(x)": "x is an apple"
+          },
+          "domain": "things on the table",
+          "answer": "∃x (A(x) ∧ ∀y (A(y) → x = y))"
+        },
+        {
+          "id": "fol/identity/only-hikaru",
+          "kind": "symbolize",
+          "prompt": "Hikaru beats Pavel, and nobody else does.",
+          "key": {
+            "B(x, y)": "x beats y",
+            "h": "Hikaru",
+            "p": "Pavel"
+          },
+          "domain": "people",
+          "answer": "B(h, p) ∧ ∀x (B(x, p) → x = h)"
+        },
+        {
+          "id": "fol/identity/different",
+          "kind": "symbolize",
+          "prompt": "Ann and Bo are different people, and both are logicians.",
+          "key": {
+            "L(x)": "x is a logician",
+            "a": "Ann",
+            "b": "Bo"
+          },
+          "domain": "people",
+          "answer": "¬a = b ∧ L(a) ∧ L(b)"
+        },
+        {
+          "id": "fol/identity/someone-else",
+          "kind": "symbolize",
+          "prompt": "Everyone loves someone other than themselves.",
+          "key": {
+            "L(x, y)": "x loves y"
+          },
+          "domain": "people",
+          "answer": "∀x∃y (¬x = y ∧ L(x, y))"
+        }
+      ]
+    },
+    {
+      "id": "sentences-of-fol",
+      "title": "Formulas, scope and free variables",
+      "unit": 5,
+      "lesson": [
+        "FOL's grammar builds formulas from the bottom up.",
+        {
+          "list": [
+            "An *atomic formula* is a predicate with the right number of names or variables, like `R(a, x)`, or an identity like `x = b`.",
+            "If A and B are formulas, so are `¬A`, `(A ∧ B)`, `(A ∨ B)`, `(A → B)` and `(A ↔ B)`.",
+            "If A is a formula and x a variable, `∀x A` and `∃x A` are formulas."
+          ]
+        },
+        {
+          "h": "Scope"
+        },
+        "A quantifier's *scope* is the formula right after it. In `∀x F(x) → G(x)` the `∀x` reaches only `F(x)`, so the last `x` is outside it. Brackets extend scope: `∀x (F(x) → G(x))`.",
+        {
+          "h": "Free and bound"
+        },
+        "An occurrence of a variable is *bound* if it is inside the scope of a quantifier using that variable, and *free* otherwise. A *sentence* is a formula with no free variables. Only sentences are true or false: `F(x)` on its own says nothing about any particular thing, any more than *it is tall* does with no *it*.",
+        {
+          "formula": "∀x F(x) → G(x)",
+          "note": "Not a sentence: the x in G(x) is free."
+        },
+        {
+          "formula": "∀x (F(x) → G(x))",
+          "note": "A sentence: both x's are bound."
+        },
+        {
+          "h": "Main logical operator"
+        },
+        "As in TFL, every formula has a main operator, the last one applied in building it. For `∀x (F(x) → G(x))` it is `∀x`; for `∀x F(x) → ∃y G(y)` it is `→`."
+      ],
+      "cards": [
+        {
+          "id": "fol/sentences-of-fol/sentence",
+          "kind": "basic",
+          "front": "What is a sentence of FOL?",
+          "back": "A formula with no free variables. Only sentences are true or false."
+        },
+        {
+          "id": "fol/sentences-of-fol/scope",
+          "kind": "basic",
+          "front": "What is the scope of a quantifier?",
+          "back": "The formula immediately after it, which is all it governs."
+        },
+        {
+          "id": "fol/sentences-of-fol/free",
+          "kind": "choice",
+          "prompt": "Which formula has a free variable?",
+          "choices": [
+            "`∀x (F(x) → G(x))`",
+            "`∀x F(x) → G(x)`",
+            "`∃x∀y R(x, y)`"
+          ],
+          "answer": 1,
+          "explain": "The x in G(x) is outside the scope of ∀x."
+        },
+        {
+          "id": "fol/sentences-of-fol/main-1",
+          "kind": "choice",
+          "prompt": "What is the main operator of `∀x F(x) → ∃y G(y)`?",
+          "choices": [
+            "∀x",
+            "→",
+            "∃y"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/sentences-of-fol/main-2",
+          "kind": "choice",
+          "prompt": "What is the main operator of `¬∃x (F(x) ∧ G(x))`?",
+          "choices": [
+            "¬",
+            "∃x",
+            "∧"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/sentences-of-fol/wellformed",
+          "kind": "choice",
+          "prompt": "Which is not a formula?",
+          "choices": [
+            "`∃x R(x, a)`",
+            "`R(a, b) ∧`",
+            "`¬a = b`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/sentences-of-fol/sentence-q",
+          "kind": "choice",
+          "prompt": "Which of these is a sentence?",
+          "choices": [
+            "`F(x)`",
+            "`∃x F(x) ∧ G(x)`",
+            "`∃x (F(x) ∧ G(x))`"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "definite-descriptions",
+      "title": "Definite descriptions",
+      "unit": 5,
+      "lesson": [
+        "*The* plus a description, like *the queen of France* or *the tallest logician*, is a *definite description*. FOL has no word for *the*, and treating descriptions as names goes wrong when nothing fits them.",
+        {
+          "h": "Russell's analysis"
+        },
+        "Bertrand Russell proposed that *the F is G* says three things: there is at least one F, there is at most one F, and every F is G. In one formula:",
+        {
+          "example": "The queen of France is wise.",
+          "formula": "∃x (Q(x) ∧ ∀y (Q(y) → x = y) ∧ W(x))"
+        },
+        "Since there is no queen of France, the sentence is simply false, with no need for a name that names nothing.",
+        {
+          "h": "Not, and scope"
+        },
+        "*The queen of France is not wise* is ambiguous. It can mean there is exactly one queen of France and she isn't wise (*narrow* scope for *not*):",
+        {
+          "formula": "∃x (Q(x) ∧ ∀y (Q(y) → x = y) ∧ ¬W(x))"
+        },
+        "or it can mean it's not the case that the queen of France is wise (*wide* scope), which is true when there's no queen at all:",
+        {
+          "formula": "¬∃x (Q(x) ∧ ∀y (Q(y) → x = y) ∧ W(x))"
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/definite-descriptions/russell",
+          "kind": "basic",
+          "front": "On Russell's analysis, what three things does \"the F is G\" say?",
+          "back": "There is at least one F, there is at most one F, and every F is G."
+        },
+        {
+          "id": "fol/definite-descriptions/no-queen",
+          "kind": "choice",
+          "prompt": "There is no queen of France. On Russell's analysis, \"the queen of France is wise\" is…",
+          "choices": [
+            "True",
+            "False",
+            "Neither true nor false"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/definite-descriptions/scope-not",
+          "kind": "choice",
+          "prompt": "Which reading of \"the queen of France is not wise\" is true if France has no queen?",
+          "choices": [
+            "The narrow-scope reading",
+            "The wide-scope reading",
+            "Both"
+          ],
+          "answer": 1,
+          "explain": "Wide scope: it is not the case that there is exactly one queen who is wise. True if there is none."
+        },
+        {
+          "id": "fol/definite-descriptions/tallest",
+          "kind": "symbolize",
+          "prompt": "The author of Waverley is Scottish.",
+          "key": {
+            "A(x)": "x wrote Waverley",
+            "S(x)": "x is Scottish"
+          },
+          "domain": "people",
+          "answer": "∃x (A(x) ∧ ∀y (A(y) → x = y) ∧ S(x))"
+        },
+        {
+          "id": "fol/definite-descriptions/is-scott",
+          "kind": "symbolize",
+          "prompt": "Scott is the author of Waverley.",
+          "key": {
+            "A(x)": "x wrote Waverley",
+            "c": "Scott"
+          },
+          "domain": "people",
+          "answer": "A(c) ∧ ∀y (A(y) → y = c)",
+          "explain": "Equivalently: ∃x (A(x) ∧ ∀y (A(y) → x = y) ∧ x = c)."
+        },
+        {
+          "id": "fol/definite-descriptions/narrow",
+          "kind": "symbolize",
+          "prompt": "The queen of France is not wise (there is exactly one queen of France, and she is not wise).",
+          "key": {
+            "Q(x)": "x is a queen of France",
+            "W(x)": "x is wise"
+          },
+          "domain": "people",
+          "answer": "∃x (Q(x) ∧ ∀y (Q(y) → x = y) ∧ ¬W(x))"
+        },
+        {
+          "id": "fol/definite-descriptions/why-not-name",
+          "kind": "basic",
+          "front": "Why not just treat \"the queen of France\" as a name?",
+          "back": "In FOL every name must name exactly one thing in the domain, and there is no queen of France for it to name."
+        }
+      ]
+    },
+    {
+      "id": "interpretations",
+      "title": "Interpretations and extensions",
+      "unit": 6,
+      "lesson": [
+        "In TFL a valuation gives each sentence letter a truth value. In FOL the matching idea is an *interpretation*: a way of fixing what the names and predicates are about. An interpretation says three things:",
+        {
+          "list": [
+            "the *domain*: which objects there are (at least one);",
+            "for each name, which object in the domain it refers to;",
+            "for each predicate, its *extension*: the objects (or pairs, for two places) it is true of."
+          ]
+        },
+        {
+          "h": "Extensionality"
+        },
+        "FOL only cares about extensions, not meanings. If `F(x)` means *x has a heart* and `G(x)` means *x has kidneys*, and in fact exactly the same animals have both, then for FOL `F` and `G` are the same predicate. Any sentence keeps its truth value when you swap one for the other.",
+        {
+          "h": "Writing a model down"
+        },
+        "We'll write interpretations, often called *models*, like this:",
+        {
+          "list": [
+            "Domain: Ann, Bo, Cy",
+            "a: Ann",
+            "H: Ann, Bo",
+            "L: (Ann, Bo), (Bo, Bo), (Cy, Ann)"
+          ]
+        },
+        "Here `H(a)` is true because Ann is in H's extension. `L(x, y)` holds of a pair when that pair is listed, in that order: Ann loves Bo, Bo loves himself, Cy loves Ann.",
+        "A two-place extension can also be drawn as a grid, with a mark where the row object bears the relation to the column object. That is how the app lets you build models."
+      ],
+      "cards": [
+        {
+          "id": "fol/interpretations/interpretation",
+          "kind": "basic",
+          "front": "What does an interpretation of FOL fix?",
+          "back": "A domain of at least one object, what each name refers to, and the extension of each predicate."
+        },
+        {
+          "id": "fol/interpretations/extension",
+          "kind": "basic",
+          "front": "What is the extension of a one-place predicate?",
+          "back": "The set of objects in the domain it is true of."
+        },
+        {
+          "id": "fol/interpretations/extensionality",
+          "kind": "basic",
+          "front": "What does it mean that FOL is extensional?",
+          "back": "Only extensions matter: two predicates true of exactly the same things are interchangeable, whatever they mean."
+        },
+        {
+          "id": "fol/interpretations/empty-domain",
+          "kind": "choice",
+          "prompt": "Can a domain in FOL be empty?",
+          "choices": [
+            "Yes",
+            "No, it has at least one object"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/interpretations/pair-order",
+          "kind": "choice",
+          "prompt": "L has extension (Ann, Bo). Which is true?",
+          "choices": [
+            "`L(b, a)` with a: Ann, b: Bo",
+            "`L(a, b)` with a: Ann, b: Bo",
+            "Both"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/interpretations/ha",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "H(a)"
+        },
+        {
+          "id": "fol/interpretations/hc",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "H(c)"
+        },
+        {
+          "id": "fol/interpretations/lab",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "L(a, b)"
+        },
+        {
+          "id": "fol/interpretations/lba",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "L(b, a)"
+        },
+        {
+          "id": "fol/interpretations/lbb",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "L(b, b) ∧ ¬L(a, a)"
+        }
+      ]
+    },
+    {
+      "id": "truth-in-fol",
+      "title": "Truth in FOL",
+      "unit": 6,
+      "lesson": [
+        "Given a model, every sentence is true or false. Atomic sentences and the connectives work just as you'd expect. The quantifiers need one more idea.",
+        {
+          "h": "Universal"
+        },
+        "`∀x F(x)` is true in a model when `F(x)` holds of *every* object in the domain, no exceptions. One object outside F's extension makes it false.",
+        {
+          "h": "Existential"
+        },
+        "`∃x F(x)` is true when `F(x)` holds of *at least one* object in the domain.",
+        {
+          "h": "Checking by hand"
+        },
+        "For a sentence with quantifiers, go through the objects one at a time. For `∀x (H(x) → G(x))` in the model where H is {Ann, Bo} and G is {Ann}: Ann is H and G, fine; Bo is H but not G, a counterexample. So it's false.",
+        "With two quantifiers, nest the checks. For `∀x∃y L(x, y)` take each x in turn and look for some y it loves. If any x loves nobody, the sentence is false.",
+        {
+          "h": "Identity"
+        },
+        "`a = b` is true exactly when a and b refer to the same object, in any model."
+      ],
+      "cards": [
+        {
+          "id": "fol/truth-in-fol/forall-truth",
+          "kind": "basic",
+          "front": "When is `∀x F(x)` true in a model?",
+          "back": "When every object in the domain is in F's extension."
+        },
+        {
+          "id": "fol/truth-in-fol/exists-truth",
+          "kind": "basic",
+          "front": "When is `∃x F(x)` true in a model?",
+          "back": "When at least one object in the domain is in F's extension."
+        },
+        {
+          "id": "fol/truth-in-fol/all-h",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "∀x H(x)"
+        },
+        {
+          "id": "fol/truth-in-fol/some-h",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "∃x H(x)"
+        },
+        {
+          "id": "fol/truth-in-fol/h-to-g",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "∀x (H(x) → G(x))"
+        },
+        {
+          "id": "fol/truth-in-fol/g-to-h",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "∀x (G(x) → H(x))"
+        },
+        {
+          "id": "fol/truth-in-fol/some-h-not-g",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "∃x (H(x) ∧ ¬G(x))"
+        },
+        {
+          "id": "fol/truth-in-fol/no-g-not-h",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "¬∃x (G(x) ∧ ¬H(x))"
+        },
+        {
+          "id": "fol/truth-in-fol/everyone-loves",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "∀x∃y L(x, y)"
+        },
+        {
+          "id": "fol/truth-in-fol/loved-by-all",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "∃y∀x L(x, y)"
+        },
+        {
+          "id": "fol/truth-in-fol/self-lover",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "∃x L(x, x)"
+        },
+        {
+          "id": "fol/truth-in-fol/love-back",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "∀x∀y (L(x, y) → L(y, x))"
+        },
+        {
+          "id": "fol/truth-in-fol/loved",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "L": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Ann"
+                ]
+              ]
+            },
+            "key": {
+              "L": "x loves y"
+            }
+          },
+          "sentence": "∀y∃x L(x, y)"
+        },
+        {
+          "id": "fol/truth-in-fol/identity",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Bo",
+              "b": "Bo",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Bo"
+              ]
+            }
+          },
+          "sentence": "a = b ∧ ¬a = c"
+        },
+        {
+          "id": "fol/truth-in-fol/only-one-h",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "b": "Bo"
+            },
+            "preds": {
+              "H": [
+                "Bo"
+              ]
+            }
+          },
+          "sentence": "∀x (H(x) → x = b)"
+        },
+        {
+          "id": "fol/truth-in-fol/two-h",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "names": {
+              "a": "Ann",
+              "c": "Cy"
+            },
+            "preds": {
+              "H": [
+                "Ann",
+                "Bo"
+              ],
+              "G": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "H": "x wears a hat",
+              "G": "x is a logician"
+            }
+          },
+          "sentence": "∃x∃y (H(x) ∧ H(y) ∧ ¬x = y)"
+        },
+        {
+          "id": "fol/truth-in-fol/vacuous",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "preds": {
+              "U": [],
+              "P": [
+                "Ann"
+              ]
+            },
+            "key": {
+              "U": "x is a unicorn",
+              "P": "x is purple"
+            }
+          },
+          "sentence": "∀x (U(x) → P(x))"
+        }
+      ]
+    },
+    {
+      "id": "semantic-concepts-fol",
+      "title": "Validity and the other concepts",
+      "unit": 6,
+      "lesson": [
+        "The TFL definitions carry over, with *model* where TFL said *valuation*.",
+        {
+          "list": [
+            "A sentence is a *logical truth* if it is true in every model, and a *contradiction* if it is false in every model.",
+            "Two sentences are *equivalent* if they have the same truth value in every model.",
+            "Some sentences are *jointly consistent* if some model makes them all true.",
+            "An argument is *valid* if every model that makes the premises true makes the conclusion true. We write `A ⊨ C`."
+          ]
+        },
+        {
+          "h": "No more tables"
+        },
+        "There are infinitely many models, of every size, so we can't check them all the way a truth table checks every row. Two tools take the place of tables:",
+        {
+          "list": [
+            "To show an argument is *invalid*, or sentences consistent, describe *one* model. That model is a *counter-model*.",
+            "To show an argument is *valid*, give a *proof* (unit 7). Checking models one at a time can never show this."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "fol/semantic-concepts-fol/valid-fol",
+          "kind": "basic",
+          "front": "When is an FOL argument valid?",
+          "back": "When every model that makes all the premises true also makes the conclusion true."
+        },
+        {
+          "id": "fol/semantic-concepts-fol/logical-truth",
+          "kind": "basic",
+          "front": "What is a logical truth of FOL?",
+          "back": "A sentence true in every model."
+        },
+        {
+          "id": "fol/semantic-concepts-fol/show-invalid",
+          "kind": "basic",
+          "front": "How do you show an FOL argument is invalid?",
+          "back": "Give one model where the premises are true and the conclusion is false: a counter-model."
+        },
+        {
+          "id": "fol/semantic-concepts-fol/show-valid",
+          "kind": "basic",
+          "front": "How do you show an FOL argument is valid?",
+          "back": "With a proof. There are infinitely many models, so you can't check them all."
+        },
+        {
+          "id": "fol/semantic-concepts-fol/lt-q",
+          "kind": "choice",
+          "prompt": "Which is a logical truth?",
+          "choices": [
+            "`∀x F(x) → F(a)`",
+            "`F(a) → ∀x F(x)`",
+            "`∃x F(x)`"
+          ],
+          "answer": 0,
+          "explain": "If everything is F, then whatever a names is F. The others fail in some model."
+        },
+        {
+          "id": "fol/semantic-concepts-fol/equiv-q",
+          "kind": "choice",
+          "prompt": "Which pair is equivalent?",
+          "choices": [
+            "`¬∀x F(x)` and `∃x ¬F(x)`",
+            "`∀x∃y R(x, y)` and `∃y∀x R(x, y)`",
+            "`∃x F(x)` and `F(a)`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "fol/semantic-concepts-fol/consistent-q",
+          "kind": "choice",
+          "prompt": "Are `∃x F(x)` and `∃x ¬F(x)` jointly consistent?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "A model with one F and one non-F makes both true."
+        },
+        {
+          "id": "fol/semantic-concepts-fol/identity-lt",
+          "kind": "choice",
+          "prompt": "Is `∀x x = x` a logical truth?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Every object is identical to itself, in every model."
+        }
+      ]
+    },
+    {
+      "id": "counter-models",
+      "title": "Building counter-models",
+      "unit": 6,
+      "lesson": [
+        "To show an argument is invalid, build a model that makes every premise true and the conclusion false. A few habits make this fast.",
+        {
+          "h": "Start from the conclusion"
+        },
+        "Ask what it takes for the conclusion to be false, and build that in first. To falsify `∀x G(x)` you need something that isn't G. To falsify `∃x G(x)` nothing may be G.",
+        {
+          "h": "Keep it small"
+        },
+        "One or two objects are usually enough. Then make each premise true without undoing what you've built.",
+        "Take the argument `∃x F(x)`, `∃x G(x)`, so `∃x (F(x) ∧ G(x))`. Here is a counter-model:",
+        {
+          "list": [
+            "Domain: 1, 2",
+            "F: 1",
+            "G: 2"
+          ]
+        },
+        "Both premises are true (1 is F, 2 is G) and the conclusion is false (nothing is both). So the argument is invalid.",
+        {
+          "h": "Quantifier order"
+        },
+        "For `∀x∃y R(x, y)`, so `∃y∀x R(x, y)`: take two objects where each relates only to itself. Everyone bears R to someone, but no one is borne R by everyone.",
+        "In these cards, pick how many objects there are, then tap to set each name and extension. Check tells you which premise is still false, or whether the conclusion is still true."
+      ],
+      "cards": [
+        {
+          "id": "fol/counter-models/some-some",
+          "kind": "countermodel",
+          "premises": [
+            "∃x F(x)",
+            "∃x G(x)"
+          ],
+          "conclusion": "∃x (F(x) ∧ G(x))"
+        },
+        {
+          "id": "fol/counter-models/all-or",
+          "kind": "countermodel",
+          "premises": [
+            "∀x (F(x) ∨ G(x))"
+          ],
+          "conclusion": "∀x F(x) ∨ ∀x G(x)",
+          "hint": "Use two objects: one F, one G."
+        },
+        {
+          "id": "fol/counter-models/some-to-all",
+          "kind": "countermodel",
+          "premises": [
+            "∃x F(x)"
+          ],
+          "conclusion": "∀x F(x)"
+        },
+        {
+          "id": "fol/counter-models/converse",
+          "kind": "countermodel",
+          "premises": [
+            "∀x (F(x) → G(x))"
+          ],
+          "conclusion": "∀x (G(x) → F(x))"
+        },
+        {
+          "id": "fol/counter-models/affirm",
+          "kind": "countermodel",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "G(a)"
+          ],
+          "conclusion": "F(a)"
+        },
+        {
+          "id": "fol/counter-models/swap",
+          "kind": "countermodel",
+          "premises": [
+            "∀x∃y R(x, y)"
+          ],
+          "conclusion": "∃y∀x R(x, y)",
+          "hint": "Two objects, each related only to itself."
+        },
+        {
+          "id": "fol/counter-models/symmetric",
+          "kind": "countermodel",
+          "premises": [
+            "R(a, b)"
+          ],
+          "conclusion": "R(b, a)"
+        },
+        {
+          "id": "fol/counter-models/names-differ",
+          "kind": "countermodel",
+          "premises": [
+            "F(a)",
+            "¬F(b)"
+          ],
+          "conclusion": "∃x∃y (F(x) ∧ F(y) ∧ ¬x = y)"
+        },
+        {
+          "id": "fol/counter-models/some-not",
+          "kind": "countermodel",
+          "premises": [
+            "∃x (F(x) ∧ G(x))"
+          ],
+          "conclusion": "∀x (F(x) → G(x))"
+        },
+        {
+          "id": "fol/counter-models/existential-name",
+          "kind": "countermodel",
+          "premises": [
+            "∃x F(x)"
+          ],
+          "conclusion": "F(a)",
+          "hint": "Nothing says a is the F."
+        }
+      ]
+    },
+    {
+      "id": "relations",
+      "title": "Properties of relations",
+      "unit": 6,
+      "lesson": [
+        "Two-place predicates come with properties worth naming, because arguments often depend on them.",
+        {
+          "list": [
+            "*Reflexive*: everything bears R to itself. `∀x R(x, x)` (like *is as tall as*).",
+            "*Symmetric*: whenever x bears R to y, y bears R to x. `∀x∀y (R(x, y) → R(y, x))` (like *is a sibling of*).",
+            "*Transitive*: if x bears R to y and y to z, then x to z. `∀x∀y∀z ((R(x, y) ∧ R(y, z)) → R(x, z))` (like *is taller than*).",
+            "*Irreflexive*: nothing bears R to itself. `∀x ¬R(x, x)` (like *is taller than*)."
+          ]
+        },
+        "A relation that is reflexive, symmetric and transitive is an *equivalence relation*: *was born in the same year as* is one. Identity is the smallest equivalence relation of all.",
+        {
+          "h": "In a grid"
+        },
+        "In the grid picture, reflexive means the whole diagonal is marked; irreflexive means none of it is; symmetric means the grid is a mirror image across the diagonal."
+      ],
+      "cards": [
+        {
+          "id": "fol/relations/reflexive",
+          "kind": "basic",
+          "front": "What does it mean for R to be reflexive?",
+          "back": "Everything bears R to itself: ∀x R(x, x)."
+        },
+        {
+          "id": "fol/relations/symmetric",
+          "kind": "basic",
+          "front": "What does it mean for R to be symmetric?",
+          "back": "Whenever R(x, y), also R(y, x)."
+        },
+        {
+          "id": "fol/relations/transitive",
+          "kind": "basic",
+          "front": "What does it mean for R to be transitive?",
+          "back": "Whenever R(x, y) and R(y, z), also R(x, z)."
+        },
+        {
+          "id": "fol/relations/equivalence",
+          "kind": "basic",
+          "front": "What is an equivalence relation?",
+          "back": "One that is reflexive, symmetric and transitive, like \"was born in the same year as\"."
+        },
+        {
+          "id": "fol/relations/taller",
+          "kind": "choice",
+          "prompt": "Which properties does \"is taller than\" have?",
+          "choices": [
+            "Reflexive and symmetric",
+            "Transitive and irreflexive",
+            "Symmetric and transitive"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "fol/relations/sibling",
+          "kind": "choice",
+          "prompt": "\"Is a sibling of\" is…",
+          "choices": [
+            "Symmetric",
+            "Reflexive",
+            "Neither"
+          ],
+          "answer": 0,
+          "explain": "Nobody is their own sibling, so it isn't reflexive."
+        },
+        {
+          "id": "fol/relations/refl",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "preds": {
+              "R": [
+                [
+                  "Ann",
+                  "Ann"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Cy"
+                ],
+                [
+                  "Ann",
+                  "Bo"
+                ]
+              ]
+            }
+          },
+          "sentence": "∀x R(x, x)",
+          "prompt": "Is R reflexive in this model?"
+        },
+        {
+          "id": "fol/relations/sym",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "preds": {
+              "R": [
+                [
+                  "Ann",
+                  "Ann"
+                ],
+                [
+                  "Bo",
+                  "Bo"
+                ],
+                [
+                  "Cy",
+                  "Cy"
+                ],
+                [
+                  "Ann",
+                  "Bo"
+                ]
+              ]
+            }
+          },
+          "sentence": "∀x∀y (R(x, y) → R(y, x))",
+          "prompt": "Is R symmetric in this model?"
+        },
+        {
+          "id": "fol/relations/trans",
+          "kind": "evaluate",
+          "model": {
+            "domain": [
+              "Ann",
+              "Bo",
+              "Cy"
+            ],
+            "preds": {
+              "R": [
+                [
+                  "Ann",
+                  "Bo"
+                ],
+                [
+                  "Bo",
+                  "Cy"
+                ]
+              ]
+            }
+          },
+          "sentence": "∀x∀y∀z ((R(x, y) ∧ R(y, z)) → R(x, z))",
+          "prompt": "Is R transitive in this model?"
+        },
+        {
+          "id": "fol/relations/sym-not-refl",
+          "kind": "countermodel",
+          "premises": [
+            "∀x∀y (R(x, y) → R(y, x))"
+          ],
+          "conclusion": "∀x R(x, x)",
+          "prompt": "Show that a symmetric relation needn't be reflexive."
+        },
+        {
+          "id": "fol/relations/trans-not-sym",
+          "kind": "countermodel",
+          "premises": [
+            "∀x∀y∀z ((R(x, y) ∧ R(y, z)) → R(x, z))",
+            "∃x∃y R(x, y)"
+          ],
+          "conclusion": "∀x∀y (R(x, y) → R(y, x))",
+          "prompt": "Show that a transitive relation needn't be symmetric."
         }
       ]
     }

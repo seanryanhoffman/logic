@@ -24,7 +24,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -54,8 +54,10 @@ export interface ChoiceCard extends CardBase {
 export interface SymbolizeCard extends CardBase {
   kind: 'symbolize';
   prompt: string;
-  /** What each sentence letter or predicate stands for. */
+  /** What each sentence letter, predicate (written like `L(x, y)`) or name stands for. */
   key: Record<string, string>;
+  /** For first-order sentences: what the quantifiers range over, e.g. "people". */
+  domain?: string;
   answer: string;
   explain?: string;
 }
@@ -99,8 +101,9 @@ export interface ProofCard extends CardBase {
   kind: 'proof';
   premises: string[];
   conclusion: string;
-  /** Which rules may be used. */
-  rules: 'tfl-basic' | 'tfl' | 'all';
+  /** Which rules may be used: TFL's basic rules; TFL's basic and derived rules; those plus FOL's
+   *  basic quantifier and identity rules; or everything, quantifier conversion included. */
+  rules: 'tfl-basic' | 'tfl' | 'fol-basic' | 'all';
   /** A proof that the checker accepts, shown on request. */
   solution: string[];
   hint?: string;
@@ -121,7 +124,48 @@ export interface TaskCard extends CardBase {
   hint?: string;
 }
 
-export type CardDef = BasicCard | ChoiceCard | SymbolizeCard | TruthTableCard | TflCard | RuleCard | FixProofCard | ProofCard | TaskCard;
+/**
+ * A small model, written with named objects: `domain` lists them, `names` says which object each
+ * name refers to, and `preds` gives each predicate's extension (a list of objects for a one-place
+ * predicate, a list of lists for more places, true or false for a sentence letter). `key` says in
+ * English what the predicates mean.
+ */
+export interface ModelDef {
+  domain: string[];
+  names?: Record<string, string>;
+  preds: Record<string, string[] | string[][] | boolean>;
+  key?: Record<string, string>;
+}
+
+/** Is this sentence true in this model? The app works the answer out. */
+export interface EvaluateCard extends CardBase {
+  kind: 'evaluate';
+  model: ModelDef;
+  sentence: string;
+  prompt?: string;
+}
+
+/** Build a model that makes the premises true and the conclusion false; the model checker grades it. */
+export interface CounterModelCard extends CardBase {
+  kind: 'countermodel';
+  premises: string[];
+  conclusion: string;
+  prompt?: string;
+  hint?: string;
+}
+
+export type CardDef =
+  | BasicCard
+  | ChoiceCard
+  | SymbolizeCard
+  | TruthTableCard
+  | TflCard
+  | RuleCard
+  | FixProofCard
+  | ProofCard
+  | TaskCard
+  | EvaluateCard
+  | CounterModelCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks

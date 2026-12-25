@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { placeCards, validateCourses } from '../src/engine/content';
+import { lojbanSpans, placeCards, validateCourses } from '../src/engine/content';
+import { parseLojban } from '../src/lojban/parse';
 import type { CourseDef } from '../src/engine/types';
 
 const root = join(__dirname, '..', 'content');
@@ -23,6 +24,15 @@ describe('bundled content', () => {
       const c = JSON.parse(readFileSync(join(root, d.name, 'course.json'), 'utf8')) as CourseDef;
       expect(c.id).toBe(d.name);
     }
+  });
+  it('shows only Lojban that the camxes parser accepts', () => {
+    const bad = lojbanSpans(courses).filter((s) => !parseLojban(s.text).ok).map((s) => `${s.where}: «${s.text}» ${(parseLojban(s.text) as { error: string }).error}`);
+    expect(bad).toEqual([]);
+  });
+  it('finds Lojban spans anywhere in a course, and camxes rejects broken ones', () => {
+    const spans = lojbanSpans([{ id: 'x', title: 'X', order: 9, decks: [{ id: 'd', title: 'D', lesson: ['Say «mi klama».'], cards: [{ id: 'x/d/a', kind: 'basic', front: '«mi klama le»', back: 'b' }] }] }]);
+    expect(spans.map((s) => s.text)).toEqual(['mi klama', 'mi klama le']);
+    expect(spans.map((s) => parseLojban(s.text).ok)).toEqual([true, false]);
   });
   it('places cards in course order', () => {
     const placed = placeCards(courses);
@@ -64,6 +74,9 @@ describe('content validator', () => {
       { kind: 'fixproof', proof: ['| P ∨ Q : PR', '| P : ∨E 1'], explain: 'Or-elimination needs two subproofs.' },
       { kind: 'proof', premises: ['P ∧ Q'], conclusion: 'Q ∧ P', rules: 'tfl-basic', solution: ['| P ∧ Q : PR', '| Q : ∧E 1', '| P : ∧E 1', '| Q ∧ P : ∧I 2, 3'] },
       { kind: 'task', prompt: 'Make a folder called `box`.', check: '[ -d box ]', solution: ['mkdir box'] },
+      { kind: 'evaluate', model: { domain: ['Ann', 'Bo'], names: { a: 'Ann' }, preds: { F: ['Ann'], L: [['Ann', 'Bo']] } }, sentence: '∃x L(a, x)' },
+      { kind: 'countermodel', premises: ['∃x F(x)'], conclusion: '∀x F(x)' },
+      { kind: 'proof', premises: ['∀x (F(x) → G(x))', 'F(a)'], conclusion: 'G(a)', rules: 'fol-basic', solution: ['| ∀x (F(x) → G(x)) : PR', '| F(a) : PR', '| F(a) → G(a) : ∀E 1', '| G(a) : →E 3, 2'] },
       { kind: 'task', prompt: 'Delete `old.txt`.', setup: 'touch old.txt', check: '[ ! -e old.txt ]', solution: ['rm old.txt'], hint: 'rm' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
@@ -83,6 +96,12 @@ describe('content validator', () => {
     expect(withCard({ kind: 'proof', premises: ['P ∧ Q'], conclusion: 'Q ∧ P', rules: 'tfl-basic', solution: ['| P ∧ Q : PR', '| Q ∧ P : R 1'] })).toMatch(/solution doesn't check/);
     expect(withCard({ kind: 'proof', premises: ['P ∨ Q', '¬P'], conclusion: 'Q', rules: 'tfl-basic', solution: ['| P ∨ Q : PR', '| ¬P : PR', '| Q : DS 1, 2'] })).toMatch(/isn't allowed/);
     expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '[ -d box ]', solution: [] })).toMatch(/needs a solution/);
+    expect(withCard({ kind: 'evaluate', model: { domain: ['Ann'], preds: { F: ['Bo'] } }, sentence: '∃x F(x)' })).toMatch(/isn't in the domain/);
+    expect(withCard({ kind: 'evaluate', model: { domain: ['Ann'], preds: {} }, sentence: 'F(a)' })).toMatch(/doesn't say what a refers to|doesn't give F/);
+    expect(withCard({ kind: 'evaluate', model: { domain: ['Ann'], preds: { F: ['Ann'] } }, sentence: 'F(x)' })).toMatch(/free variable/);
+    expect(withCard({ kind: 'countermodel', premises: ['∀x F(x)'], conclusion: '∃x F(x)' })).toMatch(/may be valid/);
+    expect(withCard({ kind: 'countermodel', premises: ['∃x∃y∃z R(x, y, z)'], conclusion: 'P' })).toMatch(/at most 2/);
+    expect(withCard({ kind: 'proof', premises: ['∀x F(x)'], conclusion: '¬∃x ¬F(x)', rules: 'fol-basic', solution: ['| ∀x F(x) : PR', '| ¬∃x ¬F(x) : CQ 1'] })).toMatch(/isn't allowed/);
     expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '', solution: ['mkdir box'] })).toMatch(/needs a check script/);
     expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '[ -d box ]', setup: 3, solution: ['mkdir box'] })).toMatch(/setup must be a script/);
   });

@@ -265,3 +265,21 @@ pre.commands { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font
 /* Terminal examples in lessons keep their columns and scroll sideways on a narrow screen. */
 .code-block { margin: 12px 0; }
 .code-block pre.commands { white-space: pre; overflow-x: auto; margin: 0; font-size: 13px; }
+/* Models: a model shown on a card, and the counter-model builder. */
+.model-lines { list-style: none; margin: 12px 0; padding: 10px 14px; background: var(--panel2); border: 1px solid var(--line-soft); border-radius: 10px; font-family: var(--math); font-size: 15px; display: grid; gap: 4px; }
+.premises { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 4px; font-size: 18px; }
+.premises .conclusion { border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; }
+.model-builder { border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px; margin: 12px 0 0; display: grid; gap: 12px; min-width: 0; }
+.mb-row { display: grid; gap: 6px; }
+.mb-label { font-size: 14px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-width: 2.6rem; min-height: 2.4rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--panel2); color: var(--ink); font-size: 15px; }
+.chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mb-grid { border-collapse: collapse; }
+.mb-grid th { font-weight: 400; color: var(--muted); font-size: 13px; padding: 2px 6px; }
+.mb-grid td { padding: 2px; }
+.mb-grid .cell { width: 2.4rem; height: 2.4rem; min-height: 0; padding: 0; border-radius: 8px; background: var(--panel2); color: var(--green); font-size: 16px; }
+.mb-grid .cell.on { background: rgba(124, 201, 154, 0.15); border-color: #3d6b50; }
+.hint-toggle summary { cursor: pointer; color: var(--muted); }
+/* Lojban in lesson text. */
+.jbo { font-style: italic; color: var(--accent); }

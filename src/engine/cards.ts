@@ -1,10 +1,10 @@
 import { parseBarProof, ruleWord } from '../logic/barproof';
-import { compare, type Interpretation } from '../logic/models';
+import { compare, findCounterModel, isTrue, type Interpretation } from '../logic/models';
 import { tryParse } from '../logic/parse';
-import { ALL_RULES, checkProof, normalizeRuleName, TFL_BASIC, TFL_DERIVED, type ProofLineInput } from '../logic/proof';
-import { isTFL, signatureOf, type Formula } from '../logic/syntax';
+import { ALL_RULES, checkProof, FOL_BASIC, normalizeRuleName, TFL_BASIC, TFL_DERIVED, type ProofLineInput } from '../logic/proof';
+import { isSentence, isTFL, signatureOf, type Formula } from '../logic/syntax';
 import { classify, entailsTFL, equivalentTFL, jointlyConsistentTFL, type Valuation } from '../logic/truth';
-import type { FixProofCard, ProofCard, RuleCard, SymbolizeCard, TflCard } from './types';
+import type { CounterModelCard, EvaluateCard, FixProofCard, ModelDef, ProofCard, RuleCard, SymbolizeCard, TflCard } from './types';
 
 // The logic behind each checked card kind: computing answers from the question, and grading.
 // The content validator and the study screens both use these, so what is checked before shipping
@@ -114,7 +114,10 @@ export function fixProofAnswer(card: FixProofCard): { lines: ProofLineInput[]; w
 // ---------- write the proof ----------
 
 export function allowedRules(r: ProofCard['rules']): readonly string[] {
-  return r === 'tfl-basic' ? TFL_BASIC : r === 'tfl' ? [...TFL_BASIC, ...TFL_DERIVED] : ALL_RULES;
+  if (r === 'tfl-basic') return TFL_BASIC;
+  if (r === 'tfl') return [...TFL_BASIC, ...TFL_DERIVED];
+  if (r === 'fol-basic') return [...TFL_BASIC, ...TFL_DERIVED, ...FOL_BASIC];
+  return ALL_RULES;
 }
 
 export function proofProblem(card: ProofCard) {
@@ -132,10 +135,11 @@ export type SymbolizeGrade =
   | { kind: 'right' }
   | { kind: 'wrong'; answer: string; why: string; row?: Valuation; model?: Interpretation };
 
-/** Letters and predicates a formula uses that the key doesn't define. */
+/** Letters, predicates and names a formula uses that the key doesn't define. */
 export function outsideKey(f: Formula, key: Record<string, string>): string[] {
-  const allowed = new Set(Object.keys(key).map((k) => k.replace(/\(.*$/, '')));
-  return [...signatureOf([f]).preds.keys()].filter((p) => !allowed.has(p));
+  const allowed = new Set(Object.keys(key).map((k) => k.replace(/\(.*$/, '').trim()));
+  const sig = signatureOf([f]);
+  return [...sig.preds.keys(), ...sig.names].filter((p) => !allowed.has(p));
 }
 
 export function gradeSymbolize(card: SymbolizeCard, input: string): SymbolizeGrade {
@@ -155,3 +159,67 @@ export const isTflFormula = (s: string) => {
   const r = tryParse(s);
   return r.ok && isTFL(r.formula);
 };
+
+// ---------- models: evaluate a sentence, build a counter-model ----------
+
+/** Turns a model written with object names into an interpretation over 0..n-1, or explains what is wrong. */
+export function modelToInterpretation(m: ModelDef, forSentences: readonly Formula[] = []): Interpretation {
+  if (!Array.isArray(m.domain) || m.domain.length === 0) throw new Error('the model needs a domain with at least one object');
+  if (new Set(m.domain).size !== m.domain.length) throw new Error('the domain lists an object twice');
+  const index = (o: string, where: string) => {
+    const i = m.domain.indexOf(o);
+    if (i < 0) throw new Error(`${where} mentions "${o}", which isn't in the domain`);
+    return i;
+  };
+  const names: Record<string, number> = {};
+  for (const [n, o] of Object.entries(m.names ?? {})) names[n] = index(o, `the name ${n}`);
+  const { preds: arities, names: used } = signatureOf(forSentences);
+  const preds: Record<string, number[][]> = {};
+  for (const [p, ext] of Object.entries(m.preds ?? {})) {
+    const arity = arities.get(p);
+    if (typeof ext === 'boolean') {
+      if (arity !== undefined && arity !== 0) throw new Error(`${p} is used with ${arity} places but the model gives it a truth value`);
+      preds[p] = ext ? [[]] : [];
+      continue;
+    }
+    if (!Array.isArray(ext)) throw new Error(`${p}'s extension must be a list`);
+    const tuples = ext.map((t) => (Array.isArray(t) ? t : [t]));
+    for (const t of tuples) if (arity !== undefined && t.length !== arity) throw new Error(`${p} takes ${arity} places, but its extension has ${t.length}`);
+    preds[p] = tuples.map((t) => t.map((o) => index(o, `${p}'s extension`)));
+  }
+  for (const n of used) if (!(n in names)) throw new Error(`the model doesn't say what ${n} refers to`);
+  for (const p of arities.keys()) if (!(p in preds)) throw new Error(`the model doesn't give ${p} an extension`);
+  return { size: m.domain.length, names, preds };
+}
+
+/** The model in plain lines: domain, names, then each predicate's extension. */
+export function describeModelDef(m: ModelDef): string[] {
+  const out = [`Domain: ${m.domain.join(', ')}`];
+  for (const [n, o] of Object.entries(m.names ?? {})) out.push(`${n}: ${o}`);
+  for (const [p, ext] of Object.entries(m.preds)) {
+    const meaning = m.key?.[p] ? ` (${m.key[p]})` : '';
+    if (typeof ext === 'boolean') out.push(`${p}${meaning} is ${ext ? 'true' : 'false'}`);
+    else {
+      const items = ext.map((t) => (Array.isArray(t) ? `⟨${t.join(', ')}⟩` : t));
+      out.push(`${p}${meaning}: ${items.length ? items.join(', ') : 'nothing'}`);
+    }
+  }
+  return out;
+}
+
+export function evaluateAnswer(card: EvaluateCard): boolean {
+  const f = parseOrThrow(card.sentence);
+  if (!isSentence(f)) throw new Error(`"${card.sentence}" has a free variable, so it has no truth value`);
+  return isTrue(f, modelToInterpretation(card.model, [f]));
+}
+
+/** The counter-model problem, with one model the app found, shown when the learner gives up. */
+export function counterModelProblem(card: CounterModelCard): { premises: Formula[]; conclusion: Formula; example: Interpretation } {
+  const premises = card.premises.map(parseOrThrow);
+  const conclusion = parseOrThrow(card.conclusion);
+  for (const f of [...premises, conclusion]) if (!isSentence(f)) throw new Error('every premise and the conclusion must be sentences');
+  for (const [p, a] of signatureOf([...premises, conclusion]).preds) if (a > 2) throw new Error(`${p} has ${a} places; the model builder handles at most 2`);
+  const example = findCounterModel(premises, conclusion, 4, 2_000_000);
+  if (!example) throw new Error('no counter-model with up to 4 objects: the argument may be valid');
+  return { premises, conclusion, example };
+}
