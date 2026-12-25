@@ -35,6 +35,10 @@
     {
       "n": 8,
       "title": "Bridge to Lojban"
+    },
+    {
+      "n": 9,
+      "title": "Capstone"
     }
   ],
   "decks": [
@@ -5720,7 +5724,7 @@
       "title": "Conversion of quantifiers",
       "unit": 7,
       "lesson": [
-        "The last four proofs of the strategies deck showed that `¬∃x A` and `∀x ¬A` prove each other, and so do `¬∀x A` and `∃x ¬A`. Since these come up all the time, forall x adds them as a derived rule, *CQ* (conversion of quantifiers). Any of these lines lets you write its partner:",
+        "`¬∃x A` and `∀x ¬A` prove each other, and so do `¬∀x A` and `∃x ¬A`. You proved three of those four directions in the strategies deck, and the fourth is in the capstone. Since they come up all the time, forall x adds them as a derived rule, *CQ* (conversion of quantifiers). Any of these lines lets you write its partner:",
         {
           "list": [
             "`∀x ¬A` and `¬∃x A`",
@@ -6153,12 +6157,6 @@
         "Put «se» before a predicate to swap its first and second places. «se prami» means *x1 is loved by x2*. So «la .bob. cu se prami la .alis.» says the same as «la .alis. cu prami la .bob.».",
         "«te» swaps the first and third places, «ve» the first and fourth, «xe» the first and fifth. «te dunda» is *x1 receives x2 from x3*: «mi te dunda lo cukta» says I receive a book.",
         {
-          "list": [
-            "«lo dargu cu ve klama fo mi»: the road is the route I take (with «ve», the old x1, the goer, is now x4, so it gets «fo»).",
-            "«lo karce cu xe klama fu mi»: the car is how I travel (with «xe», the goer is now x5)."
-          ]
-        },
-        {
           "h": "Place tags: fa, fe, fi, fo, fu"
         },
         "Or keep the predicate as it is and label each filler with its place number: «fa» for x1, «fe» for x2, «fi» x3, «fo» x4, «fu» x5. Then order doesn't matter:",
@@ -6166,6 +6164,13 @@
           "list": [
             "«fe la .bob. cu prami fa la .alis.»: Alice loves Bob.",
             "«fa mi klama fi lo zdani»: I go from a home (x3, the origin), destination unsaid."
+          ]
+        },
+        "Tags also show who ends up where after a swap:",
+        {
+          "list": [
+            "«lo dargu cu ve klama fo mi»: the road is the route I take (with «ve», the old x1, the goer, is now x4, so it gets «fo»).",
+            "«lo karce cu xe klama fu mi»: the car is how I travel (with «xe», the goer is now x5)."
           ]
         },
         "In FOL terms, «se prami» is the converse relation: `P(y, x)` where «prami» is `P(x, y)`."
@@ -6599,6 +6604,1232 @@
           },
           "domain": "things",
           "answer": "¬∀x B(x)"
+        }
+      ]
+    },
+    {
+      "id": "capstone-proofs-tfl",
+      "title": "Capstone: ten truth-functional proofs",
+      "unit": 9,
+      "lesson": [
+        "This is the proof set that closes the course: thirty proofs, forty translations and ten counter-models. Nothing here is new. Every proof is checked line by line, every translation is compared with the answer by meaning, and every counter-model is tested.",
+        "The proofs run from easy to hard. This first set uses only the basic rules of truth-functional logic. Before you write anything, say what the last line must be and which rule would produce it."
+      ],
+      "cards": [
+        {
+          "id": "fol/capstone-proofs-tfl/if-both",
+          "kind": "proof",
+          "premises": [
+            "P → Q",
+            "P → R"
+          ],
+          "conclusion": "P → (Q ∧ R)",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → Q : PR",
+            "| P → R : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 3",
+            "|| R : →E 2, 3",
+            "|| Q ∧ R : ∧I 4, 5",
+            "| P → (Q ∧ R) : →I 3–6"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/or-regroup",
+          "kind": "proof",
+          "premises": [
+            "P ∨ (Q ∨ R)"
+          ],
+          "conclusion": "(P ∨ Q) ∨ R",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ∨ (Q ∨ R) : PR",
+            "|| P : AS",
+            "|| P ∨ Q : ∨I 2",
+            "|| (P ∨ Q) ∨ R : ∨I 3",
+            "|| Q ∨ R : AS",
+            "||| Q : AS",
+            "||| P ∨ Q : ∨I 6",
+            "||| (P ∨ Q) ∨ R : ∨I 7",
+            "||| R : AS",
+            "||| (P ∨ Q) ∨ R : ∨I 9",
+            "|| (P ∨ Q) ∨ R : ∨E 5, 6–8, 9–10",
+            "| (P ∨ Q) ∨ R : ∨E 1, 2–4, 5–11"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/distribute",
+          "kind": "proof",
+          "premises": [
+            "P ∧ (Q ∨ R)"
+          ],
+          "conclusion": "(P ∧ Q) ∨ (P ∧ R)",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ∧ (Q ∨ R) : PR",
+            "| P : ∧E 1",
+            "| Q ∨ R : ∧E 1",
+            "|| Q : AS",
+            "|| P ∧ Q : ∧I 2, 4",
+            "|| (P ∧ Q) ∨ (P ∧ R) : ∨I 5",
+            "|| R : AS",
+            "|| P ∧ R : ∧I 2, 7",
+            "|| (P ∧ Q) ∨ (P ∧ R) : ∨I 8",
+            "| (P ∧ Q) ∨ (P ∧ R) : ∨E 3, 4–6, 7–9"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/constructive-dilemma",
+          "kind": "proof",
+          "premises": [
+            "P → Q",
+            "R → S",
+            "P ∨ R"
+          ],
+          "conclusion": "Q ∨ S",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → Q : PR",
+            "| R → S : PR",
+            "| P ∨ R : PR",
+            "|| P : AS",
+            "|| Q : →E 1, 4",
+            "|| Q ∨ S : ∨I 5",
+            "|| R : AS",
+            "|| S : →E 2, 7",
+            "|| Q ∨ S : ∨I 8",
+            "| Q ∨ S : ∨E 3, 4–6, 7–9"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/contraposition",
+          "kind": "proof",
+          "premises": [
+            "P → Q"
+          ],
+          "conclusion": "¬Q → ¬P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P → Q : PR",
+            "|| ¬Q : AS",
+            "||| P : AS",
+            "||| Q : →E 1, 3",
+            "||| ⊥ : ¬E 2, 4",
+            "|| ¬P : ¬I 3–5",
+            "| ¬Q → ¬P : →I 2–6"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/bicon-chain",
+          "kind": "proof",
+          "premises": [
+            "P ↔ Q",
+            "Q ↔ R"
+          ],
+          "conclusion": "P ↔ R",
+          "rules": "tfl-basic",
+          "solution": [
+            "| P ↔ Q : PR",
+            "| Q ↔ R : PR",
+            "|| P : AS",
+            "|| Q : ↔E 1, 3",
+            "|| R : ↔E 2, 4",
+            "|| R : AS",
+            "|| Q : ↔E 2, 6",
+            "|| P : ↔E 1, 7",
+            "| P ↔ R : ↔I 3–5, 6–8"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/or-to-if",
+          "kind": "proof",
+          "premises": [
+            "¬P ∨ Q"
+          ],
+          "conclusion": "P → Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| ¬P ∨ Q : PR",
+            "|| P : AS",
+            "||| ¬P : AS",
+            "||| ⊥ : ¬E 3, 2",
+            "||| Q : X 4",
+            "||| Q : AS",
+            "||| Q : R 6",
+            "|| Q : ∨E 1, 3–5, 6–7",
+            "| P → Q : →I 2–8"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/one-way-or-other",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "(P → Q) ∨ (Q → P)",
+          "rules": "tfl-basic",
+          "solution": [
+            "|| ¬((P → Q) ∨ (Q → P)) : AS",
+            "||| P : AS",
+            "|||| Q : AS",
+            "|||| P : R 2",
+            "||| Q → P : →I 3–4",
+            "||| (P → Q) ∨ (Q → P) : ∨I 5",
+            "||| ⊥ : ¬E 1, 6",
+            "||| Q : X 7",
+            "|| P → Q : →I 2–8",
+            "|| (P → Q) ∨ (Q → P) : ∨I 9",
+            "|| ⊥ : ¬E 1, 10",
+            "| (P → Q) ∨ (Q → P) : IP 1–11"
+          ],
+          "hint": "Assume the negation of the whole sentence and use it twice."
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/de-morgan",
+          "kind": "proof",
+          "premises": [
+            "¬(P ∧ Q)"
+          ],
+          "conclusion": "¬P ∨ ¬Q",
+          "rules": "tfl-basic",
+          "solution": [
+            "| ¬(P ∧ Q) : PR",
+            "|| ¬(¬P ∨ ¬Q) : AS",
+            "||| ¬P : AS",
+            "||| ¬P ∨ ¬Q : ∨I 3",
+            "||| ⊥ : ¬E 2, 4",
+            "|| P : IP 3–5",
+            "||| ¬Q : AS",
+            "||| ¬P ∨ ¬Q : ∨I 7",
+            "||| ⊥ : ¬E 2, 8",
+            "|| Q : IP 7–9",
+            "|| P ∧ Q : ∧I 6, 10",
+            "|| ⊥ : ¬E 1, 11",
+            "| ¬P ∨ ¬Q : IP 2–12"
+          ],
+          "hint": "Indirect proof. From the negated goal, get P and Q separately."
+        },
+        {
+          "id": "fol/capstone-proofs-tfl/peirce",
+          "kind": "proof",
+          "premises": [
+            "(P → Q) → P"
+          ],
+          "conclusion": "P",
+          "rules": "tfl-basic",
+          "solution": [
+            "| (P → Q) → P : PR",
+            "|| ¬P : AS",
+            "||| P : AS",
+            "||| ⊥ : ¬E 2, 3",
+            "||| Q : X 4",
+            "|| P → Q : →I 3–5",
+            "|| P : →E 1, 6",
+            "|| ⊥ : ¬E 2, 7",
+            "| P : IP 2–8"
+          ],
+          "hint": "Assume ¬P. A false antecedent makes P → Q easy to prove."
+        }
+      ]
+    },
+    {
+      "id": "capstone-proofs-quantifiers",
+      "title": "Capstone: ten quantifier proofs",
+      "unit": 9,
+      "lesson": [
+        "Ten proofs with one-place predicates. Only basic rules are allowed, so no CQ. Open ∃E subproofs before you choose names for ∀E, and check the restriction on names each time you use ∀I."
+      ],
+      "cards": [
+        {
+          "id": "fol/capstone-proofs-quantifiers/all-not",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "∀x ¬G(x)"
+          ],
+          "conclusion": "∀x ¬F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ∀x ¬G(x) : PR",
+            "|| F(a) : AS",
+            "|| F(a) → G(a) : ∀E 1",
+            "|| G(a) : →E 4, 3",
+            "|| ¬G(a) : ∀E 2",
+            "|| ⊥ : ¬E 6, 5",
+            "| ¬F(a) : ¬I 3–7",
+            "| ∀x ¬F(x) : ∀I 8"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/iff-all",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) ↔ G(x))",
+            "∀x F(x)"
+          ],
+          "conclusion": "∀x G(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) ↔ G(x)) : PR",
+            "| ∀x F(x) : PR",
+            "| F(a) ↔ G(a) : ∀E 1",
+            "| F(a) : ∀E 2",
+            "| G(a) : ↔E 3, 4",
+            "| ∀x G(x) : ∀I 5"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/some-h",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → (G(x) ∧ H(x)))",
+            "∃x F(x)"
+          ],
+          "conclusion": "∃x H(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → (G(x) ∧ H(x))) : PR",
+            "| ∃x F(x) : PR",
+            "|| F(c) : AS",
+            "|| F(c) → (G(c) ∧ H(c)) : ∀E 1",
+            "|| G(c) ∧ H(c) : →E 4, 3",
+            "|| H(c) : ∧E 5",
+            "|| ∃x H(x) : ∃I 6",
+            "| ∃x H(x) : ∃E 2, 3–7"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/bocardo",
+          "kind": "proof",
+          "premises": [
+            "∃x (F(x) ∧ ¬G(x))",
+            "∀x (F(x) → H(x))"
+          ],
+          "conclusion": "∃x (H(x) ∧ ¬G(x))",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x (F(x) ∧ ¬G(x)) : PR",
+            "| ∀x (F(x) → H(x)) : PR",
+            "|| F(c) ∧ ¬G(c) : AS",
+            "|| F(c) : ∧E 3",
+            "|| ¬G(c) : ∧E 3",
+            "|| F(c) → H(c) : ∀E 2",
+            "|| H(c) : →E 6, 4",
+            "|| H(c) ∧ ¬G(c) : ∧I 7, 5",
+            "|| ∃x (H(x) ∧ ¬G(x)) : ∃I 8",
+            "| ∃x (H(x) ∧ ¬G(x)) : ∃E 1, 3–9"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/some-not",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "∃x ¬G(x)"
+          ],
+          "conclusion": "∃x ¬F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → G(x)) : PR",
+            "| ∃x ¬G(x) : PR",
+            "|| ¬G(c) : AS",
+            "||| F(c) : AS",
+            "||| F(c) → G(c) : ∀E 1",
+            "||| G(c) : →E 5, 4",
+            "||| ⊥ : ¬E 3, 6",
+            "|| ¬F(c) : ¬I 4–7",
+            "|| ∃x ¬F(x) : ∃I 8",
+            "| ∃x ¬F(x) : ∃E 2, 3–9"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/move-out",
+          "kind": "proof",
+          "premises": [
+            "∀x (P → F(x))"
+          ],
+          "conclusion": "P → ∀x F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (P → F(x)) : PR",
+            "|| P : AS",
+            "|| P → F(a) : ∀E 1",
+            "|| F(a) : →E 3, 2",
+            "|| ∀x F(x) : ∀I 4",
+            "| P → ∀x F(x) : →I 2–5"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/flip-quantifier",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → P)"
+          ],
+          "conclusion": "∃x F(x) → P",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → P) : PR",
+            "|| ∃x F(x) : AS",
+            "||| F(c) : AS",
+            "||| F(c) → P : ∀E 1",
+            "||| P : →E 4, 3",
+            "|| P : ∃E 2, 3–5",
+            "| ∃x F(x) → P : →I 2–6"
+          ],
+          "hint": "P never mentions the placeholder name, so an ∃E subproof may end with it."
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/or-split",
+          "kind": "proof",
+          "premises": [
+            "∃x (F(x) ∨ G(x))"
+          ],
+          "conclusion": "∃x F(x) ∨ ∃x G(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x (F(x) ∨ G(x)) : PR",
+            "|| F(c) ∨ G(c) : AS",
+            "||| F(c) : AS",
+            "||| ∃x F(x) : ∃I 3",
+            "||| ∃x F(x) ∨ ∃x G(x) : ∨I 4",
+            "||| G(c) : AS",
+            "||| ∃x G(x) : ∃I 6",
+            "||| ∃x F(x) ∨ ∃x G(x) : ∨I 7",
+            "|| ∃x F(x) ∨ ∃x G(x) : ∨E 2, 3–5, 6–8",
+            "| ∃x F(x) ∨ ∃x G(x) : ∃E 1, 2–9"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/or-join",
+          "kind": "proof",
+          "premises": [
+            "∃x F(x) ∨ ∃x G(x)"
+          ],
+          "conclusion": "∃x (F(x) ∨ G(x))",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x F(x) ∨ ∃x G(x) : PR",
+            "|| ∃x F(x) : AS",
+            "||| F(c) : AS",
+            "||| F(c) ∨ G(c) : ∨I 3",
+            "||| ∃x (F(x) ∨ G(x)) : ∃I 4",
+            "|| ∃x (F(x) ∨ G(x)) : ∃E 2, 3–5",
+            "|| ∃x G(x) : AS",
+            "||| G(d) : AS",
+            "||| F(d) ∨ G(d) : ∨I 8",
+            "||| ∃x (F(x) ∨ G(x)) : ∃I 9",
+            "|| ∃x (F(x) ∨ G(x)) : ∃E 7, 8–10",
+            "| ∃x (F(x) ∨ G(x)) : ∨E 1, 2–6, 7–11"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-quantifiers/cq-by-hand",
+          "kind": "proof",
+          "premises": [
+            "¬∀x F(x)"
+          ],
+          "conclusion": "∃x ¬F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ¬∀x F(x) : PR",
+            "|| ¬∃x ¬F(x) : AS",
+            "||| ¬F(a) : AS",
+            "||| ∃x ¬F(x) : ∃I 3",
+            "||| ⊥ : ¬E 2, 4",
+            "|| F(a) : IP 3–5",
+            "|| ∀x F(x) : ∀I 6",
+            "|| ⊥ : ¬E 1, 7",
+            "| ∃x ¬F(x) : IP 2–8"
+          ],
+          "hint": "Indirect proof: show that if nothing fails to be F, then everything is F."
+        }
+      ]
+    },
+    {
+      "id": "capstone-proofs-relations",
+      "title": "Capstone: ten proofs with relations and identity",
+      "unit": 9,
+      "lesson": [
+        "The last ten proofs are mostly about two-place predicates and identity. The final two are famous: in every group there is someone such that, if they are F, everyone is; and there is no barber who shaves exactly those who don't shave themselves."
+      ],
+      "cards": [
+        {
+          "id": "fol/capstone-proofs-relations/symmetric",
+          "kind": "proof",
+          "premises": [
+            "∀x∀y (R(x, y) → R(y, x))",
+            "R(a, b)"
+          ],
+          "conclusion": "R(b, a)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x∀y (R(x, y) → R(y, x)) : PR",
+            "| R(a, b) : PR",
+            "| ∀y (R(a, y) → R(y, a)) : ∀E 1",
+            "| R(a, b) → R(b, a) : ∀E 3",
+            "| R(b, a) : →E 4, 2"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-relations/self-lover",
+          "kind": "proof",
+          "premises": [
+            "∃x∀y L(x, y)"
+          ],
+          "conclusion": "∃x L(x, x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x∀y L(x, y) : PR",
+            "|| ∀y L(c, y) : AS",
+            "|| L(c, c) : ∀E 2",
+            "|| ∃x L(x, x) : ∃I 3",
+            "| ∃x L(x, x) : ∃E 1, 2–4"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-relations/only-one",
+          "kind": "proof",
+          "premises": [
+            "∀x (F(x) → x = a)",
+            "F(b)",
+            "G(b)"
+          ],
+          "conclusion": "G(a)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (F(x) → x = a) : PR",
+            "| F(b) : PR",
+            "| G(b) : PR",
+            "| F(b) → b = a : ∀E 1",
+            "| b = a : →E 4, 2",
+            "| G(a) : =E 5, 3"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-relations/asymmetric",
+          "kind": "proof",
+          "premises": [
+            "∀x∀y (R(x, y) → ¬R(y, x))"
+          ],
+          "conclusion": "∀x ¬R(x, x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x∀y (R(x, y) → ¬R(y, x)) : PR",
+            "|| R(a, a) : AS",
+            "|| ∀y (R(a, y) → ¬R(y, a)) : ∀E 1",
+            "|| R(a, a) → ¬R(a, a) : ∀E 3",
+            "|| ¬R(a, a) : →E 4, 2",
+            "|| ⊥ : ¬E 5, 2",
+            "| ¬R(a, a) : ¬I 2–6",
+            "| ∀x ¬R(x, x) : ∀I 7"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-relations/none-both",
+          "kind": "proof",
+          "premises": [
+            "¬∃x (F(x) ∧ G(x))"
+          ],
+          "conclusion": "∀x (F(x) → ¬G(x))",
+          "rules": "fol-basic",
+          "solution": [
+            "| ¬∃x (F(x) ∧ G(x)) : PR",
+            "|| F(a) : AS",
+            "||| G(a) : AS",
+            "||| F(a) ∧ G(a) : ∧I 2, 3",
+            "||| ∃x (F(x) ∧ G(x)) : ∃I 4",
+            "||| ⊥ : ¬E 1, 5",
+            "|| ¬G(a) : ¬I 3–6",
+            "| F(a) → ¬G(a) : →I 2–7",
+            "| ∀x (F(x) → ¬G(x)) : ∀I 8"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-relations/chased-cat",
+          "kind": "proof",
+          "premises": [
+            "∀x (D(x) → ∃y (C(y) ∧ H(x, y)))",
+            "∃x D(x)"
+          ],
+          "conclusion": "∃y C(y)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x (D(x) → ∃y (C(y) ∧ H(x, y))) : PR",
+            "| ∃x D(x) : PR",
+            "|| D(a) : AS",
+            "|| D(a) → ∃y (C(y) ∧ H(a, y)) : ∀E 1",
+            "|| ∃y (C(y) ∧ H(a, y)) : →E 4, 3",
+            "||| C(b) ∧ H(a, b) : AS",
+            "||| C(b) : ∧E 6",
+            "||| ∃y C(y) : ∃I 7",
+            "|| ∃y C(y) : ∃E 5, 6–8",
+            "| ∃y C(y) : ∃E 2, 3–9"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-relations/symmetric-transitive",
+          "kind": "proof",
+          "premises": [
+            "∀x∀y∀z ((R(x, y) ∧ R(y, z)) → R(x, z))",
+            "∀x∀y (R(x, y) → R(y, x))",
+            "R(a, b)"
+          ],
+          "conclusion": "R(a, a)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∀x∀y∀z ((R(x, y) ∧ R(y, z)) → R(x, z)) : PR",
+            "| ∀x∀y (R(x, y) → R(y, x)) : PR",
+            "| R(a, b) : PR",
+            "| ∀y (R(a, y) → R(y, a)) : ∀E 2",
+            "| R(a, b) → R(b, a) : ∀E 4",
+            "| R(b, a) : →E 5, 3",
+            "| ∀y∀z ((R(a, y) ∧ R(y, z)) → R(a, z)) : ∀E 1",
+            "| ∀z ((R(a, b) ∧ R(b, z)) → R(a, z)) : ∀E 7",
+            "| (R(a, b) ∧ R(b, a)) → R(a, a) : ∀E 8",
+            "| R(a, b) ∧ R(b, a) : ∧I 3, 6",
+            "| R(a, a) : →E 9, 10"
+          ]
+        },
+        {
+          "id": "fol/capstone-proofs-relations/one-thing",
+          "kind": "proof",
+          "premises": [
+            "∃x∀y x = y",
+            "F(a)"
+          ],
+          "conclusion": "∀x F(x)",
+          "rules": "fol-basic",
+          "solution": [
+            "| ∃x∀y x = y : PR",
+            "| F(a) : PR",
+            "|| ∀y c = y : AS",
+            "|| c = a : ∀E 3",
+            "|| c = b : ∀E 3",
+            "|| a = b : =E 4, 5",
+            "|| F(b) : =E 6, 2",
+            "| F(b) : ∃E 1, 3–7",
+            "| ∀x F(x) : ∀I 8"
+          ],
+          "hint": "If there is only one thing, a and an arbitrary b are both identical to it."
+        },
+        {
+          "id": "fol/capstone-proofs-relations/drinker",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "∃x (F(x) → ∀y F(y))",
+          "rules": "fol-basic",
+          "solution": [
+            "|| ¬∃x (F(x) → ∀y F(y)) : AS",
+            "||| F(a) : AS",
+            "|||| ¬F(b) : AS",
+            "||||| F(b) : AS",
+            "||||| ⊥ : ¬E 3, 4",
+            "||||| ∀y F(y) : X 5",
+            "|||| F(b) → ∀y F(y) : →I 4–6",
+            "|||| ∃x (F(x) → ∀y F(y)) : ∃I 7",
+            "|||| ⊥ : ¬E 1, 8",
+            "||| F(b) : IP 3–9",
+            "||| ∀y F(y) : ∀I 10",
+            "|| F(a) → ∀y F(y) : →I 2–11",
+            "|| ∃x (F(x) → ∀y F(y)) : ∃I 12",
+            "|| ⊥ : ¬E 1, 13",
+            "| ∃x (F(x) → ∀y F(y)) : IP 1–14"
+          ],
+          "hint": "Assume the negation. If some b were not F, then F(b) → anything would hold, so b would do. So everything is F, and then anything will do."
+        },
+        {
+          "id": "fol/capstone-proofs-relations/barber",
+          "kind": "proof",
+          "premises": [],
+          "conclusion": "¬∃x∀y (S(x, y) ↔ ¬S(y, y))",
+          "rules": "fol-basic",
+          "solution": [
+            "|| ∃x∀y (S(x, y) ↔ ¬S(y, y)) : AS",
+            "||| ∀y (S(b, y) ↔ ¬S(y, y)) : AS",
+            "||| S(b, b) ↔ ¬S(b, b) : ∀E 2",
+            "|||| S(b, b) : AS",
+            "|||| ¬S(b, b) : ↔E 3, 4",
+            "|||| ⊥ : ¬E 5, 4",
+            "||| ¬S(b, b) : ¬I 4–6",
+            "||| S(b, b) : ↔E 3, 7",
+            "||| ⊥ : ¬E 7, 8",
+            "|| ⊥ : ∃E 1, 2–9",
+            "| ¬∃x∀y (S(x, y) ↔ ¬S(y, y)) : ¬I 1–10"
+          ],
+          "hint": "Ask whether the barber shaves themselves."
+        }
+      ]
+    },
+    {
+      "id": "capstone-translations-1",
+      "title": "Capstone: translations, part one",
+      "unit": 9,
+      "lesson": [
+        "Twenty translations: the first ten in truth-functional logic, the next ten with one-place predicates. Your answer doesn't have to match the book's symbol for symbol; anything equivalent counts."
+      ],
+      "cards": [
+        {
+          "id": "fol/capstone-translations-1/t-not-both",
+          "kind": "symbolize",
+          "prompt": "It rains and the match is played, but the crowd isn't happy.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played",
+            "C": "The crowd is happy"
+          },
+          "answer": "(R ∧ M) ∧ ¬C"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-if",
+          "kind": "symbolize",
+          "prompt": "If it rains, the match is not played.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played"
+          },
+          "answer": "R → ¬M"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-only-if",
+          "kind": "symbolize",
+          "prompt": "The match is played only if it doesn't rain.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played"
+          },
+          "answer": "M → ¬R"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-unless",
+          "kind": "symbolize",
+          "prompt": "The match is played unless it rains.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played"
+          },
+          "answer": "M ∨ R",
+          "explain": "*Unless* is translated as *or*. ¬R → M is equivalent."
+        },
+        {
+          "id": "fol/capstone-translations-1/t-neither",
+          "kind": "symbolize",
+          "prompt": "Neither is the match played nor is the crowd happy.",
+          "key": {
+            "M": "The match is played",
+            "C": "The crowd is happy"
+          },
+          "answer": "¬(M ∨ C)"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-iff",
+          "kind": "symbolize",
+          "prompt": "The crowd is happy if and only if the match is played and it doesn't rain.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played",
+            "C": "The crowd is happy"
+          },
+          "answer": "C ↔ (M ∧ ¬R)"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-xor",
+          "kind": "symbolize",
+          "prompt": "Either it rains or the match is played, but not both.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played"
+          },
+          "answer": "(R ∨ M) ∧ ¬(R ∧ M)"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-nested",
+          "kind": "symbolize",
+          "prompt": "If the match is played, then the crowd is happy provided it does not rain.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played",
+            "C": "The crowd is happy"
+          },
+          "answer": "M → (¬R → C)"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-not-both-2",
+          "kind": "symbolize",
+          "prompt": "It does not both rain and the match get played.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played"
+          },
+          "answer": "¬(R ∧ M)"
+        },
+        {
+          "id": "fol/capstone-translations-1/t-sufficient",
+          "kind": "symbolize",
+          "prompt": "Rain is sufficient, but not necessary, for the match not being played.",
+          "key": {
+            "R": "It rains",
+            "M": "The match is played"
+          },
+          "answer": "(R → ¬M) ∧ ¬(¬M → R)",
+          "explain": "Sufficient: R → ¬M. Not necessary: it is not the case that ¬M → R. In TFL this comes out as ¬M ∧ ¬R, a reminder that → only looks at truth values."
+        },
+        {
+          "id": "fol/capstone-translations-1/f-all",
+          "kind": "symbolize",
+          "prompt": "All dogs bark.",
+          "key": {
+            "D(x)": "x is a dog",
+            "B(x)": "x barks"
+          },
+          "domain": "animals",
+          "answer": "∀x (D(x) → B(x))"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-some-not",
+          "kind": "symbolize",
+          "prompt": "Some dogs don't bark.",
+          "key": {
+            "D(x)": "x is a dog",
+            "B(x)": "x barks"
+          },
+          "domain": "animals",
+          "answer": "∃x (D(x) ∧ ¬B(x))"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-no",
+          "kind": "symbolize",
+          "prompt": "No cat barks.",
+          "key": {
+            "C(x)": "x is a cat",
+            "B(x)": "x barks"
+          },
+          "domain": "animals",
+          "answer": "∀x (C(x) → ¬B(x))"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-only",
+          "kind": "symbolize",
+          "prompt": "Only dogs bark.",
+          "key": {
+            "D(x)": "x is a dog",
+            "B(x)": "x barks"
+          },
+          "domain": "animals",
+          "answer": "∀x (B(x) → D(x))"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-all-only",
+          "kind": "symbolize",
+          "prompt": "All and only dogs bark.",
+          "key": {
+            "D(x)": "x is a dog",
+            "B(x)": "x barks"
+          },
+          "domain": "animals",
+          "answer": "∀x (D(x) ↔ B(x))"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-cats-dogs",
+          "kind": "symbolize",
+          "prompt": "Dogs and cats are not the same: nothing is both.",
+          "key": {
+            "D(x)": "x is a dog",
+            "C(x)": "x is a cat"
+          },
+          "domain": "animals",
+          "answer": "¬∃x (D(x) ∧ C(x))"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-either",
+          "kind": "symbolize",
+          "prompt": "Everything that is a dog or a cat fails to bark.",
+          "key": {
+            "D(x)": "x is a dog",
+            "C(x)": "x is a cat",
+            "B(x)": "x barks"
+          },
+          "domain": "animals",
+          "answer": "∀x ((D(x) ∨ C(x)) → ¬B(x))"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-if-any",
+          "kind": "symbolize",
+          "prompt": "If any dog barks, Fido does.",
+          "key": {
+            "D(x)": "x is a dog",
+            "B(x)": "x barks",
+            "f": "Fido"
+          },
+          "domain": "animals",
+          "answer": "∃x (D(x) ∧ B(x)) → B(f)",
+          "explain": "*Any* in an if-clause is existential."
+        },
+        {
+          "id": "fol/capstone-translations-1/f-if-all",
+          "kind": "symbolize",
+          "prompt": "If every dog barks, Fido does.",
+          "key": {
+            "D(x)": "x is a dog",
+            "B(x)": "x barks",
+            "f": "Fido"
+          },
+          "domain": "animals",
+          "answer": "∀x (D(x) → B(x)) → B(f)"
+        },
+        {
+          "id": "fol/capstone-translations-1/f-fido-misty",
+          "kind": "symbolize",
+          "prompt": "Fido is a dog that barks, and Misty is a cat that doesn't.",
+          "key": {
+            "D(x)": "x is a dog",
+            "C(x)": "x is a cat",
+            "B(x)": "x barks",
+            "f": "Fido",
+            "m": "Misty"
+          },
+          "domain": "animals",
+          "answer": "(D(f) ∧ B(f)) ∧ (C(m) ∧ ¬B(m))"
+        }
+      ]
+    },
+    {
+      "id": "capstone-translations-2",
+      "title": "Capstone: translations, part two",
+      "unit": 9,
+      "lesson": [
+        "Twenty harder translations: several quantifiers, identity, counting, definite descriptions, and six from Lojban. Paraphrase in steps, from the outside in."
+      ],
+      "cards": [
+        {
+          "id": "fol/capstone-translations-2/m-every-some",
+          "kind": "symbolize",
+          "prompt": "Every student knows some teacher.",
+          "key": {
+            "S(x)": "x is a student",
+            "T(x)": "x is a teacher",
+            "K(x, y)": "x knows y"
+          },
+          "domain": "people",
+          "answer": "∀x (S(x) → ∃y (T(y) ∧ K(x, y)))"
+        },
+        {
+          "id": "fol/capstone-translations-2/m-some-every",
+          "kind": "symbolize",
+          "prompt": "There is a teacher whom every student knows.",
+          "key": {
+            "S(x)": "x is a student",
+            "T(x)": "x is a teacher",
+            "K(x, y)": "x knows y"
+          },
+          "domain": "people",
+          "answer": "∃y (T(y) ∧ ∀x (S(x) → K(x, y)))"
+        },
+        {
+          "id": "fol/capstone-translations-2/m-no-all",
+          "kind": "symbolize",
+          "prompt": "No student knows every teacher.",
+          "key": {
+            "S(x)": "x is a student",
+            "T(x)": "x is a teacher",
+            "K(x, y)": "x knows y"
+          },
+          "domain": "people",
+          "answer": "¬∃x (S(x) ∧ ∀y (T(y) → K(x, y)))"
+        },
+        {
+          "id": "fol/capstone-translations-2/m-mutual",
+          "kind": "symbolize",
+          "prompt": "Whenever one person knows another, the second knows the first.",
+          "key": {
+            "K(x, y)": "x knows y"
+          },
+          "domain": "people",
+          "answer": "∀x∀y (K(x, y) → K(y, x))"
+        },
+        {
+          "id": "fol/capstone-translations-2/m-admire-self",
+          "kind": "symbolize",
+          "prompt": "Ann admires everyone who does not admire themselves.",
+          "key": {
+            "A(x, y)": "x admires y",
+            "a": "Ann"
+          },
+          "domain": "people",
+          "answer": "∀x (¬A(x, x) → A(a, x))"
+        },
+        {
+          "id": "fol/capstone-translations-2/m-knows-admirer",
+          "kind": "symbolize",
+          "prompt": "Everyone knows someone who admires Ann.",
+          "key": {
+            "K(x, y)": "x knows y",
+            "A(x, y)": "x admires y",
+            "a": "Ann"
+          },
+          "domain": "people",
+          "answer": "∀x∃y (K(x, y) ∧ A(y, a))"
+        },
+        {
+          "id": "fol/capstone-translations-2/i-only-ann",
+          "kind": "symbolize",
+          "prompt": "Ann is the only teacher.",
+          "key": {
+            "T(x)": "x is a teacher",
+            "a": "Ann"
+          },
+          "domain": "people",
+          "answer": "T(a) ∧ ∀x (T(x) → x = a)"
+        },
+        {
+          "id": "fol/capstone-translations-2/i-everyone-else",
+          "kind": "symbolize",
+          "prompt": "Bo admires everyone except Ann.",
+          "key": {
+            "A(x, y)": "x admires y",
+            "a": "Ann",
+            "b": "Bo"
+          },
+          "domain": "people",
+          "answer": "∀x (¬x = a → A(b, x)) ∧ ¬A(b, a)",
+          "explain": "*Except* also says that Ann is left out."
+        },
+        {
+          "id": "fol/capstone-translations-2/i-two",
+          "kind": "symbolize",
+          "prompt": "There are at least two teachers.",
+          "key": {
+            "T(x)": "x is a teacher"
+          },
+          "domain": "people",
+          "answer": "∃x∃y ((T(x) ∧ T(y)) ∧ ¬x = y)"
+        },
+        {
+          "id": "fol/capstone-translations-2/i-at-most-two",
+          "kind": "symbolize",
+          "prompt": "There are at most two teachers.",
+          "key": {
+            "T(x)": "x is a teacher"
+          },
+          "domain": "people",
+          "answer": "∀x∀y∀z (((T(x) ∧ T(y)) ∧ T(z)) → ((x = y ∨ x = z) ∨ y = z))",
+          "explain": "Among any three teachers, two are the same."
+        },
+        {
+          "id": "fol/capstone-translations-2/i-the",
+          "kind": "symbolize",
+          "prompt": "The teacher admires Bo.",
+          "key": {
+            "T(x)": "x is a teacher",
+            "A(x, y)": "x admires y",
+            "b": "Bo"
+          },
+          "domain": "people",
+          "answer": "∃x ((T(x) ∧ ∀y (T(y) → x = y)) ∧ A(x, b))"
+        },
+        {
+          "id": "fol/capstone-translations-2/n-largest",
+          "kind": "symbolize",
+          "prompt": "There is no largest number: every number is less than some number.",
+          "key": {
+            "L(x, y)": "x is less than y"
+          },
+          "domain": "numbers",
+          "answer": "∀x∃y L(x, y)"
+        },
+        {
+          "id": "fol/capstone-translations-2/n-even-prime",
+          "kind": "symbolize",
+          "prompt": "Two is the only even prime.",
+          "key": {
+            "E(x)": "x is even",
+            "P(x)": "x is prime",
+            "b": "two"
+          },
+          "domain": "numbers",
+          "answer": "(E(b) ∧ P(b)) ∧ ∀x ((E(x) ∧ P(x)) → x = b)"
+        },
+        {
+          "id": "fol/capstone-translations-2/n-between",
+          "kind": "symbolize",
+          "prompt": "Between any two numbers, one less than the other, there is a third.",
+          "key": {
+            "L(x, y)": "x is less than y"
+          },
+          "domain": "numbers",
+          "answer": "∀x∀y (L(x, y) → ∃z (L(x, z) ∧ L(z, y)))"
+        },
+        {
+          "id": "fol/capstone-translations-2/j-unloved",
+          "kind": "symbolize",
+          "prompt": "«no da prami la .bob.»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "b": "«la .bob.» (Bob)"
+          },
+          "domain": "people",
+          "answer": "¬∃x P(x, b)"
+        },
+        {
+          "id": "fol/capstone-translations-2/j-se",
+          "kind": "symbolize",
+          "prompt": "«ro da se prami la .alis.»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "a": "«la .alis.» (Alice)"
+          },
+          "domain": "people",
+          "answer": "∀x P(a, x)",
+          "explain": "«se» swaps the places, so Alice is the lover."
+        },
+        {
+          "id": "fol/capstone-translations-2/j-both",
+          "kind": "symbolize",
+          "prompt": "«mi prami la .alis. .e la .bob.»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "m": "«mi» (me)",
+            "a": "«la .alis.» (Alice)",
+            "b": "«la .bob.» (Bob)"
+          },
+          "domain": "people",
+          "answer": "P(m, a) ∧ P(m, b)"
+        },
+        {
+          "id": "fol/capstone-translations-2/j-ganai",
+          "kind": "symbolize",
+          "prompt": "«ganai mi prami do gi do prami mi»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y",
+            "m": "«mi» (me)",
+            "d": "«do» (you)"
+          },
+          "domain": "people",
+          "answer": "P(m, d) → P(d, m)"
+        },
+        {
+          "id": "fol/capstone-translations-2/j-naku",
+          "kind": "symbolize",
+          "prompt": "«naku ro da su'o de zo'u da prami de»",
+          "key": {
+            "P(x, y)": "«prami»: x loves y"
+          },
+          "domain": "people",
+          "answer": "¬∀x∃y P(x, y)"
+        },
+        {
+          "id": "fol/capstone-translations-2/j-cat",
+          "kind": "symbolize",
+          "prompt": "«su'o da poi mlatu cu kalte ro de poi gerku»",
+          "key": {
+            "M(x)": "«mlatu»: x is a cat",
+            "G(x)": "«gerku»: x is a dog",
+            "H(x, y)": "«kalte»: x hunts y"
+          },
+          "domain": "animals",
+          "answer": "∃x (M(x) ∧ ∀y (G(y) → H(x, y)))"
+        }
+      ]
+    },
+    {
+      "id": "capstone-counter-models",
+      "title": "Capstone: ten counter-models",
+      "unit": 9,
+      "lesson": [
+        "Ten invalid arguments. For each, build a model where the premises are true and the conclusion is false. Most need one or two objects; one of them needs three."
+      ],
+      "cards": [
+        {
+          "id": "fol/capstone-counter-models/all-if-all",
+          "kind": "countermodel",
+          "premises": [
+            "∀x F(x) → ∀x G(x)"
+          ],
+          "conclusion": "∀x (F(x) → G(x))"
+        },
+        {
+          "id": "fol/capstone-counter-models/no-existence",
+          "kind": "countermodel",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "∀x (F(x) → H(x))"
+          ],
+          "conclusion": "∃x (G(x) ∧ H(x))",
+          "hint": "Nothing says there are any Fs."
+        },
+        {
+          "id": "fol/capstone-counter-models/undistributed",
+          "kind": "countermodel",
+          "premises": [
+            "∃x (F(x) ∧ G(x))",
+            "∃x (G(x) ∧ H(x))"
+          ],
+          "conclusion": "∃x (F(x) ∧ H(x))"
+        },
+        {
+          "id": "fol/capstone-counter-models/denying",
+          "kind": "countermodel",
+          "premises": [
+            "∀x (F(x) → G(x))",
+            "∃x ¬F(x)"
+          ],
+          "conclusion": "∃x ¬G(x)"
+        },
+        {
+          "id": "fol/capstone-counter-models/one-disjunct",
+          "kind": "countermodel",
+          "premises": [
+            "∀x (F(x) ∨ G(x))",
+            "∃x F(x)"
+          ],
+          "conclusion": "∃x G(x)"
+        },
+        {
+          "id": "fol/capstone-counter-models/sym-loop",
+          "kind": "countermodel",
+          "premises": [
+            "∀x∃y R(x, y)",
+            "∀x∀y (R(x, y) → R(y, x))"
+          ],
+          "conclusion": "∃x R(x, x)"
+        },
+        {
+          "id": "fol/capstone-counter-models/unique-f",
+          "kind": "countermodel",
+          "premises": [
+            "∃x F(x)",
+            "∀x∀y ((F(x) ∧ F(y)) → x = y)"
+          ],
+          "conclusion": "∀x F(x)"
+        },
+        {
+          "id": "fol/capstone-counter-models/not-transitive",
+          "kind": "countermodel",
+          "premises": [
+            "R(a, b)",
+            "R(b, c)"
+          ],
+          "conclusion": "R(a, c)"
+        },
+        {
+          "id": "fol/capstone-counter-models/different-names",
+          "kind": "countermodel",
+          "premises": [
+            "¬a = b",
+            "¬b = c"
+          ],
+          "conclusion": "¬a = c",
+          "hint": "Can two of the names refer to one object?"
+        },
+        {
+          "id": "fol/capstone-counter-models/refl-sym",
+          "kind": "countermodel",
+          "premises": [
+            "∀x R(x, x)",
+            "∀x∀y (R(x, y) → R(y, x))"
+          ],
+          "conclusion": "∀x∀y∀z ((R(x, y) ∧ R(y, z)) → R(x, z))",
+          "prompt": "Show that a reflexive, symmetric relation needn't be transitive.",
+          "hint": "Think of *lives next door to or is*. You need three objects."
         }
       ]
     }

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "orientation/spaced-review",
+    "title": "Spaced review",
+    "summary": "Meeting a card again just before you would forget it, and answering honestly.",
+    "decks": [
+      "using-the-app"
+    ]
+  }
+]

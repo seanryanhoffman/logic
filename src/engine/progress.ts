@@ -51,7 +51,7 @@ export interface ProgressInput {
   newCardsPerDay: number;
 }
 
-function isSolid(s: CardState): boolean {
+export function isSolid(s: CardState): boolean {
   if (!s.lastReviewAt) return false;
   return (s.dueAt.getTime() - new Date(s.lastReviewAt).getTime()) / DAY >= SOLID_DAYS;
 }

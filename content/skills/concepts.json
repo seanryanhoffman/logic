@@ -1,0 +1,161 @@
+[
+  {
+    "id": "skills/file",
+    "title": "Files and folders",
+    "summary": "Named data, organised in a tree of folders.",
+    "decks": [
+      "files-and-folders",
+      "finding-things"
+    ]
+  },
+  {
+    "id": "skills/operating-system",
+    "title": "Operating systems",
+    "summary": "The program that runs every other program.",
+    "decks": [
+      "os-and-programs"
+    ]
+  },
+  {
+    "id": "skills/keyboard-shortcut",
+    "title": "Keyboard shortcuts",
+    "summary": "Doing common things without the mouse.",
+    "decks": [
+      "shortcuts"
+    ],
+    "needs": [
+      "skills/operating-system"
+    ]
+  },
+  {
+    "id": "skills/installing",
+    "title": "Installing software safely",
+    "summary": "Where programs should come from.",
+    "decks": [
+      "installing-safely"
+    ],
+    "needs": [
+      "skills/operating-system"
+    ]
+  },
+  {
+    "id": "skills/password",
+    "title": "Passwords",
+    "summary": "Long, unique, and kept in a manager.",
+    "decks": [
+      "passwords"
+    ]
+  },
+  {
+    "id": "skills/two-factor",
+    "title": "Two-factor sign-in",
+    "summary": "A second proof that it is you.",
+    "decks": [
+      "two-factor"
+    ],
+    "needs": [
+      "skills/password"
+    ]
+  },
+  {
+    "id": "skills/phishing",
+    "title": "Phishing",
+    "summary": "Messages built to make you hand something over.",
+    "decks": [
+      "phishing"
+    ],
+    "needs": [
+      "skills/password"
+    ]
+  },
+  {
+    "id": "skills/backup",
+    "title": "Backups",
+    "summary": "Copies that survive losing the original.",
+    "decks": [
+      "backups"
+    ],
+    "needs": [
+      "skills/file"
+    ]
+  },
+  {
+    "id": "skills/shell",
+    "title": "The shell",
+    "summary": "A program you give commands to by typing.",
+    "decks": [
+      "the-terminal"
+    ],
+    "needs": [
+      "skills/operating-system"
+    ]
+  },
+  {
+    "id": "skills/path",
+    "title": "Paths",
+    "summary": "A file's address, from the root or from where you are.",
+    "decks": [
+      "moving-around"
+    ],
+    "needs": [
+      "skills/shell",
+      "skills/file"
+    ]
+  },
+  {
+    "id": "skills/listing",
+    "title": "Listing files",
+    "summary": "Seeing what is there, hidden files included.",
+    "decks": [
+      "looking-around"
+    ],
+    "needs": [
+      "skills/path"
+    ]
+  },
+  {
+    "id": "skills/making-files",
+    "title": "Creating files and folders",
+    "summary": "Building structure from the command line.",
+    "decks": [
+      "making-things"
+    ],
+    "needs": [
+      "skills/path"
+    ]
+  },
+  {
+    "id": "skills/copy-move-delete",
+    "title": "Copy, move, delete",
+    "summary": "Changing files with commands, wildcards included.",
+    "decks": [
+      "copy-move-delete"
+    ],
+    "needs": [
+      "skills/making-files",
+      "skills/listing"
+    ]
+  },
+  {
+    "id": "skills/reading-files",
+    "title": "Reading files",
+    "summary": "Looking inside text files from the terminal.",
+    "decks": [
+      "reading-files"
+    ],
+    "needs": [
+      "skills/listing"
+    ]
+  },
+  {
+    "id": "skills/manual",
+    "title": "Finding help",
+    "summary": "Reading a command's own documentation.",
+    "decks": [
+      "shortcuts-and-help"
+    ],
+    "needs": [
+      "skills/shell"
+    ]
+  }
+]

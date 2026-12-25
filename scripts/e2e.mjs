@@ -43,8 +43,11 @@ function watch(page) {
 
 // A fresh phone whose log already holds a review (two days ago, rated Easy) of every bundled card
 // except `unseen`, so a session starts straight at the cards under test.
+const COURSE_FILES = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join('content', d.name, 'course.json'));
+const courseCards = () => COURSE_FILES.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).decks.flatMap((d) => d.cards));
+
 async function seededPhone(name, unseen, scale) {
-  const ids = readdirSync('content').flatMap((c) => JSON.parse(readFileSync(join('content', c, 'course.json'), 'utf8')).decks.flatMap((d) => d.cards.map((k) => k.id)));
+  const ids = courseCards().map((k) => k.id);
   const keep = (id) => !unseen.some((u) => (u.endsWith('/') ? id.startsWith(u) : id === u));
   const at = Date.now() - 2 * 86400e3;
   const reviews = ids.filter(keep).map((cardId) => ({ id: `seed-${cardId}`, cardId, rating: 4, reviewedAt: at, durationMs: 5000, deviceId: 'seed', scheduler: 'fsrs-7' }));
@@ -260,7 +263,7 @@ try {
     await rateGood(p, 6);
     await p.getByRole('button', { name: 'End session' }).click();
     await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
-    const proofCards = readdirSync('content').flatMap((c) => JSON.parse(readFileSync(join('content', c, 'course.json'), 'utf8')).decks.flatMap((d) => d.cards)).filter((k) => k.kind === 'proof').length;
+    const proofCards = courseCards().filter((k) => k.kind === 'proof').length;
     check(Number(await p.getByTestId('proofs').textContent()) === proofCards, 'solved proofs (the seeded ones and the one just written) show on the progress page');
     await shot(p, '18-progress-phone');
     await c.close();
@@ -318,6 +321,67 @@ try {
     await p.getByRole('button', { name: 'Read the lesson: Characteristic truth tables' }).click();
     check((await p.locator('.lesson table.truth').count()) === 5, 'a lesson can be reread from the course page, tables and all');
     await shot(p, '17-lesson-tables-phone');
+    await c.close();
+  }
+
+  console.log('model cards, Lojban and the map (phone)');
+  {
+    const { c, p } = await seededPhone('models', [
+      'fol/one-quantifier/all-form', 'fol/truth-in-fol/h-to-g', 'fol/counter-models/swap', 'fol/jbo-quantifiers/ro-gerku',
+    ], scale);
+    await p.getByRole('button', { name: /Start today's session/ }).click();
+    const options = p.getByRole('group', { name: 'Choices' });
+    check(!(await options.textContent()).includes('`'), 'formulas in choices are formatted, not shown with raw marks');
+    await options.getByRole('button', { name: '∀x (D(x) → B(x))', exact: true }).click();
+    await rateGood(p, 1);
+
+    check(await p.getByRole('list', { name: 'The model' }).getByText(/H.*: Ann, Bo/).isVisible(), 'an evaluate card shows its model');
+    await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'False' }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'the truth value is graded by the model checker');
+    await shot(p, '25-evaluate-phone');
+    await rateGood(p, 2);
+
+    await p.getByRole('button', { name: 'R(1, 1)' }).click();
+    await p.getByRole('button', { name: 'Check', exact: true }).click();
+    await p.getByTestId('model-message').getByText(/premise 1 .* is false/).waitFor();
+    check(true, 'a model that misses says which part fails');
+    await p.getByRole('button', { name: 'R(2, 2)' }).click();
+    await p.getByRole('button', { name: 'Check', exact: true }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a counter-model is accepted once it works');
+    check((await p.locator('button.rate').count()) === 2, 'after a miss it can only be rated Again or Hard');
+    await shot(p, '26-countermodel-phone');
+    await p.getByRole('button', { name: /Hard/ }).click();
+    await p.getByText(/^3 done/).waitFor();
+
+    check((await p.locator('.front .jbo').textContent()) === 'ro da poi gerku cu blabi', 'a Lojban sentence is shown as Lojban');
+    await p.getByTestId('symbolize-input').click();
+    await p.keyboard.type('Ax (G(x) -> B(x))');
+    await p.getByRole('button', { name: 'Check', exact: true }).click();
+    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'its translation into logic is graded');
+    await shot(p, '27-lojban-phone');
+    await p.getByRole('button', { name: /Good/ }).click();
+    await p.getByText('4 cards reviewed').waitFor();
+    await p.getByRole('button', { name: /Today|Done/ }).click();
+
+    await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Map' }).click();
+    await p.getByRole('heading', { name: 'Map', exact: true }).waitFor();
+    const wide = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(wide <= 0, 'the map fits a phone screen without sideways scrolling');
+    await p.getByRole('button', { name: /^Quantifiers,/ }).click();
+    const panel = p.getByTestId('map-panel');
+    check(await panel.getByText('Used by').isVisible(), 'a concept shows what uses it');
+    check((await p.locator('.graph-lines path.needs').count()) === 2, 'the lines to what it needs light up');
+    await shot(p, '28-map-phone');
+    await panel.getByRole('button', { name: 'Multiple generality' }).click();
+    check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a link jumps to the other concept');
+    await panel.getByRole('button', { name: 'Read: More than one quantifier' }).click();
+    await p.getByTestId('lesson').waitFor();
+    await p.getByRole('button', { name: '← Map' }).click();
+    check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
+    await p.getByRole('button', { name: 'All subjects' }).click();
+    await p.getByRole('button', { name: /^2\. Lojban, not built yet/ }).click();
+    check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
+    await shot(p, '29-subjects-phone');
     await c.close();
   }
 

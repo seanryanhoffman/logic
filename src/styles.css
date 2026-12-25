@@ -283,3 +283,37 @@ pre.commands { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font
 .hint-toggle summary { cursor: pointer; color: var(--muted); }
 /* Lojban in lesson text. */
 .jbo { font-style: italic; color: var(--accent); }
+
+/* Concept map */
+.page.wide { max-width: 60rem; }
+.map-views { margin: 6px 0 10px; }
+.map-key { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin: 0 0 8px; }
+.map-key .dot:not(:first-child) { margin-left: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted2); display: inline-block; }
+.dot.known { background: var(--green); border-color: var(--green); }
+.dot.learning { border-color: var(--accent); background: rgba(90, 170, 232, 0.35); }
+.dot.planned { border-style: dashed; }
+.graph { position: relative; }
+.graph-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.graph-lines path { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.graph.has-selected .graph-lines path { stroke: var(--line-soft); }
+.graph.has-selected .graph-lines path.needs { stroke: var(--gold); stroke-width: 2; }
+.graph.has-selected .graph-lines path.used { stroke: var(--accent); stroke-width: 2; }
+.graph-row { position: relative; padding: 14px 0; }
+.graph-row .label { margin: 0 0 10px; }
+.graph-nodes { display: flex; flex-wrap: wrap; gap: 14px 10px; }
+.gnode { position: relative; min-height: 2.4rem; padding: 0.3rem 0.85rem; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--ink2); font-size: 14px; line-height: 1.25; }
+.gnode.known { background: #1c2b22; border-color: #3d6b50; color: var(--ink); }
+.gnode.learning { background: #17232d; border-color: #2f5673; color: var(--ink); }
+.gnode.planned { border-style: dashed; color: var(--muted); }
+.gnode.far { color: var(--muted2); }
+.gnode.on { border-color: var(--ink); color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.gnode .here { display: block; font-size: 11px; color: var(--gold); }
+.map-panel { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 2; max-height: 48vh; overflow-y: auto; background: var(--panel2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-top: 14px; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.5); }
+.map-panel h2 { margin: 0; }
+.map-panel p { margin: 6px 0; }
+.map-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.map-lessons { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.map-links { margin-top: 10px; display: grid; gap: 6px; }
+.map-links .chip { font-size: 13.5px; min-height: 2.1rem; background: var(--panel3); }
+@media (max-width: 27rem) { .hdr .seg button { padding: 4px 9px; font-size: 13px; } }

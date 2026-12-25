@@ -1,0 +1,539 @@
+[
+  {
+    "id": "fol/argument",
+    "title": "Argument",
+    "summary": "Premises offered in support of a conclusion.",
+    "decks": [
+      "arguments"
+    ]
+  },
+  {
+    "id": "fol/validity",
+    "title": "Validity",
+    "summary": "No possible case makes the premises true and the conclusion false.",
+    "decks": [
+      "validity"
+    ],
+    "needs": [
+      "fol/argument"
+    ]
+  },
+  {
+    "id": "fol/necessity",
+    "title": "Necessity and consistency",
+    "summary": "What must be true, what might be, and what can be true together.",
+    "decks": [
+      "other-notions"
+    ],
+    "needs": [
+      "fol/validity"
+    ]
+  },
+  {
+    "id": "fol/sentence-letter",
+    "title": "Sentence letters",
+    "summary": "A letter standing for a whole sentence.",
+    "decks": [
+      "atomic-sentences"
+    ],
+    "needs": [
+      "fol/argument"
+    ]
+  },
+  {
+    "id": "fol/and-not",
+    "title": "Not, and",
+    "summary": "Negation and conjunction.",
+    "decks": [
+      "negation-conjunction"
+    ],
+    "needs": [
+      "fol/sentence-letter"
+    ]
+  },
+  {
+    "id": "fol/or",
+    "title": "Or",
+    "summary": "Inclusive disjunction.",
+    "decks": [
+      "disjunction"
+    ],
+    "needs": [
+      "fol/and-not"
+    ]
+  },
+  {
+    "id": "fol/if",
+    "title": "If",
+    "summary": "The material conditional.",
+    "decks": [
+      "conditional"
+    ],
+    "needs": [
+      "fol/and-not"
+    ]
+  },
+  {
+    "id": "fol/iff",
+    "title": "If and only if",
+    "summary": "The biconditional, and translating unless.",
+    "decks": [
+      "biconditional-unless"
+    ],
+    "needs": [
+      "fol/if",
+      "fol/or"
+    ]
+  },
+  {
+    "id": "fol/tfl-syntax",
+    "title": "Sentences of TFL",
+    "summary": "Rules for building sentences, scope and the main connective.",
+    "decks": [
+      "sentences-of-tfl"
+    ],
+    "needs": [
+      "fol/iff"
+    ]
+  },
+  {
+    "id": "fol/use-mention",
+    "title": "Use and mention",
+    "summary": "Talking with a sentence versus talking about it.",
+    "decks": [
+      "use-mention"
+    ],
+    "needs": [
+      "fol/tfl-syntax"
+    ]
+  },
+  {
+    "id": "fol/truth-function",
+    "title": "Truth functions",
+    "summary": "A connective is fixed by its truth table.",
+    "decks": [
+      "characteristic-tables"
+    ],
+    "needs": [
+      "fol/tfl-syntax"
+    ]
+  },
+  {
+    "id": "fol/truth-table",
+    "title": "Truth tables",
+    "summary": "Every valuation of a sentence, row by row.",
+    "decks": [
+      "complete-tables",
+      "shortcuts-partial"
+    ],
+    "needs": [
+      "fol/truth-function"
+    ]
+  },
+  {
+    "id": "fol/tautology",
+    "title": "Tautology and equivalence",
+    "summary": "Properties read off the whole table.",
+    "decks": [
+      "semantic-concepts"
+    ],
+    "needs": [
+      "fol/truth-table",
+      "fol/necessity"
+    ]
+  },
+  {
+    "id": "fol/tfl-entailment",
+    "title": "Entailment in TFL",
+    "summary": "No valuation makes the premises true and the conclusion false.",
+    "decks": [
+      "validity-by-table"
+    ],
+    "needs": [
+      "fol/tautology",
+      "fol/validity"
+    ]
+  },
+  {
+    "id": "fol/tfl-limits",
+    "title": "What TFL can't see",
+    "summary": "Valid arguments whose validity is hidden inside sentences.",
+    "decks": [
+      "limitations"
+    ],
+    "needs": [
+      "fol/tfl-entailment"
+    ]
+  },
+  {
+    "id": "fol/proof",
+    "title": "Formal proof",
+    "summary": "Lines, each justified by a rule.",
+    "decks": [
+      "proofs-intro-conjunction"
+    ],
+    "needs": [
+      "fol/tfl-syntax"
+    ]
+  },
+  {
+    "id": "fol/subproof",
+    "title": "Subproofs",
+    "summary": "Reasoning under a temporary assumption.",
+    "decks": [
+      "conditional-subproofs",
+      "biconditional"
+    ],
+    "needs": [
+      "fol/proof",
+      "fol/if"
+    ]
+  },
+  {
+    "id": "fol/cases",
+    "title": "Proof by cases",
+    "summary": "Using a disjunction by proving the goal from each side.",
+    "decks": [
+      "disjunction-rules"
+    ],
+    "needs": [
+      "fol/subproof",
+      "fol/or"
+    ]
+  },
+  {
+    "id": "fol/contradiction",
+    "title": "Contradiction and indirect proof",
+    "summary": "Assume the opposite and derive ⊥.",
+    "decks": [
+      "negation-rules"
+    ],
+    "needs": [
+      "fol/subproof"
+    ]
+  },
+  {
+    "id": "fol/strategy",
+    "title": "Proof strategy",
+    "summary": "Working backwards from the goal and forwards from the premises.",
+    "decks": [
+      "strategies"
+    ],
+    "needs": [
+      "fol/cases",
+      "fol/contradiction"
+    ]
+  },
+  {
+    "id": "fol/derived-rules",
+    "title": "Derived rules",
+    "summary": "Shortcuts that add no new power.",
+    "decks": [
+      "derived-rules"
+    ],
+    "needs": [
+      "fol/strategy"
+    ]
+  },
+  {
+    "id": "fol/provability",
+    "title": "Provability",
+    "summary": "What ⊢ says, and how it lines up with ⊨.",
+    "decks": [
+      "proof-concepts"
+    ],
+    "needs": [
+      "fol/strategy",
+      "fol/tfl-entailment"
+    ]
+  },
+  {
+    "id": "fol/predicate",
+    "title": "Names and predicates",
+    "summary": "Saying something of a particular thing.",
+    "decks": [
+      "fol-building-blocks"
+    ],
+    "needs": [
+      "fol/tfl-limits"
+    ]
+  },
+  {
+    "id": "fol/quantifier",
+    "title": "Quantifiers",
+    "summary": "All, some and none.",
+    "decks": [
+      "one-quantifier"
+    ],
+    "needs": [
+      "fol/predicate",
+      "fol/if"
+    ]
+  },
+  {
+    "id": "fol/multiple-generality",
+    "title": "Multiple generality",
+    "summary": "Several quantifiers, where order matters.",
+    "decks": [
+      "multiple-generality"
+    ],
+    "needs": [
+      "fol/quantifier"
+    ]
+  },
+  {
+    "id": "fol/identity",
+    "title": "Identity",
+    "summary": "Being the very same thing, and counting with it.",
+    "decks": [
+      "identity"
+    ],
+    "needs": [
+      "fol/multiple-generality"
+    ]
+  },
+  {
+    "id": "fol/scope-binding",
+    "title": "Scope and binding",
+    "summary": "Free and bound variables; what counts as a sentence.",
+    "decks": [
+      "sentences-of-fol"
+    ],
+    "needs": [
+      "fol/quantifier",
+      "fol/tfl-syntax"
+    ]
+  },
+  {
+    "id": "fol/description",
+    "title": "Definite descriptions",
+    "summary": "Russell's analysis of \"the\".",
+    "decks": [
+      "definite-descriptions"
+    ],
+    "needs": [
+      "fol/identity"
+    ]
+  },
+  {
+    "id": "fol/model",
+    "title": "Models",
+    "summary": "A domain, referents for names, and extensions for predicates.",
+    "decks": [
+      "interpretations"
+    ],
+    "needs": [
+      "fol/predicate"
+    ]
+  },
+  {
+    "id": "fol/truth-in-model",
+    "title": "Truth in a model",
+    "summary": "When a quantified sentence is true.",
+    "decks": [
+      "truth-in-fol"
+    ],
+    "needs": [
+      "fol/model",
+      "fol/multiple-generality",
+      "fol/identity",
+      "fol/scope-binding"
+    ]
+  },
+  {
+    "id": "fol/fol-validity",
+    "title": "Validity in FOL",
+    "summary": "True in every model where the premises are.",
+    "decks": [
+      "semantic-concepts-fol"
+    ],
+    "needs": [
+      "fol/truth-in-model",
+      "fol/tfl-entailment"
+    ]
+  },
+  {
+    "id": "fol/counter-model",
+    "title": "Counter-models",
+    "summary": "One model is enough to show an argument invalid.",
+    "decks": [
+      "counter-models"
+    ],
+    "needs": [
+      "fol/fol-validity"
+    ]
+  },
+  {
+    "id": "fol/relations",
+    "title": "Properties of relations",
+    "summary": "Reflexive, symmetric, transitive.",
+    "decks": [
+      "relations"
+    ],
+    "needs": [
+      "fol/truth-in-model"
+    ]
+  },
+  {
+    "id": "fol/instantiation",
+    "title": "Instances of quantified claims",
+    "summary": "From all to one, and from one to some.",
+    "decks": [
+      "forall-e-exists-i"
+    ],
+    "needs": [
+      "fol/quantifier",
+      "fol/strategy"
+    ]
+  },
+  {
+    "id": "fol/arbitrary-object",
+    "title": "The arbitrary object",
+    "summary": "Proving something of everything by proving it of anything.",
+    "decks": [
+      "forall-i"
+    ],
+    "needs": [
+      "fol/instantiation"
+    ]
+  },
+  {
+    "id": "fol/witness",
+    "title": "The unnamed witness",
+    "summary": "Reasoning from \"something is F\" without knowing what.",
+    "decks": [
+      "exists-e"
+    ],
+    "needs": [
+      "fol/instantiation"
+    ]
+  },
+  {
+    "id": "fol/fol-strategy",
+    "title": "Quantifier proof strategy",
+    "summary": "Choosing names and the order of rules.",
+    "decks": [
+      "fol-strategies"
+    ],
+    "needs": [
+      "fol/arbitrary-object",
+      "fol/witness"
+    ]
+  },
+  {
+    "id": "fol/quantifier-duality",
+    "title": "Quantifier duality",
+    "summary": "Not all is some not; none is all not.",
+    "decks": [
+      "cq"
+    ],
+    "needs": [
+      "fol/fol-strategy",
+      "fol/derived-rules"
+    ]
+  },
+  {
+    "id": "fol/identity-rules",
+    "title": "Reasoning with identity",
+    "summary": "Swapping names for the same thing.",
+    "decks": [
+      "identity-rules"
+    ],
+    "needs": [
+      "fol/instantiation",
+      "fol/identity"
+    ]
+  },
+  {
+    "id": "fol/soundness-completeness",
+    "title": "Soundness and completeness",
+    "summary": "Proofs and models agree, but nothing decides every case.",
+    "decks": [
+      "fol-soundness"
+    ],
+    "needs": [
+      "fol/fol-strategy",
+      "fol/counter-model",
+      "fol/provability"
+    ]
+  },
+  {
+    "id": "fol/jbo-place",
+    "title": "Lojban place structure",
+    "summary": "A Lojban predicate and its numbered places.",
+    "decks": [
+      "jbo-places"
+    ],
+    "needs": [
+      "fol/predicate"
+    ],
+    "same": [
+      "fol/predicate"
+    ]
+  },
+  {
+    "id": "fol/jbo-converse",
+    "title": "Converse relations in Lojban",
+    "summary": "Swapping and tagging places.",
+    "decks": [
+      "jbo-conversion"
+    ],
+    "needs": [
+      "fol/jbo-place",
+      "fol/relations"
+    ]
+  },
+  {
+    "id": "fol/jbo-quantifier",
+    "title": "Lojban quantifiers",
+    "summary": "ro, su'o, no and the prenex.",
+    "decks": [
+      "jbo-quantifiers"
+    ],
+    "needs": [
+      "fol/jbo-place",
+      "fol/multiple-generality"
+    ],
+    "same": [
+      "fol/quantifier"
+    ]
+  },
+  {
+    "id": "fol/jbo-connective",
+    "title": "Lojban connectives",
+    "summary": "Truth functions as vowels: e, a, o.",
+    "decks": [
+      "jbo-connectives"
+    ],
+    "needs": [
+      "fol/jbo-place",
+      "fol/truth-function"
+    ],
+    "same": [
+      "fol/truth-function"
+    ]
+  },
+  {
+    "id": "fol/capstone",
+    "title": "Capstone",
+    "summary": "Thirty proofs, forty translations and ten counter-models.",
+    "decks": [
+      "capstone-proofs-tfl",
+      "capstone-proofs-quantifiers",
+      "capstone-proofs-relations",
+      "capstone-translations-1",
+      "capstone-translations-2",
+      "capstone-counter-models"
+    ],
+    "needs": [
+      "fol/quantifier-duality",
+      "fol/identity-rules",
+      "fol/counter-model",
+      "fol/relations",
+      "fol/description",
+      "fol/jbo-converse",
+      "fol/jbo-quantifier",
+      "fol/jbo-connective"
+    ]
+  }
+]

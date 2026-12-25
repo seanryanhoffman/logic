@@ -1,0 +1,264 @@
+[
+  {
+    "id": "fol",
+    "n": "1",
+    "title": "First-order logic"
+  },
+  {
+    "id": "skills",
+    "n": "S",
+    "title": "Computer skills",
+    "why": "Runs alongside the first courses."
+  },
+  {
+    "id": "lojban",
+    "n": "2",
+    "title": "Lojban",
+    "needs": [
+      "fol"
+    ],
+    "why": "A Lojban sentence is a predicate with places."
+  },
+  {
+    "id": "prolog",
+    "n": "3",
+    "title": "Prolog",
+    "needs": [
+      "fol"
+    ],
+    "why": "Logic you can run. Its grammar rules can parse Lojban."
+  },
+  {
+    "id": "python",
+    "n": "4",
+    "title": "Python",
+    "needs": [
+      "prolog"
+    ],
+    "why": "The general-purpose language for everything later."
+  },
+  {
+    "id": "probability",
+    "n": "5",
+    "title": "Probability and probabilistic logic",
+    "needs": [
+      "fol",
+      "prolog",
+      "python"
+    ],
+    "why": "Degrees of belief about first-order sentences."
+  },
+  {
+    "id": "lojprob",
+    "n": "5L",
+    "title": "Lojprob",
+    "needs": [
+      "lojban",
+      "probability"
+    ],
+    "why": "Saying how sure you are, in Lojban."
+  },
+  {
+    "id": "algorithms",
+    "n": "6",
+    "title": "Algorithms and data structures",
+    "needs": [
+      "python",
+      "probability"
+    ],
+    "why": "Turning \"can write code\" into \"can build things\"."
+  },
+  {
+    "id": "sql",
+    "n": "7",
+    "title": "Databases and SQL",
+    "needs": [
+      "fol",
+      "prolog",
+      "python"
+    ],
+    "why": "A query is first-order logic over tables."
+  },
+  {
+    "id": "computers",
+    "n": "8",
+    "title": "How computers work",
+    "needs": [
+      "fol",
+      "python"
+    ],
+    "why": "Logic gates are truth functions."
+  },
+  {
+    "id": "javascript",
+    "n": "9",
+    "title": "JavaScript and the web",
+    "needs": [
+      "python"
+    ],
+    "why": "What this app is written in."
+  },
+  {
+    "id": "automata",
+    "n": "10",
+    "title": "Automata and formal languages",
+    "needs": [
+      "algorithms"
+    ],
+    "why": "How parsers such as camxes work."
+  },
+  {
+    "id": "metalogic",
+    "n": "11",
+    "title": "Metalogic",
+    "needs": [
+      "fol",
+      "automata"
+    ],
+    "why": "What logic can and can't do."
+  },
+  {
+    "id": "modal",
+    "n": "12",
+    "title": "Modal and non-classical logic",
+    "needs": [
+      "fol",
+      "metalogic"
+    ],
+    "why": "Necessity, time and knowledge."
+  },
+  {
+    "id": "hol",
+    "n": "13",
+    "title": "Higher-order logic and type theory",
+    "needs": [
+      "metalogic",
+      "modal"
+    ],
+    "why": "Proofs are programs."
+  },
+  {
+    "id": "os",
+    "n": "14",
+    "title": "Operating systems",
+    "needs": [
+      "computers",
+      "skills"
+    ],
+    "why": "Processes, memory and files."
+  },
+  {
+    "id": "rattle",
+    "n": "15",
+    "title": "Rattle",
+    "needs": [
+      "hol",
+      "os",
+      "javascript"
+    ],
+    "why": "Programs that carry their own proofs."
+  },
+  {
+    "id": "compilers",
+    "n": "16",
+    "title": "Compilers and interpreters",
+    "needs": [
+      "computers",
+      "automata",
+      "hol"
+    ],
+    "why": "From text to running program."
+  },
+  {
+    "id": "networking",
+    "n": "17",
+    "title": "Networking",
+    "needs": [
+      "os"
+    ],
+    "why": "From packets to the web."
+  },
+  {
+    "id": "security",
+    "n": "18",
+    "title": "Security in depth",
+    "needs": [
+      "networking",
+      "os"
+    ],
+    "why": "How attacks work and how systems defend."
+  },
+  {
+    "id": "linguistics",
+    "n": "19",
+    "title": "Linguistics",
+    "needs": [
+      "lojban"
+    ],
+    "why": "Sounds, words, sentences and meaning."
+  },
+  {
+    "id": "semantics",
+    "n": "20",
+    "title": "Formal semantics",
+    "needs": [
+      "linguistics",
+      "hol"
+    ],
+    "why": "Turning sentences into typed logic."
+  },
+  {
+    "id": "language-philosophy",
+    "n": "21",
+    "title": "Philosophy of language",
+    "needs": [
+      "semantics",
+      "modal"
+    ],
+    "why": "Reference, descriptions, truth and implicature."
+  },
+  {
+    "id": "statistics",
+    "n": "22",
+    "title": "Statistics",
+    "needs": [
+      "probability",
+      "python"
+    ],
+    "why": "Learning from data."
+  },
+  {
+    "id": "ml-math",
+    "n": "23",
+    "title": "Math for machine learning",
+    "needs": [
+      "python",
+      "statistics"
+    ],
+    "why": "Linear algebra and calculus, through code."
+  },
+  {
+    "id": "nlp",
+    "n": "24",
+    "title": "NLP",
+    "needs": [
+      "semantics",
+      "statistics",
+      "ml-math",
+      "automata"
+    ],
+    "why": "Language models are distributions over the next word."
+  },
+  {
+    "id": "ai",
+    "n": "25",
+    "title": "AI",
+    "needs": [
+      "nlp",
+      "probability",
+      "prolog",
+      "lojban"
+    ],
+    "why": "Everything earlier, in one place."
+  }
+]

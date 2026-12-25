@@ -7,6 +7,7 @@ import type { ReviewRecord, Settings } from '../engine/types';
 import { CourseScreen } from './CourseScreen';
 import { Home } from './Home';
 import { LogicLab } from './LogicLab';
+import { MapScreen } from './map/MapScreen';
 import { ProgressScreen } from './ProgressScreen';
 import { Session, type SessionKind } from './Session';
 import { SettingsScreen } from './SettingsScreen';
@@ -22,7 +23,7 @@ export interface AppData {
   states: Map<string, CardState>;
 }
 
-type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'progress' } | { name: 'course'; id: string };
+type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'progress' } | { name: 'map' } | { name: 'course'; id: string };
 
 export function App() {
   const [data, setData] = useState<AppData | null>(null);
@@ -96,6 +97,8 @@ export function App() {
     }
     case 'lab':
       return <>{bar('lab')}<LogicLab /></>;
+    case 'map':
+      return <>{bar('map')}<MapScreen data={data} courses={COURSES} /></>;
     case 'progress':
       return <>{bar('progress')}<ProgressScreen data={data} courses={COURSES} /></>;
     default:
