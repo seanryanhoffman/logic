@@ -17,6 +17,16 @@ const TaskView = lazy(() => import('./TaskView'));
 const EvaluateView = lazy(() => import('./ModelCards').then((m) => ({ default: m.EvaluateView })));
 const CounterModelView = lazy(() => import('./ModelCards').then((m) => ({ default: m.CounterModelView })));
 
+const lang = () => import('./LanguageCards');
+const WordView = lazy(() => lang().then((m) => ({ default: m.WordView })));
+const PlacesView = lazy(() => lang().then((m) => ({ default: m.PlacesView })));
+const ListenView = lazy(() => lang().then((m) => ({ default: m.ListenView })));
+const SayView = lazy(() => lang().then((m) => ({ default: m.SayView })));
+const WriteView = lazy(() => lang().then((m) => ({ default: m.WriteView })));
+
+/** Kinds whose answer is revealed by a button and rated by the learner. */
+export const isRecall = (card: CardDef): boolean => card.kind === 'basic' || (card.kind === 'word' && card.ask === 'meaning');
+
 /** What the learner may rate once a card is answered. A wrong answer allows only Again. */
 export interface Outcome {
   allowed: Rating[];
@@ -93,6 +103,16 @@ function Body(props: Props) {
           <CounterModelView card={card} outcome={props.outcome} onAnswer={props.onAnswer} />
         </Suspense>
       );
+    case 'word':
+      return <Suspense fallback={null}><WordView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
+    case 'places':
+      return <Suspense fallback={null}><PlacesView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
+    case 'listen':
+      return <Suspense fallback={null}><ListenView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
+    case 'say':
+      return <Suspense fallback={null}><SayView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
+    case 'write':
+      return <Suspense fallback={null}><WriteView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
   }
 }
 
@@ -113,7 +133,7 @@ function Options({ options, answer, picked, onPick }: { options: string[]; answe
   );
 }
 
-function Verdict({ right, children }: { right: boolean; children?: React.ReactNode }) {
+export function Verdict({ right, children }: { right: boolean; children?: React.ReactNode }) {
   return (
     <div className={`feedback ${right ? 'right' : 'wrong'}`} role="status" data-testid="feedback">
       <p className="verdict-line">{right ? 'Right.' : 'Not quite.'}</p>

@@ -1,0 +1,6604 @@
+{
+  "id": "lojban",
+  "title": "Lojban",
+  "order": 2,
+  "source": "Written for this app, following The Complete Lojban Language (Logical Language Group) for the grammar, la karda and Lojban for Beginners for what to cover and in what order, and the lensisku dictionary (public domain) for word meanings. Example sentences were written with an AI's help: every one passes the camxes parser, which checks grammar but not meaning, and no fluent speaker has reviewed them. The voice is eSpeak NG. Read more: mw.lojban.org/papri/la_karda, and the reference grammar at lojban.org/cll.",
+  "units": [
+    {
+      "n": 1,
+      "title": "Sounds"
+    },
+    {
+      "n": 2,
+      "title": "First sentences"
+    },
+    {
+      "n": 3,
+      "title": "Asking and reacting"
+    },
+    {
+      "n": 4,
+      "title": "Moving the pieces"
+    },
+    {
+      "n": 5,
+      "title": "Numbers and time"
+    }
+  ],
+  "decks": [
+    {
+      "id": "vowels",
+      "title": "The vowels",
+      "unit": 1,
+      "lesson": [
+        "In Lojban every letter has one sound, and every sound has one letter. Learn the letters and you can read any word aloud, and write down any word you hear. There is nothing like English *though*, *through* and *tough*.",
+        "Tap any Lojban word in a lesson to hear it. The voice is a computer's: accurate, but a little robotic, because no freely licensed human recordings exist.",
+        {
+          "h": "Six vowels"
+        },
+        {
+          "list": [
+            "`a` as in *father*: «mamta» (mother)",
+            "`e` as in *get*: «nelci» (like)",
+            "`i` as in *machine*: «mi» (I, me)",
+            "`o` as in *more*: «do» (you)",
+            "`u` as in *rude*: «mlatu» (cat)",
+            "`y` as the *a* in *sofa*. It's rare: mostly glue inside compound words, and «.y.» is what you say for *um*."
+          ]
+        },
+        "Keep them pure. English speakers slide off the end of *o* and *e*, so *no* comes out as *no-oo*. In Lojban the mouth stays still. And a final `a` is still a full *ah*, never the *uh* at the end of English *sofa*.",
+        {
+          "h": "Vowels that glide together"
+        },
+        {
+          "list": [
+            "`ai` as in *sky*: «.ai»",
+            "`ei` as in *day*: «.ei»",
+            "`oi` as in *boy*: «.oi»",
+            "`au` as in *cow*: «.au»"
+          ]
+        },
+        "Before another vowel, `i` sounds like English *y* and `u` like *w*: «.ie» is *yeh*, «.ui» is *wee*, «.ua» is *wah*.",
+        {
+          "h": "The apostrophe"
+        },
+        "`'` is a small *h*. It keeps two vowels apart that would otherwise run together: «mi'o» is *mee-ho*, «ta'a» is *tah-hah*. It's a real letter: leave it out and you get a different word («co'i» becomes «coi») or no word at all."
+      ],
+      "cards": [
+        {
+          "id": "lojban/vowels/i",
+          "kind": "basic",
+          "front": "How does `i` sound?",
+          "back": "Like the *i* in *machine*: «mi»."
+        },
+        {
+          "id": "lojban/vowels/u",
+          "kind": "basic",
+          "front": "How does `u` sound?",
+          "back": "Like the *u* in *rude*: «mlatu»."
+        },
+        {
+          "id": "lojban/vowels/e",
+          "kind": "basic",
+          "front": "How does `e` sound?",
+          "back": "Like the *e* in *get*, with no slide at the end: «nelci»."
+        },
+        {
+          "id": "lojban/vowels/hear-nelci",
+          "kind": "listen",
+          "text": "nelci",
+          "hear": [
+            "nelci",
+            "nalci"
+          ]
+        },
+        {
+          "id": "lojban/vowels/hear-pensi",
+          "kind": "listen",
+          "text": "pensi",
+          "hear": [
+            "pensi",
+            "pinsi"
+          ]
+        },
+        {
+          "id": "lojban/vowels/hear-marji",
+          "kind": "listen",
+          "text": "marji",
+          "hear": [
+            "marji",
+            "morji"
+          ]
+        },
+        {
+          "id": "lojban/vowels/hear-torni",
+          "kind": "listen",
+          "text": "torni",
+          "hear": [
+            "torni",
+            "turni"
+          ]
+        },
+        {
+          "id": "lojban/vowels/y",
+          "kind": "basic",
+          "front": "How does `y` sound?",
+          "back": "Like the *a* in *sofa*. It's rare."
+        },
+        {
+          "id": "lojban/vowels/apostrophe",
+          "kind": "basic",
+          "front": "What does the apostrophe sound like?",
+          "back": "A small *h*, always between two vowels: «mi'o»."
+        },
+        {
+          "id": "lojban/vowels/ui",
+          "kind": "choice",
+          "prompt": "How is «.ui» said?",
+          "choices": [
+            "*oo-ee*, two beats",
+            "*wee*, one beat",
+            "*why*"
+          ],
+          "answer": 1,
+          "explain": "Before another vowel, `u` sounds like *w*."
+        },
+        {
+          "id": "lojban/vowels/hear-ai",
+          "kind": "listen",
+          "text": ".ai",
+          "hear": [
+            ".ai",
+            ".ei"
+          ]
+        },
+        {
+          "id": "lojban/vowels/hear-oi",
+          "kind": "listen",
+          "text": ".oi",
+          "hear": [
+            ".oi",
+            ".au",
+            ".ai"
+          ]
+        },
+        {
+          "id": "lojban/vowels/hear-miho",
+          "kind": "listen",
+          "text": "mi'o",
+          "hear": [
+            "mi'o",
+            "mi'a"
+          ]
+        },
+        {
+          "id": "lojban/vowels/hear-bangu",
+          "kind": "listen",
+          "text": "bangu",
+          "hear": [
+            "bangu",
+            "bongu"
+          ]
+        },
+        {
+          "id": "lojban/vowels/hear-mi-do",
+          "kind": "listen",
+          "text": "mi do"
+        },
+        {
+          "id": "lojban/vowels/hear-mi-nelci-do",
+          "kind": "listen",
+          "text": "mi nelci do",
+          "en": "I like you."
+        },
+        {
+          "id": "lojban/vowels/say-mamta",
+          "kind": "say",
+          "text": "mamta",
+          "en": "mother",
+          "tip": "Both `a`s are a full *ah*."
+        },
+        {
+          "id": "lojban/vowels/say-mi-nelci-do",
+          "kind": "say",
+          "text": "mi nelci do",
+          "en": "I like you.",
+          "tip": "Keep the *o* of «do» still: no *oo* at the end."
+        },
+        {
+          "id": "lojban/vowels/say-miho",
+          "kind": "say",
+          "text": "mi'o",
+          "en": "you and I",
+          "tip": "*mee-ho*, quickly."
+        }
+      ]
+    },
+    {
+      "id": "consonants",
+      "title": "The consonants",
+      "unit": 1,
+      "lesson": [
+        "Most consonants sound the way an English reader expects: `b d f g k l m n p r s t v z`. Two reminders: `g` is always hard, as in *go*, and `s` is always *s*, never *z*.",
+        {
+          "h": "Three to learn"
+        },
+        {
+          "list": [
+            "`c` is *sh*, as in *shop*: «cukta» (book) is *SHOOK-tah*.",
+            "`j` is the sound in the middle of *measure*: «jubme» (table).",
+            "`x` is the sound at the end of Scottish *loch* or German *Bach*: «xamgu» (good). Start to say *k*, but let the air keep flowing."
+          ]
+        },
+        "Put `t` before `c` and you get the *ch* of *church*: «tcati» (tea). Put `d` before `j` and you get the *j* of *jam*: «djacu» (water).",
+        {
+          "h": "Letters Lojban lacks"
+        },
+        "There is no `h`, `q` or `w`. The apostrophe does the job of *h*, `k` does the job of *q*, and `u` before a vowel does the job of *w*.",
+        {
+          "h": "Clusters"
+        },
+        "Lojban piles consonants up in ways English doesn't: «mlatu» (cat), «ckule» (school), «ctuca» (teach), «zdani» (home). Say every one. (Before `g` or `k`, `n` may relax into *ng*, as in *finger*: «bangu».) If you slip in a tiny vowel to get through, make it as short as you can, and more like the *i* in *bit* than *uh*, because *uh* is the Lojban vowel `y`."
+      ],
+      "cards": [
+        {
+          "id": "lojban/consonants/c",
+          "kind": "basic",
+          "front": "How does `c` sound?",
+          "back": "*sh*, as in *shop*: «cukta»."
+        },
+        {
+          "id": "lojban/consonants/j",
+          "kind": "basic",
+          "front": "How does `j` sound?",
+          "back": "Like the *s* in *measure*: «jubme»."
+        },
+        {
+          "id": "lojban/consonants/x",
+          "kind": "basic",
+          "front": "How does `x` sound?",
+          "back": "Like the end of Scottish *loch*: «xamgu»."
+        },
+        {
+          "id": "lojban/consonants/hear-ce",
+          "kind": "listen",
+          "text": "ce",
+          "hear": [
+            "ce",
+            "se"
+          ]
+        },
+        {
+          "id": "lojban/consonants/hear-ja",
+          "kind": "listen",
+          "text": "ja",
+          "hear": [
+            "ja",
+            "za"
+          ]
+        },
+        {
+          "id": "lojban/consonants/hear-xo",
+          "kind": "listen",
+          "text": "xo",
+          "hear": [
+            "xo",
+            "ko"
+          ]
+        },
+        {
+          "id": "lojban/consonants/tcati",
+          "kind": "choice",
+          "prompt": "How does «tcati» (tea) start?",
+          "choices": [
+            "Like *church*",
+            "Like *cat*",
+            "Like *tsar*"
+          ],
+          "answer": 0,
+          "explain": "`t` and then `c` (*sh*) make *ch*."
+        },
+        {
+          "id": "lojban/consonants/djacu",
+          "kind": "choice",
+          "prompt": "How does «djacu» (water) start?",
+          "choices": [
+            "Like *yes*",
+            "Like *jam*",
+            "Like *day*"
+          ],
+          "answer": 1,
+          "explain": "`d` and then `j` make the *j* of *jam*."
+        },
+        {
+          "id": "lojban/consonants/missing",
+          "kind": "choice",
+          "prompt": "Which of these letters does Lojban not use?",
+          "choices": [
+            "`v`",
+            "`w`",
+            "`z`"
+          ],
+          "answer": 1,
+          "explain": "Nor `h` or `q`. `u` before a vowel sounds like *w*."
+        },
+        {
+          "id": "lojban/consonants/hear-xu",
+          "kind": "listen",
+          "text": "xu",
+          "hear": [
+            "xu",
+            "cu"
+          ]
+        },
+        {
+          "id": "lojban/consonants/hear-jo",
+          "kind": "listen",
+          "text": "jo",
+          "hear": [
+            "jo",
+            "zo",
+            "xo"
+          ]
+        },
+        {
+          "id": "lojban/consonants/hear-ckule",
+          "kind": "listen",
+          "text": "ckule",
+          "hear": [
+            "ckule",
+            "cukta"
+          ]
+        },
+        {
+          "id": "lojban/consonants/hear-cukta",
+          "kind": "listen",
+          "text": "cukta"
+        },
+        {
+          "id": "lojban/consonants/hear-xamgu",
+          "kind": "listen",
+          "text": "xamgu"
+        },
+        {
+          "id": "lojban/consonants/hear-djacu",
+          "kind": "listen",
+          "text": "djacu"
+        },
+        {
+          "id": "lojban/consonants/say-cukta",
+          "kind": "say",
+          "text": "cukta",
+          "en": "book",
+          "tip": "*SHOOK-tah*."
+        },
+        {
+          "id": "lojban/consonants/say-xamgu",
+          "kind": "say",
+          "text": "xamgu",
+          "en": "good",
+          "tip": "The `x` is a rough breath at the back of the mouth, not a *k*."
+        },
+        {
+          "id": "lojban/consonants/say-mlatu",
+          "kind": "say",
+          "text": "mlatu",
+          "en": "cat",
+          "tip": "`m` and `l` together, with nothing between them."
+        },
+        {
+          "id": "lojban/consonants/say-jubme",
+          "kind": "say",
+          "text": "jubme",
+          "en": "table",
+          "tip": "The *s* of *measure*, not the *j* of *jam*."
+        }
+      ]
+    },
+    {
+      "id": "stress",
+      "title": "Stress, pauses and word shapes",
+      "unit": 1,
+      "lesson": [
+        {
+          "h": "Stress"
+        },
+        "Stress the second-to-last syllable: «klama» is *KLAH-ma*, «patfu» is *PAHT-foo*, «mi'o» is *MEE-ho*. Predicate words always work this way, and little words like «mi'o» usually do. Don't count a syllable whose vowel is `y`.",
+        {
+          "h": "Dots are pauses"
+        },
+        "A dot is a tiny stop, like the catch in the middle of *uh-oh*. Words that start with a vowel have one in front: «.ui». Names have one on each side: «.alis.». Many people leave the dots out in writing when nothing is unclear, but the pause is always spoken.",
+        "There is almost no other punctuation, and no capital letters at the start of a sentence. You don't hear those, and Lojban writes only what you hear. Questions, quotes and feelings are all words.",
+        {
+          "h": "You can tell what a word is by its shape"
+        },
+        {
+          "list": [
+            "Ends in a consonant: a *name*, like «.alis.» or «.djan.».",
+            "Ends in a vowel, with two consonants touching near the start: a *predicate word*, like «klama» or «mlatu». The basic ones, called *gismu*, always have five letters.",
+            "Anything shorter, like «mi», «lo» or «mi'o»: a *little word* (*cmavo*), which does grammar's work."
+          ]
+        },
+        "That's why you can split a stream of Lojban speech into words without knowing them all, and why a program can too."
+      ],
+      "cards": [
+        {
+          "id": "lojban/stress/stress",
+          "kind": "basic",
+          "front": "Which syllable of a Lojban word is stressed?",
+          "back": "The second-to-last, not counting syllables with `y`: «klama» is *KLAH-ma*."
+        },
+        {
+          "id": "lojban/stress/dot",
+          "kind": "basic",
+          "front": "What does a dot stand for?",
+          "back": "A tiny pause. Names have one on each side, and words that start with a vowel have one in front."
+        },
+        {
+          "id": "lojban/stress/name",
+          "kind": "choice",
+          "prompt": "Which of these is a name?",
+          "choices": [
+            "«.djan.»",
+            "«djacu»",
+            "«do»"
+          ],
+          "answer": 0,
+          "explain": "It ends in a consonant. Only names do."
+        },
+        {
+          "id": "lojban/stress/gismu",
+          "kind": "choice",
+          "prompt": "Which of these is a predicate word?",
+          "choices": [
+            "«mi'o»",
+            "«nanmu»",
+            "«.alis.»"
+          ],
+          "answer": 1,
+          "explain": "It ends in a vowel and has two consonants touching: `nm`."
+        },
+        {
+          "id": "lojban/stress/cmavo",
+          "kind": "choice",
+          "prompt": "What kind of word is «lo»?",
+          "choices": [
+            "A name",
+            "A predicate word",
+            "A little word (cmavo)"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "lojban/stress/stress-q",
+          "kind": "choice",
+          "prompt": "How is «cukta» stressed?",
+          "choices": [
+            "*SHOOK-tah*",
+            "*shook-TAH*"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/stress/hear-mi-klama",
+          "kind": "listen",
+          "text": "mi klama"
+        },
+        {
+          "id": "lojban/stress/hear-klama",
+          "kind": "listen",
+          "text": "klama",
+          "hear": [
+            "klama",
+            "prami",
+            "krali"
+          ]
+        },
+        {
+          "id": "lojban/stress/hear-do-patfu",
+          "kind": "listen",
+          "text": "do patfu",
+          "en": "You're a father."
+        },
+        {
+          "id": "lojban/stress/hear-mi-viska-do",
+          "kind": "listen",
+          "text": "mi viska do",
+          "en": "I see you."
+        },
+        {
+          "id": "lojban/stress/say-klama",
+          "kind": "say",
+          "text": "klama",
+          "en": "come, go",
+          "tip": "*KLAH-ma*."
+        },
+        {
+          "id": "lojban/stress/say-alis",
+          "kind": "say",
+          "text": ".alis.",
+          "en": "Alice",
+          "tip": "Stop for an instant before the `a`. *AH-lees*."
+        },
+        {
+          "id": "lojban/stress/say-mi-viska-do",
+          "kind": "say",
+          "text": "mi viska do",
+          "en": "I see you.",
+          "tip": "*mee VEES-ka doh*, evenly, with no pauses between the words."
+        },
+        {
+          "id": "lojban/stress/say-ui-mi-viska-do",
+          "kind": "say",
+          "text": ".ui mi viska do",
+          "en": "Yay, I see you!",
+          "tip": "A little catch before «.ui»."
+        }
+      ]
+    },
+    {
+      "id": "first-claims",
+      "title": "Your first sentences",
+      "unit": 2,
+      "lesson": [
+        "A Lojban sentence is a claim: a predicate, and the things it's true of. You met this in logic as `P(m, d)`.",
+        {
+          "jbo": "mi prami do",
+          "en": "I love you."
+        },
+        "«prami» is the predicate: *x1 loves x2*. What comes before it fills place 1, what comes after it fills place 2. So the lover is «mi» and the loved one is «do».",
+        {
+          "jbo": "do prami mi",
+          "en": "You love me."
+        },
+        "«mi» doesn't change to match its job, the way *I* turns into *me*. Its place says what it's doing.",
+        {
+          "h": "There is no \"is\" and no \"a\""
+        },
+        "In Lojban, *dog* is a predicate just like *love*. «gerku» means *x1 is a dog*. So a word is already a whole claim:",
+        {
+          "jbo": "ti gerku",
+          "en": "This is a dog."
+        },
+        {
+          "jbo": "ti mlatu",
+          "en": "This is a cat."
+        },
+        "Predicate words have no plural and no tense either. «ti gerku» also covers *these are dogs* and *this was a dog*. If it matters, you add a word; if it doesn't, you don't. The English here picks the most natural reading."
+      ],
+      "cards": [
+        {
+          "id": "lojban/first-claims/mi",
+          "kind": "word",
+          "word": "mi",
+          "meaning": "I, me",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi prami do",
+            "en": "I love you."
+          }
+        },
+        {
+          "id": "lojban/first-claims/do",
+          "kind": "word",
+          "word": "do",
+          "meaning": "you",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do nelci mi",
+            "en": "You like me."
+          }
+        },
+        {
+          "id": "lojban/first-claims/ti",
+          "kind": "word",
+          "word": "ti",
+          "meaning": "this (near me)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti gerku",
+            "en": "This is a dog."
+          }
+        },
+        {
+          "id": "lojban/first-claims/prami",
+          "kind": "word",
+          "word": "prami",
+          "meaning": "x1 loves x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi prami do",
+            "en": "I love you."
+          }
+        },
+        {
+          "id": "lojban/first-claims/who",
+          "kind": "choice",
+          "prompt": "In «do prami mi», who is the lover?",
+          "choices": [
+            "I am",
+            "You are"
+          ],
+          "answer": 1,
+          "explain": "«do» comes first, so it fills place 1: the one who loves."
+        },
+        {
+          "id": "lojban/first-claims/is",
+          "kind": "choice",
+          "prompt": "How does Lojban say *is* in «ti gerku»?",
+          "choices": [
+            "«ti» includes it",
+            "It doesn't need to: «gerku» already means *is a dog*",
+            "It's left out, which is informal"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/first-claims/nelci",
+          "kind": "word",
+          "word": "nelci",
+          "meaning": "x1 likes x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nelci ti",
+            "en": "I like this."
+          }
+        },
+        {
+          "id": "lojban/first-claims/viska",
+          "kind": "word",
+          "word": "viska",
+          "meaning": "x1 sees x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska do",
+            "en": "I see you."
+          }
+        },
+        {
+          "id": "lojban/first-claims/gerku",
+          "kind": "word",
+          "word": "gerku",
+          "meaning": "x1 is a dog",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti gerku",
+            "en": "This is a dog."
+          }
+        },
+        {
+          "id": "lojban/first-claims/mlatu",
+          "kind": "word",
+          "word": "mlatu",
+          "meaning": "x1 is a cat",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti mlatu",
+            "en": "This is a cat."
+          }
+        },
+        {
+          "id": "lojban/first-claims/hear-ti-mlatu",
+          "kind": "listen",
+          "text": "ti mlatu",
+          "hear": [
+            "ti mlatu",
+            "ti gerku"
+          ],
+          "en": "This is a cat."
+        },
+        {
+          "id": "lojban/first-claims/hear-do-viska-ti",
+          "kind": "listen",
+          "text": "do viska ti",
+          "en": "You see this."
+        },
+        {
+          "id": "lojban/first-claims/mi-word",
+          "kind": "word",
+          "word": "mi",
+          "meaning": "I, me",
+          "ask": "word",
+          "example": {
+            "jbo": "mi prami do",
+            "en": "I love you."
+          }
+        },
+        {
+          "id": "lojban/first-claims/do-word",
+          "kind": "word",
+          "word": "do",
+          "meaning": "you",
+          "ask": "word",
+          "example": {
+            "jbo": "do nelci mi",
+            "en": "You like me."
+          }
+        },
+        {
+          "id": "lojban/first-claims/ti-word",
+          "kind": "word",
+          "word": "ti",
+          "meaning": "this (near me)",
+          "ask": "word",
+          "example": {
+            "jbo": "ti gerku",
+            "en": "This is a dog."
+          }
+        },
+        {
+          "id": "lojban/first-claims/prami-word",
+          "kind": "word",
+          "word": "prami",
+          "meaning": "x1 loves x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi prami do",
+            "en": "I love you."
+          }
+        },
+        {
+          "id": "lojban/first-claims/say-mi-prami-do",
+          "kind": "say",
+          "text": "mi prami do",
+          "en": "I love you."
+        },
+        {
+          "id": "lojban/first-claims/say-ti-gerku",
+          "kind": "say",
+          "text": "ti gerku",
+          "en": "This is a dog."
+        },
+        {
+          "id": "lojban/first-claims/write-mi-nelci-do",
+          "kind": "write",
+          "en": "I like you.",
+          "answer": "mi nelci do"
+        },
+        {
+          "id": "lojban/first-claims/nelci-word",
+          "kind": "word",
+          "word": "nelci",
+          "meaning": "x1 likes x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nelci ti",
+            "en": "I like this."
+          }
+        },
+        {
+          "id": "lojban/first-claims/viska-word",
+          "kind": "word",
+          "word": "viska",
+          "meaning": "x1 sees x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska do",
+            "en": "I see you."
+          }
+        },
+        {
+          "id": "lojban/first-claims/gerku-word",
+          "kind": "word",
+          "word": "gerku",
+          "meaning": "x1 is a dog",
+          "ask": "word",
+          "example": {
+            "jbo": "ti gerku",
+            "en": "This is a dog."
+          }
+        },
+        {
+          "id": "lojban/first-claims/mlatu-word",
+          "kind": "word",
+          "word": "mlatu",
+          "meaning": "x1 is a cat",
+          "ask": "word",
+          "example": {
+            "jbo": "ti mlatu",
+            "en": "This is a cat."
+          }
+        },
+        {
+          "id": "lojban/first-claims/write-do-viska-mi",
+          "kind": "write",
+          "en": "You see me.",
+          "answer": "do viska mi"
+        },
+        {
+          "id": "lojban/first-claims/write-ti-mlatu",
+          "kind": "write",
+          "en": "This is a cat.",
+          "answer": "ti mlatu"
+        },
+        {
+          "id": "lojban/first-claims/write-do-prami-ti",
+          "kind": "write",
+          "en": "You love this.",
+          "answer": "do prami ti"
+        }
+      ]
+    },
+    {
+      "id": "five-places",
+      "title": "Up to five places",
+      "unit": 2,
+      "lesson": [
+        "Many predicates have more than two places. The order is fixed for each word, so learning a word means learning its places.",
+        {
+          "jbo": "mi dunda ti do",
+          "en": "I give this to you."
+        },
+        "«dunda»: *x1 gives x2 to x3*. No word for *to* is needed: place 3 is the receiver.",
+        {
+          "jbo": "mi tavla do",
+          "en": "I'm talking to you."
+        },
+        "«tavla»: *x1 talks to x2 about x3 in language x4*. This sentence fills only two places. The rest are still there; you just haven't said what fills them.",
+        {
+          "h": "klama"
+        },
+        "«klama» is the word everyone learns the places with: *x1 goes to x2 from x3 by route x4 using x5*.",
+        {
+          "jbo": "mi klama ti",
+          "en": "I'm coming here (to this)."
+        },
+        "It covers both *come* and *go*: Lojban only cares about where from and where to.",
+        {
+          "h": "Skipping a place"
+        },
+        "To leave a place unsaid but keep counting, put «zo'e» in it. It means *something I'm leaving unsaid*.",
+        {
+          "jbo": "mi dunda zo'e do",
+          "en": "I give you something."
+        },
+        "At the end of a sentence you don't need it. Just stop."
+      ],
+      "cards": [
+        {
+          "id": "lojban/five-places/klama",
+          "kind": "word",
+          "word": "klama",
+          "meaning": "x1 goes to x2 from x3 by route x4 using x5",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi klama ti",
+            "en": "I'm coming here."
+          }
+        },
+        {
+          "id": "lojban/five-places/dunda",
+          "kind": "word",
+          "word": "dunda",
+          "meaning": "x1 gives x2 to x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi dunda ti do",
+            "en": "I give this to you."
+          }
+        },
+        {
+          "id": "lojban/five-places/tavla",
+          "kind": "word",
+          "word": "tavla",
+          "meaning": "x1 talks to x2 about x3 in language x4",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi tavla do",
+            "en": "I'm talking to you."
+          }
+        },
+        {
+          "id": "lojban/five-places/zohe",
+          "kind": "word",
+          "word": "zo'e",
+          "meaning": "something left unsaid",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi dunda zo'e do",
+            "en": "I give you something."
+          }
+        },
+        {
+          "id": "lojban/five-places/places-klama",
+          "kind": "places",
+          "word": "klama",
+          "places": [
+            "who goes",
+            "where to",
+            "where from",
+            "by what route",
+            "by what vehicle or means"
+          ]
+        },
+        {
+          "id": "lojban/five-places/places-dunda",
+          "kind": "places",
+          "word": "dunda",
+          "places": [
+            "the giver",
+            "the gift",
+            "the receiver"
+          ]
+        },
+        {
+          "id": "lojban/five-places/klama-from",
+          "kind": "choice",
+          "prompt": "Which place of «klama» is where you start from?",
+          "choices": [
+            "x2",
+            "x3",
+            "x4"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/five-places/citka",
+          "kind": "word",
+          "word": "citka",
+          "meaning": "x1 eats x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi citka ti",
+            "en": "I eat this."
+          }
+        },
+        {
+          "id": "lojban/five-places/pinxe",
+          "kind": "word",
+          "word": "pinxe",
+          "meaning": "x1 drinks x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do pinxe ti",
+            "en": "You drink this."
+          }
+        },
+        {
+          "id": "lojban/five-places/places-tavla",
+          "kind": "places",
+          "word": "tavla",
+          "places": [
+            "the speaker",
+            "the listener",
+            "the subject",
+            "the language"
+          ]
+        },
+        {
+          "id": "lojban/five-places/zohe-2",
+          "kind": "choice",
+          "prompt": "What does «mi tavla zo'e ti» say?",
+          "choices": [
+            "I'm talking to this",
+            "I'm talking to someone about this",
+            "I'm not talking about this"
+          ],
+          "answer": 1,
+          "explain": "«zo'e» holds the listener's place, so «ti» lands in place 3, the subject."
+        },
+        {
+          "id": "lojban/five-places/hear-mi-dunda-ti-do",
+          "kind": "listen",
+          "text": "mi dunda ti do",
+          "en": "I give this to you."
+        },
+        {
+          "id": "lojban/five-places/klama-word",
+          "kind": "word",
+          "word": "klama",
+          "meaning": "x1 goes to x2 from x3 by route x4 using x5",
+          "ask": "word",
+          "example": {
+            "jbo": "mi klama ti",
+            "en": "I'm coming here."
+          }
+        },
+        {
+          "id": "lojban/five-places/dunda-word",
+          "kind": "word",
+          "word": "dunda",
+          "meaning": "x1 gives x2 to x3",
+          "ask": "word",
+          "example": {
+            "jbo": "mi dunda ti do",
+            "en": "I give this to you."
+          }
+        },
+        {
+          "id": "lojban/five-places/tavla-word",
+          "kind": "word",
+          "word": "tavla",
+          "meaning": "x1 talks to x2 about x3 in language x4",
+          "ask": "word",
+          "example": {
+            "jbo": "mi tavla do",
+            "en": "I'm talking to you."
+          }
+        },
+        {
+          "id": "lojban/five-places/say-mi-dunda-ti-do",
+          "kind": "say",
+          "text": "mi dunda ti do",
+          "en": "I give this to you."
+        },
+        {
+          "id": "lojban/five-places/say-do-klama-ti",
+          "kind": "say",
+          "text": "do klama ti",
+          "en": "You come here."
+        },
+        {
+          "id": "lojban/five-places/hear-do-pinxe-ti",
+          "kind": "listen",
+          "text": "do pinxe ti",
+          "hear": [
+            "do pinxe ti",
+            "do citka ti"
+          ],
+          "en": "You drink this."
+        },
+        {
+          "id": "lojban/five-places/zohe-word",
+          "kind": "word",
+          "word": "zo'e",
+          "meaning": "something left unsaid",
+          "ask": "word",
+          "example": {
+            "jbo": "mi dunda zo'e do",
+            "en": "I give you something."
+          }
+        },
+        {
+          "id": "lojban/five-places/citka-word",
+          "kind": "word",
+          "word": "citka",
+          "meaning": "x1 eats x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi citka ti",
+            "en": "I eat this."
+          }
+        },
+        {
+          "id": "lojban/five-places/pinxe-word",
+          "kind": "word",
+          "word": "pinxe",
+          "meaning": "x1 drinks x2",
+          "ask": "word",
+          "example": {
+            "jbo": "do pinxe ti",
+            "en": "You drink this."
+          }
+        },
+        {
+          "id": "lojban/five-places/write-do-dunda-ti-mi",
+          "kind": "write",
+          "en": "You give me this.",
+          "answer": "do dunda ti mi"
+        },
+        {
+          "id": "lojban/five-places/write-do-citka-ti",
+          "kind": "write",
+          "en": "You eat this.",
+          "answer": "do citka ti"
+        },
+        {
+          "id": "lojban/five-places/write-mi-tavla-zohe-do",
+          "kind": "write",
+          "en": "I talk to someone about you.",
+          "answer": "mi tavla zo'e do",
+          "hint": "Hold the listener's place with «zo'e»."
+        },
+        {
+          "id": "lojban/five-places/write-do-tavla-mi",
+          "kind": "write",
+          "en": "You're talking to me.",
+          "answer": "do tavla mi"
+        }
+      ]
+    },
+    {
+      "id": "descriptions",
+      "title": "Talking about things: lo and cu",
+      "unit": 2,
+      "lesson": [
+        "So far only «mi», «do» and «ti» have filled places. To talk about a dog, turn the predicate into a thing with «lo»:",
+        {
+          "jbo": "lo gerku",
+          "en": "a dog, the dog, dogs"
+        },
+        "«lo gerku» is *something that is a dog*: whatever fills place 1 of «gerku». It doesn't say *a* or *the*, or how many.",
+        {
+          "jbo": "mi viska lo gerku",
+          "en": "I see a dog."
+        },
+        {
+          "h": "cu marks the predicate"
+        },
+        "When a description comes first, put «cu» before the predicate:",
+        {
+          "jbo": "lo gerku cu viska mi",
+          "en": "The dog sees me."
+        },
+        "Why? Because two predicate words in a row join up. «lo gerku viska» isn't a sentence at all: it's *a dog kind of seer*. «cu» says: the description is finished, here comes the claim.",
+        {
+          "jbo": "lo mlatu cu pinxe lo djacu",
+          "en": "The cat drinks water."
+        },
+        "After «mi», «do» or «ti» you can use «cu» or leave it out. Those words can't swallow what follows. Most people leave it out.",
+        {
+          "h": "Any place can take a description"
+        },
+        {
+          "jbo": "mi klama lo zarci",
+          "en": "I'm going to the store."
+        },
+        {
+          "jbo": "mi dunda lo cukta do",
+          "en": "I give you a book."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/descriptions/lo",
+          "kind": "word",
+          "word": "lo",
+          "meaning": "makes a thing out of a predicate: something that is …",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska lo gerku",
+            "en": "I see a dog."
+          }
+        },
+        {
+          "id": "lojban/descriptions/cu",
+          "kind": "word",
+          "word": "cu",
+          "meaning": "marks the main predicate",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo gerku cu viska mi",
+            "en": "The dog sees me."
+          }
+        },
+        {
+          "id": "lojban/descriptions/djacu",
+          "kind": "word",
+          "word": "djacu",
+          "meaning": "x1 is water",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo gerku cu pinxe lo djacu",
+            "en": "The dog drinks water."
+          }
+        },
+        {
+          "id": "lojban/descriptions/cukta",
+          "kind": "word",
+          "word": "cukta",
+          "meaning": "x1 is a book",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi dunda lo cukta do",
+            "en": "I give you a book."
+          }
+        },
+        {
+          "id": "lojban/descriptions/cu-why",
+          "kind": "choice",
+          "prompt": "What does «lo gerku viska» mean, without «cu»?",
+          "choices": [
+            "The dog sees",
+            "A dog kind of seer: a thing, not a sentence",
+            "A dog sees a dog"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/descriptions/lo-means",
+          "kind": "choice",
+          "prompt": "What is «lo cukta»?",
+          "choices": [
+            "Something that is a book",
+            "The word *book*",
+            "Exactly one book"
+          ],
+          "answer": 0,
+          "explain": "«lo» doesn't say how many, or whether you mean *a* or *the*."
+        },
+        {
+          "id": "lojban/descriptions/zarci",
+          "kind": "word",
+          "word": "zarci",
+          "meaning": "x1 is a store or market",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi klama lo zarci",
+            "en": "I'm going to the store."
+          }
+        },
+        {
+          "id": "lojban/descriptions/zdani",
+          "kind": "word",
+          "word": "zdani",
+          "meaning": "x1 is a home of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi klama lo zdani",
+            "en": "I'm going home (to a home)."
+          }
+        },
+        {
+          "id": "lojban/descriptions/ckafi",
+          "kind": "word",
+          "word": "ckafi",
+          "meaning": "x1 is coffee",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do pinxe lo ckafi",
+            "en": "You drink coffee."
+          }
+        },
+        {
+          "id": "lojban/descriptions/plise",
+          "kind": "word",
+          "word": "plise",
+          "meaning": "x1 is an apple",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi citka lo plise",
+            "en": "I eat an apple."
+          }
+        },
+        {
+          "id": "lojban/descriptions/cu-where",
+          "kind": "choice",
+          "prompt": "Where does «cu» go in *the cat eats the apple*?",
+          "choices": [
+            "Before «citka»",
+            "Before «mlatu»",
+            "Before «plise»"
+          ],
+          "answer": 0,
+          "explain": "Right before the main predicate: «lo mlatu cu citka lo plise»."
+        },
+        {
+          "id": "lojban/descriptions/hear-lo-mlatu-cu-citka-lo-plise",
+          "kind": "listen",
+          "text": "lo mlatu cu citka lo plise",
+          "en": "The cat eats the apple."
+        },
+        {
+          "id": "lojban/descriptions/hear-mi-pinxe-lo-ckafi",
+          "kind": "listen",
+          "text": "mi pinxe lo ckafi",
+          "hear": [
+            "mi pinxe lo ckafi",
+            "mi pinxe lo djacu"
+          ],
+          "en": "I drink coffee."
+        },
+        {
+          "id": "lojban/descriptions/lo-word",
+          "kind": "word",
+          "word": "lo",
+          "meaning": "makes a thing out of a predicate: something that is …",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska lo gerku",
+            "en": "I see a dog."
+          }
+        },
+        {
+          "id": "lojban/descriptions/cu-word",
+          "kind": "word",
+          "word": "cu",
+          "meaning": "marks the main predicate",
+          "ask": "word",
+          "example": {
+            "jbo": "lo gerku cu viska mi",
+            "en": "The dog sees me."
+          }
+        },
+        {
+          "id": "lojban/descriptions/djacu-word",
+          "kind": "word",
+          "word": "djacu",
+          "meaning": "x1 is water",
+          "ask": "word",
+          "example": {
+            "jbo": "lo gerku cu pinxe lo djacu",
+            "en": "The dog drinks water."
+          }
+        },
+        {
+          "id": "lojban/descriptions/cukta-word",
+          "kind": "word",
+          "word": "cukta",
+          "meaning": "x1 is a book",
+          "ask": "word",
+          "example": {
+            "jbo": "mi dunda lo cukta do",
+            "en": "I give you a book."
+          }
+        },
+        {
+          "id": "lojban/descriptions/say-mi-klama-lo-zarci",
+          "kind": "say",
+          "text": "mi klama lo zarci",
+          "en": "I'm going to the store."
+        },
+        {
+          "id": "lojban/descriptions/say-lo-gerku-cu-viska-mi",
+          "kind": "say",
+          "text": "lo gerku cu viska mi",
+          "en": "The dog sees me."
+        },
+        {
+          "id": "lojban/descriptions/write-mi-viska-lo-mlatu",
+          "kind": "write",
+          "en": "I see a cat.",
+          "answer": "mi viska lo mlatu"
+        },
+        {
+          "id": "lojban/descriptions/zarci-word",
+          "kind": "word",
+          "word": "zarci",
+          "meaning": "x1 is a store or market",
+          "ask": "word",
+          "example": {
+            "jbo": "mi klama lo zarci",
+            "en": "I'm going to the store."
+          }
+        },
+        {
+          "id": "lojban/descriptions/zdani-word",
+          "kind": "word",
+          "word": "zdani",
+          "meaning": "x1 is a home of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi klama lo zdani",
+            "en": "I'm going home (to a home)."
+          }
+        },
+        {
+          "id": "lojban/descriptions/ckafi-word",
+          "kind": "word",
+          "word": "ckafi",
+          "meaning": "x1 is coffee",
+          "ask": "word",
+          "example": {
+            "jbo": "do pinxe lo ckafi",
+            "en": "You drink coffee."
+          }
+        },
+        {
+          "id": "lojban/descriptions/plise-word",
+          "kind": "word",
+          "word": "plise",
+          "meaning": "x1 is an apple",
+          "ask": "word",
+          "example": {
+            "jbo": "mi citka lo plise",
+            "en": "I eat an apple."
+          }
+        },
+        {
+          "id": "lojban/descriptions/write-lo-gerku-cu-pinxe-lo-djacu",
+          "kind": "write",
+          "en": "The dog drinks water.",
+          "answer": "lo gerku cu pinxe lo djacu",
+          "hint": "The description comes first, so it needs «cu»."
+        },
+        {
+          "id": "lojban/descriptions/write-mi-dunda-lo-plise-lo-gerku",
+          "kind": "write",
+          "en": "I give the dog an apple.",
+          "answer": "mi dunda lo plise lo gerku",
+          "hint": "«dunda»: x1 gives x2 to x3."
+        },
+        {
+          "id": "lojban/descriptions/write-lo-mlatu-cu-klama-lo-zarci",
+          "kind": "write",
+          "en": "The cat goes to the store.",
+          "answer": "lo mlatu cu klama lo zarci"
+        },
+        {
+          "id": "lojban/descriptions/write-do-nelci-lo-ckafi",
+          "kind": "write",
+          "en": "You like coffee.",
+          "answer": "do nelci lo ckafi"
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "title": "Names and introductions",
+      "unit": 2,
+      "lesson": [
+        "A name goes after «la»:",
+        {
+          "jbo": "mi viska la .alis.",
+          "en": "I see Alice."
+        },
+        {
+          "jbo": "la .alis. cu prami la .djan.",
+          "en": "Alice loves John."
+        },
+        "«la» works like «lo», but means *the one called …*. So you can name something with any predicate word too: «la gerku» is someone or something *called* Dog.",
+        {
+          "h": "Names in Lojban dress"
+        },
+        "Write a name the way it sounds, with a consonant at the end and a dot (a pause) on each side. John is «.djan.», Alice is «.alis.», Bob is «.bab.» if you say it the American way. Sean is «.con.», because `c` is *sh*. A name that ends in a vowel gets a consonant added, often `s` or `n`: Maria becomes «.mari'as.».",
+        "There is no *h*, *q* or *w* to use, so *Will* starts with `u`: «.uil.».",
+        {
+          "h": "Saying who you are"
+        },
+        {
+          "jbo": "mi'e .djan.",
+          "en": "I'm John."
+        },
+        "«mi'e» needs no «la» and no predicate. For someone else, use «cmene»: *x1 is the name of x2*. The name itself goes after «zo», which quotes one word:",
+        {
+          "jbo": "zo .djan. cmene mi",
+          "en": "My name is John. (*John* is the name of me.)"
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/names/la",
+          "kind": "word",
+          "word": "la",
+          "meaning": "the one called …",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska la .alis.",
+            "en": "I see Alice."
+          }
+        },
+        {
+          "id": "lojban/names/mihe",
+          "kind": "word",
+          "word": "mi'e",
+          "meaning": "I am … (introducing yourself)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi'e .alis.",
+            "en": "I'm Alice."
+          }
+        },
+        {
+          "id": "lojban/names/cmene",
+          "kind": "word",
+          "word": "cmene",
+          "meaning": "x1 is the name of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "zo .alis. cmene mi",
+            "en": "My name is Alice."
+          }
+        },
+        {
+          "id": "lojban/names/prenu",
+          "kind": "word",
+          "word": "prenu",
+          "meaning": "x1 is a person",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do prenu",
+            "en": "You're a person."
+          }
+        },
+        {
+          "id": "lojban/names/end",
+          "kind": "choice",
+          "prompt": "How can you tell «.alis.» is a name?",
+          "choices": [
+            "It ends in a consonant",
+            "It has five letters",
+            "It starts with a capital"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/names/sean",
+          "kind": "choice",
+          "prompt": "Why is Sean written «.con.»?",
+          "choices": [
+            "`c` is the *sh* sound",
+            "Names must start with `c`",
+            "It's the closest spelling to *Sean*"
+          ],
+          "answer": 0,
+          "explain": "You write the sound, not the English spelling."
+        },
+        {
+          "id": "lojban/names/nanmu",
+          "kind": "word",
+          "word": "nanmu",
+          "meaning": "x1 is a man",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .djan. cu nanmu",
+            "en": "John is a man."
+          }
+        },
+        {
+          "id": "lojban/names/ninmu",
+          "kind": "word",
+          "word": "ninmu",
+          "meaning": "x1 is a woman",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .alis. cu ninmu",
+            "en": "Alice is a woman."
+          }
+        },
+        {
+          "id": "lojban/names/pendo",
+          "kind": "word",
+          "word": "pendo",
+          "meaning": "x1 is a friend of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do pendo mi",
+            "en": "You're my friend."
+          }
+        },
+        {
+          "id": "lojban/names/zo",
+          "kind": "word",
+          "word": "zo",
+          "meaning": "quotes the next word",
+          "ask": "meaning",
+          "example": {
+            "jbo": "zo .djan. cmene mi",
+            "en": "My name is John."
+          }
+        },
+        {
+          "id": "lojban/names/hear-mihe-alis",
+          "kind": "listen",
+          "text": "mi'e .alis.",
+          "en": "I'm Alice."
+        },
+        {
+          "id": "lojban/names/la-gerku",
+          "kind": "choice",
+          "prompt": "What is «la gerku»?",
+          "choices": [
+            "A dog",
+            "Someone or something called Dog",
+            "The word *dog*"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/names/hear-do-pendo-mi",
+          "kind": "listen",
+          "text": "do pendo mi",
+          "en": "You're my friend."
+        },
+        {
+          "id": "lojban/names/la-word",
+          "kind": "word",
+          "word": "la",
+          "meaning": "the one called …",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska la .alis.",
+            "en": "I see Alice."
+          }
+        },
+        {
+          "id": "lojban/names/mihe-word",
+          "kind": "word",
+          "word": "mi'e",
+          "meaning": "I am … (introducing yourself)",
+          "ask": "word",
+          "example": {
+            "jbo": "mi'e .alis.",
+            "en": "I'm Alice."
+          }
+        },
+        {
+          "id": "lojban/names/cmene-word",
+          "kind": "word",
+          "word": "cmene",
+          "meaning": "x1 is the name of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "zo .alis. cmene mi",
+            "en": "My name is Alice."
+          }
+        },
+        {
+          "id": "lojban/names/prenu-word",
+          "kind": "word",
+          "word": "prenu",
+          "meaning": "x1 is a person",
+          "ask": "word",
+          "example": {
+            "jbo": "do prenu",
+            "en": "You're a person."
+          }
+        },
+        {
+          "id": "lojban/names/say-mihe-con",
+          "kind": "say",
+          "text": "mi'e .con.",
+          "en": "I'm Sean.",
+          "tip": "*MEE-heh SHAWN*, with a small stop before the name. Swap in your own name if it's different."
+        },
+        {
+          "id": "lojban/names/say-la-alis-cu-pendo-mi",
+          "kind": "say",
+          "text": "la .alis. cu pendo mi",
+          "en": "Alice is my friend."
+        },
+        {
+          "id": "lojban/names/write-mihe-djan",
+          "kind": "write",
+          "en": "I'm John.",
+          "answer": "mi'e .djan.",
+          "also": [
+            "mi'e la .djan."
+          ]
+        },
+        {
+          "id": "lojban/names/nanmu-word",
+          "kind": "word",
+          "word": "nanmu",
+          "meaning": "x1 is a man",
+          "ask": "word",
+          "example": {
+            "jbo": "la .djan. cu nanmu",
+            "en": "John is a man."
+          }
+        },
+        {
+          "id": "lojban/names/ninmu-word",
+          "kind": "word",
+          "word": "ninmu",
+          "meaning": "x1 is a woman",
+          "ask": "word",
+          "example": {
+            "jbo": "la .alis. cu ninmu",
+            "en": "Alice is a woman."
+          }
+        },
+        {
+          "id": "lojban/names/pendo-word",
+          "kind": "word",
+          "word": "pendo",
+          "meaning": "x1 is a friend of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "do pendo mi",
+            "en": "You're my friend."
+          }
+        },
+        {
+          "id": "lojban/names/zo-word",
+          "kind": "word",
+          "word": "zo",
+          "meaning": "quotes the next word",
+          "ask": "word",
+          "example": {
+            "jbo": "zo .djan. cmene mi",
+            "en": "My name is John."
+          }
+        },
+        {
+          "id": "lojban/names/write-la-djan-cu-prami-la-alis",
+          "kind": "write",
+          "en": "John loves Alice.",
+          "answer": "la .djan. cu prami la .alis."
+        },
+        {
+          "id": "lojban/names/write-la-alis-cu-viska-lo-gerku",
+          "kind": "write",
+          "en": "Alice sees the dog.",
+          "answer": "la .alis. cu viska lo gerku"
+        },
+        {
+          "id": "lojban/names/write-do-pendo-mi",
+          "kind": "write",
+          "en": "You're my friend.",
+          "answer": "do pendo mi"
+        },
+        {
+          "id": "lojban/names/write-zo-alis-cmene-mi",
+          "kind": "write",
+          "en": "My name is Alice.",
+          "answer": "zo .alis. cmene mi",
+          "hint": "«cmene»: x1 is the name of x2. Quote the name with «zo»."
+        }
+      ]
+    },
+    {
+      "id": "greetings",
+      "title": "Hello, thank you, goodbye",
+      "unit": 2,
+      "lesson": [
+        "Greetings are little words that you point at someone. Say the greeting, then who it's for:",
+        {
+          "jbo": "coi do",
+          "en": "Hello, you."
+        },
+        {
+          "jbo": "coi .alis.",
+          "en": "Hello, Alice."
+        },
+        "Notice that the name needs no «la» here, just as after «mi'e». To greet a whole room, use «ro do», *all of you*:",
+        {
+          "jbo": "coi ro do",
+          "en": "Hello, everyone."
+        },
+        {
+          "h": "The ones you need"
+        },
+        {
+          "list": [
+            "«coi»: hello",
+            "«co'o»: goodbye",
+            "«ki'e»: thank you",
+            "«je'e»: got it, or *you're welcome*",
+            "«fi'i»: welcome, make yourself at home",
+            "«doi»: just gets someone's attention, like *O* or *hey*"
+          ]
+        },
+        {
+          "jbo": "ki'e do",
+          "en": "Thank you."
+        },
+        {
+          "jbo": "je'e",
+          "en": "You're welcome. (Received.)"
+        },
+        "«je'e» means the message arrived. Said after thanks, it does the job of *you're welcome*; said after a request or some news, it's *understood*.",
+        {
+          "jbo": "doi .djan. mi prami do",
+          "en": "John, I love you."
+        },
+        "These words don't add to the claim. They sit beside it, wherever you like: at the start, the end, or in between. But they do settle who «do» is: here, John.",
+        {
+          "h": "One sentence after another"
+        },
+        "Between two sentences, say «.i». It's a full stop you can hear, placed at the start of the new sentence.",
+        {
+          "jbo": "coi .alis. .i mi'e .djan.",
+          "en": "Hello, Alice. I'm John."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/greetings/coi",
+          "kind": "word",
+          "word": "coi",
+          "meaning": "hello",
+          "ask": "meaning",
+          "example": {
+            "jbo": "coi .alis.",
+            "en": "Hello, Alice."
+          }
+        },
+        {
+          "id": "lojban/greetings/coho",
+          "kind": "word",
+          "word": "co'o",
+          "meaning": "goodbye",
+          "ask": "meaning",
+          "example": {
+            "jbo": "co'o ro do",
+            "en": "Goodbye, everyone."
+          }
+        },
+        {
+          "id": "lojban/greetings/kihe",
+          "kind": "word",
+          "word": "ki'e",
+          "meaning": "thank you",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ki'e do",
+            "en": "Thank you."
+          }
+        },
+        {
+          "id": "lojban/greetings/jehe",
+          "kind": "word",
+          "word": "je'e",
+          "meaning": "got it; you're welcome",
+          "ask": "meaning",
+          "example": {
+            "jbo": "je'e do",
+            "en": "Got it."
+          }
+        },
+        {
+          "id": "lojban/greetings/thanks",
+          "kind": "choice",
+          "prompt": "Someone says «ki'e do». What do you answer?",
+          "choices": [
+            "«je'e»",
+            "«coi»",
+            "«doi»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/greetings/hear-coho-do",
+          "kind": "listen",
+          "text": "co'o do",
+          "hear": [
+            "co'o do",
+            "coi do"
+          ],
+          "en": "Goodbye."
+        },
+        {
+          "id": "lojban/greetings/fihi",
+          "kind": "word",
+          "word": "fi'i",
+          "meaning": "welcome (make yourself at home)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "fi'i do",
+            "en": "Welcome!"
+          }
+        },
+        {
+          "id": "lojban/greetings/doi",
+          "kind": "word",
+          "word": "doi",
+          "meaning": "speaking to … (gets their attention)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "doi .djan. mi viska do",
+            "en": "John, I see you."
+          }
+        },
+        {
+          "id": "lojban/greetings/ro",
+          "kind": "word",
+          "word": "ro",
+          "meaning": "all, every",
+          "ask": "meaning",
+          "example": {
+            "jbo": "coi ro do",
+            "en": "Hello, everyone."
+          }
+        },
+        {
+          "id": "lojban/greetings/i",
+          "kind": "word",
+          "word": "i",
+          "meaning": "starts a new sentence",
+          "ask": "meaning",
+          "example": {
+            "jbo": "coi .alis. .i mi'e .djan.",
+            "en": "Hello, Alice. I'm John."
+          }
+        },
+        {
+          "id": "lojban/greetings/everyone",
+          "kind": "choice",
+          "prompt": "How do you greet a whole room?",
+          "choices": [
+            "«coi ro do»",
+            "«doi ro do»",
+            "«co'o ro do»"
+          ],
+          "answer": 0,
+          "explain": "«doi» only gets their attention, and «co'o» says goodbye."
+        },
+        {
+          "id": "lojban/greetings/hear-kihe-djan",
+          "kind": "listen",
+          "text": "ki'e .djan.",
+          "en": "Thank you, John."
+        },
+        {
+          "id": "lojban/greetings/coi-word",
+          "kind": "word",
+          "word": "coi",
+          "meaning": "hello",
+          "ask": "word",
+          "example": {
+            "jbo": "coi .alis.",
+            "en": "Hello, Alice."
+          }
+        },
+        {
+          "id": "lojban/greetings/coho-word",
+          "kind": "word",
+          "word": "co'o",
+          "meaning": "goodbye",
+          "ask": "word",
+          "example": {
+            "jbo": "co'o ro do",
+            "en": "Goodbye, everyone."
+          }
+        },
+        {
+          "id": "lojban/greetings/kihe-word",
+          "kind": "word",
+          "word": "ki'e",
+          "meaning": "thank you",
+          "ask": "word",
+          "example": {
+            "jbo": "ki'e do",
+            "en": "Thank you."
+          }
+        },
+        {
+          "id": "lojban/greetings/jehe-word",
+          "kind": "word",
+          "word": "je'e",
+          "meaning": "got it; you're welcome",
+          "ask": "word",
+          "example": {
+            "jbo": "je'e do",
+            "en": "Got it."
+          }
+        },
+        {
+          "id": "lojban/greetings/say-coi-ro-do",
+          "kind": "say",
+          "text": "coi ro do",
+          "en": "Hello, everyone."
+        },
+        {
+          "id": "lojban/greetings/say-kihe-do",
+          "kind": "say",
+          "text": "ki'e do",
+          "en": "Thank you."
+        },
+        {
+          "id": "lojban/greetings/say-coho-alis",
+          "kind": "say",
+          "text": "co'o .alis.",
+          "en": "Goodbye, Alice."
+        },
+        {
+          "id": "lojban/greetings/fihi-word",
+          "kind": "word",
+          "word": "fi'i",
+          "meaning": "welcome (make yourself at home)",
+          "ask": "word",
+          "example": {
+            "jbo": "fi'i do",
+            "en": "Welcome!"
+          }
+        },
+        {
+          "id": "lojban/greetings/doi-word",
+          "kind": "word",
+          "word": "doi",
+          "meaning": "speaking to … (gets their attention)",
+          "ask": "word",
+          "example": {
+            "jbo": "doi .djan. mi viska do",
+            "en": "John, I see you."
+          }
+        },
+        {
+          "id": "lojban/greetings/ro-word",
+          "kind": "word",
+          "word": "ro",
+          "meaning": "all, every",
+          "ask": "word",
+          "example": {
+            "jbo": "coi ro do",
+            "en": "Hello, everyone."
+          }
+        },
+        {
+          "id": "lojban/greetings/i-word",
+          "kind": "word",
+          "word": "i",
+          "meaning": "starts a new sentence",
+          "ask": "word",
+          "example": {
+            "jbo": "coi .alis. .i mi'e .djan.",
+            "en": "Hello, Alice. I'm John."
+          }
+        },
+        {
+          "id": "lojban/greetings/write-coi-djan",
+          "kind": "write",
+          "en": "Hello, John.",
+          "answer": "coi .djan.",
+          "also": [
+            "coi la .djan.",
+            "coi do doi .djan.",
+            "coi doi .djan.",
+            "doi .djan. coi"
+          ]
+        },
+        {
+          "id": "lojban/greetings/write-kihe-alis",
+          "kind": "write",
+          "en": "Thank you, Alice.",
+          "answer": "ki'e .alis.",
+          "also": [
+            "ki'e la .alis.",
+            "ki'e do doi .alis.",
+            "ki'e doi .alis.",
+            "doi .alis. ki'e",
+            "doi .alis. ki'e do"
+          ]
+        },
+        {
+          "id": "lojban/greetings/write-coho-ro-do",
+          "kind": "write",
+          "en": "Goodbye, everyone.",
+          "answer": "co'o ro do"
+        },
+        {
+          "id": "lojban/greetings/write-coi-i-mihe-con",
+          "kind": "write",
+          "en": "Hello. I'm Sean.",
+          "answer": "coi .i mi'e .con.",
+          "also": [
+            "coi mi'e .con.",
+            "coi do mi'e .con.",
+            "coi do .i mi'e .con.",
+            "coi mi'e la .con.",
+            "coi .i mi'e la .con.",
+            "coi do .i mi'e la .con.",
+            "coi do mi'e la .con."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yes-no",
+      "title": "Yes, no and not",
+      "unit": 3,
+      "lesson": [
+        "Turn any claim into a yes-or-no question by putting «xu» at the front. Nothing else changes:",
+        {
+          "jbo": "do nelci lo mlatu",
+          "en": "You like cats."
+        },
+        {
+          "jbo": "xu do nelci lo mlatu",
+          "en": "Do you like cats?"
+        },
+        {
+          "h": "Answering"
+        },
+        "There is no single word for *yes*. Instead you repeat the claim. «go'i» does that in one word: it stands for the whole last claim.",
+        {
+          "jbo": "go'i",
+          "en": "Yes. (That claim is true.)"
+        },
+        {
+          "jbo": "na go'i",
+          "en": "No. (That claim is false.)"
+        },
+        "That works for questions without «na». After a question that has one, both answers keep the *not*, so there it's clearer to say the whole claim.",
+        "And «mi» and «do» keep pointing at the same people as in the question. If I ask «xu do tatpi», your «go'i» means *yes, I'm tired*: the *do* I meant is still you.",
+        {
+          "h": "Not"
+        },
+        "«na» before the predicate says the whole claim is false. It's the `¬` from logic.",
+        {
+          "jbo": "mi na nelci lo ckafi",
+          "en": "I don't like coffee."
+        },
+        {
+          "jbo": "lo gerku na citka",
+          "en": "The dog isn't eating."
+        },
+        "«na» can stand where «cu» would, so you don't need both."
+      ],
+      "cards": [
+        {
+          "id": "lojban/yes-no/xu",
+          "kind": "word",
+          "word": "xu",
+          "meaning": "makes a yes-or-no question",
+          "ask": "meaning",
+          "example": {
+            "jbo": "xu do tatpi",
+            "en": "Are you tired?"
+          }
+        },
+        {
+          "id": "lojban/yes-no/gohi",
+          "kind": "word",
+          "word": "go'i",
+          "meaning": "the last claim again; yes",
+          "ask": "meaning",
+          "example": {
+            "jbo": "go'i",
+            "en": "Yes."
+          }
+        },
+        {
+          "id": "lojban/yes-no/na",
+          "kind": "word",
+          "word": "na",
+          "meaning": "not: the claim is false",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi na tatpi",
+            "en": "I'm not tired."
+          }
+        },
+        {
+          "id": "lojban/yes-no/tatpi",
+          "kind": "word",
+          "word": "tatpi",
+          "meaning": "x1 is tired",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi tatpi",
+            "en": "I'm tired."
+          }
+        },
+        {
+          "id": "lojban/yes-no/answer",
+          "kind": "choice",
+          "prompt": "«xu do nelci lo plise» You do. What do you say?",
+          "choices": [
+            "«go'i»",
+            "«xu»",
+            "«na go'i»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/yes-no/hear-xu-do-tatpi",
+          "kind": "listen",
+          "text": "xu do tatpi",
+          "en": "Are you tired?"
+        },
+        {
+          "id": "lojban/yes-no/gleki",
+          "kind": "word",
+          "word": "gleki",
+          "meaning": "x1 is happy about x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "xu do gleki",
+            "en": "Are you happy?"
+          }
+        },
+        {
+          "id": "lojban/yes-no/nitcu",
+          "kind": "word",
+          "word": "nitcu",
+          "meaning": "x1 needs x2 for x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nitcu lo djacu",
+            "en": "I need water."
+          }
+        },
+        {
+          "id": "lojban/yes-no/cidja",
+          "kind": "word",
+          "word": "cidja",
+          "meaning": "x1 is food for x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo plise cu cidja",
+            "en": "Apples are food."
+          }
+        },
+        {
+          "id": "lojban/yes-no/sipna",
+          "kind": "word",
+          "word": "sipna",
+          "meaning": "x1 is asleep",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo mlatu cu sipna",
+            "en": "The cat is asleep."
+          }
+        },
+        {
+          "id": "lojban/yes-no/na-means",
+          "kind": "choice",
+          "prompt": "What does «lo mlatu na sipna» say?",
+          "choices": [
+            "Something that isn't a cat is asleep",
+            "It's false that the cat is asleep",
+            "Is the cat asleep?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/yes-no/hear-na-gohi",
+          "kind": "listen",
+          "text": "na go'i",
+          "hear": [
+            "na go'i",
+            "go'i"
+          ],
+          "en": "No."
+        },
+        {
+          "id": "lojban/yes-no/xu-word",
+          "kind": "word",
+          "word": "xu",
+          "meaning": "makes a yes-or-no question",
+          "ask": "word",
+          "example": {
+            "jbo": "xu do tatpi",
+            "en": "Are you tired?"
+          }
+        },
+        {
+          "id": "lojban/yes-no/gohi-word",
+          "kind": "word",
+          "word": "go'i",
+          "meaning": "the last claim again; yes",
+          "ask": "word",
+          "example": {
+            "jbo": "go'i",
+            "en": "Yes."
+          }
+        },
+        {
+          "id": "lojban/yes-no/na-word",
+          "kind": "word",
+          "word": "na",
+          "meaning": "not: the claim is false",
+          "ask": "word",
+          "example": {
+            "jbo": "mi na tatpi",
+            "en": "I'm not tired."
+          }
+        },
+        {
+          "id": "lojban/yes-no/tatpi-word",
+          "kind": "word",
+          "word": "tatpi",
+          "meaning": "x1 is tired",
+          "ask": "word",
+          "example": {
+            "jbo": "mi tatpi",
+            "en": "I'm tired."
+          }
+        },
+        {
+          "id": "lojban/yes-no/say-xu-do-gleki",
+          "kind": "say",
+          "text": "xu do gleki",
+          "en": "Are you happy?"
+        },
+        {
+          "id": "lojban/yes-no/say-gohi-i-mi-gleki",
+          "kind": "say",
+          "text": "go'i .i mi gleki",
+          "en": "Yes, I'm happy."
+        },
+        {
+          "id": "lojban/yes-no/write-xu-do-viska-lo-gerku",
+          "kind": "write",
+          "en": "Do you see the dog?",
+          "answer": "xu do viska lo gerku"
+        },
+        {
+          "id": "lojban/yes-no/write-mi-na-gleki",
+          "kind": "write",
+          "en": "I'm not happy.",
+          "answer": "mi na gleki"
+        },
+        {
+          "id": "lojban/yes-no/gleki-word",
+          "kind": "word",
+          "word": "gleki",
+          "meaning": "x1 is happy about x2",
+          "ask": "word",
+          "example": {
+            "jbo": "xu do gleki",
+            "en": "Are you happy?"
+          }
+        },
+        {
+          "id": "lojban/yes-no/nitcu-word",
+          "kind": "word",
+          "word": "nitcu",
+          "meaning": "x1 needs x2 for x3",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nitcu lo djacu",
+            "en": "I need water."
+          }
+        },
+        {
+          "id": "lojban/yes-no/cidja-word",
+          "kind": "word",
+          "word": "cidja",
+          "meaning": "x1 is food for x2",
+          "ask": "word",
+          "example": {
+            "jbo": "lo plise cu cidja",
+            "en": "Apples are food."
+          }
+        },
+        {
+          "id": "lojban/yes-no/sipna-word",
+          "kind": "word",
+          "word": "sipna",
+          "meaning": "x1 is asleep",
+          "ask": "word",
+          "example": {
+            "jbo": "lo mlatu cu sipna",
+            "en": "The cat is asleep."
+          }
+        },
+        {
+          "id": "lojban/yes-no/write-xu-la-alis-cu-sipna",
+          "kind": "write",
+          "en": "Is Alice asleep?",
+          "answer": "xu la .alis. cu sipna"
+        },
+        {
+          "id": "lojban/yes-no/write-lo-mlatu-na-nelci-lo-djacu",
+          "kind": "write",
+          "en": "The cat doesn't like water.",
+          "answer": "lo mlatu na nelci lo djacu"
+        },
+        {
+          "id": "lojban/yes-no/write-xu-do-nitcu-lo-cidja",
+          "kind": "write",
+          "en": "Do you need food?",
+          "answer": "xu do nitcu lo cidja"
+        },
+        {
+          "id": "lojban/yes-no/write-na-gohi",
+          "kind": "write",
+          "en": "No. (answering a yes-or-no question)",
+          "answer": "na go'i"
+        }
+      ]
+    },
+    {
+      "id": "question-words",
+      "title": "Who, what, where: fill in the blank",
+      "unit": 3,
+      "lesson": [
+        "A Lojban question is a claim with a blank. «ma» is the blank for a thing: put it in the place you want filled.",
+        {
+          "jbo": "ma prami do",
+          "en": "Who loves you?"
+        },
+        {
+          "jbo": "do prami ma",
+          "en": "Who do you love?"
+        },
+        {
+          "jbo": "do klama ma",
+          "en": "Where are you going?"
+        },
+        "English needs *who*, *what* and *where*, and moves them to the front. Lojban uses one word and leaves it where the answer goes. The place tells you what kind of answer to give: place 2 of «klama» is a destination, so «do klama ma» asks where.",
+        {
+          "h": "Answering"
+        },
+        "Just say what fills the blank:",
+        {
+          "jbo": "do klama ma",
+          "en": "Where are you going?"
+        },
+        {
+          "jbo": "lo zarci",
+          "en": "the store (a whole answer)"
+        },
+        {
+          "h": "A blank for the predicate"
+        },
+        "«mo» asks for the predicate: *what is it?*, *what's it doing?*",
+        {
+          "jbo": "do mo",
+          "en": "What are you up to?"
+        },
+        {
+          "jbo": "ti mo",
+          "en": "What is this?"
+        },
+        {
+          "jbo": "mi citka",
+          "en": "I'm eating."
+        },
+        {
+          "h": "What is your name?"
+        },
+        {
+          "jbo": "ma cmene do",
+          "en": "What's your name? (What is the name of you?)"
+        },
+        {
+          "jbo": "zo .alis. cmene mi",
+          "en": "My name is Alice."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/question-words/ma",
+          "kind": "word",
+          "word": "ma",
+          "meaning": "what? who? where? (fills a place)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ma viska mi",
+            "en": "Who sees me?"
+          }
+        },
+        {
+          "id": "lojban/question-words/mo",
+          "kind": "word",
+          "word": "mo",
+          "meaning": "what is it? what's it doing? (stands for the predicate)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do mo",
+            "en": "What are you up to?"
+          }
+        },
+        {
+          "id": "lojban/question-words/mamta",
+          "kind": "word",
+          "word": "mamta",
+          "meaning": "x1 is the mother of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ma mamta do",
+            "en": "Who is your mother?"
+          }
+        },
+        {
+          "id": "lojban/question-words/patfu",
+          "kind": "word",
+          "word": "patfu",
+          "meaning": "x1 is the father of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .djan. cu patfu mi",
+            "en": "John is my father."
+          }
+        },
+        {
+          "id": "lojban/question-words/ma-place",
+          "kind": "choice",
+          "prompt": "What does «ma dunda ti do» ask?",
+          "choices": [
+            "Who gave you this?",
+            "What did you give?",
+            "Who did you give this to?"
+          ],
+          "answer": 0,
+          "explain": "«ma» is in place 1 of «dunda»: the giver."
+        },
+        {
+          "id": "lojban/question-words/ma-or-mo",
+          "kind": "choice",
+          "prompt": "Which asks *what is this?*",
+          "choices": [
+            "«ti mo»",
+            "«ma ti»"
+          ],
+          "answer": 0,
+          "explain": "You want the predicate, so you need «mo»."
+        },
+        {
+          "id": "lojban/question-words/verba",
+          "kind": "word",
+          "word": "verba",
+          "meaning": "x1 is a child",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo verba cu citka",
+            "en": "The child is eating."
+          }
+        },
+        {
+          "id": "lojban/question-words/xabju",
+          "kind": "word",
+          "word": "xabju",
+          "meaning": "x1 lives in x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do xabju ma",
+            "en": "Where do you live?"
+          }
+        },
+        {
+          "id": "lojban/question-words/zvati",
+          "kind": "word",
+          "word": "zvati",
+          "meaning": "x1 is at x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .alis. cu zvati ma",
+            "en": "Where is Alice?"
+          }
+        },
+        {
+          "id": "lojban/question-words/djuno",
+          "kind": "word",
+          "word": "djuno",
+          "meaning": "x1 knows fact x2 about x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ma djuno",
+            "en": "Who knows?"
+          }
+        },
+        {
+          "id": "lojban/question-words/hear-do-klama-ma",
+          "kind": "listen",
+          "text": "do klama ma",
+          "en": "Where are you going?"
+        },
+        {
+          "id": "lojban/question-words/answer",
+          "kind": "choice",
+          "prompt": "«do pinxe ma» Which is an answer?",
+          "choices": [
+            "«lo tcati»",
+            "«mi go'i»",
+            "«xu»"
+          ],
+          "answer": 0,
+          "explain": "Just fill the blank: tea."
+        },
+        {
+          "id": "lojban/question-words/hear-ma-cmene-do",
+          "kind": "listen",
+          "text": "ma cmene do",
+          "en": "What's your name?"
+        },
+        {
+          "id": "lojban/question-words/ma-word",
+          "kind": "word",
+          "word": "ma",
+          "meaning": "what? who? where? (fills a place)",
+          "ask": "word",
+          "example": {
+            "jbo": "ma viska mi",
+            "en": "Who sees me?"
+          }
+        },
+        {
+          "id": "lojban/question-words/mo-word",
+          "kind": "word",
+          "word": "mo",
+          "meaning": "what is it? what's it doing? (stands for the predicate)",
+          "ask": "word",
+          "example": {
+            "jbo": "do mo",
+            "en": "What are you up to?"
+          }
+        },
+        {
+          "id": "lojban/question-words/mamta-word",
+          "kind": "word",
+          "word": "mamta",
+          "meaning": "x1 is the mother of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "ma mamta do",
+            "en": "Who is your mother?"
+          }
+        },
+        {
+          "id": "lojban/question-words/patfu-word",
+          "kind": "word",
+          "word": "patfu",
+          "meaning": "x1 is the father of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "la .djan. cu patfu mi",
+            "en": "John is my father."
+          }
+        },
+        {
+          "id": "lojban/question-words/say-ma-cmene-do",
+          "kind": "say",
+          "text": "ma cmene do",
+          "en": "What's your name?"
+        },
+        {
+          "id": "lojban/question-words/say-do-klama-ma",
+          "kind": "say",
+          "text": "do klama ma",
+          "en": "Where are you going?"
+        },
+        {
+          "id": "lojban/question-words/say-do-mo",
+          "kind": "say",
+          "text": "do mo",
+          "en": "What are you up to?"
+        },
+        {
+          "id": "lojban/question-words/write-ma-nelci-do",
+          "kind": "write",
+          "en": "Who likes you?",
+          "answer": "ma nelci do"
+        },
+        {
+          "id": "lojban/question-words/verba-word",
+          "kind": "word",
+          "word": "verba",
+          "meaning": "x1 is a child",
+          "ask": "word",
+          "example": {
+            "jbo": "lo verba cu citka",
+            "en": "The child is eating."
+          }
+        },
+        {
+          "id": "lojban/question-words/xabju-word",
+          "kind": "word",
+          "word": "xabju",
+          "meaning": "x1 lives in x2",
+          "ask": "word",
+          "example": {
+            "jbo": "do xabju ma",
+            "en": "Where do you live?"
+          }
+        },
+        {
+          "id": "lojban/question-words/zvati-word",
+          "kind": "word",
+          "word": "zvati",
+          "meaning": "x1 is at x2",
+          "ask": "word",
+          "example": {
+            "jbo": "la .alis. cu zvati ma",
+            "en": "Where is Alice?"
+          }
+        },
+        {
+          "id": "lojban/question-words/djuno-word",
+          "kind": "word",
+          "word": "djuno",
+          "meaning": "x1 knows fact x2 about x3",
+          "ask": "word",
+          "example": {
+            "jbo": "ma djuno",
+            "en": "Who knows?"
+          }
+        },
+        {
+          "id": "lojban/question-words/write-do-citka-ma",
+          "kind": "write",
+          "en": "What are you eating?",
+          "answer": "do citka ma",
+          "hint": "Put «ma» where the answer goes."
+        },
+        {
+          "id": "lojban/question-words/write-lo-verba-cu-zvati-ma",
+          "kind": "write",
+          "en": "Where is the child?",
+          "answer": "lo verba cu zvati ma"
+        },
+        {
+          "id": "lojban/question-words/write-ma-patfu-la-alis",
+          "kind": "write",
+          "en": "Who is Alice's father?",
+          "answer": "ma patfu la .alis."
+        },
+        {
+          "id": "lojban/question-words/write-la-djan-cu-xabju-ma",
+          "kind": "write",
+          "en": "Where does John live?",
+          "answer": "la .djan. cu xabju ma"
+        }
+      ]
+    },
+    {
+      "id": "pronouns",
+      "title": "We, this, that, it",
+      "unit": 3,
+      "lesson": [
+        "English *we* hides a question: are you included? Lojban makes you choose.",
+        {
+          "list": [
+            "«mi'o»: you and I",
+            "«mi'a»: we, but not you (others and I)",
+            "«ma'a»: all of us: you, I and others",
+            "«do'o»: you and others"
+          ]
+        },
+        {
+          "jbo": "mi'o klama lo zarci",
+          "en": "You and I are going to the store."
+        },
+        {
+          "jbo": "mi'a na nelci do",
+          "en": "We don't like you."
+        },
+        {
+          "h": "Pointing"
+        },
+        {
+          "list": [
+            "«ti»: this, near me",
+            "«ta»: that, near you",
+            "«tu»: that, far from both of us"
+          ]
+        },
+        {
+          "jbo": "tu zdani mi",
+          "en": "That over there is my home."
+        },
+        {
+          "h": "Referring back"
+        },
+        "«ri» repeats the last thing mentioned. It's *he*, *she*, *it* or *they*, but it always means one definite thing: the last one named.",
+        {
+          "jbo": "mi viska lo mlatu .i ri melbi",
+          "en": "I see a cat. It's beautiful."
+        },
+        "«ri» skips «mi» and «do», which don't need repeating. Here the last thing named is «lo mlatu»."
+      ],
+      "cards": [
+        {
+          "id": "lojban/pronouns/miho",
+          "kind": "word",
+          "word": "mi'o",
+          "meaning": "you and I",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi'o tatpi",
+            "en": "You and I are tired."
+          }
+        },
+        {
+          "id": "lojban/pronouns/miha",
+          "kind": "word",
+          "word": "mi'a",
+          "meaning": "we, but not you",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi'a tatpi",
+            "en": "We're tired (not you)."
+          }
+        },
+        {
+          "id": "lojban/pronouns/maha",
+          "kind": "word",
+          "word": "ma'a",
+          "meaning": "we: you, I and others",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ma'a citka",
+            "en": "We're all eating."
+          }
+        },
+        {
+          "id": "lojban/pronouns/doho",
+          "kind": "word",
+          "word": "do'o",
+          "meaning": "you and others",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do'o mo",
+            "en": "What are you all doing?"
+          }
+        },
+        {
+          "id": "lojban/pronouns/we",
+          "kind": "choice",
+          "prompt": "You tell a friend *we're going to eat*, and the friend isn't invited. Which *we*?",
+          "choices": [
+            "«mi'o»",
+            "«mi'a»",
+            "«ma'a»"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/pronouns/hear-miha-gleki",
+          "kind": "listen",
+          "text": "mi'a gleki",
+          "hear": [
+            "mi'a gleki",
+            "mi'o gleki"
+          ],
+          "en": "We're happy (not you)."
+        },
+        {
+          "id": "lojban/pronouns/ta",
+          "kind": "word",
+          "word": "ta",
+          "meaning": "that (near you)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ta mo",
+            "en": "What's that?"
+          }
+        },
+        {
+          "id": "lojban/pronouns/tu",
+          "kind": "word",
+          "word": "tu",
+          "meaning": "that, over there",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi klama tu",
+            "en": "I'm going over there."
+          }
+        },
+        {
+          "id": "lojban/pronouns/ri",
+          "kind": "word",
+          "word": "ri",
+          "meaning": "the last thing mentioned",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska lo mlatu .i ri melbi",
+            "en": "I see a cat. It's beautiful."
+          }
+        },
+        {
+          "id": "lojban/pronouns/melbi",
+          "kind": "word",
+          "word": "melbi",
+          "meaning": "x1 is beautiful to x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do melbi mi",
+            "en": "You're beautiful to me."
+          }
+        },
+        {
+          "id": "lojban/pronouns/ri-2",
+          "kind": "choice",
+          "prompt": "«la .alis. cu nelci lo gerku .i ri tatpi» Who is tired?",
+          "choices": [
+            "Alice",
+            "The dog",
+            "I am"
+          ],
+          "answer": 1,
+          "explain": "«ri» is the last thing mentioned: «lo gerku»."
+        },
+        {
+          "id": "lojban/pronouns/tu-2",
+          "kind": "choice",
+          "prompt": "You point at a far-off tree. Which word?",
+          "choices": [
+            "«ti»",
+            "«ta»",
+            "«tu»"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "lojban/pronouns/miho-word",
+          "kind": "word",
+          "word": "mi'o",
+          "meaning": "you and I",
+          "ask": "word",
+          "example": {
+            "jbo": "mi'o tatpi",
+            "en": "You and I are tired."
+          }
+        },
+        {
+          "id": "lojban/pronouns/miha-word",
+          "kind": "word",
+          "word": "mi'a",
+          "meaning": "we, but not you",
+          "ask": "word",
+          "example": {
+            "jbo": "mi'a tatpi",
+            "en": "We're tired (not you)."
+          }
+        },
+        {
+          "id": "lojban/pronouns/maha-word",
+          "kind": "word",
+          "word": "ma'a",
+          "meaning": "we: you, I and others",
+          "ask": "word",
+          "example": {
+            "jbo": "ma'a citka",
+            "en": "We're all eating."
+          }
+        },
+        {
+          "id": "lojban/pronouns/doho-word",
+          "kind": "word",
+          "word": "do'o",
+          "meaning": "you and others",
+          "ask": "word",
+          "example": {
+            "jbo": "do'o mo",
+            "en": "What are you all doing?"
+          }
+        },
+        {
+          "id": "lojban/pronouns/say-miho-klama-lo-zarci",
+          "kind": "say",
+          "text": "mi'o klama lo zarci",
+          "en": "You and I are going to the store."
+        },
+        {
+          "id": "lojban/pronouns/say-mi-viska-lo-mlatu-i-ri",
+          "kind": "say",
+          "text": "mi viska lo mlatu .i ri melbi",
+          "en": "I see a cat. It's beautiful."
+        },
+        {
+          "id": "lojban/pronouns/write-miho-gleki",
+          "kind": "write",
+          "en": "You and I are happy.",
+          "answer": "mi'o gleki"
+        },
+        {
+          "id": "lojban/pronouns/ta-word",
+          "kind": "word",
+          "word": "ta",
+          "meaning": "that (near you)",
+          "ask": "word",
+          "example": {
+            "jbo": "ta mo",
+            "en": "What's that?"
+          }
+        },
+        {
+          "id": "lojban/pronouns/tu-word",
+          "kind": "word",
+          "word": "tu",
+          "meaning": "that, over there",
+          "ask": "word",
+          "example": {
+            "jbo": "mi klama tu",
+            "en": "I'm going over there."
+          }
+        },
+        {
+          "id": "lojban/pronouns/ri-word",
+          "kind": "word",
+          "word": "ri",
+          "meaning": "the last thing mentioned",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska lo mlatu .i ri melbi",
+            "en": "I see a cat. It's beautiful."
+          }
+        },
+        {
+          "id": "lojban/pronouns/melbi-word",
+          "kind": "word",
+          "word": "melbi",
+          "meaning": "x1 is beautiful to x2",
+          "ask": "word",
+          "example": {
+            "jbo": "do melbi mi",
+            "en": "You're beautiful to me."
+          }
+        },
+        {
+          "id": "lojban/pronouns/write-tu-mo",
+          "kind": "write",
+          "en": "What is that, over there?",
+          "answer": "tu mo"
+        },
+        {
+          "id": "lojban/pronouns/write-miha-nitcu-lo-djacu",
+          "kind": "write",
+          "en": "We (not you) need water.",
+          "answer": "mi'a nitcu lo djacu"
+        },
+        {
+          "id": "lojban/pronouns/write-mi-nelci-ta",
+          "kind": "write",
+          "en": "I like that (near you).",
+          "answer": "mi nelci ta"
+        },
+        {
+          "id": "lojban/pronouns/write-mi-viska-lo-gerku-i-ri",
+          "kind": "write",
+          "en": "I see a dog. It sees me.",
+          "answer": "mi viska lo gerku .i ri viska mi",
+          "hint": "Two sentences: join them with «.i» and use «ri»."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Asking someone to do something",
+      "unit": 3,
+      "lesson": [
+        "To ask for something to be done, say the claim you want to be true, with «ko» for *you*:",
+        {
+          "jbo": "do klama ti",
+          "en": "You come here. (a claim)"
+        },
+        {
+          "jbo": "ko klama ti",
+          "en": "Come here!"
+        },
+        "«ko» means *you, make this true*. It fills a place like any other word, so it can go anywhere:",
+        {
+          "jbo": "mi nelci ko",
+          "en": "Make me like you!"
+        },
+        "«ko» is the plain form. It isn't rude, but soften it with «.e'o», *please*:",
+        {
+          "jbo": ".e'o ko sidju mi",
+          "en": "Please help me."
+        },
+        {
+          "h": "Suggestions"
+        },
+        "«.e'u» makes a claim into a suggestion, like *how about*:",
+        {
+          "jbo": ".e'u mi'o klama lo zarci",
+          "en": "How about we go to the store?"
+        },
+        {
+          "h": "Not doing something"
+        },
+        {
+          "jbo": "ko na klama ti",
+          "en": "Don't come here."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/requests/ko",
+          "kind": "word",
+          "word": "ko",
+          "meaning": "you: make this true!",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ko citka",
+            "en": "Eat!"
+          }
+        },
+        {
+          "id": "lojban/requests/eho",
+          "kind": "word",
+          "word": "e'o",
+          "meaning": "please (a request)",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".e'o ko denpa",
+            "en": "Please wait."
+          }
+        },
+        {
+          "id": "lojban/requests/ehu",
+          "kind": "word",
+          "word": "e'u",
+          "meaning": "how about … (a suggestion)",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".e'u mi'o citka",
+            "en": "How about we eat?"
+          }
+        },
+        {
+          "id": "lojban/requests/sidju",
+          "kind": "word",
+          "word": "sidju",
+          "meaning": "x1 helps x2 do x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ko sidju mi",
+            "en": "Help me!"
+          }
+        },
+        {
+          "id": "lojban/requests/ko-place",
+          "kind": "choice",
+          "prompt": "What does «mi viska ko» ask for?",
+          "choices": [
+            "Look at me!",
+            "Let me see you!",
+            "I see you"
+          ],
+          "answer": 1,
+          "explain": "*Make it true that I see you.*"
+        },
+        {
+          "id": "lojban/requests/places-cusku",
+          "kind": "places",
+          "word": "cusku",
+          "places": [
+            "who says it",
+            "what is said",
+            "who it's said to",
+            "how it's expressed"
+          ]
+        },
+        {
+          "id": "lojban/requests/denpa",
+          "kind": "word",
+          "word": "denpa",
+          "meaning": "x1 waits for x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi denpa do",
+            "en": "I'm waiting for you."
+          }
+        },
+        {
+          "id": "lojban/requests/catlu",
+          "kind": "word",
+          "word": "catlu",
+          "meaning": "x1 looks at x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ko catlu ti",
+            "en": "Look at this!"
+          }
+        },
+        {
+          "id": "lojban/requests/cusku",
+          "kind": "word",
+          "word": "cusku",
+          "meaning": "x1 says x2 to x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do cusku ma",
+            "en": "What are you saying?"
+          }
+        },
+        {
+          "id": "lojban/requests/cliva",
+          "kind": "word",
+          "word": "cliva",
+          "meaning": "x1 leaves x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi cliva ti",
+            "en": "I'm leaving here."
+          }
+        },
+        {
+          "id": "lojban/requests/stali",
+          "kind": "word",
+          "word": "stali",
+          "meaning": "x1 stays at x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ko stali ti",
+            "en": "Stay here!"
+          }
+        },
+        {
+          "id": "lojban/requests/hear-ko-catlu-ti",
+          "kind": "listen",
+          "text": "ko catlu ti",
+          "en": "Look at this!"
+        },
+        {
+          "id": "lojban/requests/soft",
+          "kind": "choice",
+          "prompt": "Which is a polite request for food?",
+          "choices": [
+            "«.e'o ko dunda lo cidja mi»",
+            "«xu do dunda lo cidja mi»",
+            "«do dunda lo cidja mi»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/requests/ko-word",
+          "kind": "word",
+          "word": "ko",
+          "meaning": "you: make this true!",
+          "ask": "word",
+          "example": {
+            "jbo": "ko citka",
+            "en": "Eat!"
+          }
+        },
+        {
+          "id": "lojban/requests/eho-word",
+          "kind": "word",
+          "word": "e'o",
+          "meaning": "please (a request)",
+          "ask": "word",
+          "example": {
+            "jbo": ".e'o ko denpa",
+            "en": "Please wait."
+          }
+        },
+        {
+          "id": "lojban/requests/ehu-word",
+          "kind": "word",
+          "word": "e'u",
+          "meaning": "how about … (a suggestion)",
+          "ask": "word",
+          "example": {
+            "jbo": ".e'u mi'o citka",
+            "en": "How about we eat?"
+          }
+        },
+        {
+          "id": "lojban/requests/sidju-word",
+          "kind": "word",
+          "word": "sidju",
+          "meaning": "x1 helps x2 do x3",
+          "ask": "word",
+          "example": {
+            "jbo": "ko sidju mi",
+            "en": "Help me!"
+          }
+        },
+        {
+          "id": "lojban/requests/say-eho-ko-sidju-mi",
+          "kind": "say",
+          "text": ".e'o ko sidju mi",
+          "en": "Please help me."
+        },
+        {
+          "id": "lojban/requests/say-ko-denpa-mi",
+          "kind": "say",
+          "text": "ko denpa mi",
+          "en": "Wait for me!"
+        },
+        {
+          "id": "lojban/requests/say-ehu-miho-klama-lo-zarci",
+          "kind": "say",
+          "text": ".e'u mi'o klama lo zarci",
+          "en": "How about we go to the store?"
+        },
+        {
+          "id": "lojban/requests/write-ko-citka-lo-plise",
+          "kind": "write",
+          "en": "Eat the apple!",
+          "answer": "ko citka lo plise"
+        },
+        {
+          "id": "lojban/requests/denpa-word",
+          "kind": "word",
+          "word": "denpa",
+          "meaning": "x1 waits for x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi denpa do",
+            "en": "I'm waiting for you."
+          }
+        },
+        {
+          "id": "lojban/requests/catlu-word",
+          "kind": "word",
+          "word": "catlu",
+          "meaning": "x1 looks at x2",
+          "ask": "word",
+          "example": {
+            "jbo": "ko catlu ti",
+            "en": "Look at this!"
+          }
+        },
+        {
+          "id": "lojban/requests/cusku-word",
+          "kind": "word",
+          "word": "cusku",
+          "meaning": "x1 says x2 to x3",
+          "ask": "word",
+          "example": {
+            "jbo": "do cusku ma",
+            "en": "What are you saying?"
+          }
+        },
+        {
+          "id": "lojban/requests/cliva-word",
+          "kind": "word",
+          "word": "cliva",
+          "meaning": "x1 leaves x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi cliva ti",
+            "en": "I'm leaving here."
+          }
+        },
+        {
+          "id": "lojban/requests/stali-word",
+          "kind": "word",
+          "word": "stali",
+          "meaning": "x1 stays at x2",
+          "ask": "word",
+          "example": {
+            "jbo": "ko stali ti",
+            "en": "Stay here!"
+          }
+        },
+        {
+          "id": "lojban/requests/write-eho-ko-denpa",
+          "kind": "write",
+          "en": "Please wait.",
+          "answer": ".e'o ko denpa",
+          "also": [
+            "ko denpa .e'o",
+            "ko .e'o denpa"
+          ]
+        },
+        {
+          "id": "lojban/requests/write-ko-dunda-lo-cukta-mi",
+          "kind": "write",
+          "en": "Give me the book!",
+          "answer": "ko dunda lo cukta mi"
+        },
+        {
+          "id": "lojban/requests/write-ko-na-catlu-mi",
+          "kind": "write",
+          "en": "Don't look at me!",
+          "answer": "ko na catlu mi"
+        },
+        {
+          "id": "lojban/requests/write-ehu-miho-pinxe-lo-tcati",
+          "kind": "write",
+          "en": "How about you and I drink tea?",
+          "answer": ".e'u mi'o pinxe lo tcati",
+          "also": [
+            "mi'o .e'u pinxe lo tcati",
+            "mi'o pinxe .e'u lo tcati"
+          ],
+          "hint": "*you and I* is «mi'o»; tea is «lo tcati»."
+        }
+      ]
+    },
+    {
+      "id": "feelings",
+      "title": "Feelings are words",
+      "unit": 3,
+      "lesson": [
+        "English shows feelings with tone of voice. Lojban has a word for each, called an *attitudinal*. Put it at the start and it colours the whole sentence:",
+        {
+          "jbo": ".ui do klama",
+          "en": "You're coming, yay!"
+        },
+        {
+          "jbo": ".oi mi tatpi",
+          "en": "Ugh, I'm tired."
+        },
+        "They add how you feel, and claim nothing. «.ui do klama» still only claims that you're coming.",
+        {
+          "h": "A starter set"
+        },
+        {
+          "list": [
+            "«.ui»: happiness",
+            "«.oi»: complaint",
+            "«.uu»: pity",
+            "«.ue»: surprise",
+            "«.ie»: agreement",
+            "«.a'o»: hope",
+            "«.au»: desire"
+          ]
+        },
+        "Hope and desire are different from the others: they paint something you'd *like* to be so, and you aren't claiming it is.",
+        {
+          "jbo": ".a'o do gleki",
+          "en": "I hope you're happy."
+        },
+        {
+          "h": "Turning them round and up"
+        },
+        "«nai» right after one gives its opposite, and «sai» makes it strong:",
+        {
+          "jbo": ".uinai do cliva",
+          "en": "Sadly, you're leaving."
+        },
+        {
+          "jbo": ".uisai do klama",
+          "en": "You're coming, hooray!"
+        },
+        {
+          "h": "Where you put it matters"
+        },
+        "After a word, a feeling is about that word:",
+        {
+          "jbo": "mi citka lo plise .ui",
+          "en": "I'm eating an *apple* (yum)."
+        },
+        {
+          "jbo": "mi .ui citka lo plise",
+          "en": "*I* get to eat the apple!"
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/feelings/ui",
+          "kind": "word",
+          "word": "ui",
+          "meaning": "happiness: yay!",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".ui do klama",
+            "en": "You're coming, yay!"
+          }
+        },
+        {
+          "id": "lojban/feelings/oi",
+          "kind": "word",
+          "word": "oi",
+          "meaning": "complaint: ugh!",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".oi mi tatpi",
+            "en": "Ugh, I'm tired."
+          }
+        },
+        {
+          "id": "lojban/feelings/uu",
+          "kind": "word",
+          "word": "uu",
+          "meaning": "pity: poor thing",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".uu do tatpi",
+            "en": "Poor you, you're tired."
+          }
+        },
+        {
+          "id": "lojban/feelings/ue",
+          "kind": "word",
+          "word": "ue",
+          "meaning": "surprise: oh!",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".ue do zvati ti",
+            "en": "Oh! You're here."
+          }
+        },
+        {
+          "id": "lojban/feelings/claim",
+          "kind": "choice",
+          "prompt": "What does «.uu lo gerku cu tatpi» claim?",
+          "choices": [
+            "That the dog is tired",
+            "That I pity the dog",
+            "That the dog is sad"
+          ],
+          "answer": 0,
+          "explain": "The pity is shown, not claimed."
+        },
+        {
+          "id": "lojban/feelings/hear-ue-do-zvati-ti",
+          "kind": "listen",
+          "text": ".ue do zvati ti",
+          "en": "Oh! You're here."
+        },
+        {
+          "id": "lojban/feelings/ie",
+          "kind": "word",
+          "word": "ie",
+          "meaning": "agreement: yes, I agree",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".ie ti melbi",
+            "en": "I agree, this is beautiful."
+          }
+        },
+        {
+          "id": "lojban/feelings/aho",
+          "kind": "word",
+          "word": "a'o",
+          "meaning": "hope: I hope",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".a'o do gleki",
+            "en": "I hope you're happy."
+          }
+        },
+        {
+          "id": "lojban/feelings/au",
+          "kind": "word",
+          "word": "au",
+          "meaning": "desire: I wish",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".au mi sipna",
+            "en": "I wish I were asleep."
+          }
+        },
+        {
+          "id": "lojban/feelings/nai",
+          "kind": "word",
+          "word": "nai",
+          "meaning": "turns the word before it into its opposite",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".uinai do cliva",
+            "en": "Sadly, you're leaving."
+          }
+        },
+        {
+          "id": "lojban/feelings/sai",
+          "kind": "word",
+          "word": "sai",
+          "meaning": "makes the feeling before it strong",
+          "ask": "meaning",
+          "example": {
+            "jbo": ".uisai mi viska do",
+            "en": "I'm so glad to see you!"
+          }
+        },
+        {
+          "id": "lojban/feelings/hope",
+          "kind": "choice",
+          "prompt": "Does «.a'o la .alis. cu klama» say that Alice is coming?",
+          "choices": [
+            "Yes",
+            "No, only that you hope so"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/feelings/nai-2",
+          "kind": "choice",
+          "prompt": "What feeling is «.ienai»?",
+          "choices": [
+            "Agreement",
+            "Disagreement",
+            "Surprise"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/feelings/ui-word",
+          "kind": "word",
+          "word": "ui",
+          "meaning": "happiness: yay!",
+          "ask": "word",
+          "example": {
+            "jbo": ".ui do klama",
+            "en": "You're coming, yay!"
+          }
+        },
+        {
+          "id": "lojban/feelings/oi-word",
+          "kind": "word",
+          "word": "oi",
+          "meaning": "complaint: ugh!",
+          "ask": "word",
+          "example": {
+            "jbo": ".oi mi tatpi",
+            "en": "Ugh, I'm tired."
+          }
+        },
+        {
+          "id": "lojban/feelings/uu-word",
+          "kind": "word",
+          "word": "uu",
+          "meaning": "pity: poor thing",
+          "ask": "word",
+          "example": {
+            "jbo": ".uu do tatpi",
+            "en": "Poor you, you're tired."
+          }
+        },
+        {
+          "id": "lojban/feelings/ue-word",
+          "kind": "word",
+          "word": "ue",
+          "meaning": "surprise: oh!",
+          "ask": "word",
+          "example": {
+            "jbo": ".ue do zvati ti",
+            "en": "Oh! You're here."
+          }
+        },
+        {
+          "id": "lojban/feelings/say-ui-do-klama",
+          "kind": "say",
+          "text": ".ui do klama",
+          "en": "You're coming, yay!",
+          "tip": "Let the voice carry a bit of the feeling too."
+        },
+        {
+          "id": "lojban/feelings/say-oi-mi-tatpi",
+          "kind": "say",
+          "text": ".oi mi tatpi",
+          "en": "Ugh, I'm tired."
+        },
+        {
+          "id": "lojban/feelings/hear-aho-do-gleki",
+          "kind": "listen",
+          "text": ".a'o do gleki",
+          "en": "I hope you're happy."
+        },
+        {
+          "id": "lojban/feelings/write-ui-do-viska-mi",
+          "kind": "write",
+          "en": "Yay, you see me!",
+          "answer": ".ui do viska mi"
+        },
+        {
+          "id": "lojban/feelings/ie-word",
+          "kind": "word",
+          "word": "ie",
+          "meaning": "agreement: yes, I agree",
+          "ask": "word",
+          "example": {
+            "jbo": ".ie ti melbi",
+            "en": "I agree, this is beautiful."
+          }
+        },
+        {
+          "id": "lojban/feelings/aho-word",
+          "kind": "word",
+          "word": "a'o",
+          "meaning": "hope: I hope",
+          "ask": "word",
+          "example": {
+            "jbo": ".a'o do gleki",
+            "en": "I hope you're happy."
+          }
+        },
+        {
+          "id": "lojban/feelings/au-word",
+          "kind": "word",
+          "word": "au",
+          "meaning": "desire: I wish",
+          "ask": "word",
+          "example": {
+            "jbo": ".au mi sipna",
+            "en": "I wish I were asleep."
+          }
+        },
+        {
+          "id": "lojban/feelings/nai-word",
+          "kind": "word",
+          "word": "nai",
+          "meaning": "turns the word before it into its opposite",
+          "ask": "word",
+          "example": {
+            "jbo": ".uinai do cliva",
+            "en": "Sadly, you're leaving."
+          }
+        },
+        {
+          "id": "lojban/feelings/sai-word",
+          "kind": "word",
+          "word": "sai",
+          "meaning": "makes the feeling before it strong",
+          "ask": "word",
+          "example": {
+            "jbo": ".uisai mi viska do",
+            "en": "I'm so glad to see you!"
+          }
+        },
+        {
+          "id": "lojban/feelings/write-aho-lo-mlatu-cu-sipna",
+          "kind": "write",
+          "en": "I hope the cat is asleep.",
+          "answer": ".a'o lo mlatu cu sipna"
+        },
+        {
+          "id": "lojban/feelings/write-oi-mi-nitcu-lo-ckafi",
+          "kind": "write",
+          "en": "Ugh, I need coffee.",
+          "answer": ".oi mi nitcu lo ckafi"
+        },
+        {
+          "id": "lojban/feelings/write-ue-lo-gerku-cu-citka-lo",
+          "kind": "write",
+          "en": "Oh! The dog is eating the book.",
+          "answer": ".ue lo gerku cu citka lo cukta"
+        },
+        {
+          "id": "lojban/feelings/write-uinai-mi-na-gleki",
+          "kind": "write",
+          "en": "Sadly, I'm not happy.",
+          "answer": ".uinai mi na gleki"
+        }
+      ]
+    },
+    {
+      "id": "swapping",
+      "title": "Swapping places: se, te, ve, xe",
+      "unit": 4,
+      "lesson": [
+        "You met this in Course 1. «se» before a predicate swaps its places 1 and 2:",
+        {
+          "jbo": "mi citka lo plise",
+          "en": "I eat the apple."
+        },
+        {
+          "jbo": "lo plise cu se citka mi",
+          "en": "The apple is eaten by me."
+        },
+        "Both say the same thing. The swap changes what comes first.",
+        {
+          "h": "Where it really earns its keep"
+        },
+        "«lo» always picks out place 1. Swap first, and «lo» can pick out any place:",
+        {
+          "list": [
+            "«lo citka»: the eater",
+            "«lo se citka»: what is eaten",
+            "«lo prami»: the lover",
+            "«lo se prami»: the one who is loved"
+          ]
+        },
+        {
+          "jbo": "do se prami mi",
+          "en": "You are loved by me."
+        },
+        "«te» swaps places 1 and 3, «ve» 1 and 4, «xe» 1 and 5. So from one word, «klama», you get five nouns:",
+        {
+          "list": [
+            "«lo klama»: the traveller",
+            "«lo se klama»: the destination",
+            "«lo te klama»: the starting point",
+            "«lo ve klama»: the route",
+            "«lo xe klama»: the vehicle"
+          ]
+        },
+        {
+          "jbo": "lo karce cu xe klama",
+          "en": "The car is the means of travel."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/swapping/se",
+          "kind": "word",
+          "word": "se",
+          "meaning": "swaps places 1 and 2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do se prami mi",
+            "en": "You are loved by me."
+          }
+        },
+        {
+          "id": "lojban/swapping/te",
+          "kind": "word",
+          "word": "te",
+          "meaning": "swaps places 1 and 3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi te dunda lo cukta",
+            "en": "I receive a book."
+          }
+        },
+        {
+          "id": "lojban/swapping/ve",
+          "kind": "word",
+          "word": "ve",
+          "meaning": "swaps places 1 and 4",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti ve klama",
+            "en": "This is a route."
+          }
+        },
+        {
+          "id": "lojban/swapping/vecnu",
+          "kind": "word",
+          "word": "vecnu",
+          "meaning": "x1 sells x2 to x3 for price x4",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi vecnu lo karce do",
+            "en": "I'm selling you the car."
+          }
+        },
+        {
+          "id": "lojban/swapping/places-vecnu",
+          "kind": "places",
+          "word": "vecnu",
+          "places": [
+            "the seller",
+            "what is sold",
+            "the buyer",
+            "the price"
+          ]
+        },
+        {
+          "id": "lojban/swapping/se-citka",
+          "kind": "choice",
+          "prompt": "What is «lo se citka»?",
+          "choices": [
+            "The eater",
+            "What is eaten",
+            "Not eating"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/swapping/ctuca",
+          "kind": "word",
+          "word": "ctuca",
+          "meaning": "x1 teaches x2 the facts x3 about x4",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .alis. cu ctuca mi",
+            "en": "Alice teaches me."
+          }
+        },
+        {
+          "id": "lojban/swapping/karce",
+          "kind": "word",
+          "word": "karce",
+          "meaning": "x1 is a car",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nitcu lo karce",
+            "en": "I need a car."
+          }
+        },
+        {
+          "id": "lojban/swapping/terpa",
+          "kind": "word",
+          "word": "terpa",
+          "meaning": "x1 is afraid of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi terpa lo gerku",
+            "en": "I'm afraid of dogs."
+          }
+        },
+        {
+          "id": "lojban/swapping/jdini",
+          "kind": "word",
+          "word": "jdini",
+          "meaning": "x1 is money",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nitcu lo jdini",
+            "en": "I need money."
+          }
+        },
+        {
+          "id": "lojban/swapping/te-dunda",
+          "kind": "choice",
+          "prompt": "«dunda»: x1 gives x2 to x3. What is «lo te dunda»?",
+          "choices": [
+            "The gift",
+            "The giver",
+            "The receiver"
+          ],
+          "answer": 2,
+          "explain": "«te» brings place 3 to the front."
+        },
+        {
+          "id": "lojban/swapping/te-vecnu",
+          "kind": "choice",
+          "prompt": "What is «lo te vecnu»?",
+          "choices": [
+            "The seller",
+            "The goods",
+            "The customer"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "lojban/swapping/hear-lo-plise-cu-se-citka-mi",
+          "kind": "listen",
+          "text": "lo plise cu se citka mi",
+          "en": "The apple is eaten by me."
+        },
+        {
+          "id": "lojban/swapping/se-word",
+          "kind": "word",
+          "word": "se",
+          "meaning": "swaps places 1 and 2",
+          "ask": "word",
+          "example": {
+            "jbo": "do se prami mi",
+            "en": "You are loved by me."
+          }
+        },
+        {
+          "id": "lojban/swapping/te-word",
+          "kind": "word",
+          "word": "te",
+          "meaning": "swaps places 1 and 3",
+          "ask": "word",
+          "example": {
+            "jbo": "mi te dunda lo cukta",
+            "en": "I receive a book."
+          }
+        },
+        {
+          "id": "lojban/swapping/ve-word",
+          "kind": "word",
+          "word": "ve",
+          "meaning": "swaps places 1 and 4",
+          "ask": "word",
+          "example": {
+            "jbo": "ti ve klama",
+            "en": "This is a route."
+          }
+        },
+        {
+          "id": "lojban/swapping/vecnu-word",
+          "kind": "word",
+          "word": "vecnu",
+          "meaning": "x1 sells x2 to x3 for price x4",
+          "ask": "word",
+          "example": {
+            "jbo": "mi vecnu lo karce do",
+            "en": "I'm selling you the car."
+          }
+        },
+        {
+          "id": "lojban/swapping/say-do-se-prami-mi",
+          "kind": "say",
+          "text": "do se prami mi",
+          "en": "You are loved by me."
+        },
+        {
+          "id": "lojban/swapping/say-lo-te-vecnu-cu-nitcu-lo",
+          "kind": "say",
+          "text": "lo te vecnu cu nitcu lo jdini",
+          "en": "The buyer needs money."
+        },
+        {
+          "id": "lojban/swapping/write-do-se-prami-la-alis",
+          "kind": "write",
+          "en": "You are loved by Alice. (Start with *you*.)",
+          "answer": "do se prami la .alis.",
+          "hint": "Swap «prami» with «se»."
+        },
+        {
+          "id": "lojban/swapping/ctuca-word",
+          "kind": "word",
+          "word": "ctuca",
+          "meaning": "x1 teaches x2 the facts x3 about x4",
+          "ask": "word",
+          "example": {
+            "jbo": "la .alis. cu ctuca mi",
+            "en": "Alice teaches me."
+          }
+        },
+        {
+          "id": "lojban/swapping/karce-word",
+          "kind": "word",
+          "word": "karce",
+          "meaning": "x1 is a car",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nitcu lo karce",
+            "en": "I need a car."
+          }
+        },
+        {
+          "id": "lojban/swapping/terpa-word",
+          "kind": "word",
+          "word": "terpa",
+          "meaning": "x1 is afraid of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi terpa lo gerku",
+            "en": "I'm afraid of dogs."
+          }
+        },
+        {
+          "id": "lojban/swapping/jdini-word",
+          "kind": "word",
+          "word": "jdini",
+          "meaning": "x1 is money",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nitcu lo jdini",
+            "en": "I need money."
+          }
+        },
+        {
+          "id": "lojban/swapping/write-lo-se-klama-cu-melbi",
+          "kind": "write",
+          "en": "The destination is beautiful.",
+          "answer": "lo se klama cu melbi"
+        },
+        {
+          "id": "lojban/swapping/write-mi-nelci-lo-se-citka",
+          "kind": "write",
+          "en": "I like what is eaten.",
+          "answer": "mi nelci lo se citka"
+        },
+        {
+          "id": "lojban/swapping/write-lo-ctuca-cu-viska-mi",
+          "kind": "write",
+          "en": "The teacher sees me.",
+          "answer": "lo ctuca cu viska mi"
+        },
+        {
+          "id": "lojban/swapping/write-mi-terpa-lo-se-ctuca",
+          "kind": "write",
+          "en": "I am afraid of the student (the one taught).",
+          "answer": "mi terpa lo se ctuca"
+        }
+      ]
+    },
+    {
+      "id": "place-tags",
+      "title": "Tagging places: fa, fe, fi, fo, fu",
+      "unit": 4,
+      "lesson": [
+        "The other way to reach a place is to label it. «fa» marks place 1, «fe» place 2, «fi» 3, «fo» 4 and «fu» 5. The vowels go in order: a, e, i, o, u.",
+        {
+          "jbo": "mi klama fu lo karce",
+          "en": "I'm going by car."
+        },
+        "Without «fu» you'd have to fill places 2, 3 and 4 first. With it you jump straight to place 5.",
+        {
+          "jbo": "mi tavla fi lo mlatu",
+          "en": "I'm talking about the cat."
+        },
+        {
+          "jbo": "mi tavla fo la .lojban.",
+          "en": "I'm talking in Lojban."
+        },
+        {
+          "h": "Counting carries on"
+        },
+        "After a tag, the next untagged thing takes the next place. In «mi klama fi lo zdani lo dargu», the home is place 3, so the road is place 4, the route:",
+        {
+          "jbo": "mi klama fi lo zdani lo dargu",
+          "en": "I'm going from home by road."
+        },
+        {
+          "h": "Any order you like"
+        },
+        {
+          "jbo": "fe do fa mi prami",
+          "en": "It's you that I love."
+        },
+        "With everything labelled, order is free. Save it for emphasis; too many tags are hard to follow.",
+        {
+          "h": "A word that needs it: tcidu"
+        },
+        "«tcidu» is *x1 reads x2 from x3*: place 2 is the words, place 3 is what they're written on. So reading a book is usually",
+        {
+          "jbo": "mi tcidu fi lo cukta",
+          "en": "I'm reading a book. (reading from it)"
+        },
+        "In casual use you'll also meet «mi tcidu lo cukta», and nobody misunderstands it."
+      ],
+      "cards": [
+        {
+          "id": "lojban/place-tags/fi",
+          "kind": "word",
+          "word": "fi",
+          "meaning": "marks place 3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi tavla fi do",
+            "en": "I'm talking about you."
+          }
+        },
+        {
+          "id": "lojban/place-tags/fo",
+          "kind": "word",
+          "word": "fo",
+          "meaning": "marks place 4",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi tavla fo la .lojban.",
+            "en": "I'm talking in Lojban."
+          }
+        },
+        {
+          "id": "lojban/place-tags/fu",
+          "kind": "word",
+          "word": "fu",
+          "meaning": "marks place 5",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi klama fu lo karce",
+            "en": "I'm going by car."
+          }
+        },
+        {
+          "id": "lojban/place-tags/fa",
+          "kind": "word",
+          "word": "fa",
+          "meaning": "marks place 1",
+          "ask": "meaning",
+          "example": {
+            "jbo": "klama fa mi",
+            "en": "I'm coming."
+          }
+        },
+        {
+          "id": "lojban/place-tags/places-tcidu",
+          "kind": "places",
+          "word": "tcidu",
+          "places": [
+            "the reader",
+            "the words read",
+            "what they're read from"
+          ]
+        },
+        {
+          "id": "lojban/place-tags/places-ciska",
+          "kind": "places",
+          "word": "ciska",
+          "places": [
+            "the writer",
+            "what is written",
+            "what it's written on",
+            "what it's written with"
+          ]
+        },
+        {
+          "id": "lojban/place-tags/fe",
+          "kind": "word",
+          "word": "fe",
+          "meaning": "marks place 2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "fe do fa mi prami",
+            "en": "It's you I love."
+          }
+        },
+        {
+          "id": "lojban/place-tags/tcidu",
+          "kind": "word",
+          "word": "tcidu",
+          "meaning": "x1 reads x2 from x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi tcidu fi lo cukta",
+            "en": "I'm reading a book."
+          }
+        },
+        {
+          "id": "lojban/place-tags/ciska",
+          "kind": "word",
+          "word": "ciska",
+          "meaning": "x1 writes x2 on x3 with x4",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi ciska fi ti",
+            "en": "I write on this."
+          }
+        },
+        {
+          "id": "lojban/place-tags/bangu",
+          "kind": "word",
+          "word": "bangu",
+          "meaning": "x1 is a language used by x2 to express x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .lojban. cu bangu mi",
+            "en": "Lojban is a language of mine."
+          }
+        },
+        {
+          "id": "lojban/place-tags/fu-2",
+          "kind": "choice",
+          "prompt": "«klama»: which tag marks the vehicle?",
+          "choices": [
+            "«fi»",
+            "«fo»",
+            "«fu»"
+          ],
+          "answer": 2,
+          "explain": "The vehicle is place 5."
+        },
+        {
+          "id": "lojban/place-tags/fi-tavla",
+          "kind": "choice",
+          "prompt": "What does «do tavla fi mi» say?",
+          "choices": [
+            "You're talking to me",
+            "You're talking about me",
+            "You're talking in my language"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/place-tags/hear-mi-klama-fu-lo-karce",
+          "kind": "listen",
+          "text": "mi klama fu lo karce",
+          "en": "I'm going by car."
+        },
+        {
+          "id": "lojban/place-tags/fi-word",
+          "kind": "word",
+          "word": "fi",
+          "meaning": "marks place 3",
+          "ask": "word",
+          "example": {
+            "jbo": "mi tavla fi do",
+            "en": "I'm talking about you."
+          }
+        },
+        {
+          "id": "lojban/place-tags/fo-word",
+          "kind": "word",
+          "word": "fo",
+          "meaning": "marks place 4",
+          "ask": "word",
+          "example": {
+            "jbo": "mi tavla fo la .lojban.",
+            "en": "I'm talking in Lojban."
+          }
+        },
+        {
+          "id": "lojban/place-tags/fu-word",
+          "kind": "word",
+          "word": "fu",
+          "meaning": "marks place 5",
+          "ask": "word",
+          "example": {
+            "jbo": "mi klama fu lo karce",
+            "en": "I'm going by car."
+          }
+        },
+        {
+          "id": "lojban/place-tags/fa-word",
+          "kind": "word",
+          "word": "fa",
+          "meaning": "marks place 1",
+          "ask": "word",
+          "example": {
+            "jbo": "klama fa mi",
+            "en": "I'm coming."
+          }
+        },
+        {
+          "id": "lojban/place-tags/say-mi-tavla-do-fo-la-lojban",
+          "kind": "say",
+          "text": "mi tavla do fo la .lojban.",
+          "en": "I'm talking to you in Lojban."
+        },
+        {
+          "id": "lojban/place-tags/say-mi-klama-lo-zarci-fu-lo",
+          "kind": "say",
+          "text": "mi klama lo zarci fu lo karce",
+          "en": "I'm going to the store by car."
+        },
+        {
+          "id": "lojban/place-tags/write-mi-tavla-fi-lo-mlatu",
+          "kind": "write",
+          "en": "I'm talking about the cat.",
+          "answer": "mi tavla fi lo mlatu"
+        },
+        {
+          "id": "lojban/place-tags/fe-word",
+          "kind": "word",
+          "word": "fe",
+          "meaning": "marks place 2",
+          "ask": "word",
+          "example": {
+            "jbo": "fe do fa mi prami",
+            "en": "It's you I love."
+          }
+        },
+        {
+          "id": "lojban/place-tags/tcidu-word",
+          "kind": "word",
+          "word": "tcidu",
+          "meaning": "x1 reads x2 from x3",
+          "ask": "word",
+          "example": {
+            "jbo": "mi tcidu fi lo cukta",
+            "en": "I'm reading a book."
+          }
+        },
+        {
+          "id": "lojban/place-tags/ciska-word",
+          "kind": "word",
+          "word": "ciska",
+          "meaning": "x1 writes x2 on x3 with x4",
+          "ask": "word",
+          "example": {
+            "jbo": "mi ciska fi ti",
+            "en": "I write on this."
+          }
+        },
+        {
+          "id": "lojban/place-tags/bangu-word",
+          "kind": "word",
+          "word": "bangu",
+          "meaning": "x1 is a language used by x2 to express x3",
+          "ask": "word",
+          "example": {
+            "jbo": "la .lojban. cu bangu mi",
+            "en": "Lojban is a language of mine."
+          }
+        },
+        {
+          "id": "lojban/place-tags/write-mi-klama-lo-zarci-fu-lo",
+          "kind": "write",
+          "en": "I go to the store by car.",
+          "answer": "mi klama lo zarci fu lo karce",
+          "also": [
+            "mi klama lo zarci zo'e zo'e lo karce"
+          ]
+        },
+        {
+          "id": "lojban/place-tags/write-xu-do-tavla-fi-mi",
+          "kind": "write",
+          "en": "Are you talking about me?",
+          "answer": "xu do tavla fi mi"
+        },
+        {
+          "id": "lojban/place-tags/write-la-alis-cu-tcidu-fi-lo",
+          "kind": "write",
+          "en": "Alice is reading a book.",
+          "answer": "la .alis. cu tcidu fi lo cukta",
+          "also": [
+            "la .alis. cu tcidu lo cukta"
+          ]
+        },
+        {
+          "id": "lojban/place-tags/write-mi-tavla-do-fo-la-lojban",
+          "kind": "write",
+          "en": "I'm talking to you in Lojban.",
+          "answer": "mi tavla do fo la .lojban."
+        }
+      ]
+    },
+    {
+      "id": "modifying",
+      "title": "Building bigger predicates: tanru",
+      "unit": 4,
+      "lesson": [
+        "Put one predicate word before another and the first colours the second. The pair is called a *tanru*.",
+        {
+          "jbo": "ti cmalu gerku",
+          "en": "This is a small dog."
+        },
+        {
+          "jbo": "mi sutra cadzu",
+          "en": "I'm walking fast."
+        },
+        "The last word is the one that counts: a «cmalu gerku» is a kind of dog, and the places are the places of «gerku». The first word only says *what kind*. How exactly it colours the second is left open, so «gerku zdani» could be a doghouse, a house full of dogs, or a house shaped like one.",
+        {
+          "jbo": "mi viska lo xunre karce",
+          "en": "I see a red car."
+        },
+        {
+          "h": "Three or more"
+        },
+        "Groups build up from the left. «cmalu nixli ckule» is a *(small girl)* school: a school for small girls. To tie the last two together instead, put «bo» between them:",
+        {
+          "jbo": "ti cmalu nixli ckule",
+          "en": "This is a school for small girls."
+        },
+        {
+          "jbo": "ti cmalu nixli bo ckule",
+          "en": "This is a small school for girls."
+        },
+        {
+          "h": "Remember cu"
+        },
+        "This is why «cu» exists. «lo sutra gerku» is *a fast dog*. «lo sutra cu gerku» is *the fast one is a dog*."
+      ],
+      "cards": [
+        {
+          "id": "lojban/modifying/barda",
+          "kind": "word",
+          "word": "barda",
+          "meaning": "x1 is big",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti barda",
+            "en": "This is big."
+          }
+        },
+        {
+          "id": "lojban/modifying/cmalu",
+          "kind": "word",
+          "word": "cmalu",
+          "meaning": "x1 is small",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nelci lo cmalu gerku",
+            "en": "I like small dogs."
+          }
+        },
+        {
+          "id": "lojban/modifying/sutra",
+          "kind": "word",
+          "word": "sutra",
+          "meaning": "x1 is fast at doing x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do sutra",
+            "en": "You're fast."
+          }
+        },
+        {
+          "id": "lojban/modifying/cadzu",
+          "kind": "word",
+          "word": "cadzu",
+          "meaning": "x1 walks on x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi cadzu",
+            "en": "I'm walking."
+          }
+        },
+        {
+          "id": "lojban/modifying/head",
+          "kind": "choice",
+          "prompt": "What is a «zdani gerku»?",
+          "choices": [
+            "A kind of home",
+            "A kind of dog"
+          ],
+          "answer": 1,
+          "explain": "The last word counts. A house dog, say."
+        },
+        {
+          "id": "lojban/modifying/cu",
+          "kind": "choice",
+          "prompt": "What does «lo barda cu mlatu» say?",
+          "choices": [
+            "A big cat",
+            "The big one is a cat"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/modifying/bajra",
+          "kind": "word",
+          "word": "bajra",
+          "meaning": "x1 runs on x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo gerku cu bajra",
+            "en": "The dog is running."
+          }
+        },
+        {
+          "id": "lojban/modifying/xunre",
+          "kind": "word",
+          "word": "xunre",
+          "meaning": "x1 is red",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo plise cu xunre",
+            "en": "The apple is red."
+          }
+        },
+        {
+          "id": "lojban/modifying/blanu",
+          "kind": "word",
+          "word": "blanu",
+          "meaning": "x1 is blue",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nelci lo blanu karce",
+            "en": "I like the blue car."
+          }
+        },
+        {
+          "id": "lojban/modifying/ckule",
+          "kind": "word",
+          "word": "ckule",
+          "meaning": "x1 is a school",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi klama lo ckule",
+            "en": "I'm going to school."
+          }
+        },
+        {
+          "id": "lojban/modifying/bo",
+          "kind": "word",
+          "word": "bo",
+          "meaning": "ties its two neighbours together first",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti cmalu nixli bo ckule",
+            "en": "This is a small school for girls."
+          }
+        },
+        {
+          "id": "lojban/modifying/hear-lo-cmalu-mlatu-cu-sutra-bajra",
+          "kind": "listen",
+          "text": "lo cmalu mlatu cu sutra bajra",
+          "en": "The small cat runs fast."
+        },
+        {
+          "id": "lojban/modifying/group",
+          "kind": "choice",
+          "prompt": "How does «sutra bajra gerku» group?",
+          "choices": [
+            "(sutra bajra) gerku: a fast-running dog",
+            "sutra (bajra gerku): a fast one among running dogs"
+          ],
+          "answer": 0,
+          "explain": "From the left, unless «bo» says otherwise."
+        },
+        {
+          "id": "lojban/modifying/barda-word",
+          "kind": "word",
+          "word": "barda",
+          "meaning": "x1 is big",
+          "ask": "word",
+          "example": {
+            "jbo": "ti barda",
+            "en": "This is big."
+          }
+        },
+        {
+          "id": "lojban/modifying/cmalu-word",
+          "kind": "word",
+          "word": "cmalu",
+          "meaning": "x1 is small",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nelci lo cmalu gerku",
+            "en": "I like small dogs."
+          }
+        },
+        {
+          "id": "lojban/modifying/sutra-word",
+          "kind": "word",
+          "word": "sutra",
+          "meaning": "x1 is fast at doing x2",
+          "ask": "word",
+          "example": {
+            "jbo": "do sutra",
+            "en": "You're fast."
+          }
+        },
+        {
+          "id": "lojban/modifying/cadzu-word",
+          "kind": "word",
+          "word": "cadzu",
+          "meaning": "x1 walks on x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi cadzu",
+            "en": "I'm walking."
+          }
+        },
+        {
+          "id": "lojban/modifying/say-mi-viska-lo-xunre-karce",
+          "kind": "say",
+          "text": "mi viska lo xunre karce",
+          "en": "I see a red car."
+        },
+        {
+          "id": "lojban/modifying/say-lo-barda-gerku-cu-bajra",
+          "kind": "say",
+          "text": "lo barda gerku cu bajra",
+          "en": "The big dog is running."
+        },
+        {
+          "id": "lojban/modifying/write-ti-xunre-cukta",
+          "kind": "write",
+          "en": "This is a red book.",
+          "answer": "ti xunre cukta"
+        },
+        {
+          "id": "lojban/modifying/bajra-word",
+          "kind": "word",
+          "word": "bajra",
+          "meaning": "x1 runs on x2",
+          "ask": "word",
+          "example": {
+            "jbo": "lo gerku cu bajra",
+            "en": "The dog is running."
+          }
+        },
+        {
+          "id": "lojban/modifying/xunre-word",
+          "kind": "word",
+          "word": "xunre",
+          "meaning": "x1 is red",
+          "ask": "word",
+          "example": {
+            "jbo": "lo plise cu xunre",
+            "en": "The apple is red."
+          }
+        },
+        {
+          "id": "lojban/modifying/blanu-word",
+          "kind": "word",
+          "word": "blanu",
+          "meaning": "x1 is blue",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nelci lo blanu karce",
+            "en": "I like the blue car."
+          }
+        },
+        {
+          "id": "lojban/modifying/ckule-word",
+          "kind": "word",
+          "word": "ckule",
+          "meaning": "x1 is a school",
+          "ask": "word",
+          "example": {
+            "jbo": "mi klama lo ckule",
+            "en": "I'm going to school."
+          }
+        },
+        {
+          "id": "lojban/modifying/bo-word",
+          "kind": "word",
+          "word": "bo",
+          "meaning": "ties its two neighbours together first",
+          "ask": "word",
+          "example": {
+            "jbo": "ti cmalu nixli bo ckule",
+            "en": "This is a small school for girls."
+          }
+        },
+        {
+          "id": "lojban/modifying/write-lo-cmalu-gerku-cu-cadzu",
+          "kind": "write",
+          "en": "The small dog is walking.",
+          "answer": "lo cmalu gerku cu cadzu"
+        },
+        {
+          "id": "lojban/modifying/write-do-sutra-bajra",
+          "kind": "write",
+          "en": "You run fast.",
+          "answer": "do sutra bajra"
+        },
+        {
+          "id": "lojban/modifying/write-mi-nelci-lo-blanu-zdani",
+          "kind": "write",
+          "en": "I like the blue house (home).",
+          "answer": "mi nelci lo blanu zdani"
+        },
+        {
+          "id": "lojban/modifying/write-xu-do-viska-lo-barda-mlatu",
+          "kind": "write",
+          "en": "Do you see the big cat?",
+          "answer": "xu do viska lo barda mlatu"
+        }
+      ]
+    },
+    {
+      "id": "linking",
+      "title": "Filling places inside a description: be",
+      "unit": 4,
+      "lesson": [
+        "«lo mamta» is *a mother*. Whose? That's place 2 of «mamta», but in a sentence the next thing you say would land in the *main* predicate's places. «be» attaches it to the word itself:",
+        {
+          "jbo": "lo mamta be mi",
+          "en": "my mother (the mother of me)"
+        },
+        {
+          "jbo": "lo mamta be mi cu sipna",
+          "en": "My mother is asleep."
+        },
+        "«be» fills place 2. For more places, add «bei»: it fills the next one.",
+        {
+          "jbo": "lo dunda be lo cukta bei mi",
+          "en": "the one who gives me a book"
+        },
+        {
+          "jbo": "lo klama be lo zarci",
+          "en": "the one going to the store"
+        },
+        "Use «be» once, then «bei» for each further place.",
+        {
+          "h": "Family"
+        },
+        "Relationship words all work this way: «lo patfu be do» is your father, «lo mensi be la .alis.» Alice's sister, «lo pendo be mi» my friend.",
+        {
+          "h": "With se"
+        },
+        {
+          "jbo": "lo se prami be mi",
+          "en": "the one I love"
+        },
+        "«se prami» is *x1 is loved by x2*, so «be mi» fills the lover's place."
+      ],
+      "cards": [
+        {
+          "id": "lojban/linking/be",
+          "kind": "word",
+          "word": "be",
+          "meaning": "attaches what follows to place 2 of the word before",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo mamta be mi",
+            "en": "my mother"
+          }
+        },
+        {
+          "id": "lojban/linking/bei",
+          "kind": "word",
+          "word": "bei",
+          "meaning": "… and to the next place after that",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo dunda be lo cukta bei mi",
+            "en": "the one who gives me a book"
+          }
+        },
+        {
+          "id": "lojban/linking/bruna",
+          "kind": "word",
+          "word": "bruna",
+          "meaning": "x1 is a brother of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .djan. cu bruna mi",
+            "en": "John is my brother."
+          }
+        },
+        {
+          "id": "lojban/linking/mensi",
+          "kind": "word",
+          "word": "mensi",
+          "meaning": "x1 is a sister of x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska lo mensi be do",
+            "en": "I see your sister."
+          }
+        },
+        {
+          "id": "lojban/linking/be-2",
+          "kind": "choice",
+          "prompt": "What is «lo patfu be la .alis.»?",
+          "choices": [
+            "Alice, a father",
+            "Alice's father",
+            "The father and Alice"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/linking/se-be",
+          "kind": "choice",
+          "prompt": "What is «lo se viska be do»?",
+          "choices": [
+            "The one who sees you",
+            "What you see"
+          ],
+          "answer": 1,
+          "explain": "«se viska» is *x1 is seen by x2*."
+        },
+        {
+          "id": "lojban/linking/speni",
+          "kind": "word",
+          "word": "speni",
+          "meaning": "x1 is married to x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .alis. cu speni la .djan.",
+            "en": "Alice is married to John."
+          }
+        },
+        {
+          "id": "lojban/linking/kansa",
+          "kind": "word",
+          "word": "kansa",
+          "meaning": "x1 is with x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi kansa do",
+            "en": "I'm with you."
+          }
+        },
+        {
+          "id": "lojban/linking/xamgu",
+          "kind": "word",
+          "word": "xamgu",
+          "meaning": "x1 is good for x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo djacu cu xamgu do",
+            "en": "Water is good for you."
+          }
+        },
+        {
+          "id": "lojban/linking/hear-lo-mamta-be-mi-cu-sipna",
+          "kind": "listen",
+          "text": "lo mamta be mi cu sipna",
+          "en": "My mother is asleep."
+        },
+        {
+          "id": "lojban/linking/bei-2",
+          "kind": "choice",
+          "prompt": "Which is *the one who gives the dog an apple*?",
+          "choices": [
+            "«lo dunda be lo plise bei lo gerku»",
+            "«lo dunda be lo gerku bei lo plise»"
+          ],
+          "answer": 0,
+          "explain": "Place 2 is the gift, place 3 the receiver."
+        },
+        {
+          "id": "lojban/linking/be-word",
+          "kind": "word",
+          "word": "be",
+          "meaning": "attaches what follows to place 2 of the word before",
+          "ask": "word",
+          "example": {
+            "jbo": "lo mamta be mi",
+            "en": "my mother"
+          }
+        },
+        {
+          "id": "lojban/linking/bei-word",
+          "kind": "word",
+          "word": "bei",
+          "meaning": "… and to the next place after that",
+          "ask": "word",
+          "example": {
+            "jbo": "lo dunda be lo cukta bei mi",
+            "en": "the one who gives me a book"
+          }
+        },
+        {
+          "id": "lojban/linking/bruna-word",
+          "kind": "word",
+          "word": "bruna",
+          "meaning": "x1 is a brother of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "la .djan. cu bruna mi",
+            "en": "John is my brother."
+          }
+        },
+        {
+          "id": "lojban/linking/say-mi-prami-lo-mamta-be-mi",
+          "kind": "say",
+          "text": "mi prami lo mamta be mi",
+          "en": "I love my mother."
+        },
+        {
+          "id": "lojban/linking/say-lo-bruna-be-do-cu-tavla",
+          "kind": "say",
+          "text": "lo bruna be do cu tavla mi",
+          "en": "Your brother is talking to me."
+        },
+        {
+          "id": "lojban/linking/write-mi-viska-lo-patfu-be-do",
+          "kind": "write",
+          "en": "I see your father.",
+          "answer": "mi viska lo patfu be do",
+          "also": [
+            "mi viska lo do patfu",
+            "mi viska lo patfu pe do"
+          ]
+        },
+        {
+          "id": "lojban/linking/mensi-word",
+          "kind": "word",
+          "word": "mensi",
+          "meaning": "x1 is a sister of x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska lo mensi be do",
+            "en": "I see your sister."
+          }
+        },
+        {
+          "id": "lojban/linking/speni-word",
+          "kind": "word",
+          "word": "speni",
+          "meaning": "x1 is married to x2",
+          "ask": "word",
+          "example": {
+            "jbo": "la .alis. cu speni la .djan.",
+            "en": "Alice is married to John."
+          }
+        },
+        {
+          "id": "lojban/linking/kansa-word",
+          "kind": "word",
+          "word": "kansa",
+          "meaning": "x1 is with x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi kansa do",
+            "en": "I'm with you."
+          }
+        },
+        {
+          "id": "lojban/linking/xamgu-word",
+          "kind": "word",
+          "word": "xamgu",
+          "meaning": "x1 is good for x2",
+          "ask": "word",
+          "example": {
+            "jbo": "lo djacu cu xamgu do",
+            "en": "Water is good for you."
+          }
+        },
+        {
+          "id": "lojban/linking/write-lo-mensi-be-mi-cu-gleki",
+          "kind": "write",
+          "en": "My sister is happy.",
+          "answer": "lo mensi be mi cu gleki",
+          "also": [
+            "lo mi mensi cu gleki",
+            "lo mensi pe mi cu gleki"
+          ]
+        },
+        {
+          "id": "lojban/linking/write-lo-pendo-be-la-alis-cu",
+          "kind": "write",
+          "en": "Alice's friend is waiting.",
+          "answer": "lo pendo be la .alis. cu denpa",
+          "also": [
+            "lo pendo pe la .alis. cu denpa",
+            "lo la .alis. pendo cu denpa"
+          ]
+        },
+        {
+          "id": "lojban/linking/write-lo-klama-be-lo-zarci-cu",
+          "kind": "write",
+          "en": "The one going to the store needs money.",
+          "answer": "lo klama be lo zarci cu nitcu lo jdini"
+        },
+        {
+          "id": "lojban/linking/write-mi-nelci-lo-bruna-be-do",
+          "kind": "write",
+          "en": "I like your brother.",
+          "answer": "mi nelci lo bruna be do",
+          "also": [
+            "mi nelci lo do bruna",
+            "mi nelci lo bruna pe do"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "belonging",
+      "title": "My, your, Alice's: pe",
+      "unit": 4,
+      "lesson": [
+        "Not everything connected with you is one of your *places*. A dog has no owner place, so «be» can't say *my dog*. Use «pe», which means *connected with*:",
+        {
+          "jbo": "lo gerku pe mi",
+          "en": "my dog"
+        },
+        {
+          "jbo": "lo cukta pe la .alis.",
+          "en": "Alice's book"
+        },
+        "«pe» is loose on purpose, like English *my*. *My book* might be the one I own, wrote or am holding, and «lo cukta pe mi» covers all of them.",
+        {
+          "h": "The short way"
+        },
+        "For «mi», «do» and other short words you can slip the owner in right after «lo»:",
+        {
+          "jbo": "lo mi gerku",
+          "en": "my dog"
+        },
+        {
+          "jbo": "lo do karce cu xunre",
+          "en": "Your car is red."
+        },
+        "It means the same as with «pe».",
+        {
+          "h": "Really owning"
+        },
+        "When it matters who the owner is, say so with «ponse», *x1 owns x2*:",
+        {
+          "jbo": "ma ponse lo karce",
+          "en": "Who owns the car?"
+        },
+        {
+          "h": "be or pe?"
+        },
+        "If the word has a place for it, «be» is more exact: «lo mamta be mi» can only be my mother. «lo mamta pe mi» is a mother connected with me somehow."
+      ],
+      "cards": [
+        {
+          "id": "lojban/belonging/pe",
+          "kind": "word",
+          "word": "pe",
+          "meaning": "connected with; belonging to",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo gerku pe mi",
+            "en": "my dog"
+          }
+        },
+        {
+          "id": "lojban/belonging/ponse",
+          "kind": "word",
+          "word": "ponse",
+          "meaning": "x1 owns x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi ponse lo karce",
+            "en": "I own a car."
+          }
+        },
+        {
+          "id": "lojban/belonging/jubme",
+          "kind": "word",
+          "word": "jubme",
+          "meaning": "x1 is a table",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo cukta pe mi cu zvati lo jubme",
+            "en": "My book is on the table (at the table)."
+          }
+        },
+        {
+          "id": "lojban/belonging/stizu",
+          "kind": "word",
+          "word": "stizu",
+          "meaning": "x1 is a chair",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo stizu cu cmalu",
+            "en": "The chair is small."
+          }
+        },
+        {
+          "id": "lojban/belonging/pe-2",
+          "kind": "choice",
+          "prompt": "Which is *your dog*?",
+          "choices": [
+            "«lo gerku be do»",
+            "«lo gerku pe do»"
+          ],
+          "answer": 1,
+          "explain": "Place 2 of «gerku» is the breed, so «be do» would make you the breed."
+        },
+        {
+          "id": "lojban/belonging/short",
+          "kind": "choice",
+          "prompt": "What is «lo mi zdani»?",
+          "choices": [
+            "My home",
+            "I am a home",
+            "Me and a home"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/belonging/kumfa",
+          "kind": "word",
+          "word": "kumfa",
+          "meaning": "x1 is a room in building x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi zvati lo kumfa pe mi",
+            "en": "I'm in my room."
+          }
+        },
+        {
+          "id": "lojban/belonging/vorme",
+          "kind": "word",
+          "word": "vorme",
+          "meaning": "x1 is a doorway between x2 and x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska lo vorme",
+            "en": "I see the door."
+          }
+        },
+        {
+          "id": "lojban/belonging/gunka",
+          "kind": "word",
+          "word": "gunka",
+          "meaning": "x1 works on x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi gunka",
+            "en": "I'm working."
+          }
+        },
+        {
+          "id": "lojban/belonging/skami",
+          "kind": "word",
+          "word": "skami",
+          "meaning": "x1 is a computer",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi ponse lo skami",
+            "en": "I own a computer."
+          }
+        },
+        {
+          "id": "lojban/belonging/hear-lo-do-karce-cu-xunre",
+          "kind": "listen",
+          "text": "lo do karce cu xunre",
+          "en": "Your car is red."
+        },
+        {
+          "id": "lojban/belonging/be-pe",
+          "kind": "choice",
+          "prompt": "Which can only mean your actual father?",
+          "choices": [
+            "«lo patfu be do»",
+            "«lo patfu pe do»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/belonging/pe-word",
+          "kind": "word",
+          "word": "pe",
+          "meaning": "connected with; belonging to",
+          "ask": "word",
+          "example": {
+            "jbo": "lo gerku pe mi",
+            "en": "my dog"
+          }
+        },
+        {
+          "id": "lojban/belonging/ponse-word",
+          "kind": "word",
+          "word": "ponse",
+          "meaning": "x1 owns x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi ponse lo karce",
+            "en": "I own a car."
+          }
+        },
+        {
+          "id": "lojban/belonging/jubme-word",
+          "kind": "word",
+          "word": "jubme",
+          "meaning": "x1 is a table",
+          "ask": "word",
+          "example": {
+            "jbo": "lo cukta pe mi cu zvati lo jubme",
+            "en": "My book is on the table (at the table)."
+          }
+        },
+        {
+          "id": "lojban/belonging/stizu-word",
+          "kind": "word",
+          "word": "stizu",
+          "meaning": "x1 is a chair",
+          "ask": "word",
+          "example": {
+            "jbo": "lo stizu cu cmalu",
+            "en": "The chair is small."
+          }
+        },
+        {
+          "id": "lojban/belonging/say-lo-mi-gerku-cu-sutra",
+          "kind": "say",
+          "text": "lo mi gerku cu sutra",
+          "en": "My dog is fast."
+        },
+        {
+          "id": "lojban/belonging/say-ma-ponse-lo-karce",
+          "kind": "say",
+          "text": "ma ponse lo karce",
+          "en": "Who owns the car?"
+        },
+        {
+          "id": "lojban/belonging/write-lo-mi-mlatu-cu-sipna",
+          "kind": "write",
+          "en": "My cat is asleep.",
+          "answer": "lo mi mlatu cu sipna",
+          "also": [
+            "lo mlatu pe mi cu sipna"
+          ]
+        },
+        {
+          "id": "lojban/belonging/kumfa-word",
+          "kind": "word",
+          "word": "kumfa",
+          "meaning": "x1 is a room in building x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi zvati lo kumfa pe mi",
+            "en": "I'm in my room."
+          }
+        },
+        {
+          "id": "lojban/belonging/vorme-word",
+          "kind": "word",
+          "word": "vorme",
+          "meaning": "x1 is a doorway between x2 and x3",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska lo vorme",
+            "en": "I see the door."
+          }
+        },
+        {
+          "id": "lojban/belonging/gunka-word",
+          "kind": "word",
+          "word": "gunka",
+          "meaning": "x1 works on x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi gunka",
+            "en": "I'm working."
+          }
+        },
+        {
+          "id": "lojban/belonging/skami-word",
+          "kind": "word",
+          "word": "skami",
+          "meaning": "x1 is a computer",
+          "ask": "word",
+          "example": {
+            "jbo": "mi ponse lo skami",
+            "en": "I own a computer."
+          }
+        },
+        {
+          "id": "lojban/belonging/write-mi-viska-lo-karce-pe-la",
+          "kind": "write",
+          "en": "I see Alice's car.",
+          "answer": "mi viska lo karce pe la .alis.",
+          "also": [
+            "mi viska lo la .alis. karce"
+          ]
+        },
+        {
+          "id": "lojban/belonging/write-lo-do-cukta-cu-barda",
+          "kind": "write",
+          "en": "Your book is big.",
+          "answer": "lo do cukta cu barda",
+          "also": [
+            "lo cukta pe do cu barda"
+          ]
+        },
+        {
+          "id": "lojban/belonging/write-ma-ponse-ti",
+          "kind": "write",
+          "en": "Who owns this?",
+          "answer": "ma ponse ti"
+        },
+        {
+          "id": "lojban/belonging/write-mi-nelci-lo-do-zdani",
+          "kind": "write",
+          "en": "I like your home.",
+          "answer": "mi nelci lo do zdani",
+          "also": [
+            "mi nelci lo zdani pe do",
+            "mi nelci lo zdani be do"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "joining",
+      "title": "And, or, but",
+      "unit": 4,
+      "lesson": [
+        "Lojban has one set of connectives, told apart by their vowel: `a` is *or*, `e` is *and*. What changes is what you're joining.",
+        {
+          "h": "Two things: .e"
+        },
+        {
+          "jbo": "mi nelci lo mlatu .e lo gerku",
+          "en": "I like cats and dogs."
+        },
+        {
+          "jbo": "mi pinxe lo ckafi .a lo tcati",
+          "en": "I drink coffee or tea (or both)."
+        },
+        "It's a shortcut for two claims: I like cats, and I like dogs.",
+        {
+          "h": "Two predicates inside a description or tanru: je"
+        },
+        {
+          "jbo": "lo gerku cu barda je xunre",
+          "en": "The dog is big and red."
+        },
+        {
+          "h": "Two whole claims about the same thing: gi'e"
+        },
+        {
+          "jbo": "mi klama lo zarci gi'e vecnu lo plise",
+          "en": "I go to the store and sell apples."
+        },
+        "Each half has its own places after it, and they share «mi».",
+        {
+          "h": "Two sentences: .i je"
+        },
+        {
+          "jbo": "mi citka .i je do pinxe",
+          "en": "I eat, and you drink."
+        },
+        {
+          "h": "But"
+        },
+        "In logic, *but* is just *and*. If you want to show the contrast, add «ku'i»:",
+        {
+          "jbo": "mi tatpi .i ku'i mi gunka",
+          "en": "I'm tired. But I'm working."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/joining/e",
+          "kind": "word",
+          "word": "e",
+          "meaning": "and (between two things)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nelci do .e la .alis.",
+            "en": "I like you and Alice."
+          }
+        },
+        {
+          "id": "lojban/joining/a",
+          "kind": "word",
+          "word": "a",
+          "meaning": "or, maybe both (between two things)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi pinxe lo ckafi .a lo tcati",
+            "en": "I drink coffee or tea."
+          }
+        },
+        {
+          "id": "lojban/joining/je",
+          "kind": "word",
+          "word": "je",
+          "meaning": "and (between two predicate words)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti barda je xunre",
+            "en": "This is big and red."
+          }
+        },
+        {
+          "id": "lojban/joining/gihe",
+          "kind": "word",
+          "word": "gi'e",
+          "meaning": "and (between two claims about the same thing)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi citka gi'e pinxe",
+            "en": "I eat and drink."
+          }
+        },
+        {
+          "id": "lojban/joining/things",
+          "kind": "choice",
+          "prompt": "*I see Alice and John.* Which joiner?",
+          "choices": [
+            "«.e»",
+            "«je»",
+            "«gi'e»"
+          ],
+          "answer": 0,
+          "explain": "You're joining two things."
+        },
+        {
+          "id": "lojban/joining/claims",
+          "kind": "choice",
+          "prompt": "*The cat eats bread and drinks milk.* Which joiner?",
+          "choices": [
+            "«.e»",
+            "«je»",
+            "«gi'e»"
+          ],
+          "answer": 2,
+          "explain": "Two claims about the cat, each with its own object."
+        },
+        {
+          "id": "lojban/joining/kuhi",
+          "kind": "word",
+          "word": "ku'i",
+          "meaning": "but, however",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi tatpi .i ku'i mi gunka",
+            "en": "I'm tired. But I'm working."
+          }
+        },
+        {
+          "id": "lojban/joining/nanba",
+          "kind": "word",
+          "word": "nanba",
+          "meaning": "x1 is bread",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi citka lo nanba",
+            "en": "I eat bread."
+          }
+        },
+        {
+          "id": "lojban/joining/ladru",
+          "kind": "word",
+          "word": "ladru",
+          "meaning": "x1 is milk",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo mlatu cu pinxe lo ladru",
+            "en": "The cat drinks milk."
+          }
+        },
+        {
+          "id": "lojban/joining/tcati",
+          "kind": "word",
+          "word": "tcati",
+          "meaning": "x1 is tea",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi pinxe lo tcati",
+            "en": "I drink tea."
+          }
+        },
+        {
+          "id": "lojban/joining/or",
+          "kind": "choice",
+          "prompt": "«do nelci lo ckafi .a lo tcati» Can you like both?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "«.a» is the inclusive *or* from logic."
+        },
+        {
+          "id": "lojban/joining/hear-mi-nelci-lo-ckafi-e-lo",
+          "kind": "listen",
+          "text": "mi nelci lo ckafi .e lo tcati",
+          "en": "I like coffee and tea."
+        },
+        {
+          "id": "lojban/joining/hear-lo-mlatu-cu-citka-gihe-sipna",
+          "kind": "listen",
+          "text": "lo mlatu cu citka gi'e sipna",
+          "en": "The cat eats and sleeps."
+        },
+        {
+          "id": "lojban/joining/e-word",
+          "kind": "word",
+          "word": "e",
+          "meaning": "and (between two things)",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nelci do .e la .alis.",
+            "en": "I like you and Alice."
+          }
+        },
+        {
+          "id": "lojban/joining/a-word",
+          "kind": "word",
+          "word": "a",
+          "meaning": "or, maybe both (between two things)",
+          "ask": "word",
+          "example": {
+            "jbo": "mi pinxe lo ckafi .a lo tcati",
+            "en": "I drink coffee or tea."
+          }
+        },
+        {
+          "id": "lojban/joining/je-word",
+          "kind": "word",
+          "word": "je",
+          "meaning": "and (between two predicate words)",
+          "ask": "word",
+          "example": {
+            "jbo": "ti barda je xunre",
+            "en": "This is big and red."
+          }
+        },
+        {
+          "id": "lojban/joining/gihe-word",
+          "kind": "word",
+          "word": "gi'e",
+          "meaning": "and (between two claims about the same thing)",
+          "ask": "word",
+          "example": {
+            "jbo": "mi citka gi'e pinxe",
+            "en": "I eat and drink."
+          }
+        },
+        {
+          "id": "lojban/joining/say-mi-nelci-lo-mlatu-e-lo",
+          "kind": "say",
+          "text": "mi nelci lo mlatu .e lo gerku",
+          "en": "I like cats and dogs."
+        },
+        {
+          "id": "lojban/joining/say-mi-citka-lo-nanba-gihe-pinxe",
+          "kind": "say",
+          "text": "mi citka lo nanba gi'e pinxe lo ladru",
+          "en": "I eat bread and drink milk."
+        },
+        {
+          "id": "lojban/joining/write-mi-viska-la-alis-e-la",
+          "kind": "write",
+          "en": "I see Alice and John.",
+          "answer": "mi viska la .alis. .e la .djan.",
+          "also": [
+            "mi viska la .djan. .e la .alis."
+          ]
+        },
+        {
+          "id": "lojban/joining/kuhi-word",
+          "kind": "word",
+          "word": "ku'i",
+          "meaning": "but, however",
+          "ask": "word",
+          "example": {
+            "jbo": "mi tatpi .i ku'i mi gunka",
+            "en": "I'm tired. But I'm working."
+          }
+        },
+        {
+          "id": "lojban/joining/nanba-word",
+          "kind": "word",
+          "word": "nanba",
+          "meaning": "x1 is bread",
+          "ask": "word",
+          "example": {
+            "jbo": "mi citka lo nanba",
+            "en": "I eat bread."
+          }
+        },
+        {
+          "id": "lojban/joining/ladru-word",
+          "kind": "word",
+          "word": "ladru",
+          "meaning": "x1 is milk",
+          "ask": "word",
+          "example": {
+            "jbo": "lo mlatu cu pinxe lo ladru",
+            "en": "The cat drinks milk."
+          }
+        },
+        {
+          "id": "lojban/joining/tcati-word",
+          "kind": "word",
+          "word": "tcati",
+          "meaning": "x1 is tea",
+          "ask": "word",
+          "example": {
+            "jbo": "mi pinxe lo tcati",
+            "en": "I drink tea."
+          }
+        },
+        {
+          "id": "lojban/joining/write-lo-karce-cu-barda-je-blanu",
+          "kind": "write",
+          "en": "The car is big and blue.",
+          "answer": "lo karce cu barda je blanu",
+          "also": [
+            "lo karce cu blanu je barda",
+            "lo karce cu barda gi'e blanu",
+            "lo karce cu blanu gi'e barda"
+          ]
+        },
+        {
+          "id": "lojban/joining/write-mi-citka-lo-nanba-a-lo",
+          "kind": "write",
+          "en": "I eat bread or an apple.",
+          "answer": "mi citka lo nanba .a lo plise",
+          "also": [
+            "mi citka lo plise .a lo nanba"
+          ]
+        },
+        {
+          "id": "lojban/joining/write-do-citka-lo-nanba-gihe-pinxe",
+          "kind": "write",
+          "en": "You eat bread and drink tea.",
+          "answer": "do citka lo nanba gi'e pinxe lo tcati",
+          "also": [
+            "do pinxe lo tcati gi'e citka lo nanba"
+          ],
+          "hint": "Two claims about the same person."
+        },
+        {
+          "id": "lojban/joining/write-mi-tatpi-i-kuhi-mi-gleki",
+          "kind": "write",
+          "en": "I'm tired. But I'm happy.",
+          "answer": "mi tatpi .i ku'i mi gleki",
+          "also": [
+            "mi tatpi .i mi ku'i gleki",
+            "mi tatpi .i je ku'i mi gleki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counting",
+      "title": "Counting",
+      "unit": 5,
+      "lesson": [
+        "The ten digits are ten little words:",
+        {
+          "list": [
+            "«no» 0, «pa» 1, «re» 2, «ci» 3, «vo» 4",
+            "«mu» 5, «xa» 6, «ze» 7, «bi» 8, «so» 9"
+          ]
+        },
+        "Longer numbers are just read digit by digit, as they're written: «pa no» is 10, «re ci» is 23, «pa so bi vo» is 1984. There are no words for *eleven* or *thirty* to learn.",
+        {
+          "h": "A memory hook"
+        },
+        "Look at the vowels. From 1 to 5 they run a, e, i, o, u: «pa», «re», «ci», «vo», «mu». Then 6 to 9 run a, e, i, o again: «xa», «ze», «bi», «so».",
+        {
+          "h": "Numbers as things"
+        },
+        "To talk about the number itself, use «li»:",
+        {
+          "jbo": "li pa no",
+          "en": "the number 10"
+        },
+        {
+          "jbo": "li re su'i re du li vo",
+          "en": "2 + 2 = 4"
+        },
+        "«su'i» is *plus* and «du» is *equals*."
+      ],
+      "cards": [
+        {
+          "id": "lojban/counting/no",
+          "kind": "word",
+          "word": "no",
+          "meaning": "zero",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/pa",
+          "kind": "word",
+          "word": "pa",
+          "meaning": "one",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/re",
+          "kind": "word",
+          "word": "re",
+          "meaning": "two",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/ci",
+          "kind": "word",
+          "word": "ci",
+          "meaning": "three",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/n42",
+          "kind": "choice",
+          "prompt": "What number is «vo re»?",
+          "choices": [
+            "24",
+            "42",
+            "6"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/counting/hear-ci-mu",
+          "kind": "listen",
+          "text": "ci mu",
+          "hear": [
+            "ci mu",
+            "mu ci",
+            "ci bi"
+          ],
+          "en": "35"
+        },
+        {
+          "id": "lojban/counting/vo",
+          "kind": "word",
+          "word": "vo",
+          "meaning": "four",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/mu",
+          "kind": "word",
+          "word": "mu",
+          "meaning": "five",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/xa",
+          "kind": "word",
+          "word": "xa",
+          "meaning": "six",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/ze",
+          "kind": "word",
+          "word": "ze",
+          "meaning": "seven",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/bi",
+          "kind": "word",
+          "word": "bi",
+          "meaning": "eight",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/so",
+          "kind": "word",
+          "word": "so",
+          "meaning": "nine",
+          "ask": "meaning"
+        },
+        {
+          "id": "lojban/counting/li",
+          "kind": "word",
+          "word": "li",
+          "meaning": "the number …",
+          "ask": "meaning",
+          "example": {
+            "jbo": "li pa no",
+            "en": "the number 10"
+          }
+        },
+        {
+          "id": "lojban/counting/suhi",
+          "kind": "word",
+          "word": "su'i",
+          "meaning": "plus",
+          "ask": "meaning",
+          "example": {
+            "jbo": "li pa su'i re du li ci",
+            "en": "1 + 2 = 3"
+          }
+        },
+        {
+          "id": "lojban/counting/du",
+          "kind": "word",
+          "word": "du",
+          "meaning": "x1 is the same thing as x2; equals",
+          "ask": "meaning",
+          "example": {
+            "jbo": "li pa no du li pa no",
+            "en": "10 = 10"
+          }
+        },
+        {
+          "id": "lojban/counting/hear-xa-ze",
+          "kind": "listen",
+          "text": "xa ze",
+          "en": "67"
+        },
+        {
+          "id": "lojban/counting/n2026",
+          "kind": "choice",
+          "prompt": "Which is 2026?",
+          "choices": [
+            "«re no re xa»",
+            "«re re no xa»",
+            "«no re xa re»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/counting/no-word",
+          "kind": "word",
+          "word": "no",
+          "meaning": "zero",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/pa-word",
+          "kind": "word",
+          "word": "pa",
+          "meaning": "one",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/re-word",
+          "kind": "word",
+          "word": "re",
+          "meaning": "two",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/ci-word",
+          "kind": "word",
+          "word": "ci",
+          "meaning": "three",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/vo-word",
+          "kind": "word",
+          "word": "vo",
+          "meaning": "four",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/mu-word",
+          "kind": "word",
+          "word": "mu",
+          "meaning": "five",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/hear-pa-bi-so",
+          "kind": "listen",
+          "text": "pa bi so",
+          "en": "189"
+        },
+        {
+          "id": "lojban/counting/say-pa-re-ci-vo-mu",
+          "kind": "say",
+          "text": "pa re ci vo mu",
+          "en": "1 2 3 4 5"
+        },
+        {
+          "id": "lojban/counting/say-xa-ze-bi-so-pa-no",
+          "kind": "say",
+          "text": "xa ze bi so pa no",
+          "en": "6 7 8 9 10"
+        },
+        {
+          "id": "lojban/counting/xa-word",
+          "kind": "word",
+          "word": "xa",
+          "meaning": "six",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/ze-word",
+          "kind": "word",
+          "word": "ze",
+          "meaning": "seven",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/bi-word",
+          "kind": "word",
+          "word": "bi",
+          "meaning": "eight",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/so-word",
+          "kind": "word",
+          "word": "so",
+          "meaning": "nine",
+          "ask": "word"
+        },
+        {
+          "id": "lojban/counting/li-word",
+          "kind": "word",
+          "word": "li",
+          "meaning": "the number …",
+          "ask": "word",
+          "example": {
+            "jbo": "li pa no",
+            "en": "the number 10"
+          }
+        },
+        {
+          "id": "lojban/counting/suhi-word",
+          "kind": "word",
+          "word": "su'i",
+          "meaning": "plus",
+          "ask": "word",
+          "example": {
+            "jbo": "li pa su'i re du li ci",
+            "en": "1 + 2 = 3"
+          }
+        },
+        {
+          "id": "lojban/counting/du-word",
+          "kind": "word",
+          "word": "du",
+          "meaning": "x1 is the same thing as x2; equals",
+          "ask": "word",
+          "example": {
+            "jbo": "li pa no du li pa no",
+            "en": "10 = 10"
+          }
+        },
+        {
+          "id": "lojban/counting/write-li-pa-mu",
+          "kind": "write",
+          "en": "the number 15",
+          "answer": "li pa mu"
+        },
+        {
+          "id": "lojban/counting/write-li-ci-suhi-vo-du-li",
+          "kind": "write",
+          "en": "3 + 4 = 7",
+          "answer": "li ci su'i vo du li ze",
+          "also": [
+            "li vo su'i ci du li ze",
+            "li ze du li ci su'i vo",
+            "li ze du li vo su'i ci"
+          ]
+        },
+        {
+          "id": "lojban/counting/write-li-ci-xa-no",
+          "kind": "write",
+          "en": "the number 360",
+          "answer": "li ci xa no"
+        }
+      ]
+    },
+    {
+      "id": "how-many",
+      "title": "How many?",
+      "unit": 5,
+      "lesson": [
+        "Put a number before «lo» or after it, and it says different things.",
+        {
+          "jbo": "ci lo gerku cu bajra",
+          "en": "Three dogs are running."
+        },
+        {
+          "jbo": "lo ci gerku cu bajra",
+          "en": "The three dogs are running."
+        },
+        "Before «lo», the number says how many the claim is true of: there may be other dogs. After «lo», it says how many there are in the group you mean.",
+        {
+          "h": "Numbers without digits"
+        },
+        {
+          "list": [
+            "«ro»: all, every",
+            "«su'o»: at least one",
+            "«so'e»: most",
+            "«so'i»: many",
+            "«so'u»: a few",
+            "«no»: none"
+          ]
+        },
+        {
+          "jbo": "ro lo mlatu cu melbi",
+          "en": "All cats are beautiful."
+        },
+        {
+          "jbo": "so'i lo prenu cu nelci lo ckafi",
+          "en": "Many people like coffee."
+        },
+        {
+          "jbo": "no lo gerku cu citka",
+          "en": "None of the dogs are eating."
+        },
+        "You know «ro» and «su'o» from logic: they're `∀` and `∃`.",
+        {
+          "h": "Asking how many"
+        },
+        "«xo» is the blank for a number:",
+        {
+          "jbo": "do ponse xo lo cukta",
+          "en": "How many books do you own?"
+        },
+        {
+          "jbo": "ci",
+          "en": "Three."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojban/how-many/suho",
+          "kind": "word",
+          "word": "su'o",
+          "meaning": "at least one; some",
+          "ask": "meaning",
+          "example": {
+            "jbo": "su'o lo prenu cu prami do",
+            "en": "Somebody loves you."
+          }
+        },
+        {
+          "id": "lojban/how-many/sohi",
+          "kind": "word",
+          "word": "so'i",
+          "meaning": "many",
+          "ask": "meaning",
+          "example": {
+            "jbo": "so'i lo verba cu nelci lo plise",
+            "en": "Many children like apples."
+          }
+        },
+        {
+          "id": "lojban/how-many/sohe",
+          "kind": "word",
+          "word": "so'e",
+          "meaning": "most",
+          "ask": "meaning",
+          "example": {
+            "jbo": "so'e lo gerku cu nelci lo djacu",
+            "en": "Most dogs like water."
+          }
+        },
+        {
+          "id": "lojban/how-many/sohu",
+          "kind": "word",
+          "word": "so'u",
+          "meaning": "a few",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska so'u lo prenu",
+            "en": "I see a few people."
+          }
+        },
+        {
+          "id": "lojban/how-many/three",
+          "kind": "choice",
+          "prompt": "Which says *the three cats are asleep*, meaning that whole group?",
+          "choices": [
+            "«ci lo mlatu cu sipna»",
+            "«lo ci mlatu cu sipna»"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/how-many/none",
+          "kind": "choice",
+          "prompt": "What does «no lo prenu cu viska mi» say?",
+          "choices": [
+            "Nobody sees me",
+            "A person doesn't see me",
+            "I see nobody"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/how-many/xo",
+          "kind": "word",
+          "word": "xo",
+          "meaning": "how many?",
+          "ask": "meaning",
+          "example": {
+            "jbo": "do viska xo lo mlatu",
+            "en": "How many cats do you see?"
+          }
+        },
+        {
+          "id": "lojban/how-many/tricu",
+          "kind": "word",
+          "word": "tricu",
+          "meaning": "x1 is a tree",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi viska ci lo tricu",
+            "en": "I see three trees."
+          }
+        },
+        {
+          "id": "lojban/how-many/cipni",
+          "kind": "word",
+          "word": "cipni",
+          "meaning": "x1 is a bird",
+          "ask": "meaning",
+          "example": {
+            "jbo": "so'i lo cipni cu zvati lo tricu",
+            "en": "Many birds are in the tree (at the tree)."
+          }
+        },
+        {
+          "id": "lojban/how-many/xrula",
+          "kind": "word",
+          "word": "xrula",
+          "meaning": "x1 is a flower",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo xrula cu melbi",
+            "en": "The flower is beautiful."
+          }
+        },
+        {
+          "id": "lojban/how-many/hear-mi-viska-ci-lo-cipni",
+          "kind": "listen",
+          "text": "mi viska ci lo cipni",
+          "hear": [
+            "mi viska ci lo cipni",
+            "mi viska vo lo cipni"
+          ],
+          "en": "I see three birds."
+        },
+        {
+          "id": "lojban/how-many/forall",
+          "kind": "choice",
+          "prompt": "Which is closest to `∀x (M(x) → B(x))`, with M cat and B beautiful?",
+          "choices": [
+            "«su'o lo mlatu cu melbi»",
+            "«ro lo mlatu cu melbi»"
+          ],
+          "answer": 1,
+          "explain": "One difference: in the reference grammar, «ro lo mlatu» also implies that there are some cats. `∀` in logic doesn't."
+        },
+        {
+          "id": "lojban/how-many/suho-word",
+          "kind": "word",
+          "word": "su'o",
+          "meaning": "at least one; some",
+          "ask": "word",
+          "example": {
+            "jbo": "su'o lo prenu cu prami do",
+            "en": "Somebody loves you."
+          }
+        },
+        {
+          "id": "lojban/how-many/sohi-word",
+          "kind": "word",
+          "word": "so'i",
+          "meaning": "many",
+          "ask": "word",
+          "example": {
+            "jbo": "so'i lo verba cu nelci lo plise",
+            "en": "Many children like apples."
+          }
+        },
+        {
+          "id": "lojban/how-many/sohe-word",
+          "kind": "word",
+          "word": "so'e",
+          "meaning": "most",
+          "ask": "word",
+          "example": {
+            "jbo": "so'e lo gerku cu nelci lo djacu",
+            "en": "Most dogs like water."
+          }
+        },
+        {
+          "id": "lojban/how-many/sohu-word",
+          "kind": "word",
+          "word": "so'u",
+          "meaning": "a few",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska so'u lo prenu",
+            "en": "I see a few people."
+          }
+        },
+        {
+          "id": "lojban/how-many/say-ro-lo-mlatu-cu-melbi",
+          "kind": "say",
+          "text": "ro lo mlatu cu melbi",
+          "en": "All cats are beautiful."
+        },
+        {
+          "id": "lojban/how-many/say-do-ponse-xo-lo-cukta",
+          "kind": "say",
+          "text": "do ponse xo lo cukta",
+          "en": "How many books do you own?"
+        },
+        {
+          "id": "lojban/how-many/write-mi-viska-re-lo-gerku",
+          "kind": "write",
+          "en": "I see two dogs.",
+          "answer": "mi viska re lo gerku",
+          "also": [
+            "mi viska re gerku"
+          ]
+        },
+        {
+          "id": "lojban/how-many/xo-word",
+          "kind": "word",
+          "word": "xo",
+          "meaning": "how many?",
+          "ask": "word",
+          "example": {
+            "jbo": "do viska xo lo mlatu",
+            "en": "How many cats do you see?"
+          }
+        },
+        {
+          "id": "lojban/how-many/tricu-word",
+          "kind": "word",
+          "word": "tricu",
+          "meaning": "x1 is a tree",
+          "ask": "word",
+          "example": {
+            "jbo": "mi viska ci lo tricu",
+            "en": "I see three trees."
+          }
+        },
+        {
+          "id": "lojban/how-many/cipni-word",
+          "kind": "word",
+          "word": "cipni",
+          "meaning": "x1 is a bird",
+          "ask": "word",
+          "example": {
+            "jbo": "so'i lo cipni cu zvati lo tricu",
+            "en": "Many birds are in the tree (at the tree)."
+          }
+        },
+        {
+          "id": "lojban/how-many/xrula-word",
+          "kind": "word",
+          "word": "xrula",
+          "meaning": "x1 is a flower",
+          "ask": "word",
+          "example": {
+            "jbo": "lo xrula cu melbi",
+            "en": "The flower is beautiful."
+          }
+        },
+        {
+          "id": "lojban/how-many/write-ro-lo-prenu-cu-nitcu-lo",
+          "kind": "write",
+          "en": "All people need water.",
+          "answer": "ro lo prenu cu nitcu lo djacu",
+          "also": [
+            "ro prenu cu nitcu lo djacu"
+          ]
+        },
+        {
+          "id": "lojban/how-many/write-do-viska-xo-lo-tricu",
+          "kind": "write",
+          "en": "How many trees do you see?",
+          "answer": "do viska xo lo tricu",
+          "also": [
+            "do viska xo tricu"
+          ]
+        },
+        {
+          "id": "lojban/how-many/write-sohi-lo-prenu-cu-nelci-lo",
+          "kind": "write",
+          "en": "Many people like flowers.",
+          "answer": "so'i lo prenu cu nelci lo xrula",
+          "also": [
+            "so'i prenu cu nelci lo xrula"
+          ]
+        },
+        {
+          "id": "lojban/how-many/write-no-lo-prenu-cu-gleki",
+          "kind": "write",
+          "en": "Nobody is happy.",
+          "answer": "no lo prenu cu gleki",
+          "also": [
+            "no prenu cu gleki"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time",
+      "title": "Past, present, future",
+      "unit": 5,
+      "lesson": [
+        "Until now nothing has said *when*. «mi klama» covers *I go*, *I went* and *I will go*. When it matters, put a time word before the predicate:",
+        {
+          "jbo": "mi pu klama",
+          "en": "I went."
+        },
+        {
+          "jbo": "mi ca klama",
+          "en": "I'm going (now)."
+        },
+        {
+          "jbo": "mi ba klama",
+          "en": "I will go."
+        },
+        "The time word also does the job of «cu»: «lo gerku pu bajra», *the dog ran*. You don't need both.",
+        "Once the time is clear you can stop marking it. Lojban never forces you to say it.",
+        {
+          "h": "Before, during, after something"
+        },
+        "Put a thing after the same words, and they mean *before*, *during* and *after* it:",
+        {
+          "jbo": "mi gunka ca lo cerni",
+          "en": "I work in the morning."
+        },
+        {
+          "jbo": "mi ba sipna ba lo nicte",
+          "en": "I'll sleep after the night."
+        },
+        {
+          "h": "When?"
+        },
+        "So *when* is just the blank again:",
+        {
+          "jbo": "do cliva ca ma",
+          "en": "When are you leaving?"
+        },
+        {
+          "h": "How far away"
+        },
+        "«zi» is a short time away, «za» a while, «zu» a long time:",
+        {
+          "jbo": "mi puzi citka",
+          "en": "I just ate."
+        },
+        {
+          "jbo": "mi bazu klama",
+          "en": "I'll come, a long time from now."
+        },
+        "They join onto any of the three: «bazi» is *soon*, «puzu» *long ago*."
+      ],
+      "cards": [
+        {
+          "id": "lojban/time/pu",
+          "kind": "word",
+          "word": "pu",
+          "meaning": "in the past; before",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi pu viska do",
+            "en": "I saw you."
+          }
+        },
+        {
+          "id": "lojban/time/ca",
+          "kind": "word",
+          "word": "ca",
+          "meaning": "now; at the time of",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi ca citka",
+            "en": "I'm eating now."
+          }
+        },
+        {
+          "id": "lojban/time/ba",
+          "kind": "word",
+          "word": "ba",
+          "meaning": "in the future; after",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi ba sidju do",
+            "en": "I will help you."
+          }
+        },
+        {
+          "id": "lojban/time/djedi",
+          "kind": "word",
+          "word": "djedi",
+          "meaning": "x1 is a period of x2 full days",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi pu gunka ca re lo djedi",
+            "en": "I worked on two days."
+          }
+        },
+        {
+          "id": "lojban/time/pu-2",
+          "kind": "choice",
+          "prompt": "What does «la .alis. pu tavla mi» say?",
+          "choices": [
+            "Alice talked to me",
+            "Alice will talk to me",
+            "Alice is talking to me"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojban/time/puzi",
+          "kind": "choice",
+          "prompt": "What does «mi puzi pinxe lo ckafi» say?",
+          "choices": [
+            "I drank coffee long ago",
+            "I just drank coffee",
+            "I'll drink coffee soon"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/time/cerni",
+          "kind": "word",
+          "word": "cerni",
+          "meaning": "x1 is the morning of day x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi pinxe lo ckafi ca lo cerni",
+            "en": "I drink coffee in the morning."
+          }
+        },
+        {
+          "id": "lojban/time/vanci",
+          "kind": "word",
+          "word": "vanci",
+          "meaning": "x1 is the evening of day x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi tcidu ca lo vanci",
+            "en": "I read in the evening."
+          }
+        },
+        {
+          "id": "lojban/time/nicte",
+          "kind": "word",
+          "word": "nicte",
+          "meaning": "x1 is the night of day x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo mlatu cu bajra ca lo nicte",
+            "en": "The cat runs at night."
+          }
+        },
+        {
+          "id": "lojban/time/zi",
+          "kind": "word",
+          "word": "zi",
+          "meaning": "a short time away",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi bazi cliva",
+            "en": "I'm leaving soon."
+          }
+        },
+        {
+          "id": "lojban/time/zu",
+          "kind": "word",
+          "word": "zu",
+          "meaning": "a long time away",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi puzu nelci do",
+            "en": "I liked you long ago."
+          }
+        },
+        {
+          "id": "lojban/time/hear-mi-ba-klama",
+          "kind": "listen",
+          "text": "mi ba klama",
+          "hear": [
+            "mi ba klama",
+            "mi pu klama",
+            "mi ca klama"
+          ],
+          "en": "I will go."
+        },
+        {
+          "id": "lojban/time/ca-ma",
+          "kind": "choice",
+          "prompt": "What does «do sipna ca ma» ask?",
+          "choices": [
+            "Where do you sleep?",
+            "When do you sleep?",
+            "Why do you sleep?"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojban/time/pu-word",
+          "kind": "word",
+          "word": "pu",
+          "meaning": "in the past; before",
+          "ask": "word",
+          "example": {
+            "jbo": "mi pu viska do",
+            "en": "I saw you."
+          }
+        },
+        {
+          "id": "lojban/time/ca-word",
+          "kind": "word",
+          "word": "ca",
+          "meaning": "now; at the time of",
+          "ask": "word",
+          "example": {
+            "jbo": "mi ca citka",
+            "en": "I'm eating now."
+          }
+        },
+        {
+          "id": "lojban/time/ba-word",
+          "kind": "word",
+          "word": "ba",
+          "meaning": "in the future; after",
+          "ask": "word",
+          "example": {
+            "jbo": "mi ba sidju do",
+            "en": "I will help you."
+          }
+        },
+        {
+          "id": "lojban/time/djedi-word",
+          "kind": "word",
+          "word": "djedi",
+          "meaning": "x1 is a period of x2 full days",
+          "ask": "word",
+          "example": {
+            "jbo": "mi pu gunka ca re lo djedi",
+            "en": "I worked on two days."
+          }
+        },
+        {
+          "id": "lojban/time/say-mi-pu-klama-lo-zarci",
+          "kind": "say",
+          "text": "mi pu klama lo zarci",
+          "en": "I went to the store."
+        },
+        {
+          "id": "lojban/time/say-do-cliva-ca-ma",
+          "kind": "say",
+          "text": "do cliva ca ma",
+          "en": "When are you leaving?"
+        },
+        {
+          "id": "lojban/time/hear-mi-gunka-ca-lo-cerni",
+          "kind": "listen",
+          "text": "mi gunka ca lo cerni",
+          "en": "I work in the morning."
+        },
+        {
+          "id": "lojban/time/write-mi-pu-viska-lo-do-gerku",
+          "kind": "write",
+          "en": "I saw your dog.",
+          "answer": "mi pu viska lo do gerku",
+          "also": [
+            "mi pu viska lo gerku pe do"
+          ]
+        },
+        {
+          "id": "lojban/time/cerni-word",
+          "kind": "word",
+          "word": "cerni",
+          "meaning": "x1 is the morning of day x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi pinxe lo ckafi ca lo cerni",
+            "en": "I drink coffee in the morning."
+          }
+        },
+        {
+          "id": "lojban/time/vanci-word",
+          "kind": "word",
+          "word": "vanci",
+          "meaning": "x1 is the evening of day x2",
+          "ask": "word",
+          "example": {
+            "jbo": "mi tcidu ca lo vanci",
+            "en": "I read in the evening."
+          }
+        },
+        {
+          "id": "lojban/time/nicte-word",
+          "kind": "word",
+          "word": "nicte",
+          "meaning": "x1 is the night of day x2",
+          "ask": "word",
+          "example": {
+            "jbo": "lo mlatu cu bajra ca lo nicte",
+            "en": "The cat runs at night."
+          }
+        },
+        {
+          "id": "lojban/time/zi-word",
+          "kind": "word",
+          "word": "zi",
+          "meaning": "a short time away",
+          "ask": "word",
+          "example": {
+            "jbo": "mi bazi cliva",
+            "en": "I'm leaving soon."
+          }
+        },
+        {
+          "id": "lojban/time/zu-word",
+          "kind": "word",
+          "word": "zu",
+          "meaning": "a long time away",
+          "ask": "word",
+          "example": {
+            "jbo": "mi puzu nelci do",
+            "en": "I liked you long ago."
+          }
+        },
+        {
+          "id": "lojban/time/write-la-alis-ba-sidju-do",
+          "kind": "write",
+          "en": "Alice will help you.",
+          "answer": "la .alis. ba sidju do",
+          "also": [
+            "la .alis. cu ba sidju do"
+          ]
+        },
+        {
+          "id": "lojban/time/write-lo-mlatu-pu-sipna",
+          "kind": "write",
+          "en": "The cat was asleep.",
+          "answer": "lo mlatu pu sipna",
+          "also": [
+            "lo mlatu cu pu sipna"
+          ]
+        },
+        {
+          "id": "lojban/time/write-mi-pinxe-lo-tcati-ca-lo",
+          "kind": "write",
+          "en": "I drink tea in the evening.",
+          "answer": "mi pinxe lo tcati ca lo vanci"
+        },
+        {
+          "id": "lojban/time/write-xu-do-pu-citka-lo-plise",
+          "kind": "write",
+          "en": "Did you eat the apple?",
+          "answer": "xu do pu citka lo plise"
+        }
+      ]
+    }
+  ]
+}

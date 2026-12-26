@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-25, after M7)
+## WHERE THINGS STAND (2026-12-26, after M8)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -20,6 +20,8 @@ M6, Course 1 part 2, is done, and with it the whole of Course 1. Units 5 to 8 ad
 
 M7, Lojban writing, is done. The Lab has a Lojban tab: type a sentence and it says at once whether it's grammatical, glosses every word, and shows what the sentence says as the dictionary definition with your words in the right places. A sentence that doesn't parse gets the spot marked, the likely reason, and suggested changes that have been tested with the parser. Words missing from the dictionary get near matches. The page says plainly that it checks grammar, not meaning. Underneath is the language-pack format: Lojban is now a folder (`packs/lojban/`) with its grammar, an 18,999-word dictionary, sound table and sentence suites, and two made-up test languages prove that a new language, or a branch of one, needs only a folder. The rules for which word fills which place are checked against 49 worked examples from the reference grammar, and the view was run over all 1,603 examples from that book that parse, without a crash. It all works offline. Tests: 201 unit tests; the browser test writes a good and a bad Lojban sentence at phone size, and one with the network off.
 
+M8, Lojban part 1 and side lane part 2, is done. Course 2 now has its first 22 lessons and 588 cards: sounds, first sentences, questions, requests and feelings, moving places around, tanru, possession, joining, numbers and time. Every word and sentence can be heard, at normal or slow speed, with the network off. New card types: vocabulary both ways, places in order, listening, speaking (shadow the voice, record yourself, compare the two; recordings are never saved or sent) and writing, which is graded by what the sentence says, so any word order that says the same thing counts. The course page has a speaking practice for sentences already studied, and Progress shows words, sentences written and minutes speaking. The side lane adds the rest of the command line (pipes, searching, text tools, permissions, processes, nano, scripts, loops; 24 sandbox tasks) and the step-by-step WSL lesson for the laptop. Each unit can be skipped by passing a short check, and brought back later. Fixed on the way: a program started in the sandbox straight after "ready" could draw for the wrong screen size, and Check inside the sandbox is quicker. Tests: 289 unit tests; the browser test answers every new card type, records with a stand-in microphone, uses nano with the Ctrl key, skips a unit and plays the voice offline.
+
 Lojprob (Sean's add-on language, github.com/seanryanhoffman/lojprob at commit 007da8f) is placed as Course 5L, right after Course 5, with its own milestone then (`docs/DESIGN.md`, ADDING LANGUAGES LATER).
 
 ## OPEN ITEMS
@@ -28,12 +30,10 @@ Waiting on Sean: switching sync on. The recommendation is to reuse his existing 
 
 Sandbox source offer: the sandbox image contains GPL software (Linux, BusyBox, bash, readline, nano). `sandbox/README.md` lists every package, licence and exact source archive, the patches and configuration are committed, and the README says the repository owner will provide the source on request for three years. That promise is Sean's as the publisher; if he'd rather not carry it, the alternative is to attach the collected sources (about 250 MB) to a GitHub release once, which Claude can do on his OK.
 
-The unit-start "skip ahead" check from the design isn't built yet; it's planned with side lane part 2 (M8).
-
 Known limits: the whole log is replayed on every app start (fine now; needs a cache before tens of thousands of reviews). No undo for a mis-tapped rating yet (needs a "void" record; planned for M4). ts-fsrs 6 declares Node 24 while CI uses Node 22; it works and the tests would catch a break. The first-order model search only looks at small domains within a budget, so "no counter-model found" is evidence, not proof, and the app says so. The lab doesn't save its contents between visits. A proof card doesn't save a half-written proof if you leave the session.
 
-Known Lojban limits: the glosses and place labels are a reading aid, not a translation. The dictionary's definitions are the community's own wording and some are stiff. The suggested fixes cover common slips only, and some sentences get none. The place examples were checked against the reference grammar by Claude, not by a fluent speaker.
+Known Lojban limits: the glosses and place labels are a reading aid, not a translation. The dictionary's definitions are the community's own wording and some are stiff. The suggested fixes cover common slips only, and some sentences get none. The place examples were checked against the reference grammar by Claude, not by a fluent speaker. The same goes for the course: its sentences are AI-written (the course page says so), pass the parser and were reviewed against the dictionary and the reference grammar by a second AI pass, but no fluent speaker has read them. The Lab can't speak what you type, because the voice program itself isn't shipped. Recording was tested with a stand-in microphone, not yet on Sean's iPhone.
 
-Known sandbox limits: the first boot takes a few seconds (longer on the phone), and the image has no manual pages or network. nano is installed but the phone key row has no Ctrl key yet, so editor lessons wait for part 2.
+Known sandbox limits: the first boot takes a few seconds (longer on the phone), and the image has no manual pages or network.
 
-Next: M8, Lojban part 1 (sounds lessons, the audio pipeline, record-and-compare and shadowing, the first half of the lessons, vocabulary and place-structure cards) and side lane part 2.
+Next: M9, Lojban part 2: the rest of la karda's coverage, reading and listening with tap-to-gloss, "think in it" and timed drills, the Claude copy-and-paste bridge, Sean's README and the not-done list. That completes the brief's v1 list.

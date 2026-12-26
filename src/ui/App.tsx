@@ -2,8 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { COURSES } from '../content';
 import { openStore } from '../db';
 import { placeCards } from '../engine/content';
-import { applyReview, getScheduler, type CardState, type Scheduler } from '../engine/scheduler';
+import { applyReview, getScheduler, SCHEDULER_ID, type CardState, type Scheduler } from '../engine/scheduler';
 import type { ReviewRecord, Settings } from '../engine/types';
+import { isUnitId, skippedCards, unitRecord } from '../engine/units';
 import { CourseScreen } from './CourseScreen';
 import { Home } from './Home';
 import { LogicLab } from './LogicLab';
@@ -12,6 +13,7 @@ import { ProgressScreen } from './ProgressScreen';
 import { Session, type SessionKind } from './Session';
 import { SettingsScreen } from './SettingsScreen';
 import { TopBar, type NavTarget } from './TopBar';
+import { UnitCheck } from './UnitCheck';
 import { useSync } from '../sync/useSync';
 
 const store = openStore();
@@ -23,18 +25,24 @@ export interface AppData {
   states: Map<string, CardState>;
 }
 
-type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'progress' } | { name: 'map' } | { name: 'course'; id: string };
+type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'progress' } | { name: 'map' } | { name: 'course'; id: string } | { name: 'check'; id: string; unit: number };
 
 export function App() {
   const [data, setData] = useState<AppData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
-  const cards = useMemo(() => placeCards(COURSES), []);
+  const allCards = useMemo(() => placeCards(COURSES), []);
+  // Cards in units skipped after passing their check aren't offered, unless already started.
+  const cards = useMemo(() => {
+    if (!data) return allCards;
+    const skip = skippedCards(COURSES, data.records, (id) => data.states.has(id));
+    return skip.size ? allCards.filter((c) => !skip.has(c.card.id)) : allCards;
+  }, [allCards, data]);
 
   const load = useCallback(async () => {
     const [scheduler, settings, records] = await Promise.all([getScheduler(), store.getSettings(), store.allReviews()]);
     const states = new Map<string, CardState>();
-    for (const r of records) states.set(r.cardId, applyReview(scheduler, states.get(r.cardId), r));
+    for (const r of records) if (!isUnitId(r.cardId)) states.set(r.cardId, applyReview(scheduler, states.get(r.cardId), r));
     setData({ scheduler, settings, records, states });
   }, []);
 
@@ -53,12 +61,14 @@ export function App() {
       setData((d) => {
         if (!d) return d;
         const states = new Map(d.states);
-        states.set(r.cardId, applyReview(d.scheduler, d.states.get(r.cardId), r));
+        if (!isUnitId(r.cardId)) states.set(r.cardId, applyReview(d.scheduler, d.states.get(r.cardId), r));
         return { ...d, records: [...d.records, r], states };
       });
     },
     [],
   );
+
+  const skipUnit = (courseId: string, unit: number, skip: boolean) => record(unitRecord(courseId, unit, skip, data!.settings.deviceId, SCHEDULER_ID));
 
   if (error) return <main className="page"><p className="error">Couldn't open the app's storage: {error}</p></main>;
   if (!data) return <main className="page"><p className="muted">Loading…</p></main>;
@@ -76,6 +86,7 @@ export function App() {
           courses={COURSES}
           onReview={record}
           onExit={() => { setScreen({ name: 'home' }); void sync.syncNow(); }}
+          onCheck={(id, unit) => setScreen({ name: 'check', id, unit })}
         />
       );
     case 'settings':
@@ -93,7 +104,13 @@ export function App() {
     case 'course': {
       const course = COURSES.find((c) => c.id === screen.id);
       if (!course) return null;
-      return <>{bar('home')}<CourseScreen course={course} data={data} onBack={() => go('home')} /></>;
+      return <>{bar('home')}<CourseScreen course={course} data={data} onBack={() => go('home')} onCheck={(unit) => setScreen({ name: 'check', id: course.id, unit })} onReopen={(unit) => void skipUnit(course.id, unit, false)} /></>;
+    }
+    case 'check': {
+      const course = COURSES.find((c) => c.id === screen.id);
+      if (!course) return null;
+      const back = () => setScreen({ name: 'course', id: course.id });
+      return <>{bar('home')}<UnitCheck course={course} unit={screen.unit} onExit={back} onSkip={async () => { await skipUnit(course.id, screen.unit, true); back(); void sync.syncNow(); }} /></>;
     }
     case 'lab':
       return <>{bar('lab')}<LogicLab /></>;

@@ -3,7 +3,7 @@
   "title": "Computer skills",
   "order": 90,
   "lane": "side",
-  "source": "Written for this app. The command-line lessons draw on The Missing Semester of Your CS Education (MIT, CC BY-NC-SA 4.0) and William Shotts's The Linux Command Line (CC BY-NC-ND 3.0), in our own words; both are free online and worth reading.",
+  "source": "Written for this app. The command-line lessons draw on The Missing Semester of Your CS Education (MIT, CC BY-NC-SA 4.0) and William Shotts's The Linux Command Line (CC BY-NC-ND 3.0), in our own words; both are free online and worth reading. The WSL steps follow Microsoft's documentation (learn.microsoft.com/windows/wsl).",
   "units": [
     {
       "n": 1,
@@ -12,6 +12,14 @@
     {
       "n": 2,
       "title": "The command line, part 1"
+    },
+    {
+      "n": 3,
+      "title": "The command line, part 2"
+    },
+    {
+      "n": 4,
+      "title": "Linux on your laptop"
     }
   ],
   "decks": [
@@ -1695,6 +1703,1136 @@
           "solution": [
             "help cd"
           ]
+        }
+      ]
+    },
+    {
+      "id": "pipes",
+      "title": "Pipes: joining commands",
+      "unit": 3,
+      "lesson": [
+        "Most commands do one small job. The `|` sign, called a *pipe*, feeds what one command prints into the next one. Joined up, small commands do big jobs.",
+        {
+          "code": [
+            "$ ls /etc | wc -l"
+          ]
+        },
+        "`ls /etc` lists the files, one per line, and `wc -l` counts the lines. So this counts the files in `/etc`.",
+        {
+          "h": "Useful links in a chain"
+        },
+        {
+          "list": [
+            "`sort` puts lines in order; `sort -n` orders by number, `sort -r` reverses.",
+            "`uniq` drops repeated lines that sit next to each other, so sort first; `uniq -c` counts them.",
+            "`head -n 3` keeps the first three lines.",
+            "`wc -l` counts lines."
+          ]
+        },
+        {
+          "code": [
+            "$ sort sales.txt | uniq -c | sort -rn | head -n 3"
+          ]
+        },
+        "Read it left to right: sort the lines, count the repeats, put the biggest counts first, keep three. That's a top-three list, and the original file hasn't changed.",
+        {
+          "h": "Saving the result"
+        },
+        "Add `> file` at the very end. One warning: never read from and write to the same file, as in `sort a.txt > a.txt`. The shell empties `a.txt` before `sort` gets to read it.",
+        {
+          "h": "Two kinds of output"
+        },
+        "Commands print results and error messages separately. `|` and `>` take only the results, so errors still show on the screen. `2> errors.txt` saves the errors."
+      ],
+      "cards": [
+        {
+          "id": "skills/pipes/pipe",
+          "kind": "basic",
+          "front": "What does `|` do?",
+          "back": "Feeds what the command on its left prints into the command on its right."
+        },
+        {
+          "id": "skills/pipes/uniq",
+          "kind": "basic",
+          "front": "Why is there nearly always a `sort` before `uniq`?",
+          "back": "`uniq` only drops repeats that are next to each other."
+        },
+        {
+          "id": "skills/pipes/count",
+          "kind": "choice",
+          "prompt": "Which counts the files in the folder `photos`?",
+          "choices": [
+            "`ls photos | wc -l`",
+            "`wc photos > ls`",
+            "`ls photos > wc -l`"
+          ],
+          "answer": 0,
+          "explain": "`>` writes to a file. Only `|` passes output to a command."
+        },
+        {
+          "id": "skills/pipes/same-file",
+          "kind": "choice",
+          "prompt": "What happens with `sort list.txt > list.txt`?",
+          "choices": [
+            "The file is sorted",
+            "The file ends up empty",
+            "Nothing"
+          ],
+          "answer": 1,
+          "explain": "The shell empties the file first, then `sort` reads nothing."
+        },
+        {
+          "id": "skills/pipes/top",
+          "kind": "choice",
+          "prompt": "Which gives the *last* line in alphabetical order?",
+          "choices": [
+            "`sort names.txt | head -n 1`",
+            "`sort names.txt | tail -n 1`",
+            "`tail -n 1 names.txt`"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/pipes/stderr",
+          "kind": "basic",
+          "front": "You run `command > out.txt` and an error message still shows on the screen. Why?",
+          "back": "Errors travel separately from results, and `>` only takes the results. `2>` catches the errors."
+        },
+        {
+          "id": "skills/pipes/do-sort",
+          "kind": "task",
+          "prompt": "The file `names.txt` is out of order. Save a sorted copy as `sorted.txt`.",
+          "setup": "printf \"Rose\\nAda\\nKurt\\nBertrand\\n\" > names.txt",
+          "check": "[ -f sorted.txt ] || { echo \"There's no sorted.txt yet.\"; exit 1; }\nsort names.txt > /tmp/.want\ncmp -s /tmp/.want sorted.txt || { echo \"sorted.txt isn't the sorted list yet.\"; exit 1; }",
+          "solution": [
+            "sort names.txt > sorted.txt"
+          ]
+        },
+        {
+          "id": "skills/pipes/do-unique",
+          "kind": "task",
+          "prompt": "`sales.txt` has one line per sale. Save each *different* line once, in order, as `kinds.txt`.",
+          "setup": "printf \"apples 5\\npears 2\\nmilk 1\\napples 5\\nbread 3\\nmilk 1\\napples 5\\n\" > sales.txt",
+          "check": "[ -f kinds.txt ] || { echo \"There's no kinds.txt yet.\"; exit 1; }\nsort sales.txt | uniq > /tmp/.want\ncmp -s /tmp/.want kinds.txt || { echo \"kinds.txt should hold each different line once, sorted.\"; exit 1; }",
+          "solution": [
+            "sort sales.txt | uniq > kinds.txt"
+          ],
+          "hint": "Sort first, then `uniq`."
+        },
+        {
+          "id": "skills/pipes/do-top",
+          "kind": "task",
+          "prompt": "Find the line that appears most often in `sales.txt`. Save it, with its count, as `top.txt`.",
+          "setup": "printf \"apples 5\\npears 2\\nmilk 1\\napples 5\\nbread 3\\nmilk 1\\napples 5\\n\" > sales.txt",
+          "check": "[ -f top.txt ] || { echo \"There's no top.txt yet.\"; exit 1; }\n[ \"$(wc -l < top.txt)\" -eq 1 ] || { echo 'top.txt should have exactly one line.'; exit 1; }\ngrep -Eq '^ *3 apples 5' top.txt || { echo 'That is not the most common line with its count.'; exit 1; }",
+          "solution": [
+            "sort sales.txt | uniq -c | sort -rn | head -n 1 > top.txt"
+          ],
+          "hint": "Four steps: sort, `uniq -c`, sort by number with the biggest first, keep one line."
+        },
+        {
+          "id": "skills/pipes/do-count",
+          "kind": "task",
+          "prompt": "How many entries does `ls /etc` list? Save just the number as `count.txt`.",
+          "check": "[ -f count.txt ] || { echo \"There's no count.txt yet.\"; exit 1; }\n[ \"$(tr -d ' \\n' < count.txt)\" = \"$(ls /etc | wc -l | tr -d ' ')\" ] || { echo 'That is not the right number.'; exit 1; }",
+          "solution": [
+            "ls /etc | wc -l > count.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "searching",
+      "title": "Finding text and files",
+      "unit": 3,
+      "lesson": [
+        {
+          "h": "grep: find lines"
+        },
+        "`grep` prints every line that contains some text.",
+        {
+          "code": [
+            "$ grep milk sales.txt",
+            "milk 1",
+            "milk 1"
+          ]
+        },
+        {
+          "list": [
+            "`-i` ignores capitals.",
+            "`-n` shows line numbers.",
+            "`-v` turns it round: lines *without* the text.",
+            "`-r` searches a whole folder and everything inside it.",
+            "`-c` prints only how many lines matched."
+          ]
+        },
+        "Put the text in quotes if it has spaces: `grep \"two words\" file`.",
+        {
+          "h": "Patterns"
+        },
+        "`grep` understands a small pattern language. `^` means the start of a line and `$` the end, so `grep \"^a\"` finds lines that start with *a*. A dot means *any one character*.",
+        "`grep` also works at the end of a pipe, to filter whatever comes through:",
+        {
+          "code": [
+            "$ ls /etc | grep pass"
+          ]
+        },
+        {
+          "h": "find: find files"
+        },
+        "`grep` looks inside files. `find` looks for the files themselves, through every folder below the one you name:",
+        {
+          "code": [
+            "$ find . -name \"*.txt\""
+          ]
+        },
+        "The dot is the starting folder: here. Use `-iname` to ignore capitals, `-type d` for only folders and `-type f` for only files. Quote the pattern, or the shell may fill in the `*` itself before `find` sees it."
+      ],
+      "cards": [
+        {
+          "id": "skills/searching/grep",
+          "kind": "basic",
+          "front": "What does `grep milk sales.txt` do?",
+          "back": "Prints the lines of `sales.txt` that contain *milk*."
+        },
+        {
+          "id": "skills/searching/grep-find",
+          "kind": "choice",
+          "prompt": "You know a file's name but not where it is. Which command?",
+          "choices": [
+            "`grep`",
+            "`find`"
+          ],
+          "answer": 1,
+          "explain": "`grep` searches inside files, `find` searches for them."
+        },
+        {
+          "id": "skills/searching/v",
+          "kind": "choice",
+          "prompt": "What does `grep -v error log.txt` print?",
+          "choices": [
+            "Lines with *error*",
+            "Lines without *error*",
+            "The number of errors"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/searching/r",
+          "kind": "choice",
+          "prompt": "Which searches every file in the folder `notes` for *exam*?",
+          "choices": [
+            "`grep -r exam notes`",
+            "`find notes exam`",
+            "`grep exam > notes`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/searching/caret",
+          "kind": "basic",
+          "front": "What do `^` and `$` mean in a `grep` pattern?",
+          "back": "`^` is the start of the line, `$` is the end."
+        },
+        {
+          "id": "skills/searching/quotes",
+          "kind": "choice",
+          "prompt": "Why the quotes in `find . -name \"*.txt\"`?",
+          "choices": [
+            "`find` needs them for file names with dots",
+            "So the shell doesn't expand the `*` before `find` runs",
+            "They make it ignore capitals"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/searching/do-grep",
+          "kind": "task",
+          "prompt": "`log.txt` is a program's log. Save only the lines that contain `ERROR` as `errors.txt`.",
+          "setup": "for i in 1 2 3 4 5 6; do echo \"INFO step $i done\"; [ $((i % 3)) -eq 0 ] && echo \"ERROR step $i was slow\"; done > log.txt; true",
+          "check": "[ -f errors.txt ] || { echo \"There's no errors.txt yet.\"; exit 1; }\ngrep ERROR log.txt > /tmp/.want\ncmp -s /tmp/.want errors.txt || { echo \"errors.txt should hold exactly the lines with ERROR.\"; exit 1; }",
+          "solution": [
+            "grep ERROR log.txt > errors.txt"
+          ]
+        },
+        {
+          "id": "skills/searching/do-count",
+          "kind": "task",
+          "prompt": "How many lines of `poem.txt` mention the sea, with or without a capital *S*? Save the number as `sea.txt`.",
+          "setup": "printf \"The Sea is calm tonight\\nThe tide is full\\nand the sea answers\\nSea and shore\\nthe moon lies fair\\n\" > poem.txt",
+          "check": "[ -f sea.txt ] || { echo \"There's no sea.txt yet.\"; exit 1; }\n[ \"$(tr -d ' \\n' < sea.txt)\" = 3 ] || { echo 'That is not the right number. Remember the capital S.'; exit 1; }",
+          "solution": [
+            "grep -i -c sea poem.txt > sea.txt"
+          ],
+          "hint": "`-i` ignores capitals and `-c` counts."
+        },
+        {
+          "id": "skills/searching/do-find",
+          "kind": "task",
+          "prompt": "Somewhere below your home folder there's a file called `treasure.txt`. Save its path as `where.txt`, using `find`.",
+          "setup": "mkdir -p docs/old/box docs/new && echo gold > docs/old/box/treasure.txt",
+          "check": "[ -f where.txt ] || { echo \"There's no where.txt yet.\"; exit 1; }\ngrep -q 'docs/old/box/treasure.txt$' where.txt || { echo \"where.txt doesn't hold the path of treasure.txt.\"; exit 1; }",
+          "solution": [
+            "find . -name treasure.txt > where.txt"
+          ]
+        },
+        {
+          "id": "skills/searching/do-which-file",
+          "kind": "task",
+          "prompt": "One of the files in the folder `letters` mentions Lisbon. Copy that file to `found.txt`.",
+          "setup": "mkdir -p letters; for i in 1 2 3 4 5 6 7 8; do echo \"Dear friend, letter $i.\" > letters/$i.txt; done; echo \"I am writing from Lisbon.\" >> letters/6.txt",
+          "check": "[ -f found.txt ] || { echo \"There's no found.txt yet.\"; exit 1; }\ncmp -s letters/6.txt found.txt || { echo \"That's not the letter that mentions Lisbon.\"; exit 1; }",
+          "solution": [
+            "grep -r Lisbon letters",
+            "cp letters/6.txt found.txt"
+          ],
+          "hint": "`grep -r` shows the name of each file it finds something in."
+        }
+      ]
+    },
+    {
+      "id": "text-tools",
+      "title": "Reshaping text",
+      "unit": 3,
+      "lesson": [
+        "Lots of files are really tables: one row per line, columns split by a comma, a tab or a space. Three small tools handle most of them.",
+        {
+          "h": "cut: pick columns"
+        },
+        {
+          "code": [
+            "$ cut -d , -f 1 people.csv"
+          ]
+        },
+        "`-d ,` says the columns are split by commas, and `-f 1` picks the first. `-f 1,3` picks two.",
+        {
+          "h": "tr: swap characters"
+        },
+        "`tr` only works in a pipe. It replaces characters one for one:",
+        {
+          "code": [
+            "$ echo hello | tr a-z A-Z",
+            "HELLO"
+          ]
+        },
+        "`tr -d` deletes characters instead.",
+        {
+          "h": "sed: find and replace"
+        },
+        {
+          "code": [
+            "$ sed 's/cat/dog/g' story.txt"
+          ]
+        },
+        "Read `s/cat/dog/g` as *substitute cat with dog, every time*. Without the `g`, only the first one on each line changes. `sed` prints the result and leaves the file alone, so save it with `>` into a new file.",
+        "`sed -i` changes the file itself. There's no undo, so look at the printed result first, then decide.",
+        {
+          "h": "awk, for later"
+        },
+        "`awk` is a whole little language for tables. One use is enough for now: `awk '{print $2}'` prints the second column when columns are split by spaces."
+      ],
+      "cards": [
+        {
+          "id": "skills/text-tools/cut",
+          "kind": "basic",
+          "front": "What does `cut -d , -f 2 data.csv` print?",
+          "back": "The second column, taking commas as the separators."
+        },
+        {
+          "id": "skills/text-tools/sed",
+          "kind": "basic",
+          "front": "What does `sed 's/red/blue/g' a.txt` do to `a.txt`?",
+          "back": "Nothing. It prints a copy with every *red* replaced by *blue*."
+        },
+        {
+          "id": "skills/text-tools/g",
+          "kind": "choice",
+          "prompt": "In `sed 's/a/b/'`, what's different without the final `g`?",
+          "choices": [
+            "Only the first match on each line changes",
+            "Nothing changes",
+            "It ignores capitals"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/text-tools/i",
+          "kind": "choice",
+          "prompt": "What's risky about `sed -i`?",
+          "choices": [
+            "It needs an administrator",
+            "It changes the file itself, with no undo",
+            "It's slow"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/text-tools/awk",
+          "kind": "choice",
+          "prompt": "Which prints the second column of a file split by spaces?",
+          "choices": [
+            "`awk '{print $2}' f`",
+            "`tr 2 f`",
+            "`sed 2 f`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/text-tools/do-cut",
+          "kind": "task",
+          "prompt": "`people.csv` holds name, city and age, split by commas. Save just the cities as `cities.txt`.",
+          "setup": "printf \"Ada,London,36\\nKurt,Vienna,71\\nEmmy,Erlangen,53\\nAlan,London,41\\n\" > people.csv",
+          "check": "[ -f cities.txt ] || { echo \"There's no cities.txt yet.\"; exit 1; }\ncut -d , -f 2 people.csv > /tmp/.want\ncmp -s /tmp/.want cities.txt || { echo \"cities.txt should hold the second column and nothing else.\"; exit 1; }",
+          "solution": [
+            "cut -d , -f 2 people.csv > cities.txt"
+          ]
+        },
+        {
+          "id": "skills/text-tools/do-cities",
+          "kind": "task",
+          "prompt": "From the same kind of file, save each *different* city once, in alphabetical order, as `cities.txt`.",
+          "setup": "printf \"Ada,London,36\\nKurt,Vienna,71\\nEmmy,Erlangen,53\\nAlan,London,41\\nOlga,Vienna,45\\n\" > people.csv",
+          "check": "[ -f cities.txt ] || { echo \"There's no cities.txt yet.\"; exit 1; }\ncut -d , -f 2 people.csv | sort -u > /tmp/.want\ncmp -s /tmp/.want cities.txt || { echo \"cities.txt should list each city once, in order.\"; exit 1; }",
+          "solution": [
+            "cut -d , -f 2 people.csv | sort | uniq > cities.txt"
+          ],
+          "hint": "Pipe `cut` into `sort` and `uniq`."
+        },
+        {
+          "id": "skills/text-tools/do-sed",
+          "kind": "task",
+          "prompt": "In `letter.txt`, the name is spelled *Shaun* everywhere. Save a corrected copy, with *Sean* instead, as `fixed.txt`.",
+          "setup": "printf \"Dear Shaun,\\nShaun, thank you. Best, Shaun\\n\" > letter.txt",
+          "check": "[ -f fixed.txt ] || { echo \"There's no fixed.txt yet.\"; exit 1; }\nsed 's/Shaun/Sean/g' letter.txt > /tmp/.want\ncmp -s /tmp/.want fixed.txt || { echo \"fixed.txt should be the letter with every Shaun changed to Sean. Did you change all of them on each line?\"; exit 1; }",
+          "solution": [
+            "sed 's/Shaun/Sean/g' letter.txt > fixed.txt"
+          ]
+        },
+        {
+          "id": "skills/text-tools/do-upper",
+          "kind": "task",
+          "prompt": "Save an all-capitals copy of `shout.txt` as `loud.txt`.",
+          "setup": "printf \"hello there\\nhow are you\\n\" > shout.txt",
+          "check": "[ -f loud.txt ] || { echo \"There's no loud.txt yet.\"; exit 1; }\ntr a-z A-Z < shout.txt > /tmp/.want\ncmp -s /tmp/.want loud.txt || { echo \"loud.txt should be the same text in capitals.\"; exit 1; }",
+          "solution": [
+            "cat shout.txt | tr a-z A-Z > loud.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "title": "Permissions",
+      "unit": 3,
+      "lesson": [
+        "Linux keeps track of who may do what with every file. `ls -l` shows it at the start of each line:",
+        {
+          "code": [
+            "$ ls -l README.txt",
+            "-rw-r--r--    1 learner  learner        222 Dec 26 01:23 README.txt"
+          ]
+        },
+        "The first character is the kind: `-` for a file, `d` for a folder. The next nine are three groups of three: the *owner*, the owner's *group*, and *everyone else*.",
+        {
+          "list": [
+            "`r`: may read it",
+            "`w`: may change it",
+            "`x`: may run it as a program; for a folder, may go into it",
+            "`-`: may not"
+          ]
+        },
+        "So `-rw-r--r--` is a file its owner can read and change, and everyone else can only read.",
+        {
+          "h": "Changing them: chmod"
+        },
+        {
+          "list": [
+            "`chmod u+x file` lets the owner (`u`, for *user*) run it.",
+            "`chmod go-r file` stops the group (`g`) and others (`o`) reading it.",
+            "`chmod a+r file` lets all (`a`) read it."
+          ]
+        },
+        {
+          "h": "Numbers"
+        },
+        "You'll also see `chmod 644 file`. Each digit is one group, adding up read 4, write 2 and run 1. So 6 is read and write, 5 is read and run, 7 is everything. Common ones: `644` for ordinary files, `755` for programs, `600` for private files.",
+        {
+          "h": "The administrator: root and sudo"
+        },
+        "One account, called *root*, may do anything. On most systems you put `sudo` in front of a single command to run it as root, after typing your password. That's how you install software, and also how people wreck their systems.",
+        "Never run a `sudo` command from the web unless you know what each part does. And be wary of advice to run `chmod 777`: it lets everyone change the file, which is almost never the right fix. (The sandbox has no `sudo`.)"
+      ],
+      "cards": [
+        {
+          "id": "skills/permissions/rwx",
+          "kind": "basic",
+          "front": "What do `r`, `w` and `x` stand for?",
+          "back": "Read, write (change) and execute (run). On a folder, `x` means you may go into it."
+        },
+        {
+          "id": "skills/permissions/read-perms",
+          "kind": "choice",
+          "prompt": "A file shows `-rw-r-----`. What may people outside the group do?",
+          "choices": [
+            "Read it",
+            "Read and change it",
+            "Nothing"
+          ],
+          "answer": 2,
+          "explain": "The last three characters are for everyone else: `---`."
+        },
+        {
+          "id": "skills/permissions/d",
+          "kind": "choice",
+          "prompt": "A line in `ls -l` starts with `drwxr-xr-x`. What is it?",
+          "choices": [
+            "A document",
+            "A folder",
+            "A deleted file"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/permissions/number",
+          "kind": "choice",
+          "prompt": "What does `chmod 600 diary.txt` do?",
+          "choices": [
+            "Only the owner can read and change it",
+            "Everyone can read it",
+            "Nobody can open it"
+          ],
+          "answer": 0,
+          "explain": "6 is read (4) plus write (2), for the owner; 0 and 0 for the rest."
+        },
+        {
+          "id": "skills/permissions/digits",
+          "kind": "choice",
+          "prompt": "Which number means `rwxr-xr-x`?",
+          "choices": [
+            "644",
+            "755",
+            "777"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/permissions/sudo",
+          "kind": "basic",
+          "front": "What does `sudo` do?",
+          "back": "Runs one command as root, the account that may do anything. Use it only when you know what the command does."
+        },
+        {
+          "id": "skills/permissions/777",
+          "kind": "choice",
+          "prompt": "A web page says to fix an error with `chmod 777`. What's wrong with that?",
+          "choices": [
+            "It lets everyone change the file",
+            "It deletes the file",
+            "It only works on folders"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/permissions/do-private",
+          "kind": "task",
+          "prompt": "Make `diary.txt` private: you can read and change it, and nobody else can do anything with it.",
+          "setup": "echo \"Dear diary\" > diary.txt; chmod 644 diary.txt",
+          "check": "case \"$(ls -l diary.txt | cut -c 1-10)\" in -rw-------) ;; *) echo \"Now it's $(ls -l diary.txt | cut -c 1-10). It should be -rw-------.\"; exit 1;; esac",
+          "solution": [
+            "chmod 600 diary.txt"
+          ],
+          "hint": "`chmod 600`, or take `r` away from the group and others."
+        },
+        {
+          "id": "skills/permissions/do-run",
+          "kind": "task",
+          "prompt": "`hello.sh` is a small program, but it isn't allowed to run. Allow its owner to run it, then run it with `./hello.sh`.",
+          "setup": "printf \"#!/bin/bash\\necho Hello from a script\\ntouch ran.txt\\n\" > hello.sh; chmod 644 hello.sh",
+          "check": "[ -x hello.sh ] || { echo \"hello.sh can't be run yet.\"; exit 1; }\n[ -f ran.txt ] || { echo 'Now run it: ./hello.sh'; exit 1; }",
+          "solution": [
+            "chmod u+x hello.sh",
+            "./hello.sh"
+          ]
+        },
+        {
+          "id": "skills/permissions/do-readonly",
+          "kind": "task",
+          "prompt": "Protect `results.txt` from accidents: take away *everyone's* permission to change it, your own included.",
+          "setup": "echo 42 > results.txt; chmod 664 results.txt",
+          "check": "case \"$(ls -l results.txt | cut -c 1-10)\" in *w*) echo 'Someone can still change it.'; exit 1;; esac\n[ \"$(ls -l results.txt | cut -c 2)\" = r ] || { echo 'You should still be able to read it.'; exit 1; }",
+          "solution": [
+            "chmod a-w results.txt"
+          ],
+          "hint": "`a` is everyone, `-w` takes away write."
+        }
+      ]
+    },
+    {
+      "id": "processes",
+      "title": "Processes",
+      "unit": 3,
+      "lesson": [
+        "A *process* is a program that's running. Each has a number, its *PID*.",
+        {
+          "code": [
+            "$ ps"
+          ]
+        },
+        "`ps` lists them. In the sandbox it shows every process on the machine; on most other systems plain `ps` shows only yours, and `ps aux` shows them all. Search the list with a pipe: `ps | grep sleep`.",
+        "`top` shows a live list, busiest first. Press `q` to leave it.",
+        {
+          "h": "Running things in the background"
+        },
+        "End a command with `&` and you get your prompt back while it runs:",
+        {
+          "code": [
+            "$ sleep 300 &",
+            "$ jobs",
+            "[1]+  Running                 sleep 300 &"
+          ]
+        },
+        "`jobs` lists what this terminal started. `fg` brings a job back to the front.",
+        {
+          "h": "Stopping things"
+        },
+        {
+          "list": [
+            "Ctrl-C stops the command in front.",
+            "`kill 119` asks process 119 to stop. `kill %1` does the same with job 1.",
+            "`kill -9 119` doesn't ask: the program can't tidy up or save. Use it only when plain `kill` didn't work."
+          ]
+        },
+        "Check the PID with `ps` first. Killing the wrong process can lose work."
+      ],
+      "cards": [
+        {
+          "id": "skills/processes/pid",
+          "kind": "basic",
+          "front": "What is a PID?",
+          "back": "The number that identifies a running process."
+        },
+        {
+          "id": "skills/processes/amp",
+          "kind": "basic",
+          "front": "What does `&` at the end of a command do?",
+          "back": "Runs it in the background, so you get the prompt back at once."
+        },
+        {
+          "id": "skills/processes/kill9",
+          "kind": "choice",
+          "prompt": "Why try plain `kill` before `kill -9`?",
+          "choices": [
+            "`-9` stops every process",
+            "Plain `kill` lets the program tidy up first",
+            "`-9` needs an administrator"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/processes/front",
+          "kind": "choice",
+          "prompt": "A command is running in front of you and won't stop. What do you press?",
+          "choices": [
+            "Ctrl-C",
+            "Ctrl-V",
+            "Enter"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/processes/top",
+          "kind": "choice",
+          "prompt": "Your computer is slow. Which command shows what's using it?",
+          "choices": [
+            "`top`",
+            "`ls`",
+            "`cat`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/processes/do-background",
+          "kind": "task",
+          "prompt": "Start `sleep 600` in the background, so that it keeps running and you still have a prompt.",
+          "check": "ps | grep -v grep | grep -q 'sleep 600' || { echo \"There's no sleep 600 running.\"; exit 1; }",
+          "solution": [
+            "sleep 600 &"
+          ]
+        },
+        {
+          "id": "skills/processes/do-kill",
+          "kind": "task",
+          "prompt": "A runaway program called `spinner.sh` is running in the background. Find its PID and stop it.",
+          "setup": "printf \"#!/bin/sh\\nwhile :; do sleep 1; done\\n\" > spinner.sh; chmod +x spinner.sh; su learner -c \"setsid ./spinner.sh > /dev/null 2>&1 < /dev/null &\"",
+          "check": "[ -f spinner.sh ] || { echo 'Stop the program, but leave its file alone.'; exit 1; }\nif ps | grep -v grep | grep -q 'spinner.sh'; then echo \"It's still running.\"; exit 1; fi",
+          "solution": [
+            "ps | grep spinner",
+            "kill $(pgrep -f spinner.sh)"
+          ],
+          "hint": "`ps | grep spinner` shows a line that starts with the PID. Then type `kill` and that number. (The line for `grep` itself isn't the one.)"
+        },
+        {
+          "id": "skills/processes/do-jobs",
+          "kind": "task",
+          "prompt": "Start two background jobs, `sleep 501` and `sleep 502`. Then stop only the first one.",
+          "check": "ps | grep -v grep | grep -q 'sleep 502' || { echo 'sleep 502 should be running.'; exit 1; }\ngrep -q 'sleep 501' .bash_history || { echo 'You need to start sleep 501 too.'; exit 1; }\nif ps | grep -v grep | grep -q 'sleep 501'; then echo 'sleep 501 is still running.'; exit 1; fi",
+          "solution": [
+            "sleep 501 &",
+            "sleep 502 &",
+            "kill %1"
+          ],
+          "hint": "`jobs` shows their numbers. `kill %1` stops job 1."
+        }
+      ]
+    },
+    {
+      "id": "editing",
+      "title": "Editing files with nano",
+      "unit": 3,
+      "lesson": [
+        "Sooner or later you'll need to change a file from the terminal. `nano` is the friendliest editor for that.",
+        {
+          "code": [
+            "$ nano shopping.txt"
+          ]
+        },
+        "It opens the file, or a new one if there's none by that name. Type normally and move with the arrow keys. The bottom of the screen lists the commands, where `^` means Ctrl:",
+        {
+          "list": [
+            "Ctrl-O saves (*write Out*). It asks for the file name: press Enter to keep it.",
+            "Ctrl-X leaves. If you have unsaved changes it asks: `Y` saves them, `N` throws them away.",
+            "Ctrl-K cuts the whole line, and Ctrl-U pastes it back.",
+            "Ctrl-W searches (*Where is*)."
+          ]
+        },
+        "On a phone, use the Ctrl button under the sandbox: tap it, then the letter.",
+        {
+          "h": "If you land in vim"
+        },
+        "Some programs open a different editor, `vim`, where typing does strange things. To get out without saving, press Esc, type `:q!` and press Enter."
+      ],
+      "cards": [
+        {
+          "id": "skills/editing/save",
+          "kind": "basic",
+          "front": "How do you save in `nano`?",
+          "back": "Ctrl-O, then Enter to keep the file name."
+        },
+        {
+          "id": "skills/editing/leave",
+          "kind": "basic",
+          "front": "How do you leave `nano`?",
+          "back": "Ctrl-X. If there are unsaved changes, it asks whether to save them."
+        },
+        {
+          "id": "skills/editing/caret",
+          "kind": "choice",
+          "prompt": "At the bottom of `nano` it says `^K Cut`. What do you press?",
+          "choices": [
+            "`^` and then K",
+            "Ctrl and K together",
+            "Shift and K together"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/editing/vim",
+          "kind": "basic",
+          "front": "You're stuck in `vim`. How do you leave without saving?",
+          "back": "Press Esc, type `:q!`, press Enter."
+        },
+        {
+          "id": "skills/editing/do-new",
+          "kind": "task",
+          "prompt": "Use `nano` to make a file `shopping.txt` with two lines: `milk` and `eggs`.",
+          "check": "[ -f shopping.txt ] || { echo \"There's no shopping.txt yet. Did you save with Ctrl-O?\"; exit 1; }\n[ \"$(grep -v '^ *$' shopping.txt | tr -d ' \\r' | tr '\\n' ,)\" = milk,eggs, ] || { echo 'It should have milk on the first line and eggs on the second.'; exit 1; }",
+          "solution": [
+            "nano shopping.txt<Enter>milk<Enter>eggs<Ctrl-O><Enter><Ctrl-X>"
+          ]
+        },
+        {
+          "id": "skills/editing/do-change",
+          "kind": "task",
+          "prompt": "`plan.txt` says the meeting is on Monday. Open it in `nano` and make it Tuesday.",
+          "setup": "printf \"Monday: meeting\\nFriday: rest\\n\" > plan.txt",
+          "check": "grep -q 'Monday' plan.txt && { echo 'It still says Monday. Did you save?'; exit 1; }\ngrep -q '^Tuesday: meeting' plan.txt || { echo 'The first line should be Tuesday: meeting.'; exit 1; }\ngrep -q '^Friday: rest' plan.txt || { echo 'Leave the Friday line as it was.'; exit 1; }",
+          "solution": [
+            "nano plan.txt<Enter><Ctrl-K>Tuesday: meeting<Enter><Ctrl-O><Enter><Ctrl-X>"
+          ],
+          "hint": "Ctrl-K cuts the whole first line, and then you can type a new one."
+        }
+      ]
+    },
+    {
+      "id": "scripts",
+      "title": "Your first scripts",
+      "unit": 3,
+      "lesson": [
+        "A *script* is a file of commands that run one after another. Anything you find yourself typing twice can become one.",
+        {
+          "code": [
+            "#!/bin/bash",
+            "# Says hello",
+            "name=\"Ada\"",
+            "echo \"Hello, $name\""
+          ]
+        },
+        {
+          "list": [
+            "The first line, called the *shebang*, says which program runs the file: here, bash.",
+            "A line that starts with `#` is a comment, for people.",
+            "`name=\"Ada\"` stores text in a *variable*. No spaces around the `=`.",
+            "`$name` uses it."
+          ]
+        },
+        "To run it, allow it once with `chmod +x hello.sh`, then type `./hello.sh`. The `./` says *in this folder*: the shell only looks for commands in the folders listed in the variable `PATH`, and yours isn't one of them.",
+        {
+          "code": [
+            "$ echo $PATH",
+            "/sbin:/usr/sbin:/bin:/usr/bin"
+          ]
+        },
+        {
+          "h": "Quotes matter"
+        },
+        "Inside double quotes, `$name` is replaced by its value. Inside single quotes, nothing is: `echo '$name'` prints `$name`. Put double quotes round variables, always, or a file name with a space in it will be split into two.",
+        {
+          "h": "Arguments"
+        },
+        "What you type after the script's name lands in `$1`, `$2` and so on. With `./greet.sh Kurt`, `$1` is `Kurt`.",
+        {
+          "h": "A command's output"
+        },
+        "`$(command)` is replaced by what the command prints:",
+        {
+          "code": [
+            "$ echo \"Today is $(date +%A)\""
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "id": "skills/scripts/shebang",
+          "kind": "basic",
+          "front": "What does `#!/bin/bash` at the top of a script do?",
+          "back": "Says which program should run the file: bash."
+        },
+        {
+          "id": "skills/scripts/dot-slash",
+          "kind": "basic",
+          "front": "Why do you type `./hello.sh` and not just `hello.sh`?",
+          "back": "The shell only looks for commands in the folders in `PATH`. `./` tells it the file is right here."
+        },
+        {
+          "id": "skills/scripts/assign",
+          "kind": "choice",
+          "prompt": "Which sets a variable correctly?",
+          "choices": [
+            "`name = Ada`",
+            "`name=Ada`",
+            "`$name=Ada`"
+          ],
+          "answer": 1,
+          "explain": "No spaces, and `$` only when you use it."
+        },
+        {
+          "id": "skills/scripts/single",
+          "kind": "choice",
+          "prompt": "With `name=Ada`, what does `echo '$name'` print?",
+          "choices": [
+            "`Ada`",
+            "`$name`",
+            "An error"
+          ],
+          "answer": 1,
+          "explain": "Single quotes keep everything as it is."
+        },
+        {
+          "id": "skills/scripts/arg",
+          "kind": "basic",
+          "front": "What is `$1` in a script?",
+          "back": "The first thing typed after the script's name."
+        },
+        {
+          "id": "skills/scripts/subst",
+          "kind": "choice",
+          "prompt": "What does `n=$(ls | wc -l)` do?",
+          "choices": [
+            "Stores the number of files here in `n`",
+            "Stores the text *ls | wc -l* in `n`",
+            "Makes a file called `n`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/scripts/do-hello",
+          "kind": "task",
+          "prompt": "Write a script `hello.sh` that prints `Hello, world`. Make it runnable.",
+          "check": "[ -f hello.sh ] || { echo \"There's no hello.sh yet.\"; exit 1; }\nhead -n 1 hello.sh | grep -q '^#!' || { echo 'Its first line should be #!/bin/bash'; exit 1; }\n[ -x hello.sh ] || { echo \"It can't be run yet: use chmod.\"; exit 1; }\n[ \"$(su learner -c ./hello.sh 2>/dev/null)\" = 'Hello, world' ] || { echo 'Running it should print exactly: Hello, world'; exit 1; }",
+          "solution": [
+            "nano hello.sh<Enter>#!/bin/bash<Enter>echo \"Hello, world\"<Ctrl-O><Enter><Ctrl-X>",
+            "chmod +x hello.sh"
+          ],
+          "hint": "Write it in `nano`: the shebang line, then an `echo` line."
+        },
+        {
+          "id": "skills/scripts/do-arg",
+          "kind": "task",
+          "prompt": "`greet.sh` always greets Ada. Change it to greet whoever is named after it, so `./greet.sh Kurt` prints `Hello, Kurt`.",
+          "setup": "printf \"#!/bin/bash\\necho \\\"Hello, Ada\\\"\\n\" > greet.sh; chmod +x greet.sh",
+          "check": "[ \"$(su learner -c './greet.sh Kurt' 2>/dev/null)\" = 'Hello, Kurt' ] || { echo './greet.sh Kurt should print Hello, Kurt'; exit 1; }\n[ \"$(su learner -c './greet.sh Emmy' 2>/dev/null)\" = 'Hello, Emmy' ] || { echo 'It should work for any name.'; exit 1; }",
+          "solution": [
+            "sed -i 's/Ada/$1/' greet.sh"
+          ],
+          "hint": "Put `$1` where the name is. `nano` or `sed -i` both work."
+        }
+      ]
+    },
+    {
+      "id": "decisions-loops",
+      "title": "Scripts that decide and repeat",
+      "unit": 3,
+      "lesson": [
+        {
+          "h": "Did it work?"
+        },
+        "Every command ends with a number, its *exit code*: 0 for success, anything else for failure. `$?` holds the last one.",
+        "`&&` runs the next command only if the first one worked, and `||` only if it failed:",
+        {
+          "code": [
+            "$ mkdir backup && echo made it",
+            "$ grep -q milk list.txt || echo no milk"
+          ]
+        },
+        {
+          "h": "if"
+        },
+        {
+          "code": [
+            "if [ -f notes.txt ]; then",
+            "  echo \"It's here\"",
+            "else",
+            "  echo \"It's missing\"",
+            "fi"
+          ]
+        },
+        "`[` is itself a command, so it needs spaces around it. `-f` asks *is there a file?*, `-d` *is there a folder?*, `=` compares text, and `-eq`, `-lt` and `-gt` compare numbers.",
+        {
+          "h": "for"
+        },
+        {
+          "code": [
+            "for f in *.txt; do",
+            "  cp \"$f\" \"backup/$f\"",
+            "done"
+          ]
+        },
+        "This copies every `.txt` file into `backup`, one at a time. Each time round, `f` holds the next name. On one line you'd write `for f in *.txt; do cp \"$f\" \"backup/$f\"; done`.",
+        "Before a loop changes or deletes anything, run it once with `echo` in front of the command. You'll see exactly what it would do.",
+        {
+          "h": "Stop at the first problem"
+        },
+        "Put `set -e` near the top of a script and it stops as soon as a command fails, instead of ploughing on."
+      ],
+      "cards": [
+        {
+          "id": "skills/decisions-loops/exit-code",
+          "kind": "basic",
+          "front": "What does an exit code of 0 mean?",
+          "back": "The command succeeded. Any other number means it failed."
+        },
+        {
+          "id": "skills/decisions-loops/and",
+          "kind": "choice",
+          "prompt": "In `cd backup && rm *.tmp`, what happens if there's no folder `backup`?",
+          "choices": [
+            "The files here are deleted",
+            "Nothing is deleted"
+          ],
+          "answer": 1,
+          "explain": "`&&` goes on only if `cd` worked. With `;` instead, `rm` would run right where you are."
+        },
+        {
+          "id": "skills/decisions-loops/f",
+          "kind": "choice",
+          "prompt": "What does `[ -f notes.txt ]` test?",
+          "choices": [
+            "That there's a file called `notes.txt`",
+            "That the file is empty",
+            "That the file is a folder"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/decisions-loops/echo-first",
+          "kind": "basic",
+          "front": "How do you try out a loop that deletes or renames files safely?",
+          "back": "Put `echo` in front of the command and run it: it prints what it would do."
+        },
+        {
+          "id": "skills/decisions-loops/for",
+          "kind": "choice",
+          "prompt": "With `a.txt` and `b.txt` in the folder, what does `for f in *.txt; do echo \"$f\"; done` print?",
+          "choices": [
+            "`*.txt`",
+            "`a.txt` and `b.txt`, one per line",
+            "`f` twice"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/decisions-loops/do-loop",
+          "kind": "task",
+          "prompt": "Copy every `.txt` file here into the folder `backup`, adding `.bak` to each name, so `a.txt` becomes `backup/a.txt.bak`. Use a loop.",
+          "setup": "mkdir -p backup; for n in a b c; do echo \"$n\" > $n.txt; done",
+          "check": "for n in a b c; do cmp -s $n.txt backup/$n.txt.bak || { echo \"backup/$n.txt.bak is missing or different.\"; exit 1; }; done",
+          "solution": [
+            "for f in *.txt; do cp \"$f\" \"backup/$f.bak\"; done"
+          ]
+        },
+        {
+          "id": "skills/decisions-loops/do-if",
+          "kind": "task",
+          "prompt": "Write a script `check.sh` that prints `yes` if there's a file called `key.txt` in the current folder, and `no` if there isn't. Make it runnable.",
+          "check": "[ -x check.sh ] || { echo \"There's no check.sh that can be run yet.\"; exit 1; }\nd=$(mktemp -d); chmod 755 $d\n[ \"$(cd $d && su learner -c /home/learner/check.sh 2>/dev/null)\" = no ] || { echo 'With no key.txt it should print no.'; exit 1; }\ntouch $d/key.txt\n[ \"$(cd $d && su learner -c /home/learner/check.sh 2>/dev/null)\" = yes ] || { echo 'With a key.txt it should print yes.'; exit 1; }",
+          "solution": [
+            "nano check.sh<Enter>#!/bin/bash<Enter>if [ -f key.txt ]; then<Enter>echo yes<Enter>else<Enter>echo no<Enter>fi<Ctrl-O><Enter><Ctrl-X>",
+            "chmod +x check.sh"
+          ],
+          "hint": "Use the `if` from the lesson, with `echo yes` and `echo no`."
+        }
+      ]
+    },
+    {
+      "id": "wsl",
+      "title": "Linux on your own laptop",
+      "unit": 4,
+      "lesson": [
+        "Windows can run a real Linux inside it, called *WSL* (Windows Subsystem for Linux). From here on you have the same command line as the sandbox, with your own files. This lesson is for your laptop, not your phone. Set aside half an hour.",
+        {
+          "h": "Before you start"
+        },
+        "Save your work and close your programs, because the laptop has to restart. Installing WSL doesn't touch your files, and it can be removed. You need Windows 11, or Windows 10 version 2004 or later (press Windows+R, type `winver`, press Enter to see).",
+        "If this is a work or school laptop, ask whoever manages it first.",
+        {
+          "h": "1. Install"
+        },
+        "Press Start, type `powershell`, right-click *Windows PowerShell* and choose *Run as administrator*. Windows asks whether to allow it: say yes. This window can change the system, so type only this:",
+        {
+          "code": [
+            "wsl --install"
+          ]
+        },
+        "It switches on the parts of Windows that WSL needs and downloads Ubuntu, a popular Linux. If it prints a help text instead, WSL is already there: type `wsl --install -d Ubuntu`.",
+        {
+          "h": "2. Restart"
+        },
+        "Restart the laptop when it says so. *Stop here if you have unsaved work anywhere.*",
+        {
+          "h": "3. Make your Linux account"
+        },
+        "Open *Ubuntu* from the Start menu. The first start takes a minute. It asks for a user name (small letters, no spaces) and a password. *Nothing shows while you type the password. That's normal.* It's separate from your Windows password, and you'll need it for `sudo`, so put it in your password manager.",
+        {
+          "h": "4. Update it"
+        },
+        "At the Linux prompt, type this, then your new password:",
+        {
+          "code": [
+            "sudo apt update && sudo apt upgrade"
+          ]
+        },
+        "`apt` is Ubuntu's app store for the command line. The first part fetches the list of new versions, and the second installs them after you press `Y`. To install something later: `sudo apt install tree`.",
+        {
+          "h": "5. Look around"
+        },
+        {
+          "list": [
+            "`pwd` shows your Linux home, such as `/home/sean`. Keep your projects there: it's much faster than the Windows side.",
+            "`explorer.exe .` opens the current Linux folder in the Windows Explorer. Mind the dot.",
+            "`exit` closes Linux. Nothing is lost."
+          ]
+        },
+        {
+          "h": "What can go wrong: read this one twice"
+        },
+        "Your Windows files are visible from Linux, under `/mnt/c`. They're the real ones, not copies. `rm` there deletes your real documents, with no Recycle Bin, and there's no Reset button like in the sandbox. Don't run `rm`, `mv` or `chmod` below `/mnt/c` until you're very sure of yourself.",
+        "And one command to leave alone: `wsl --unregister Ubuntu` erases your whole Linux, with every file in it, without asking.",
+        "If something doesn't work, Microsoft's guide is at learn.microsoft.com/windows/wsl/troubleshooting."
+      ],
+      "cards": [
+        {
+          "id": "skills/wsl/what",
+          "kind": "basic",
+          "front": "What is WSL?",
+          "back": "Windows Subsystem for Linux: a real Linux running inside Windows."
+        },
+        {
+          "id": "skills/wsl/install",
+          "kind": "choice",
+          "prompt": "Which command installs it, in a PowerShell run as administrator?",
+          "choices": [
+            "`wsl --install`",
+            "`apt install wsl`",
+            "`sudo wsl`"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/wsl/password",
+          "kind": "choice",
+          "prompt": "You're choosing your Linux password and nothing shows as you type. What's going on?",
+          "choices": [
+            "The keyboard isn't working",
+            "It's normal: Linux hides it completely",
+            "The window froze"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/wsl/mnt",
+          "kind": "choice",
+          "prompt": "What is `/mnt/c/Users` in WSL?",
+          "choices": [
+            "A copy of your Windows files",
+            "Your real Windows files",
+            "An empty folder"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/wsl/rm",
+          "kind": "basic",
+          "front": "What's different about `rm` in WSL compared with the sandbox?",
+          "back": "It's real. There's no Recycle Bin and no Reset, and below `/mnt/c` it deletes your Windows files."
+        },
+        {
+          "id": "skills/wsl/unregister",
+          "kind": "choice",
+          "prompt": "What does `wsl --unregister Ubuntu` do?",
+          "choices": [
+            "Signs you out",
+            "Erases that Linux and every file in it",
+            "Removes it from the Start menu"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/wsl/where",
+          "kind": "choice",
+          "prompt": "Where should you keep projects you work on from Linux?",
+          "choices": [
+            "In your Linux home, `/home/…`",
+            "On the Desktop, under `/mnt/c`",
+            "In `/`"
+          ],
+          "answer": 0,
+          "explain": "Files on the Linux side are much faster to work with from Linux."
+        },
+        {
+          "id": "skills/wsl/apt",
+          "kind": "basic",
+          "front": "What does `sudo apt update && sudo apt upgrade` do?",
+          "back": "Fetches the list of new versions, then installs them."
         }
       ]
     }

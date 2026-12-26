@@ -37,6 +37,14 @@ export function ProgressScreen({ data, courses }: { data: AppData; courses: Cour
         </div>
       </section>
 
+      {p.language.words > 0 && (
+        <section className="stats" aria-label="Lojban">
+          <div className="stat"><span className="stat-n" data-testid="words">{p.language.words}</span><span className="stat-l">Lojban words</span><span className="stat-d">studied so far</span></div>
+          <div className="stat"><span className="stat-n">{p.language.written}</span><span className="stat-l">sentences written</span><span className="stat-d">that you got right</span></div>
+          <div className="stat"><span className="stat-n">{p.language.minutesSpeaking}</span><span className="stat-l">minutes speaking</span><span className="stat-d">on speaking cards</span></div>
+        </section>
+      )}
+
       <section className="panel" aria-label="Courses">
         <h2>Courses</h2>
         <p className="muted small">
@@ -49,14 +57,14 @@ export function ProgressScreen({ data, courses }: { data: AppData; courses: Cour
             <li key={c.id} data-testid={`progress-${c.id}`}>
               <div className="pc-head">
                 <span className="pc-title">{c.title}</span>
-                <span className="muted small">{c.finish ? `done about ${day(c.finish)}` : 'all cards started'}</span>
+                <span className="muted small">{c.finish ? `done about ${day(c.finish)}` : c.skipped ? 'all cards started or skipped' : 'all cards started'}</span>
               </div>
               <div className="bar-track" role="img" aria-label={`${c.started} of ${c.cards} cards started, ${c.solid} solid`}>
                 <span className="bar-solid" style={{ width: pct(c.solid / c.cards) }} />
                 <span className="bar-started" style={{ width: pct((c.started - c.solid) / c.cards) }} />
               </div>
               <p className="muted small">
-                {c.started} of {c.cards} cards started, {c.solid} solid{c.lessons ? `; ${c.lessonsStarted} of ${c.lessons} lessons` : ''}
+                {c.started} of {c.cards} cards started, {c.solid} solid{c.skipped ? `, ${c.skipped} skipped` : ''}{c.lessons ? `; ${c.lessonsStarted} of ${c.lessons} lessons` : ''}
               </p>
             </li>
           ))}

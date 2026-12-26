@@ -1,7 +1,8 @@
 import type { CardState } from './scheduler';
 import { SIDE_SHARE } from './session';
 import { studyDayStart } from './time';
-import type { CourseDef, ReviewRecord } from './types';
+import type { CardDef, CourseDef, ReviewRecord } from './types';
+import { skippedCards } from './units';
 
 // The progress page's numbers, all worked out from the review log and the bundled courses.
 // No streaks (the design rules them out): everything here is about what you know and how fast
@@ -19,6 +20,8 @@ export interface CourseProgress {
   cards: number;
   started: number;
   solid: number;
+  /** Cards passed over because the unit's check showed they're known already. */
+  skipped: number;
   lessons: number;
   lessonsStarted: number;
   /** The day this course's last new card is expected, or null if it's already fully started. */
@@ -33,6 +36,8 @@ export interface Progress {
   /** Proofs written that the checker accepted: distinct cards, and every accepted attempt. */
   proofsSolved: number;
   proofsWritten: number;
+  /** For language courses: words studied, sentences written that were accepted, and minutes on speaking cards. */
+  language: { words: number; written: number; minutesSpeaking: number };
   /** Minutes spent answering, over the last 7 study days. */
   minutesLast7: number;
   /** Days with any review in the last 30 study days. */
@@ -59,8 +64,8 @@ export function isSolid(s: CardState): boolean {
 export function computeProgress({ courses, records, states, now, newCardsPerDay }: ProgressInput): Progress {
   const today = studyDayStart(now).getTime();
   const dayOf = (t: number) => Math.floor((t - today) / DAY); // 0 today, -1 yesterday, ...
-  const kinds = new Map<string, string>();
-  for (const c of courses) for (const d of c.decks) for (const k of d.cards) kinds.set(k.id, k.kind);
+  const cardOf = new Map<string, CardDef>();
+  for (const c of courses) for (const d of c.decks) for (const k of d.cards) cardOf.set(k.id, k);
 
   // First sight of each card, and the retention and proof counts.
   const firstSeen = new Map<string, number>();
@@ -68,10 +73,14 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
   let counted = 0;
   const proofsSolved = new Set<string>();
   let proofsWritten = 0;
+  const words = new Set<string>();
+  let written = 0;
+  let msSpeaking = 0;
   let msLast7 = 0;
   const studyDays = new Set<number>();
   for (const r of [...records].sort((a, b) => a.reviewedAt - b.reviewedAt)) {
-    if (!kinds.has(r.cardId)) continue; // a card that no longer ships
+    const card = cardOf.get(r.cardId);
+    if (!card) continue; // a card that no longer ships, or an entry about a whole unit
     const day = dayOf(r.reviewedAt);
     const first = !firstSeen.has(r.cardId);
     if (first) firstSeen.set(r.cardId, r.reviewedAt);
@@ -79,7 +88,10 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
       counted++;
       if (r.rating > 1) recalled++;
     }
-    if (kinds.get(r.cardId) === 'proof' && r.rating > 1) {
+    if (card.kind === 'word') words.add(card.word);
+    if (card.kind === 'write' && r.rating > 1) written++;
+    if (card.kind === 'say') msSpeaking += r.durationMs;
+    if (card.kind === 'proof' && r.rating > 1) {
       proofsSolved.add(r.cardId);
       proofsWritten++;
     }
@@ -99,7 +111,8 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
   // each day's new cards (as pickNew deals them). Simulate the days until everything is started.
   const sorted = [...courses].sort((a, b) => a.order - b.order);
   const idsOf = (c: CourseDef) => c.decks.flatMap((d) => d.cards.map((k) => k.id));
-  const left = new Map(sorted.map((c) => [c.id, idsOf(c).filter((id) => !firstSeen.has(id)).length]));
+  const skipped = skippedCards(courses, records, (id) => firstSeen.has(id));
+  const left = new Map(sorted.map((c) => [c.id, idsOf(c).filter((id) => !firstSeen.has(id) && !skipped.has(id)).length]));
   const finishDay = new Map<string, number>();
   const lanes = { main: sorted.filter((c) => (c.lane ?? 'main') === 'main'), side: sorted.filter((c) => c.lane === 'side') };
   const remaining = (cs: CourseDef[]) => cs.reduce((n, c) => n + left.get(c.id)!, 0);
@@ -137,9 +150,10 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
         const s = states.get(id);
         return s ? isSolid(s) : false;
       }).length,
+      skipped: ids.filter((id) => skipped.has(id)).length,
       lessons: c.decks.filter((d) => d.lesson?.length).length,
       lessonsStarted: c.decks.filter((d) => d.lesson?.length && d.cards.some((k) => firstSeen.has(k.id))).length,
-      finish: started === ids.length || day === undefined ? null : new Date(today + day * DAY),
+      finish: day === undefined ? null : new Date(today + day * DAY),
     };
   });
 
@@ -152,6 +166,7 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
     }).length,
     proofsSolved: proofsSolved.size,
     proofsWritten,
+    language: { words: words.size, written, minutesSpeaking: Math.round(msSpeaking / 60_000) },
     minutesLast7: Math.round(msLast7 / 60_000),
     daysStudiedLast30: studyDays.size,
     pace: { perDay, measured },

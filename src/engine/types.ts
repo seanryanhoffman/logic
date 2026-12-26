@@ -24,7 +24,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -119,7 +119,8 @@ export interface TaskCard extends CardBase {
   /** Shell run as root in the learner's home folder: exit 0 when the task is done; otherwise print
    *  a hint about what's missing. `$SHELL_CWD` holds the folder the learner's shell is in. */
   check: string;
-  /** Commands that do the task, typed one per line at the learner's prompt. */
+  /** Commands that do the task, typed one per line at the learner's prompt. Keys pressed inside an
+   *  editor are spelled out: `nano a.txt<Enter>milk<Ctrl-O><Enter><Ctrl-X>`. */
   solution: string[];
   hint?: string;
 }
@@ -154,6 +155,58 @@ export interface CounterModelCard extends CardBase {
   hint?: string;
 }
 
+// Language cards. The Lojban in them is written bare, without «guillemets»; tests parse all of it and
+// check that every piece has audio, and that words, meanings and places agree with the dictionary.
+
+export interface Phrase {
+  jbo: string;
+  en: string;
+}
+
+/** A vocabulary word. `ask` is what to come up with: its meaning (seen and heard), or the word itself (typed). */
+export interface WordCard extends CardBase {
+  kind: 'word';
+  word: string;
+  meaning: string;
+  ask: 'meaning' | 'word';
+  /** Shown after the answer. */
+  example?: Phrase;
+}
+
+/** Put a predicate's places in order. `places` lists a short label for each, in order. */
+export interface PlacesCard extends CardBase {
+  kind: 'places';
+  word: string;
+  places: string[];
+}
+
+/** Hear `text` without seeing it: pick it out of `hear` (which includes it), or type it. */
+export interface ListenCard extends CardBase {
+  kind: 'listen';
+  text: string;
+  hear?: string[];
+  en?: string;
+}
+
+/** Say something aloud, record it, and compare with the model. Rated by the learner. */
+export interface SayCard extends CardBase {
+  kind: 'say';
+  text: string;
+  en: string;
+  tip?: string;
+}
+
+/** Write a sentence in Lojban. Graded by which words fill which places, so word order can differ. */
+export interface WriteCard extends CardBase {
+  kind: 'write';
+  /** The English to say. */
+  en: string;
+  answer: string;
+  /** Other sentences that are just as right. */
+  also?: string[];
+  hint?: string;
+}
+
 export type CardDef =
   | BasicCard
   | ChoiceCard
@@ -165,7 +218,12 @@ export type CardDef =
   | ProofCard
   | TaskCard
   | EvaluateCard
-  | CounterModelCard;
+  | CounterModelCard
+  | WordCard
+  | PlacesCard
+  | ListenCard
+  | SayCard
+  | WriteCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -178,6 +236,8 @@ export type LessonBlock =
   | { list: string[] }
   | { formula: string; note?: string }
   | { example: string; formula: string }
+  /** A Lojban example with its English, and a button to hear it. */
+  | Phrase
   | { proof: string[]; note?: string }
   | { table: string }
   /** Lines typed at a terminal, shown in a terminal-style box. A line starting `$ ` is a command. */

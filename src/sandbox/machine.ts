@@ -25,10 +25,11 @@ const CMDLINE = 'console=ttyS0 quiet loglevel=3 tsc=reliable random.trust_cpu=on
 /** The learner's prompt ends like this once bash is ready for input. */
 const PROMPT = /learner@sandbox:[^\n]*\$ $/;
 
-/** Finds the learner's newest bash, so checks can ask which folder the learner is in. */
+/** Finds the learner's newest bash, so checks can ask which folder the learner is in. Uses `read`,
+ *  which is built in, because starting a program for every process would double a check's time. */
 const PREAMBLE = [
   'LEARNER_UID=$(id -u learner)',
-  'SHELL_PID=$(for p in /proc/[0-9]*; do [ "$(cat $p/comm 2>/dev/null)" = bash ] && [ "$(awk \'/^Uid:/{print $2}\' $p/status 2>/dev/null)" = "$LEARNER_UID" ] && echo ${p#/proc/}; done | sort -n | tail -1)',
+  'SHELL_PID=$(for p in /proc/[0-9]*; do read -r comm 2>/dev/null < $p/comm && [ "$comm" = bash ] && [ "$(awk \'/^Uid:/{print $2}\' $p/status 2>/dev/null)" = "$LEARNER_UID" ] && echo ${p#/proc/}; done | sort -n | tail -1)',
   'SHELL_CWD=$(readlink /proc/$SHELL_PID/cwd 2>/dev/null)',
 ].join('\n');
 
@@ -144,9 +145,17 @@ export class Machine {
     if (r.code !== 0) throw new Error(`The task's setup failed: ${r.output.trim() || `exit ${r.code}`}`);
   }
 
+  private size: [cols: number, rows: number] | null = null;
+
+  /** Tells a freshly restored machine the terminal's size, which its saved state doesn't know. */
+  async resizeAgain(): Promise<void> {
+    if (this.size) await this.resize(...this.size);
+  }
+
   /** Tells Linux the terminal's size; bash and nano redraw to fit. */
   async resize(cols: number, rows: number): Promise<void> {
     if (!(cols > 0 && rows > 0)) return;
+    this.size = [cols, rows];
     await this.run(`stty -F /dev/ttyS0 rows ${Math.floor(rows)} cols ${Math.floor(cols)}`).catch(() => undefined);
   }
 

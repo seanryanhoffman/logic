@@ -4,6 +4,7 @@ import { checkProof } from '../logic/proof';
 import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
 import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
+import { clipName } from '../lang/audio';
 import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard } from './types';
 
 // Course content lives as JSON under content/. This checks it before anything ships.
@@ -64,6 +65,8 @@ export function validateCourses(courses: readonly unknown[]): string[] {
 
 const text = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
 const MAX_TABLE_LETTERS = 3;
+const noGuillemets = (s: unknown) => typeof s === 'string' && !/[«»]/.test(s);
+const bareLojban = (s: unknown, what: string): string[] => (!text(s) ? [`${what} is missing`] : noGuillemets(s) ? [] : [`${what} is written without «»`]);
 
 function formulaErrors(s: unknown, what: string, opts: { tfl?: boolean } = {}): string[] {
   if (typeof s !== 'string') return [`${what} is missing`];
@@ -88,6 +91,7 @@ function checkBlock(b: LessonBlock, where: string): string[] {
   if (b && typeof b === 'object') {
     if ('h' in b) return text(b.h) ? [] : [`${where}: empty heading`];
     if ('list' in b) return Array.isArray(b.list) && b.list.length && b.list.every(text) ? [] : [`${where}: bad list`];
+    if ('jbo' in b) return text(b.jbo) && text(b.en) && noGuillemets(b.jbo) ? [] : [`${where}: a Lojban example needs plain jbo and en`];
     if ('code' in b) return Array.isArray(b.code) && b.code.length && b.code.every((l) => typeof l === 'string') ? [] : [`${where}: a code block needs lines`];
     if ('example' in b) return [...(text(b.example) ? [] : [`${where}: empty example`]), ...formulaErrors(b.formula, `${where}: formula`)];
     if ('formula' in b) return formulaErrors(b.formula, `${where}: formula`);
@@ -225,6 +229,36 @@ function checkCard(card: CardDef): string[] {
         if (!e.length) counterModelProblem(card); // throws if the argument has no small counter-model
         break;
       }
+      // Language cards. Whether the Lojban parses, is in the dictionary and has audio is proved by
+      // tests/lojban-course.test.ts, because the parser and dictionary are too large to load here.
+      case 'word':
+        e.push(...bareLojban(card.word, 'word'));
+        if (!text(card.meaning)) e.push('needs a meaning');
+        if (card.ask !== 'meaning' && card.ask !== 'word') e.push('ask must be "meaning" or "word"');
+        if (card.example !== undefined && (!text(card.example?.en) || bareLojban(card.example?.jbo, 'example').length)) e.push('an example needs plain jbo and en');
+        break;
+      case 'places':
+        e.push(...bareLojban(card.word, 'word'));
+        if (!Array.isArray(card.places) || card.places.length < 2 || card.places.length > 5 || !card.places.every(text)) e.push('needs two to five places');
+        else if (new Set(card.places).size !== card.places.length) e.push('places repeat');
+        break;
+      case 'listen':
+        e.push(...bareLojban(card.text, 'text'));
+        if (card.hear !== undefined) {
+          if (!Array.isArray(card.hear) || card.hear.length < 2 || !card.hear.every(text)) e.push('hear needs at least two choices');
+          else if (!card.hear.includes(card.text)) e.push('the choices must include the text that is played');
+          else if (new Set(card.hear.map(clipName)).size !== card.hear.length) e.push('two choices sound the same');
+        }
+        break;
+      case 'say':
+        e.push(...bareLojban(card.text, 'text'));
+        if (!text(card.en)) e.push('needs its English');
+        break;
+      case 'write':
+        if (!text(card.en)) e.push('needs the English to write');
+        e.push(...bareLojban(card.answer, 'answer'));
+        if (card.also !== undefined && (!Array.isArray(card.also) || !card.also.every((a) => !bareLojban(a, 'also').length))) e.push('also must be a list of plain Lojban');
+        break;
     }
   } catch (err) {
     e.push((err as Error).message);
@@ -240,18 +274,5 @@ export function placeCards(courses: readonly CourseDef[]): PlacedCard[] {
       for (const card of deck.cards) out.push({ card, courseId: course.id, deckId: deck.id, lane: course.lane ?? 'main', position: out.length });
     }
   }
-  return out;
-}
-
-/** Every «Lojban» span in the courses' text, with where it is. tests/content.test.ts parses each
- *  with camxes (kept out of this module, which the app loads, because the parser is large). */
-export function lojbanSpans(courses: readonly CourseDef[]): { where: string; text: string }[] {
-  const out: { where: string; text: string }[] = [];
-  const walk = (v: unknown, where: string) => {
-    if (typeof v === 'string') for (const m of v.matchAll(/«([^»]+)»/g)) out.push({ where, text: m[1] });
-    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${where}[${i}]`));
-    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, `${where}.${k}`);
-  };
-  for (const c of courses) walk(c, c.id);
   return out;
 }

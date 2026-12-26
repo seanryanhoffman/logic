@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { lojbanSpans, placeCards, validateCourses } from '../src/engine/content';
+import { placeCards, validateCourses } from '../src/engine/content';
+import { shownLojban } from '../src/lang/audio';
 import type { CourseDef } from '../src/engine/types';
 import { loadLanguage } from './packs';
 
@@ -29,7 +30,7 @@ describe('bundled content', () => {
     }
   });
   it('shows only Lojban that the camxes parser accepts', () => {
-    const spans = lojbanSpans(courses);
+    const spans = shownLojban(courses);
     const bad = spans.filter((s) => !parseLojban(s.text).ok);
     // A single word named on its own, like «cu» or «poi», can't always parse alone; it passes when
     // some sentence the content shows (which does parse) uses it.
@@ -38,13 +39,13 @@ describe('bundled content', () => {
     expect(unexplained.map((s) => `${s.where}: «${s.text}»`)).toEqual([]);
   });
   it('shows only Lojban words the dictionary has', () => {
-    for (const s of lojbanSpans(courses)) {
+    for (const s of shownLojban(courses)) {
       const r = parseLojban(s.text);
       if (r.ok) for (const w of lojban.words(r.tree)) if (!['cmevla', 'foreign'].includes(w.cls)) expect(lojban.gloss(w.text), `${w.text} (${s.where})`).toBeTruthy();
     }
   });
   it('finds Lojban spans anywhere in a course, and camxes rejects broken ones', () => {
-    const spans = lojbanSpans([{ id: 'x', title: 'X', order: 9, decks: [{ id: 'd', title: 'D', lesson: ['Say «mi klama».'], cards: [{ id: 'x/d/a', kind: 'basic', front: '«mi klama le»', back: 'b' }] }] }]);
+    const spans = shownLojban([{ id: 'x', title: 'X', order: 9, decks: [{ id: 'd', title: 'D', lesson: ['Say «mi klama».'], cards: [{ id: 'x/d/a', kind: 'basic', front: '«mi klama le»', back: 'b' }] }] }]);
     expect(spans.map((s) => s.text)).toEqual(['mi klama', 'mi klama le']);
     expect(spans.map((s) => parseLojban(s.text).ok)).toEqual([true, false]);
   });
@@ -92,6 +93,12 @@ describe('content validator', () => {
       { kind: 'countermodel', premises: ['∃x F(x)'], conclusion: '∀x F(x)' },
       { kind: 'proof', premises: ['∀x (F(x) → G(x))', 'F(a)'], conclusion: 'G(a)', rules: 'fol-basic', solution: ['| ∀x (F(x) → G(x)) : PR', '| F(a) : PR', '| F(a) → G(a) : ∀E 1', '| G(a) : →E 3, 2'] },
       { kind: 'task', prompt: 'Delete `old.txt`.', setup: 'touch old.txt', check: '[ ! -e old.txt ]', solution: ['rm old.txt'], hint: 'rm' },
+      { kind: 'word', word: 'prami', meaning: 'x1 loves x2', ask: 'word', example: { jbo: 'mi prami do', en: 'I love you.' } },
+      { kind: 'places', word: 'dunda', places: ['the giver', 'the gift', 'the receiver'] },
+      { kind: 'listen', text: "mi'o", hear: ["mi'o", "mi'a"], en: 'you and I' },
+      { kind: 'listen', text: 'mi klama' },
+      { kind: 'say', text: 'mi prami do', en: 'I love you.', tip: 'Keep the *o* still.' },
+      { kind: 'write', en: 'I love you.', answer: 'mi prami do', also: ['do se prami mi'], hint: 'x1 loves x2' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
   });
@@ -118,6 +125,22 @@ describe('content validator', () => {
     expect(withCard({ kind: 'proof', premises: ['∀x F(x)'], conclusion: '¬∃x ¬F(x)', rules: 'fol-basic', solution: ['| ∀x F(x) : PR', '| ¬∃x ¬F(x) : CQ 1'] })).toMatch(/isn't allowed/);
     expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '', solution: ['mkdir box'] })).toMatch(/needs a check script/);
     expect(withCard({ kind: 'task', prompt: 'Make a folder.', check: '[ -d box ]', setup: 3, solution: ['mkdir box'] })).toMatch(/setup must be a script/);
+  });
+
+  it('catches broken language cards', () => {
+    expect(withCard({ kind: 'word', word: '«prami»', meaning: 'x1 loves x2', ask: 'word' })).toMatch(/without «»/);
+    expect(withCard({ kind: 'word', word: 'prami', meaning: 'x1 loves x2', ask: 'both' })).toMatch(/ask must be/);
+    expect(withCard({ kind: 'word', word: 'prami', meaning: '', ask: 'word' })).toMatch(/needs a meaning/);
+    expect(withCard({ kind: 'word', word: 'prami', meaning: 'love', ask: 'word', example: { jbo: 'mi prami do' } })).toMatch(/example needs/);
+    expect(withCard({ kind: 'places', word: 'prami', places: ['lover'] })).toMatch(/two to five/);
+    expect(withCard({ kind: 'places', word: 'prami', places: ['lover', 'lover'] })).toMatch(/repeat/);
+    expect(withCard({ kind: 'listen', text: 'mi', hear: ['do', 'ti'] })).toMatch(/must include/);
+    expect(withCard({ kind: 'listen', text: '.ui', hear: ['.ui', 'ui'] })).toMatch(/sound the same/);
+    expect(withCard({ kind: 'say', text: 'mi prami do' })).toMatch(/needs its English/);
+    expect(withCard({ kind: 'write', en: 'I love you.', answer: '' })).toMatch(/answer is missing/);
+    expect(withCard({ kind: 'write', en: 'I love you.', answer: 'mi prami do', also: 'x' })).toMatch(/also must be a list/);
+    expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ jbo: 'mi prami do', en: 'I love you.' }])).toBe('');
+    expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ jbo: '«mi prami do»', en: 'I love you.' }])).toMatch(/plain jbo/);
   });
 
   it('checks lesson formulas and worked proofs', () => {

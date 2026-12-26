@@ -1,6 +1,7 @@
 import type { CardState } from './scheduler';
 import type { CardKind, PlacedCard, ReviewRecord } from './types';
 import { studyDayStart } from './time';
+import { isUnitId } from './units';
 
 // Builds a study session: due reviews first (mixed across courses), then new cards in content order
 // up to the daily cap, filling the time budget with measured answer times.
@@ -50,6 +51,11 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   task: { review: 45, first: 90 },
   evaluate: { review: 20, first: 40 },
   countermodel: { review: 90, first: 180 },
+  word: { review: 0, first: 0 },
+  places: { review: 15, first: 30 },
+  listen: { review: 15, first: 30 },
+  say: { review: 25, first: 45 },
+  write: { review: 30, first: 60 },
 };
 
 /** Median answer time of recent reviews, in seconds, or a default with no history. */
@@ -60,14 +66,21 @@ export function typicalSeconds(records: readonly ReviewRecord[], fallback: numbe
   return recent[Math.floor(recent.length / 2)];
 }
 
+/** When each card was first seen. Entries about whole units (see units.ts) aren't cards. */
+function firstSights(records: readonly ReviewRecord[]): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const r of records) {
+    if (isUnitId(r.cardId)) continue;
+    const t = out.get(r.cardId);
+    if (t === undefined || r.reviewedAt < t) out.set(r.cardId, r.reviewedAt);
+  }
+  return out;
+}
+
 /** How many cards were seen for the first time during the current study day. */
 export function newIntroducedToday(records: readonly ReviewRecord[], now: Date): number {
   const start = studyDayStart(now).getTime();
-  const firstSeen = new Map<string, number>();
-  for (const r of records) {
-    const t = firstSeen.get(r.cardId);
-    if (t === undefined || r.reviewedAt < t) firstSeen.set(r.cardId, r.reviewedAt);
-  }
+  const firstSeen = firstSights(records);
   let n = 0;
   for (const t of firstSeen.values()) if (t >= start && t <= now.getTime()) n++;
   return n;
@@ -104,11 +117,7 @@ export function pickNew(
 ): PlacedCard[] {
   const laneOf = new Map(cards.map((c) => [c.card.id, c.lane]));
   const start = studyDayStart(now).getTime();
-  const firstSeen = new Map<string, number>();
-  for (const r of records) {
-    const t = firstSeen.get(r.cardId);
-    if (t === undefined || r.reviewedAt < t) firstSeen.set(r.cardId, r.reviewedAt);
-  }
+  const firstSeen = firstSights(records);
   const today = { main: 0, side: 0 };
   for (const [id, t] of firstSeen) if (t >= start && t <= now.getTime()) today[laneOf.get(id) ?? 'main']++;
 

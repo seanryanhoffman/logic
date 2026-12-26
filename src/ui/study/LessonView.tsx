@@ -2,6 +2,7 @@ import { parseBarProof } from '../../logic/barproof';
 import { parse } from '../../logic/parse';
 import { print } from '../../logic/print';
 import type { DeckDef, LessonBlock } from '../../engine/types';
+import { PlayButtons } from '../audio/Speak';
 import { TruthTable } from '../logic/TruthTable';
 import { ProofView } from './ProofView';
 import { Rich } from './Rich';
@@ -19,9 +20,9 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
               {b.map((t, k) => <TruthTable key={k} formula={parse(t.table)} />)}
             </div>
           );
-        if (typeof b === 'string') return <p key={i}><Rich text={b} /></p>;
+        if (typeof b === 'string') return <p key={i}><Rich text={b} speak /></p>;
         if ('h' in b) return <h3 key={i}><Rich text={b.h} /></h3>;
-        if ('list' in b) return <ul key={i}>{b.list.map((x, k) => <li key={k}><Rich text={x} /></li>)}</ul>;
+        if ('list' in b) return <ul key={i}>{b.list.map((x, k) => <li key={k}><Rich text={x} speak /></li>)}</ul>;
         if ('example' in b)
           return (
             <div key={i} className="example">
@@ -34,6 +35,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
             <div key={i} className="display">
               <p className="math big">{print(parse(b.formula))}</p>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('jbo' in b)
+          return (
+            <div key={i} className="phrase">
+              <PlayButtons text={b.jbo} slow={false} />
+              <p><span className="jbo" lang="jbo">{b.jbo}</span><br /><span className="muted"><Rich text={b.en} /></span></p>
             </div>
           );
         if ('table' in b) return <TruthTable key={i} formula={parse(b.table)} />;

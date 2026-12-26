@@ -1,13 +1,14 @@
 import { FitAddon } from '@xterm/addon-fit';
 import { Terminal } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { resetMachine, useGeneration, useMachine } from './useMachine';
 
 // The sandbox's terminal. Phone keyboards have no Tab, Ctrl or arrow keys, so a row of them sits
 // under the terminal.
 
 const KEYS: [string, string][] = [
+  ['Esc', '\x1b'],
   ['Tab', '\t'],
   ['Ctrl-C', '\x03'],
   ['↑', '\x1b[A'],
@@ -26,6 +27,10 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
   const term = useRef<Terminal | null>(null);
   const { machine, status } = useMachine();
   const generation = useGeneration();
+  // Ctrl on the key row holds until the next key, since a phone can't press two at once.
+  const [ctrl, setCtrl] = useState(false);
+  const held = useRef(false);
+  const hold = (on: boolean) => { held.current = on; setCtrl(on); };
 
   useEffect(() => {
     if (!box.current) return;
@@ -62,7 +67,11 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
     const t = term.current;
     if (!machine || !t) return;
     machine.attach((text) => t.write(text));
-    const sub = t.onData((d) => machine.type(d));
+    const sub = t.onData((d) => {
+      const key = held.current && /^[a-z]$/i.test(d) ? String.fromCharCode(d.toUpperCase().charCodeAt(0) - 64) : d;
+      if (held.current) hold(false);
+      machine.type(key);
+    });
     const sized = t.onResize(({ cols, rows }) => void machine.resize(cols, rows));
     return () => {
       sub.dispose();
@@ -105,6 +114,7 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
       </div>
       <div className="sandbox-term" ref={box} data-testid="terminal" onClick={() => term.current?.focus()} />
       <div className="sandbox-keys" role="toolbar" aria-label="Terminal keys">
+        <button type="button" aria-pressed={ctrl} className={ctrl ? 'held' : ''} onMouseDown={(e) => e.preventDefault()} onClick={() => { hold(!ctrl); term.current?.focus(); }}>Ctrl</button>
         {KEYS.map(([label, seq]) => (
           <button key={label} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => press(seq)}>{label}</button>
         ))}

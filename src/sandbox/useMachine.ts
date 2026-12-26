@@ -83,6 +83,7 @@ export async function resetMachine(setup?: string): Promise<void> {
   try {
     await m.restore(clean);
     if (setup) await m.setup(setup);
+    await m.resizeAgain(); // before "ready", or a program started at once would draw for the wrong size
     setStatus({ phase: 'ready' });
   } catch (e) {
     setStatus({ phase: 'error', message: e instanceof Error ? e.message : String(e) });

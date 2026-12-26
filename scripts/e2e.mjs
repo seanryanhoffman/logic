@@ -1,6 +1,7 @@
 // Browser smoke test of the built app: the main screens, a review, backup export and import,
 // persistence across reloads, and working offline. Runs against `vite preview` of dist/.
 // Set SCREENSHOTS=dir to also save screenshots (used at the end of each milestone).
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,12 +15,15 @@ const shots = process.env.SCREENSHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
 const server = spawn(join('node_modules', '.bin', 'vite'), ['preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' });
+const AT_ONCE = 3;
+const output = new AsyncLocalStorage();
+const say = (line) => output.getStore()?.push(line) ?? console.log(line);
 let failed = false;
 const errors = [];
 
 function check(cond, what) {
   if (!cond) throw new Error(`Failed: ${what}`);
-  console.log(`  ok  ${what}`);
+  say(`  ok  ${what}`);
 }
 
 async function waitForServer() {
@@ -71,16 +75,22 @@ async function rateGood(p, done) {
 
 const browser = await (async () => {
   await waitForServer();
-  return chromium.launch({ executablePath: findChrome(), args: ['--no-sandbox'] });
+  return chromium.launch({ executablePath: findChrome(), args: ['--no-sandbox', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
 })();
 
-try {
-  const scale = shots ? 2 : 1;
+const scale = shots ? 2 : 1;
+
+// Independent sections, run a few at a time. Each prints its results together when it ends.
+// ONLY=word runs just the sections whose name contains it.
+const sections = [];
+const section = (name, run) => sections.push({ name, run });
+
+section('main path', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1100, height: 800 }, deviceScaleFactor: scale, acceptDownloads: true });
   const page = await ctx.newPage();
   watch(page);
 
-  console.log('home');
+  say('home');
   await page.goto(URL);
   await page.getByRole('heading', { name: 'Today' }).waitFor();
   check((await page.getByTestId('due-count').textContent()) === '0', 'nothing is due on a fresh install');
@@ -88,7 +98,7 @@ try {
   check(await page.getByText('Getting started').isVisible(), 'the orientation course is listed');
   await shot(page, '1-home-desktop');
 
-  console.log('session');
+  say('session');
   await page.getByRole('button', { name: /Start today's session \(60 min\)/ }).click();
   const front = await page.getByTestId('card-front').textContent();
   check(Boolean(front?.trim()), 'a card is shown');
@@ -112,12 +122,12 @@ try {
   await page.getByText('2 reviews recorded on this device.').waitFor();
   check(true, 'two reviews were saved');
 
-  console.log('persistence');
+  say('persistence');
   await page.reload();
   await page.getByText('2 reviews recorded on this device.').waitFor();
   check(true, 'reviews survive a reload');
 
-  console.log('progress');
+  say('progress');
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
   await page.getByRole('heading', { name: 'Progress' }).waitFor();
   check((await page.getByTestId('cards-started').textContent()) === '2', 'progress counts the two cards studied');
@@ -125,7 +135,7 @@ try {
   check(/done about/.test(await page.getByTestId('progress-fol').textContent()), 'each course has a projected finish date');
   check(!(await page.getByText(/streak/i).count()), 'no streaks');
 
-  console.log('backup export');
+  say('backup export');
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
   check(await page.getByTestId('sync-off').isVisible(), 'sync says plainly that it is switched off');
   await shot(page, '3-settings-desktop');
@@ -134,7 +144,7 @@ try {
   const backup = JSON.parse(readFileSync(file, 'utf8'));
   check(backup.format === 'logic-backup' && backup.reviews.length === 2, 'the backup file holds both reviews');
 
-  console.log('backup import on a fresh device');
+  say('backup import on a fresh device');
   const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale });
   const phone = await ctx2.newPage();
   watch(phone);
@@ -154,7 +164,7 @@ try {
   await shot(phone, '5-answer-phone');
   await phone.getByRole('button', { name: 'End session' }).click();
 
-  console.log('logic lab (phone)');
+  say('logic lab (phone)');
   await phone.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
   const sentence = phone.getByTestId('sentence-input');
   await sentence.click();
@@ -205,7 +215,7 @@ try {
   check(!(await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'the proof is no longer complete');
   await shot(phone, '9-lab-proof-mistake-phone');
 
-  console.log('lojban lab (phone)');
+  say('lojban lab (phone)');
   await phone.getByRole('tab', { name: 'Lojban' }).click();
   const jbo = phone.getByTestId('lojban-input');
   const jboVerdict = phone.getByTestId('lojban-verdict');
@@ -227,194 +237,13 @@ try {
   await jboVerdict.getByText('Grammatical.', { exact: true }).waitFor();
   check(true, 'a mistake is located, and a suggested fix parses');
 
-  console.log('course 1 cards (phone)');
-  {
-    const { c, p } = await seededPhone('cards', [
-      'fol/negation-conjunction/barcelona', 'fol/characteristic-tables/not', 'fol/validity-by-table/modus-ponens',
-      'fol/conditional-subproofs/r-if-e', 'fol/conditional-subproofs/affirm', 'fol/biconditional/iff-mp',
-    ], scale);
-    await p.getByRole('button', { name: /Start today's session/ }).click();
-    check((await p.getByTestId('card-front').textContent()) === 'Mary is not in Barcelona.', 'a symbolize card comes first');
-    await p.getByTestId('symbolize-input').click();
-    await p.keyboard.type('P');
-    await p.getByRole('button', { name: 'Check', exact: true }).click();
-    await p.getByText(/aren't in the key|isn't in the key/).waitFor();
-    check(!(await p.getByRole('button', { name: /Good/ }).isVisible()), 'a letter outside the key is refused without counting');
-    await p.getByTestId('symbolize-input').fill('');
-    await p.getByTestId('symbolize-input').click();
-    await p.keyboard.type('~B');
-    await p.getByRole('button', { name: 'Check', exact: true }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a right symbolization is marked right');
-    check(!(await p.getByRole('button', { name: /Again/ }).isVisible()), 'a right answer can\'t be rated Again');
-    await shot(p, '10-symbolize-phone');
-    await rateGood(p, 1);
 
-    await p.getByLabel('Row 1, column 1').click();
-    await p.getByLabel('Row 1, column 1').click();
-    await p.getByLabel('Row 2, column 1').click();
-    await p.getByRole('button', { name: 'Check table' }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a filled-in truth table is graded');
-    await shot(p, '11-truthtable-phone');
-    await rateGood(p, 2);
 
-    await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'Invalid' }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Not quite'), 'a wrong validity verdict is marked wrong');
-    check((await p.locator('button.rate').count()) === 1, 'a wrong answer can only be rated Again');
-    await shot(p, '12-validity-phone');
-    await p.getByRole('button', { name: /Again/ }).click();
-    await p.getByText(/^3 done/).waitFor();
 
-    check((await p.getByTestId('card-front').textContent()) === 'Which rule justifies line 4?', 'a name-the-rule card follows');
-    await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: '→E', exact: true }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'naming the rule is graded');
-    await rateGood(p, 4);
 
-    await p.getByRole('button', { name: /^Line 3: P/ }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'tapping the wrong line of a proof is graded');
-    await shot(p, '13-fixproof-phone');
-    await rateGood(p, 5);
 
-    check((await p.getByTestId('card-front').textContent()).startsWith('Prove'), 'a proof card follows');
-    check((await p.getByLabel('Line 2 formula').inputValue()) === 'Q', 'it starts from the premises');
-    await p.getByRole('button', { name: '+ Line' }).click();
-    await p.getByLabel('Line 3 formula').fill('P');
-    await p.getByLabel('Line 3 rule').fill('<->E 1, 2');
-    await p.getByRole('button', { name: 'Check proof' }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a finished proof is marked right');
-    await shot(p, '14-proof-phone');
-    await rateGood(p, 6);
-    await p.getByRole('button', { name: 'End session' }).click();
-    await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
-    const proofCards = courseCards().filter((k) => k.kind === 'proof').length;
-    check(Number(await p.getByTestId('proofs').textContent()) === proofCards, 'solved proofs (the seeded ones and the one just written) show on the progress page');
-    await shot(p, '18-progress-phone');
-    await c.close();
-  }
 
-  console.log('a sandbox task (phone)');
-  {
-    const { c, p } = await seededPhone('task', ['skills/making-things/do-mkdir'], scale);
-    await p.getByRole('button', { name: /Start today's session/ }).click();
-    await p.getByText('Sandbox ready').waitFor({ timeout: 90_000 });
-    check(true, 'the sandbox boots in the browser');
-    const check1 = p.getByRole('button', { name: 'Check' });
-    await check1.click();
-    await p.getByTestId('task-message').getByText(/no folder called photos/).waitFor();
-    check(true, 'Check explains what is missing on an untouched sandbox');
-    await p.getByTestId('terminal').click();
-    await p.keyboard.type('mkdir photos\n');
-    await p.locator('.xterm-rows').getByText('mkdir photos').waitFor();
-    await p.getByRole('button', { name: 'Reset' }).click();
-    await p.locator('.xterm-rows').getByText('mkdir photos').waitFor({ state: 'detached', timeout: 30_000 });
-    await p.getByText('Sandbox ready').waitFor({ timeout: 30_000 });
-    await p.getByTestId('task-message').waitFor({ state: 'detached', timeout: 30_000 });
-    check(true, 'Reset clears the screen and the old message');
-    await check1.click();
-    await p.getByTestId('task-message').getByText(/no folder called photos/).waitFor();
-    check(true, 'Reset puts the sandbox back (the folder is gone)');
-    await p.getByTestId('terminal').click();
-    await p.keyboard.type('mkdir photos\n');
-    await p.locator('.xterm-rows').getByText('mkdir photos').waitFor();
-    await shot(p, '20-sandbox-task-phone');
-    await check1.click();
-    await p.getByTestId('feedback').getByText('Right.').waitFor();
-    check(true, 'the task passes once it is done in the terminal');
-    await p.getByRole('button', { name: /Good/ }).click();
-    await p.getByText('1 card reviewed').waitFor();
-    check(true, 'a done task can be rated and recorded');
-    await c.close();
-  }
-
-  console.log('lessons and the course page (phone)');
-  {
-    const { c, p } = await seededPhone('lesson', ['fol/proofs-intro-conjunction/'], scale);
-    await p.getByRole('button', { name: /Start today's session/ }).click();
-    await p.getByTestId('lesson').waitFor();
-    check(await p.getByRole('heading', { name: 'Proofs, reiteration and conjunction' }).isVisible(), 'a new deck opens with its lesson');
-    check((await p.locator('.lesson .proof-view').count()) === 1, 'the lesson shows a worked proof');
-    await shot(p, '15-lesson-phone');
-    await p.getByRole('button', { name: 'Start practice' }).click();
-    check((await p.getByTestId('card-front').textContent()).startsWith('What is a natural deduction proof'), 'practice starts after the lesson');
-    await p.getByRole('button', { name: 'End session' }).click();
-    await p.getByRole('button', { name: /First-order logic/ }).click();
-    await p.getByRole('heading', { name: 'First-order logic' }).waitFor();
-    check(await p.getByText('Natural deduction for truth-functional logic').isVisible(), 'the course page lists its units');
-    check(await p.getByText(/forall x: Calgary/).isVisible(), 'the course page credits its source');
-    await shot(p, '16-course-phone');
-    await p.getByRole('button', { name: 'Read the lesson: Characteristic truth tables' }).click();
-    check((await p.locator('.lesson table.truth').count()) === 5, 'a lesson can be reread from the course page, tables and all');
-    await shot(p, '17-lesson-tables-phone');
-    await c.close();
-  }
-
-  console.log('model cards, Lojban and the map (phone)');
-  {
-    const { c, p } = await seededPhone('models', [
-      'fol/one-quantifier/all-form', 'fol/truth-in-fol/h-to-g', 'fol/counter-models/swap', 'fol/jbo-quantifiers/ro-gerku',
-    ], scale);
-    await p.getByRole('button', { name: /Start today's session/ }).click();
-    const options = p.getByRole('group', { name: 'Choices' });
-    check(!(await options.textContent()).includes('`'), 'formulas in choices are formatted, not shown with raw marks');
-    await options.getByRole('button', { name: '∀x (D(x) → B(x))', exact: true }).click();
-    await rateGood(p, 1);
-
-    await p.getByRole('list', { name: 'The model' }).getByText(/H.*: Ann, Bo/).waitFor();
-    check(true, 'an evaluate card shows its model');
-    await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'False' }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'the truth value is graded by the model checker');
-    await shot(p, '25-evaluate-phone');
-    await rateGood(p, 2);
-
-    await p.getByRole('button', { name: 'R(1, 1)' }).click();
-    await p.getByRole('button', { name: 'Check', exact: true }).click();
-    await p.getByTestId('model-message').getByText(/premise 1 .* is false/).waitFor();
-    check(true, 'a model that misses says which part fails');
-    await p.getByRole('button', { name: 'R(2, 2)' }).click();
-    await p.getByRole('button', { name: 'Check', exact: true }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a counter-model is accepted once it works');
-    check((await p.locator('button.rate').count()) === 2, 'after a miss it can only be rated Again or Hard');
-    await shot(p, '26-countermodel-phone');
-    await p.getByRole('button', { name: /Hard/ }).click();
-    await p.getByText(/^3 done/).waitFor();
-
-    check((await p.locator('.front .jbo').textContent()) === 'ro da poi gerku cu blabi', 'a Lojban sentence is shown as Lojban');
-    await p.getByTestId('symbolize-input').click();
-    await p.keyboard.type('\\Ax (G(x) -> B(x))');
-    await p.getByRole('button', { name: 'Check', exact: true }).click();
-    check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'its translation into logic is graded');
-    await shot(p, '27-lojban-phone');
-    await p.getByRole('button', { name: /Good/ }).click();
-    await p.getByText('4 cards reviewed').waitFor();
-    await p.getByRole('region', { name: 'Session finished' }).getByRole('button', { name: 'Back to Today' }).click();
-
-    await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Map' }).click();
-    await p.getByRole('heading', { name: 'Map', exact: true }).waitFor();
-    const wide = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    check(wide <= 0, 'the map fits a phone screen without sideways scrolling');
-    await p.getByRole('button', { name: /^Quantifiers,/ }).click();
-    const panel = p.getByTestId('map-panel');
-    check(await panel.getByText('Used by').isVisible(), 'a concept shows what uses it');
-    check((await p.locator('.graph-lines path.needs').count()) === 2, 'the lines to what it needs light up');
-    await p.waitForFunction(() => {
-      const node = document.querySelector('.gnode.on').getBoundingClientRect();
-      return node.bottom <= document.querySelector('.map-panel').getBoundingClientRect().top;
-    });
-    check(true, 'the panel leaves the chosen concept in view');
-    if (shots) await p.screenshot({ path: join(shots, '28-map-phone.png') });
-    await panel.getByRole('button', { name: 'Multiple generality' }).click();
-    check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a link jumps to the other concept');
-    await panel.getByRole('button', { name: 'Read: More than one quantifier' }).click();
-    await p.getByTestId('lesson').waitFor();
-    await p.getByRole('button', { name: '← Map' }).click();
-    check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
-    await p.getByRole('button', { name: 'All subjects' }).click();
-    await p.getByRole('button', { name: /^2\. Lojban, not built yet/ }).click();
-    check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
-    if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
-    await c.close();
-  }
-
-  console.log('offline');
+  say('offline');
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
   await ctx.setOffline(true);
@@ -427,7 +256,360 @@ try {
   await page.getByTestId('lojban-verdict').getByText('Grammatical.', { exact: true }).waitFor({ timeout: 15_000 });
   check(true, 'Lojban is checked with the network off');
   await ctx.setOffline(false);
+});
 
+section('course 1 cards (phone)', async () => {
+  const { c, p } = await seededPhone('cards', [
+    'fol/negation-conjunction/barcelona', 'fol/characteristic-tables/not', 'fol/validity-by-table/modus-ponens',
+    'fol/conditional-subproofs/r-if-e', 'fol/conditional-subproofs/affirm', 'fol/biconditional/iff-mp',
+  ], scale);
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  check((await p.getByTestId('card-front').textContent()) === 'Mary is not in Barcelona.', 'a symbolize card comes first');
+  await p.getByTestId('symbolize-input').click();
+  await p.keyboard.type('P');
+  await p.getByRole('button', { name: 'Check', exact: true }).click();
+  await p.getByText(/aren't in the key|isn't in the key/).waitFor();
+  check(!(await p.getByRole('button', { name: /Good/ }).isVisible()), 'a letter outside the key is refused without counting');
+  await p.getByTestId('symbolize-input').fill('');
+  await p.getByTestId('symbolize-input').click();
+  await p.keyboard.type('~B');
+  await p.getByRole('button', { name: 'Check', exact: true }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a right symbolization is marked right');
+  check(!(await p.getByRole('button', { name: /Again/ }).isVisible()), 'a right answer can\'t be rated Again');
+  await shot(p, '10-symbolize-phone');
+  await rateGood(p, 1);
+
+  await p.getByLabel('Row 1, column 1').click();
+  await p.getByLabel('Row 1, column 1').click();
+  await p.getByLabel('Row 2, column 1').click();
+  await p.getByRole('button', { name: 'Check table' }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a filled-in truth table is graded');
+  await shot(p, '11-truthtable-phone');
+  await rateGood(p, 2);
+
+  await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'Invalid' }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Not quite'), 'a wrong validity verdict is marked wrong');
+  check((await p.locator('button.rate').count()) === 1, 'a wrong answer can only be rated Again');
+  await shot(p, '12-validity-phone');
+  await p.getByRole('button', { name: /Again/ }).click();
+  await p.getByText(/^3 done/).waitFor();
+
+  check((await p.getByTestId('card-front').textContent()) === 'Which rule justifies line 4?', 'a name-the-rule card follows');
+  await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: '→E', exact: true }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'naming the rule is graded');
+  await rateGood(p, 4);
+
+  await p.getByRole('button', { name: /^Line 3: P/ }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'tapping the wrong line of a proof is graded');
+  await shot(p, '13-fixproof-phone');
+  await rateGood(p, 5);
+
+  check((await p.getByTestId('card-front').textContent()).startsWith('Prove'), 'a proof card follows');
+  check((await p.getByLabel('Line 2 formula').inputValue()) === 'Q', 'it starts from the premises');
+  await p.getByRole('button', { name: '+ Line' }).click();
+  await p.getByLabel('Line 3 formula').fill('P');
+  await p.getByLabel('Line 3 rule').fill('<->E 1, 2');
+  await p.getByRole('button', { name: 'Check proof' }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a finished proof is marked right');
+  await shot(p, '14-proof-phone');
+  await rateGood(p, 6);
+  await p.getByRole('button', { name: 'End session' }).click();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
+  const proofCards = courseCards().filter((k) => k.kind === 'proof').length;
+  check(Number(await p.getByTestId('proofs').textContent()) === proofCards, 'solved proofs (the seeded ones and the one just written) show on the progress page');
+  await shot(p, '18-progress-phone');
+  await c.close();
+});
+
+section('a sandbox task (phone)', async () => {
+  const { c, p } = await seededPhone('task', ['skills/making-things/do-mkdir'], scale);
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  await p.getByText('Sandbox ready').waitFor({ timeout: 90_000 });
+  check(true, 'the sandbox boots in the browser');
+  const check1 = p.getByRole('button', { name: 'Check' });
+  await check1.click();
+  await p.getByTestId('task-message').getByText(/no folder called photos/).waitFor();
+  check(true, 'Check explains what is missing on an untouched sandbox');
+  await p.getByTestId('terminal').click();
+  await p.keyboard.type('mkdir photos\n');
+  await p.locator('.xterm-rows').getByText('mkdir photos').waitFor();
+  await p.getByRole('button', { name: 'Reset' }).click();
+  await p.locator('.xterm-rows').getByText('mkdir photos').waitFor({ state: 'detached', timeout: 30_000 });
+  await p.getByText('Sandbox ready').waitFor({ timeout: 30_000 });
+  await p.getByTestId('task-message').waitFor({ state: 'detached', timeout: 30_000 });
+  check(true, 'Reset clears the screen and the old message');
+  await check1.click();
+  await p.getByTestId('task-message').getByText(/no folder called photos/).waitFor();
+  check(true, 'Reset puts the sandbox back (the folder is gone)');
+  await p.getByTestId('terminal').click();
+  await p.keyboard.type('mkdir photos\n');
+  await p.locator('.xterm-rows').getByText('mkdir photos').waitFor();
+  await shot(p, '20-sandbox-task-phone');
+  await check1.click();
+  await p.getByTestId('feedback').getByText('Right.').waitFor();
+  check(true, 'the task passes once it is done in the terminal');
+  await p.getByRole('button', { name: /Good/ }).click();
+  await p.getByText('1 card reviewed').waitFor();
+  check(true, 'a done task can be rated and recorded');
+  await c.close();
+});
+
+section('lessons and the course page (phone)', async () => {
+  const { c, p } = await seededPhone('lesson', ['fol/proofs-intro-conjunction/'], scale);
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  await p.getByTestId('lesson').waitFor();
+  check(await p.getByRole('heading', { name: 'Proofs, reiteration and conjunction' }).isVisible(), 'a new deck opens with its lesson');
+  check((await p.locator('.lesson .proof-view').count()) === 1, 'the lesson shows a worked proof');
+  await shot(p, '15-lesson-phone');
+  await p.getByRole('button', { name: 'Start practice' }).click();
+  check((await p.getByTestId('card-front').textContent()).startsWith('What is a natural deduction proof'), 'practice starts after the lesson');
+  await p.getByRole('button', { name: 'End session' }).click();
+  await p.getByRole('button', { name: /First-order logic/ }).click();
+  await p.getByRole('heading', { name: 'First-order logic' }).waitFor();
+  check(await p.getByText('Natural deduction for truth-functional logic').isVisible(), 'the course page lists its units');
+  check(await p.getByText(/forall x: Calgary/).isVisible(), 'the course page credits its source');
+  await shot(p, '16-course-phone');
+  await p.getByRole('button', { name: 'Read the lesson: Characteristic truth tables' }).click();
+  check((await p.locator('.lesson table.truth').count()) === 5, 'a lesson can be reread from the course page, tables and all');
+  await shot(p, '17-lesson-tables-phone');
+  await c.close();
+});
+
+section('model cards, Lojban and the map (phone)', async () => {
+  const { c, p } = await seededPhone('models', [
+    'fol/one-quantifier/all-form', 'fol/truth-in-fol/h-to-g', 'fol/counter-models/swap', 'fol/jbo-quantifiers/ro-gerku',
+  ], scale);
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const options = p.getByRole('group', { name: 'Choices' });
+  check(!(await options.textContent()).includes('`'), 'formulas in choices are formatted, not shown with raw marks');
+  await options.getByRole('button', { name: '∀x (D(x) → B(x))', exact: true }).click();
+  await rateGood(p, 1);
+
+  await p.getByRole('list', { name: 'The model' }).getByText(/H.*: Ann, Bo/).waitFor();
+  check(true, 'an evaluate card shows its model');
+  await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'False' }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'the truth value is graded by the model checker');
+  await shot(p, '25-evaluate-phone');
+  await rateGood(p, 2);
+
+  await p.getByRole('button', { name: 'R(1, 1)' }).click();
+  await p.getByRole('button', { name: 'Check', exact: true }).click();
+  await p.getByTestId('model-message').getByText(/premise 1 .* is false/).waitFor();
+  check(true, 'a model that misses says which part fails');
+  await p.getByRole('button', { name: 'R(2, 2)' }).click();
+  await p.getByRole('button', { name: 'Check', exact: true }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a counter-model is accepted once it works');
+  check((await p.locator('button.rate').count()) === 2, 'after a miss it can only be rated Again or Hard');
+  await shot(p, '26-countermodel-phone');
+  await p.getByRole('button', { name: /Hard/ }).click();
+  await p.getByText(/^3 done/).waitFor();
+
+  check((await p.locator('.front .jbo').textContent()) === 'ro da poi gerku cu blabi', 'a Lojban sentence is shown as Lojban');
+  await p.getByTestId('symbolize-input').click();
+  await p.keyboard.type('\\Ax (G(x) -> B(x))');
+  await p.getByRole('button', { name: 'Check', exact: true }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'its translation into logic is graded');
+  await shot(p, '27-lojban-phone');
+  await p.getByRole('button', { name: /Good/ }).click();
+  await p.getByText('4 cards reviewed').waitFor();
+  await p.getByRole('region', { name: 'Session finished' }).getByRole('button', { name: 'Back to Today' }).click();
+
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Map' }).click();
+  await p.getByRole('heading', { name: 'Map', exact: true }).waitFor();
+  const wide = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  check(wide <= 0, 'the map fits a phone screen without sideways scrolling');
+  await p.getByRole('button', { name: /^Quantifiers,/ }).click();
+  const panel = p.getByTestId('map-panel');
+  check(await panel.getByText('Used by').isVisible(), 'a concept shows what uses it');
+  check((await p.locator('.graph-lines path.needs').count()) === 2, 'the lines to what it needs light up');
+  await p.waitForFunction(() => {
+    const node = document.querySelector('.gnode.on').getBoundingClientRect();
+    return node.bottom <= document.querySelector('.map-panel').getBoundingClientRect().top;
+  });
+  check(true, 'the panel leaves the chosen concept in view');
+  if (shots) await p.screenshot({ path: join(shots, '28-map-phone.png') });
+  await panel.getByRole('button', { name: 'Multiple generality' }).click();
+  check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a link jumps to the other concept');
+  await panel.getByRole('button', { name: 'Read: More than one quantifier' }).click();
+  await p.getByTestId('lesson').waitFor();
+  await p.getByRole('button', { name: '← Map' }).click();
+  check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
+  await p.getByRole('button', { name: 'All subjects' }).click();
+  await p.getByRole('button', { name: /^3\. Prolog, not built yet/ }).click();
+  check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
+  if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
+  await c.close();
+});
+
+section('Lojban cards (phone)', async () => {
+  const { c, p } = await seededPhone('lojban', [
+    'lojban/five-places/klama', 'lojban/five-places/places-dunda', 'lojban/five-places/dunda-word',
+    'lojban/descriptions/hear-mi-pinxe-lo-ckafi', 'lojban/descriptions/say-lo-gerku-cu-viska-mi', 'lojban/descriptions/write-lo-gerku-cu-pinxe-lo-djacu',
+  ], scale);
+  // Notes each sound that plays through to its end.
+  await p.evaluate(() => {
+    window.heard = 0;
+    const real = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.counted) this.addEventListener('ended', () => window.heard++);
+      this.counted = true;
+      return real.call(this);
+    };
+  });
+  const heard = async (n) => p.waitForFunction((k) => window.heard >= k, n, { timeout: 15_000 });
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  await p.getByText('klama', { exact: true }).waitFor();
+  await heard(1);
+  check(true, 'a new word is spoken');
+  await p.getByRole('button', { name: 'Show answer' }).click();
+  check((await p.getByTestId('card-back').textContent()).startsWith('x1 goes to x2 from x3'), 'its meaning lists its places');
+  await shot(p, '32-word-phone');
+  await rateGood(p, 1);
+
+  const choices = p.getByRole('group', { name: 'Choices' });
+  await choices.getByRole('button', { name: 'the giver' }).click();
+  await choices.getByRole('button', { name: 'the gift' }).click();
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'places tapped in order are right');
+  await shot(p, '33-places-phone');
+  await rateGood(p, 2);
+
+  const box = p.getByTestId('jbo-input');
+  await box.fill('dunta');
+  await box.press('Enter');
+  await p.getByText('One letter off. Try once more.').waitFor();
+  await box.fill('dunda');
+  await box.press('Enter');
+  check((await p.getByTestId('feedback').textContent()).startsWith('Right') && (await p.locator('button.rate').count()) === 2, 'a slip in spelling gets one more try, and then counts as Hard at best');
+  await p.getByRole('button', { name: /Hard/ }).click();
+  await p.getByText(/^3 done/).waitFor();
+
+  const before = await p.evaluate(() => window.heard);
+  await heard(before + 1);
+  await choices.getByRole('button', { name: 'mi pinxe lo djacu' }).click();
+  check((await p.getByTestId('feedback').textContent()).includes('You picked'), 'a wrong pick by ear can be compared with the right one');
+  await shot(p, '34-listen-phone');
+  await p.getByRole('button', { name: /Again/ }).click();
+  await p.getByText(/^4 done/).waitFor();
+
+  const panel = p.getByTestId('speak-panel');
+  await panel.getByRole('button', { name: 'Record' }).click();
+  await panel.getByRole('button', { name: 'Stop recording' }).waitFor();
+  await p.waitForTimeout(800);
+  await panel.getByRole('button', { name: 'Stop recording' }).click();
+  const n = await p.evaluate(() => window.heard);
+  await panel.getByRole('button', { name: 'Compare' }).click();
+  await heard(n + 2);
+  check(true, 'a recording plays back right after the model');
+  await panel.getByRole('button', { name: 'Shadow' }).click();
+  await panel.getByRole('button', { name: /Stop \(2 of 3\)/ }).waitFor({ timeout: 15_000 });
+  check(true, 'shadowing repeats the sentence');
+  await shot(p, '35-say-phone');
+  await p.getByRole('button', { name: 'I said it' }).click();
+  await rateGood(p, 5);
+
+  const write = async (t) => { await box.fill(t); await box.press('Enter'); };
+  await write('lo gerku cu pinxe lo');
+  await p.getByTestId('write-problem').waitFor({ timeout: 30_000 });
+  check(await p.locator('button.rate').count() === 0, 'an ungrammatical try is explained and can be fixed');
+  await write('lo gerku pinxe lo djacu');
+  await p.getByTestId('write-problem').getByText(/no main predicate/).waitFor();
+  check(true, 'a missing cu is explained, not counted as right');
+  await write('lo gerku cu pinxe lo tcati');
+  check((await p.getByTestId('feedback').textContent()).startsWith('Grammatical, but'), 'a sentence that says something else isn\'t counted as right');
+  await shot(p, '36-write-phone');
+  await p.getByRole('button', { name: /Again/ }).click();
+  await p.getByText(/^6 done/).waitFor();
+  await p.getByRole('button', { name: 'End session' }).click();
+
+  await p.getByRole('button', { name: /^Lojban/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: Talking about things: lo and cu' }).click();
+  const h = await p.evaluate(() => window.heard);
+  await p.locator('.phrase button.play').first().click();
+  await heard(h + 1);
+  check(true, 'lesson examples can be heard');
+  await shot(p, '37-lojban-lesson-phone');
+  await p.getByRole('button', { name: '← Lojban' }).click();
+  await p.getByRole('button', { name: 'Speaking practice' }).click();
+  await p.getByTestId('speak-panel').waitFor();
+  await p.getByRole('button', { name: 'Next sentence' }).click();
+  check(true, 'speaking practice walks through studied sentences');
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
+  check(Number(await p.getByTestId('words').textContent()) > 100, 'progress counts the Lojban words studied');
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('button', { name: /^Lojban/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: Counting' }).click();
+  const [ok] = await p.evaluate(async () => {
+    const { play } = HTMLMediaElement.prototype;
+    return new Promise((r) => {
+      HTMLMediaElement.prototype.play = function () { this.addEventListener('ended', () => r([true])); this.addEventListener('error', () => r([false])); return play.call(this); };
+      document.querySelector('.phrase button.play').click();
+    });
+  });
+  check(ok, 'the voice works offline');
+  await c.close();
+});
+
+section('nano, and skipping a unit (phone)', async () => {
+  const { c, p } = await seededPhone('skip', ['skills/editing/do-new', 'skills/wsl/'], scale);
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  await p.getByText('Sandbox ready').waitFor({ timeout: 90_000 });
+  const keys = p.getByRole('toolbar', { name: 'Terminal keys' });
+  const ctrl = async (k) => { await keys.getByRole('button', { name: 'Ctrl', exact: true }).click(); await p.keyboard.type(k); };
+  await p.getByTestId('terminal').click();
+  await p.keyboard.type('nano shopping.txt\n');
+  await p.locator('.xterm-rows').getByText(/GNU nano/).waitFor({ timeout: 20_000 });
+  await p.keyboard.type('milk\neggs');
+  await ctrl('o');
+  await p.locator('.xterm-rows').getByText('Write to File: shopping.txt').waitFor();
+  check((await p.locator('.xterm-rows > div').first().textContent()).includes('GNU nano'), 'nano draws to fit the screen');
+  await shot(p, '38-nano-phone');
+  await p.keyboard.press('Enter');
+  await p.locator('.xterm-rows').getByText(/Wrote 2 lines/).waitFor();
+  await ctrl('x');
+  await p.locator('.xterm-rows').getByText(/GNU nano/).waitFor({ state: 'detached' });
+  await p.getByRole('button', { name: 'Check' }).click();
+  await p.getByTestId('feedback').getByText('Right.').waitFor();
+  check(true, 'the Ctrl key on the key row saves and leaves nano');
+  await rateGood(p, 1);
+
+  await p.getByTestId('lesson').waitFor();
+  await shot(p, '39-wsl-lesson-phone');
+  await p.getByRole('button', { name: /Take a short check to skip it/ }).click();
+  const answers = new Map(courseCards().filter((k) => k.kind === 'choice').map((k) => [k.id, k]));
+  const byPrompt = new Map([...answers.values()].map((k) => [k.prompt.replace(/[`*«»]/g, ''), k]));
+  for (let i = 1; i <= 5; i++) {
+    await p.getByText(new RegExp(`question ${i} of 5`)).waitFor();
+    const card = byPrompt.get(await p.getByTestId('card-front').textContent());
+    await p.getByRole('group', { name: 'Choices' }).getByRole('button').nth(card.answer).click();
+    if (i === 1) await shot(p, '40-unit-check-phone');
+    await p.getByRole('button', { name: 'Next', exact: true }).click();
+  }
+  await p.getByText('5 of 5 right').waitFor();
+  await p.getByRole('button', { name: 'Skip unit 4' }).click();
+  await p.getByText('Unit 4: Linux on your laptop (skipped)').waitFor();
+  check(true, 'passing the check skips the unit');
+  await p.reload();
+  check((await p.getByTestId('new-count').textContent()) === '0', 'its cards are no longer offered, also after a reload');
+  await p.getByRole('button', { name: /^Computer skills/ }).click();
+  await p.getByRole('button', { name: 'Study this unit after all' }).click();
+  await p.getByRole('button', { name: '← Today' }).click();
+  check(Number(await p.getByTestId('new-count').textContent()) > 0, 'and it can be brought back');
+  await c.close();
+});
+
+try {
+  const todo = sections.filter((x) => x.name.includes(process.env.ONLY ?? ''));
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => {
+    for (let x = todo.shift(); x; x = todo.shift()) {
+      const lines = [x.name];
+      try {
+        await output.run(lines, x.run);
+      } finally {
+        console.log(lines.join('\n'));
+      }
+    }
+  }));
   const real = errors.filter((e) => !/net::ERR_INTERNET_DISCONNECTED/.test(e));
   check(real.length === 0, `no console errors${real.length ? ': ' + real.join(' | ') : ''}`);
 } catch (e) {

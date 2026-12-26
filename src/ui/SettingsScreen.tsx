@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { autoplay } from './audio/player';
 import type { Store } from '../db';
 import { makeBackup, parseBackup } from '../engine/backup';
 import type { SyncController } from '../sync/useSync';
@@ -15,6 +16,7 @@ interface Props {
 export function SettingsScreen({ data, store, onChanged, sync }: Props) {
   const [newPerDay, setNewPerDay] = useState(data.settings.newCardsPerDay);
   const [minutes, setMinutes] = useState(data.settings.sessionMinutes);
+  const [plays, setPlays] = useState(autoplay.get);
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null);
   const [persisted, setPersisted] = useState<boolean | null>(null);
 
@@ -114,6 +116,10 @@ export function SettingsScreen({ data, store, onChanged, sync }: Props) {
         <div className="actions">
           <button onClick={() => void save()}>Save</button>
         </div>
+        <label className="check-row">
+          <input type="checkbox" checked={plays} onChange={(e) => { autoplay.set(e.target.checked); setPlays(e.target.checked); }} />
+          <span>Play Lojban by itself when a card shows it (this device only)</span>
+        </label>
       </section>
 
       <p className="muted small">Device {data.settings.deviceId.slice(0, 8)} · version {__APP_VERSION__}</p>

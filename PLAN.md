@@ -82,7 +82,7 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *Card types.* evaluate (is this sentence true in the model; the app works out the answer) and countermodel (build a model; graded by the model checker, refused at build time if no model of up to four objects exists).
 
-*Lojban in content.* Written «like this» anywhere in a course. `lojbanSpans` finds every one and `tests/content.test.ts` parses it with the Lojban pack's parser (`packs/lojban/parser.js`). A single word that can't stand alone, such as «cu», passes only if a sentence shown elsewhere uses it.
+*Lojban in content.* Written «like this» anywhere in a course. `shownLojban` (`src/lang/audio.ts`) finds every one and `tests/content.test.ts` parses it with the Lojban pack's parser (`packs/lojban/parser.js`). A single word that can't stand alone, such as «cu», passes only if a sentence shown elsewhere uses it.
 
 *Concept map.* `content/<course>/concepts.json` lists a course's concepts, the decks that teach each, what it needs and what is the same idea elsewhere; "used by" is worked out. `content/subjects.json` lists every planned course and what it builds on. `src/engine/concepts.ts` checks both; `src/ui/map/` draws them. A concept counts as known when 80 percent of its cards are solid.
 
@@ -93,3 +93,17 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *The Lojban pack.* camxes unchanged (ilmentufa commit 778ea13), 18,999 words from lensisku (public domain, imported by `scripts/import-dictionary.mjs`), hand-written plain glosses for the little words, a sound table for M8, 284 sentences that must parse (each cited to The Complete Lojban Language), 96 that must not (each with a reason), and 49 with the places each word fills.
 
 *Parse view.* `src/lang/lojban/view.ts` follows the reference grammar's place rules. `src/lang/lojban/diagnose.ts` explains a sentence that doesn't parse; every change it offers has been run through the parser first. The Lab's Lojban tab uses both.
+
+## M8 DETAILS
+
+*Audio.* `scripts/build-audio.mjs` collects every piece of Lojban the courses show (`shownLojban` in `src/lang/audio.ts`), has eSpeak NG say it and keeps it as a small MP3 in `packs/lojban/audio/`: 16 files, each a list of clips with their IPA. Which file a clip is in follows from its name, so there's no index. Only missing clips are made and unused ones go. The build refuses a clip whose IPA doesn't match the sound table, and `tests/lojban-course.test.ts` checks the same from the committed files, plus that nothing shown lacks a clip. `src/ui/audio/player.ts` plays them; the files are precached, so the voice works offline.
+
+*Language cards.* Five kinds: `word` (its meaning, or typing the word), `places` (tap them in order), `listen` (pick or type what you hear), `say` (hear, shadow, record, compare; self-rated) and `write` (English to Lojban). `src/lang/lojban/grade.ts` grades writing by what the sentence says: which predicate, and which words fill which places. A grammatical sentence that says something else is shown beside the model answer for the learner to judge.
+
+*The course.* `content/lojban/course.json`: 22 lessons and 588 cards in five units (sounds, first sentences, asking and reacting, moving the pieces, numbers and time), about 160 words chosen mostly by how often they appear in Tatoeba's Lojban sentences. Tests prove that every sentence parses, no sentence fills a place its predicate lacks, an English sentence has a Lojban claim, word cards agree with the dictionary, and no word is used before it's introduced.
+
+*Side lane part 2.* `content/skills/course.json` units 3 and 4: pipes, searching, text tools, permissions, processes, nano, scripts, decisions and loops, and installing WSL on the laptop. 9 lessons, 76 cards, 24 of them sandbox tasks. The terminal's key row has Ctrl and Esc.
+
+*Skipping a unit.* `src/engine/units.ts`: five to eight questions from across a unit, one slip allowed. Passing adds one entry to the review log under the unit's own id ("skills/unit-3"), so it syncs and backs up like a review; bringing the unit back adds another, and the latest counts.
+
+*Tests.* The sandbox tasks run in four files side by side (`tests/sandboxTasks.ts`), and the browser test's sections run three at a time (`ONLY=word node scripts/e2e.mjs` runs just the matching ones).

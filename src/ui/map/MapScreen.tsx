@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { CONCEPTS, SUBJECTS } from '../../content';
 import { buildGraph, conceptStatus, currentConcept, type ConceptNode, type SubjectDef } from '../../engine/concepts';
 import { isSolid } from '../../engine/progress';
+import { skippedCards } from '../../engine/units';
 import type { CourseDef, DeckDef } from '../../engine/types';
 import type { AppData } from '../App';
 import { LessonView } from '../study/LessonView';
@@ -12,10 +13,12 @@ const ALL = 'all';
 /** Every idea the courses teach and how they connect, coloured by what you know. */
 export function MapScreen({ data, courses }: { data: AppData; courses: CourseDef[] }) {
   const graph = useMemo(() => buildGraph(courses, CONCEPTS), [courses]);
-  const started = (id: string) => data.states.has(id);
+  // A unit skipped after passing its check counts as known.
+  const skipped = useMemo(() => skippedCards(courses, data.records, (id) => data.states.has(id)), [courses, data]);
+  const started = (id: string) => data.states.has(id) || skipped.has(id);
   const solid = (id: string) => {
     const s = data.states.get(id);
-    return s ? isSolid(s) : false;
+    return s ? isSolid(s) : skipped.has(id);
   };
   const main = courses.filter((c) => c.order > 0 && c.lane !== 'side');
   const current = main.find((c) => currentConcept(graph.byCourse.get(c.id)!, started)) ?? main[0];

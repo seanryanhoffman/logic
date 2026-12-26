@@ -1,0 +1,246 @@
+[
+  {
+    "id": "lojban/sounds",
+    "title": "Sounds and spelling",
+    "summary": "One letter, one sound: read any word aloud, and write down any word you hear.",
+    "decks": [
+      "vowels",
+      "consonants"
+    ]
+  },
+  {
+    "id": "lojban/word-shapes",
+    "title": "Word shapes",
+    "summary": "A word’s ending and shape say whether it’s a name, a predicate or a little word.",
+    "decks": [
+      "stress"
+    ],
+    "needs": [
+      "lojban/sounds"
+    ]
+  },
+  {
+    "id": "lojban/predication",
+    "title": "Predicates and claims",
+    "summary": "A sentence is a predicate and what it’s true of. No *is*, no *a*, no tense unless you add it.",
+    "decks": [
+      "first-claims"
+    ],
+    "needs": [
+      "lojban/word-shapes",
+      "fol/predicate"
+    ]
+  },
+  {
+    "id": "lojban/places",
+    "title": "Place structure",
+    "summary": "Each predicate has numbered places, in a fixed order.",
+    "decks": [
+      "five-places"
+    ],
+    "needs": [
+      "lojban/predication"
+    ],
+    "same": [
+      "fol/jbo-place"
+    ]
+  },
+  {
+    "id": "lojban/descriptions",
+    "title": "Descriptions",
+    "summary": "«lo» turns a predicate into something that fits it, and «cu» marks the main predicate.",
+    "decks": [
+      "descriptions"
+    ],
+    "needs": [
+      "lojban/places"
+    ]
+  },
+  {
+    "id": "lojban/names",
+    "title": "Names",
+    "summary": "«la» and a name spelled the way it sounds.",
+    "decks": [
+      "names"
+    ],
+    "needs": [
+      "lojban/descriptions"
+    ]
+  },
+  {
+    "id": "lojban/greetings",
+    "title": "Greetings and address",
+    "summary": "Little words pointed at someone: hello, thank you, goodbye.",
+    "decks": [
+      "greetings"
+    ],
+    "needs": [
+      "lojban/names"
+    ]
+  },
+  {
+    "id": "lojban/yes-no",
+    "title": "Yes-or-no questions and not",
+    "summary": "«xu» asks whether a claim is true, «go'i» repeats it, «na» denies it.",
+    "decks": [
+      "yes-no"
+    ],
+    "needs": [
+      "lojban/descriptions"
+    ]
+  },
+  {
+    "id": "lojban/questions",
+    "title": "Fill-in-the-blank questions",
+    "summary": "«ma» and «mo» mark the gap, and stay where the answer goes.",
+    "decks": [
+      "question-words"
+    ],
+    "needs": [
+      "lojban/yes-no"
+    ]
+  },
+  {
+    "id": "lojban/pronouns",
+    "title": "We, this, that, it",
+    "summary": "Which *we*, how far away, and the last thing mentioned.",
+    "decks": [
+      "pronouns"
+    ],
+    "needs": [
+      "lojban/questions"
+    ]
+  },
+  {
+    "id": "lojban/requests",
+    "title": "Requests",
+    "summary": "«ko»: you, make this true.",
+    "decks": [
+      "requests"
+    ],
+    "needs": [
+      "lojban/pronouns"
+    ]
+  },
+  {
+    "id": "lojban/attitudinals",
+    "title": "Attitudinals",
+    "summary": "Words that show a feeling without claiming anything.",
+    "decks": [
+      "feelings"
+    ],
+    "needs": [
+      "lojban/predication"
+    ]
+  },
+  {
+    "id": "lojban/conversion",
+    "title": "Swapping places",
+    "summary": "«se», «te», «ve», «xe» bring another place to the front.",
+    "decks": [
+      "swapping"
+    ],
+    "needs": [
+      "lojban/places",
+      "lojban/descriptions"
+    ],
+    "same": [
+      "fol/jbo-converse"
+    ]
+  },
+  {
+    "id": "lojban/place-tags",
+    "title": "Tagging places",
+    "summary": "«fa» to «fu» say which place something fills, so you can skip and reorder.",
+    "decks": [
+      "place-tags"
+    ],
+    "needs": [
+      "lojban/places"
+    ]
+  },
+  {
+    "id": "lojban/tanru",
+    "title": "Tanru",
+    "summary": "One predicate colours the next, and the last one counts.",
+    "decks": [
+      "modifying"
+    ],
+    "needs": [
+      "lojban/descriptions"
+    ]
+  },
+  {
+    "id": "lojban/linked-places",
+    "title": "Places inside a description",
+    "summary": "«be» and «bei» fill a word’s own places: my mother, your brother.",
+    "decks": [
+      "linking"
+    ],
+    "needs": [
+      "lojban/conversion",
+      "lojban/tanru"
+    ]
+  },
+  {
+    "id": "lojban/possession",
+    "title": "Belonging",
+    "summary": "«pe» for anything connected with you, «ponse» for what you own.",
+    "decks": [
+      "belonging"
+    ],
+    "needs": [
+      "lojban/linked-places"
+    ]
+  },
+  {
+    "id": "lojban/connectives",
+    "title": "Joining",
+    "summary": "And, or and but, between things, predicates and whole claims.",
+    "decks": [
+      "joining"
+    ],
+    "needs": [
+      "lojban/tanru"
+    ],
+    "same": [
+      "fol/jbo-connective"
+    ]
+  },
+  {
+    "id": "lojban/numbers",
+    "title": "Numbers",
+    "summary": "Ten digit words, read one after another.",
+    "decks": [
+      "counting"
+    ],
+    "needs": [
+      "lojban/descriptions"
+    ]
+  },
+  {
+    "id": "lojban/quantity",
+    "title": "How many",
+    "summary": "All, some, none, three of them, and *the three*.",
+    "decks": [
+      "how-many"
+    ],
+    "needs": [
+      "lojban/numbers"
+    ],
+    "same": [
+      "fol/jbo-quantifier"
+    ]
+  },
+  {
+    "id": "lojban/tense",
+    "title": "When",
+    "summary": "«pu», «ca», «ba»: before, during, after.",
+    "decks": [
+      "time"
+    ],
+    "needs": [
+      "lojban/questions"
+    ]
+  }
+]

@@ -157,5 +157,106 @@
     "needs": [
       "skills/shell"
     ]
+  },
+  {
+    "id": "skills/pipe",
+    "title": "Pipes",
+    "summary": "One command’s output becomes the next one’s input.",
+    "decks": [
+      "pipes"
+    ],
+    "needs": [
+      "skills/reading-files"
+    ]
+  },
+  {
+    "id": "skills/search",
+    "title": "Searching",
+    "summary": "`grep` looks inside files, `find` looks for them.",
+    "decks": [
+      "searching"
+    ],
+    "needs": [
+      "skills/pipe"
+    ]
+  },
+  {
+    "id": "skills/text-tools",
+    "title": "Text tools",
+    "summary": "Pick columns, swap characters, find and replace.",
+    "decks": [
+      "text-tools"
+    ],
+    "needs": [
+      "skills/pipe"
+    ]
+  },
+  {
+    "id": "skills/permission",
+    "title": "Permissions",
+    "summary": "Who may read, change and run a file, and what root is.",
+    "decks": [
+      "permissions"
+    ],
+    "needs": [
+      "skills/listing"
+    ]
+  },
+  {
+    "id": "skills/process",
+    "title": "Processes",
+    "summary": "Running programs: list them, put them in the background, stop them.",
+    "decks": [
+      "processes"
+    ],
+    "needs": [
+      "skills/pipe"
+    ]
+  },
+  {
+    "id": "skills/editor",
+    "title": "Editing in the terminal",
+    "summary": "Change files with nano.",
+    "decks": [
+      "editing"
+    ],
+    "needs": [
+      "skills/shell"
+    ]
+  },
+  {
+    "id": "skills/script",
+    "title": "Scripts",
+    "summary": "A file of commands, with variables and arguments.",
+    "decks": [
+      "scripts"
+    ],
+    "needs": [
+      "skills/permission",
+      "skills/editor"
+    ]
+  },
+  {
+    "id": "skills/control-flow",
+    "title": "Decisions and loops",
+    "summary": "Exit codes, if and for.",
+    "decks": [
+      "decisions-loops"
+    ],
+    "needs": [
+      "skills/script"
+    ]
+  },
+  {
+    "id": "skills/wsl",
+    "title": "Linux on Windows",
+    "summary": "Installing WSL, and what is real there.",
+    "decks": [
+      "wsl"
+    ],
+    "needs": [
+      "skills/path",
+      "skills/permission"
+    ]
   }
 ]

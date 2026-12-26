@@ -349,3 +349,29 @@ pre.commands { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font
 .say { color: var(--ink2); }
 .role { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted2); }
 .lojban-note { margin: 18px 0 0; border-top: 1px solid var(--line-soft); padding-top: 10px; }
+
+/* Lojban study cards and audio */
+.play-buttons { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; font-style: normal; }
+button.play { width: 34px; height: 34px; min-height: 0; padding: 0 0 0 2px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; color: var(--accent); }
+.play-buttons .link { min-height: 34px; font-family: Inter, system-ui, sans-serif; }
+button.spoken { display: inline; border: 0; background: none; padding: 0; margin: 0; min-height: 0; border-radius: 0; font-size: inherit; line-height: inherit; text-align: left; font-family: inherit; font-weight: inherit; font-style: italic; color: var(--accent); text-decoration: underline dotted 1px; text-underline-offset: 4px; }
+.phrase { display: flex; align-items: flex-start; gap: 12px; margin: 10px 0; }
+.phrase p { margin: 3px 0 0; }
+.phrase .jbo { font-size: 1.08em; }
+.jbo-input { font: inherit; font-size: max(16px, 1.15rem); width: 100%; padding: 0.6rem 0.7rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); margin: 4px 0; }
+.small-front { font-size: 20px; }
+.place-slots { list-style: none; margin: 0 0 14px; padding: 0; }
+.place-slots li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; min-height: 40px; }
+.place-slots .n { color: var(--muted2); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.place-slots li.right { border-color: var(--green); }
+.place-slots li.wrong { border-color: var(--warm); }
+.speak-panel { margin: 12px 0; }
+.speak-panel .recording { border-color: var(--warm); color: var(--warm); }
+.feedback.close { border-color: var(--gold); }
+.feedback details { margin-top: 6px; }
+.card .stuck-line { font-size: 17px; margin: 0 0 4px; }
+.check-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.check-row input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); }
+.sandbox-keys button.held { background: var(--accent); color: var(--panel2); border-color: var(--accent); }
+.lesson p, .lesson li { overflow-wrap: anywhere; }
+.front + .place-slots { margin-top: 12px; }

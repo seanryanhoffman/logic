@@ -3,8 +3,8 @@ import { previewDue, SCHEDULER_ID } from '../engine/scheduler';
 import { buildSession, REQUEUE_WINDOW_MS, type SessionItem } from '../engine/session';
 import { TopBar } from './TopBar';
 import { formatInterval } from '../engine/time';
-import type { CourseDef, PlacedCard, Rating, ReviewRecord } from '../engine/types';
-import { CardView, SELF, type Outcome } from './study/CardView';
+import type { CardKind, CourseDef, PlacedCard, Rating, ReviewRecord } from '../engine/types';
+import { CardView, isRecall, SELF, type Outcome } from './study/CardView';
 import { LessonView } from './study/LessonView';
 import type { AppData } from './App';
 
@@ -17,6 +17,8 @@ interface Props {
   courses: CourseDef[];
   onReview: (r: ReviewRecord) => Promise<void>;
   onExit: () => void;
+  /** Leaves the session for a unit's skip-ahead check. */
+  onCheck: (courseId: string, unit: number) => void;
 }
 
 const QUICK_MINUTES = 10;
@@ -29,7 +31,7 @@ const RATINGS: { rating: Rating; label: string; key: string }[] = [
   { rating: 4, label: 'Easy', key: '4' },
 ];
 
-export function Session({ kind, data, cards, courses, onReview, onExit }: Props) {
+export function Session({ kind, data, cards, courses, onReview, onExit, onCheck }: Props) {
   const byId = useMemo(() => new Map(cards.map((c) => [c.card.id, c])), [cards]);
   const [budgetMinutes, setBudgetMinutes] = useState(kind === 'quick' ? QUICK_MINUTES : data.settings.sessionMinutes);
   const [queue, setQueue] = useState<SessionItem[]>(() => plan(kind === 'quick', budgetMinutes, new Set()));
@@ -82,6 +84,10 @@ export function Session({ kind, data, cards, courses, onReview, onExit }: Props)
     current?.isNew && deck?.lesson && !lessonsShown.has(deckKey) && !deck.cards.some((c) => data.states.has(c.id)),
   );
 
+  // The first lesson of a unit nobody has started offers the check that skips it.
+  const unit = course?.units?.find((u) => u.n === deck?.unit);
+  const offerCheck = needsLesson && unit && !course!.decks.some((d) => d.unit === unit.n && d.cards.some((c) => data.states.has(c.id)));
+
   const preview = useMemo(
     () => (placed && revealed ? previewDue(data.scheduler, data.states.get(placed.card.id), new Date()) : null),
     [placed, revealed, data.scheduler, data.states],
@@ -118,7 +124,7 @@ export function Session({ kind, data, cards, courses, onReview, onExit }: Props)
     function onKey(e: KeyboardEvent) {
       if (!placed || needsLesson) return;
       if (e.target instanceof HTMLElement && e.target.closest('input, textarea')) return;
-      if (!outcome && placed.card.kind === 'basic' && (e.key === ' ' || e.key === 'Enter')) {
+      if (!outcome && isRecall(placed.card) && (e.key === ' ' || e.key === 'Enter')) {
         e.preventDefault();
         setOutcome(SELF);
       } else if (outcome) {
@@ -129,6 +135,11 @@ export function Session({ kind, data, cards, courses, onReview, onExit }: Props)
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [placed, outcome, rate, needsLesson]);
+
+  /** Somewhere quiet or noisy: takes this session's listening or speaking cards out. They stay due for next time. */
+  function leaveOut(kinds: CardKind[]) {
+    setQueue((q) => q.filter((i) => !kinds.includes(byId.get(i.cardId)!.card.kind)));
+  }
 
   function keepGoing() {
     const minutes = Math.ceil(elapsedMin) + EXTRA_BLOCK_MINUTES;
@@ -195,14 +206,22 @@ export function Session({ kind, data, cards, courses, onReview, onExit }: Props)
                 Start practice
               </button>
             </div>
+            {offerCheck && (
+              <div><button className="link" onClick={() => onCheck(course!.id, unit.n)}>Know “{unit.title}” already? Take a short check to skip it</button></div>
+            )}
           </div>
         </>
       ) : (
         <>
           <CardView key={`${placed.card.id}#${done}`} card={card} isNew={Boolean(current?.isNew)} outcome={outcome} onAnswer={setOutcome} />
           <div className="answer-bar">
-            {!outcome && card.kind === 'basic' && (
+            {!outcome && isRecall(card) && (
               <div><button className="primary wide" onClick={() => setOutcome(SELF)}>Show answer</button></div>
+            )}
+            {!outcome && (card.kind === 'listen' || card.kind === 'say') && (
+              <div><button className="link" onClick={() => leaveOut(card.kind === 'listen' ? ['listen', 'say'] : ['say'])}>
+                {card.kind === 'listen' ? 'Can’t listen now' : 'Can’t speak now'}
+              </button></div>
             )}
             {outcome && (
               <div className={`ratings n${outcome.allowed.length}`}>
