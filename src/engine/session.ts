@@ -62,6 +62,7 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   query: { review: 25, first: 50 },
   predict: { review: 20, first: 40 },
   code: { review: 90, first: 180 },
+  page: { review: 90, first: 180 },
   output: { review: 25, first: 50 },
   tap: { review: 30, first: 60 }, growth: { review: 25, first: 50 }, arrange: { review: 45, first: 80 },
   number: { review: 30, first: 60 },

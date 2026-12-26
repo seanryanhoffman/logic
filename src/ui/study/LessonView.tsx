@@ -8,11 +8,14 @@ import { PlayButtons } from '../audio/Speak';
 import { TruthTable } from '../logic/TruthTable';
 import { LessonProgram } from '../prolog/LessonProgram';
 import { LessonPython } from '../python/LessonPython';
+import { LessonJs } from '../js/LessonJs';
+import { WebCode } from '../js/Code';
 import { evaluate, show } from '../../prob/num';
 import { Grid } from '../prob/Grid';
 import { ProofView } from './ProofView';
 import { Rich } from './Rich';
 
+const LessonPage = lazy(() => import('../js/LessonPage').then((m) => ({ default: m.LessonPage })));
 const LessonSql = lazy(() => import('../sql/LessonSql').then((m) => ({ default: m.LessonSql })));
 const LessonChip = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonChip })));
 const LessonTwig = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonTwig })));
@@ -78,6 +81,27 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <LessonPython {...b} />
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('js' in b)
+          return (
+            <div key={i} className="code-block">
+              <LessonJs {...b} />
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('page' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}><LessonPage {...b} /></Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('typed' in b)
+          return (
+            <div key={i} className="code-block">
+              <WebCode text={b.typed.join('\n')} />
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

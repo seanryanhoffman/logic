@@ -266,6 +266,22 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *In the Lab.* A Computer tab: write chips and see them drawn as you type, or write programs for Twig and run them step by step, with a small game to change. A program can be run a second time on the gates themselves, to see that it's all one machine.
 
+## COURSE 9 SYLLABUS: JAVASCRIPT AND THE WEB
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It follows the outline: a quick third language, the basics of web pages, and enough to read and change this app.
+
+*The material.* Eloquent JavaScript is the best free book for this, but its text may not be used commercially or changed freely (CC BY-NC), so nothing is copied from it. The lessons are our own, in a similar order, and the course page links to the book. For looking things up, the course points to MDN, the reference that people who make web pages use.
+
+*Where it starts and ends.* It starts from Python: you know loops, functions, lists, classes and recursion, so the first unit is mostly about what's different. It ends with a proof checker you wrote in JavaScript, compared with the app's own on hundreds of right and wrong proofs.
+
+*Unit outline.* Unit 1, the language, coming from Python: names that can and can't change, numbers and text, `===`, choices and loops, functions, reading errors. Unit 2, data: arrays, objects, changing and picking whole lists, sorting, copies and originals, Map and Set, patterns in text, JSON. Unit 3, larger programs: functions that remember, classes, modules, trees, testing your own code. Unit 4, waiting: timers, promises, `async` and `await`, fetching something that may fail. Unit 5, pages: what happens when you open one, HTML, forms, CSS, which rule wins, layouts for a phone and a laptop. Unit 6, pages that do something: finding and making elements, events, keeping what's true apart from what's shown, saving things, a small review page. Unit 7, the app you're using: types (TypeScript), components (the idea behind React), a tour of its code, changing it in your Codespace, how it works without a connection. Unit 8, the proof checker: reading formulas, proofs as data, which lines may be used, the rules one by one, the comparison with the app's checker.
+
+*How it runs.* JavaScript is the language the app itself runs on, so a learner's program could reach into the app, freeze it, or touch your review history. So programs run in a second, separate JavaScript engine (QuickJS, half a megabyte, open source under the MIT licence), closed off from the app, which stops a program after a fixed amount of work, the same on every device. Waiting and fetching are played: a timer of ten seconds is over at once, and a file is fetched from the card, never from the internet. Web pages run in a closed-off frame of the real browser, because only a real browser can say how a page looks and what a click does.
+
+*How you practise.* The three kinds of card from the Python course (write a program, say what it prints, put the lines in order) work for JavaScript too. One new kind: you write a small web page, or part of one, see it live while you type, and the app checks what it is and does. It clicks, types and measures, in a narrow and a wide window where that matters. Every program is run again by the tests, and every page is opened in a real browser there.
+
+*In the Lab.* A JavaScript tab with two sides: a program with its output, and a page with its HTML, CSS and JavaScript next to what it looks like.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

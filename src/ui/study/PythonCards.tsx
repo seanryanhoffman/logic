@@ -1,13 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ArrangeCard, CodeCard, OutputCard } from '../../engine/types';
-import { startPython, tryPython, type Tried } from '../../python/client';
+import { startJs, tryJs, type Tried as JsTried } from '../../js/client';
+import { sameOutput as sameJsOutput } from '../../js/explain';
+import { startPython, tryPython, type Tried as PyTried } from '../../python/client';
 import { sameOutput } from '../../python/explain';
+import { Code } from '../js/Code';
+import { JsScreen } from '../js/JsPlayground';
+import { LessonJs } from '../js/LessonJs';
 import { CodeEditor } from '../prolog/CodeEditor';
 import { LessonPython } from '../python/LessonPython';
-import { Files, Given, PyCode } from '../python/PyCode';
+import { Files, Given } from '../python/PyCode';
 import { Screen } from '../python/PyPlayground';
 import { Options, RIGHT, Verdict, WRONG, type Outcome } from './CardView';
 import { Rich } from './Rich';
+
+// Programs in Python, or in JavaScript where a card says so.
 
 interface Props<C> {
   card: C;
@@ -19,22 +26,27 @@ interface Props<C> {
 const AFTER_A_MISS: Outcome = { allowed: [1, 2] };
 const SLIPS = ['SyntaxError', 'IndentationError', 'TabError'];
 
-/** Runs a card's tests on a program, and keeps what came of it. Python is fetched while the card is being read. */
+type Tried = { js: JsTried } | { py: PyTried };
+const problemOf = (t: Tried) => ('js' in t ? t.js : t.py).problem;
+
+/** Runs a card's tests on a program, and keeps what came of it. The language is fetched while the card is being read. */
 function useTests(card: CodeCard | ArrangeCard, onAnswer: (o: Outcome) => void) {
   const [tried, setTried] = useState<Tried | null>(null);
   const [missed, setMissed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
-  useEffect(() => { startPython().catch((e: Error) => setProblem(e.message)); }, []);
+  const js = card.lang === 'js';
+  useEffect(() => { (js ? startJs : startPython)().catch((e: Error) => setProblem(e.message)); }, [js]);
   async function run(program: string) {
     setBusy(true);
     setProblem('');
     try {
-      const r = await tryPython(card, program);
+      const r: Tried = js ? { js: await tryJs(card, program) } : { py: await tryPython(card, program) };
+      const slip = SLIPS.includes(('js' in r ? r.js : r.py).result?.error?.type ?? '');
       setTried(r);
-      if (r.problem === null) onAnswer(missed ? AFTER_A_MISS : RIGHT);
-      // A slip that Python itself points out (a missing bracket) isn't a failed try, except where only the order is asked.
-      else if (card.kind === 'arrange' || !SLIPS.includes(r.result?.error?.type ?? '')) setMissed(true);
+      if (problemOf(r) === null) onAnswer(missed ? AFTER_A_MISS : RIGHT);
+      // A slip that the language itself points out (a missing bracket) isn't a failed try, except where only the order is asked.
+      else if (card.kind === 'arrange' || !slip) setMissed(true);
     } catch (e) {
       setProblem(e instanceof Error ? e.message : String(e));
     } finally {
@@ -44,19 +56,17 @@ function useTests(card: CodeCard | ArrangeCard, onAnswer: (o: Outcome) => void) 
   return { tried, clear: () => setTried(null), busy, problem, run };
 }
 
-function Problem({ tried }: { tried: Tried | null }) {
-  if (!tried?.problem) return null;
-  if (tried.problem === 'error') return <Screen result={tried.result!} />;
-  return (
-    <>
-      <p className="hint py-problem" role="status" data-testid="test-problem"><Rich text={tried.problem} /></p>
-    </>
-  );
+function Problem({ tried, program }: { tried: Tried | null; program: string }) {
+  const problem = tried && problemOf(tried);
+  if (!problem) return null;
+  if (problem === 'error') return 'js' in tried ? <JsScreen result={tried.js.result!} program={program} /> : <Screen result={tried.py.result!} />;
+  return <p className="hint py-problem" role="status" data-testid="test-problem"><Rich text={problem} /></p>;
 }
 
 const same = (a: string, b: string[]) => a.replace(/\s/g, '') === b.join('').replace(/\s/g, '');
 
 export function CodeView({ card, outcome, onAnswer }: Props<CodeCard>) {
+  const signs = useMemo(() => [...new Set(`${card.prompt} ${card.solution.join(' ')}`.match(/[¬∧∨→↔⊥–]/g))], [card]);
   const [program, setProgram] = useState((card.starter ?? []).join('\n'));
   const [hint, setHint] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
@@ -65,25 +75,25 @@ export function CodeView({ card, outcome, onAnswer }: Props<CodeCard>) {
     <>
       <div className="front task-prompt" data-testid="card-front"><Rich text={card.prompt} /></div>
       <Files files={card.files} />
-      <Given lines={card.given} />
+      <Given lines={card.given} lang={card.lang} file={'file' in card ? card.file : undefined} />
       {!outcome && (
         <>
-          <CodeEditor lang="python" label="Your program" testId="program-input" value={program} onChange={(v) => { setProgram(v); clear(); }} />
+          <CodeEditor lang={card.lang ?? 'python'} label={'file' in card && card.file ? `Your file ${card.file}` : 'Your program'} testId="program-input" signs={signs} value={program} onChange={(v) => { setProgram(v); clear(); }} />
           <div className="actions">
             <button type="button" className="primary" disabled={busy || !program.trim()} onClick={() => void run(program)}>{busy ? 'Running…' : 'Run the tests'}</button>
             {card.hint && !hint && <button type="button" className="link" onClick={() => setHint(true)}>Hint</button>}
             <button type="button" className="link" onClick={() => { setGaveUp(true); onAnswer(WRONG); }}>Show the answer</button>
           </div>
           {problem && <p className="error small" role="alert">{problem}</p>}
-          <Problem tried={tried} />
+          <Problem tried={tried} program={program} />
           {hint && card.hint && <p className="hint"><Rich text={card.hint} /></p>}
         </>
       )}
       {outcome && (
         <div className={`feedback ${gaveUp ? 'wrong' : 'right'}`} role="status" data-testid="feedback">
           <p className="verdict-line">{gaveUp ? 'Here is one way:' : 'Every test passes.'}</p>
-          <PyCode text={gaveUp ? card.solution.join('\n') : program.trimEnd()} />
-          {!gaveUp && !same(program, card.solution) && <details><summary className="small">Another way</summary><PyCode text={card.solution.join('\n')} /></details>}
+          <Code lang={card.lang} text={gaveUp ? card.solution.join('\n') : program.trimEnd()} />
+          {!gaveUp && !same(program, card.solution) && <details><summary className="small">Another way</summary><Code lang={card.lang} text={card.solution.join('\n')} /></details>}
         </div>
       )}
     </>
@@ -93,14 +103,14 @@ export function CodeView({ card, outcome, onAnswer }: Props<CodeCard>) {
 export function OutputView({ card, outcome, onAnswer }: Props<OutputCard>) {
   const [typed, setTyped] = useState('');
   const [picked, setPicked] = useState<number | null>(null);
-  const right = picked === null ? sameOutput(typed, card.answer) : card.choices![picked] === card.answer;
+  const right = picked === null ? (card.lang ? sameJsOutput : sameOutput)(typed, card.answer) : card.choices![picked] === card.answer;
   const lines = card.answer.split('\n').length;
   return (
     <>
       <Files files={card.files} />
-      <PyCode text={card.program.join('\n')} />
+      <Code lang={card.lang} text={card.program.join('\n')} />
       <p className="front small-front" data-testid="card-front">
-        {card.ask === undefined ? 'What does this print?' : <>What does <PyCode inline text={card.ask} /> give?</>}
+        {card.ask === undefined ? 'What does this print?' : <>What does <Code lang={card.lang} inline text={card.ask} /> give?</>}
       </p>
       {card.input && <p className="muted small">Typed when it asks: <code className="source">{card.input.join(' ⏎ ')}</code></p>}
       {card.choices ? (
@@ -108,7 +118,7 @@ export function OutputView({ card, outcome, onAnswer }: Props<OutputCard>) {
       ) : !outcome && (
         <form onSubmit={(e) => { e.preventDefault(); if (typed.trim()) onAnswer(right ? RIGHT : WRONG); }}>
           <label className="logic-input">
-            <span>Exactly as Python shows it</span>
+            <span>{card.lang ? 'As it’s shown' : 'Exactly as Python shows it'}</span>
             <textarea
               className="source" data-testid="output-input" value={typed} rows={Math.max(1, Math.min(8, typed.split('\n').length))}
               autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
@@ -124,7 +134,9 @@ export function OutputView({ card, outcome, onAnswer }: Props<OutputCard>) {
           {picked === null && !right && <><p className="label">You wrote</p><pre className="py-screen quiet">{typed}</pre><p className="label">It gives</p></>}
           {picked === null && <pre className="py-screen">{card.answer}</pre>}
           {card.explain && <p><Rich text={card.explain} /></p>}
-          <LessonPython python={[]} asks={card.ask === undefined ? [] : [{ ask: card.ask, gives: card.answer }]} program={card.program} input={card.input} files={card.files} />
+          {card.lang
+            ? <LessonJs js={[]} asks={card.ask === undefined ? [] : [{ ask: card.ask, gives: card.answer }]} program={card.program} files={card.files} />
+            : <LessonPython python={[]} asks={card.ask === undefined ? [] : [{ ask: card.ask, gives: card.answer }]} program={card.program} input={card.input} files={card.files} />}
         </Verdict>
       )}
     </>
@@ -156,7 +168,7 @@ export function ArrangeView({ card, outcome, onAnswer }: Props<ArrangeCard>) {
     <>
       <div className="front task-prompt" data-testid="card-front"><Rich text={card.prompt} /></div>
       <Files files={card.files} />
-      <Given lines={card.given} />
+      <Given lines={card.given} lang={card.lang} />
       {!outcome && (
         <>
           <p className="muted small">Tap lines in the order they should run; tap one in the program to take it out.{card.extra && ' Some lines don’t belong.'}</p>
@@ -169,13 +181,13 @@ export function ArrangeView({ card, outcome, onAnswer }: Props<ArrangeCard>) {
             <button type="button" className="link" onClick={() => { setGaveUp(true); onAnswer(WRONG); }}>Show the answer</button>
           </div>
           {problem && <p className="error small" role="alert">{problem}</p>}
-          <Problem tried={tried} />
+          <Problem tried={tried} program={program} />
         </>
       )}
       {outcome && (
         <div className={`feedback ${gaveUp ? 'wrong' : 'right'}`} role="status" data-testid="feedback">
           <p className="verdict-line">{gaveUp ? 'Here is one order that works:' : 'Every test passes.'}</p>
-          <PyCode text={gaveUp ? card.lines.join('\n') : program} />
+          <Code lang={card.lang} text={gaveUp ? card.lines.join('\n') : program} />
           {card.explain && <p><Rich text={card.explain} /></p>}
         </div>
       )}

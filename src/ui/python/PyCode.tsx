@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react';
 import { withShared } from '../../python/files';
+import { Code } from '../js/Code';
 import { saveFile } from '../saveFile';
 
 const WORDS = 'False|None|True|and|as|assert|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield|match|case';
@@ -16,10 +17,10 @@ export function PyCode({ text, inline = false }: { text: string; inline?: boolea
 }
 
 /** Code that's there before the learner's own; a long piece is folded away. */
-export function Given({ lines }: { lines?: string[] }) {
+export function Given({ lines, lang, file }: { lines?: string[]; lang?: 'js'; file?: string }) {
   if (!lines) return null;
-  if (lines.length <= 14) return <><p className="label">Runs first</p><PyCode text={lines.join('\n')} /></>;
-  return <details className="py-files"><summary>The code that runs first ({lines.length} lines)</summary><PyCode text={lines.join('\n')} /></details>;
+  if (lines.length <= 14) return <><p className="label">{file ? `The program that uses ${file}` : 'Runs first'}</p><Code lang={lang} text={lines.join('\n')} /></>;
+  return <details className="py-files"><summary>The code that {file ? `uses ${file}` : 'runs first'} ({lines.length} lines)</summary><Code lang={lang} text={lines.join('\n')} /></details>;
 }
 
 /** Code from earlier lessons that an example builds on, named and folded away. */

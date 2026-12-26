@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M16)
+## WHERE THINGS STAND (2026-12-26, after M17)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -50,6 +50,8 @@ Known Lojban limits: the glosses and place labels are a reading aid, not a trans
 
 Known sandbox limits: the first boot takes a few seconds (longer on the phone), and the image has no manual pages or network.
 
+M17, JavaScript and the web, is done. Course 9 is complete: 52 lessons and 308 cards, from JavaScript for someone who knows Python to web pages that react, a tour of this app's own code with a first change to it made safely, and a proof checker of your own that agrees with the app's on 400 proofs. A new card type asks for a web page or a part of one, and the app opens it, presses its buttons and measures where things stand. The Lab has a JavaScript tab for programs and for pages. Everything runs closed off from the app, offline. Tests run every program and every page again. Three AI passes read the course and found about 85 things, nearly all fixed: among them a card that would have refused right answers on a Windows laptop with a scaled screen, wrong statements about how the app keeps its files, and signs that no keyboard has (they have keys now). Fixed on the way: no test would have noticed if the Hard and Easy buttons had been mixed up. They weren't, and there's a test now.
+
 Known Prolog limits: a program can't read the keyboard, open files or use the network. The step limit is generous but fixed, so a very slow yet correct program is stopped too. The lessons were written by AI and read by a second AI pass; the programs are proven by running them, the explanations aren't.
 
 Known probability limits: the facts behind the claims are as good as Wikidata was on the day they were fetched (26 December 2026), so a population may be a few years old; the year is shown. The browser can't remind you of a forecast; the app asks when you next open it.
@@ -60,4 +62,6 @@ Known computer-course limits: a chip with many inputs is tried on hundreds of ca
 
 Known algorithms limits: the step counter sees calls and loops, not the work inside Python's own functions, so `x in a_list` counts as nothing; a lesson says so. The concept map the planner reads is a copy from 26 December 2026 of the first six courses, with rough times (five minutes a lesson, one a card).
 
-Next: M17, JavaScript and the web (Course 9). Sean asked for milestones to follow one another without a pause (2026-12-26).
+Known JavaScript limits: pages are tested in Chrome only. Safari on the iPhone should agree on everything the course uses, but no test proves it. Programs run in a small engine, not in the browser's own, so sorting words by a language's own alphabet doesn't work there. The steps for changing the app in a Codespace were checked against GitHub's documentation, not walked through.
+
+Next: M18, automata and formal languages (Course 10). Sean asked for milestones to follow one another without a pause (2026-12-26).

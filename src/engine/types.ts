@@ -28,7 +28,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'page'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -320,6 +320,10 @@ export interface PythonTest {
 /** Write (or repair) a Python program; it passes when every test comes out right. */
 export interface CodeCard extends CardBase {
   kind: 'code';
+  /** Python, unless it says otherwise. */
+  lang?: 'js';
+  /** JavaScript only: the learner writes this file, and `given` is the program that uses it. */
+  file?: string;
   prompt: string;
   /** Lines that run first and can't be changed. */
   given?: string[];
@@ -335,6 +339,7 @@ export interface CodeCard extends CardBase {
 /** Say what a program prints, or what a line typed after it gives. Typed, or picked when there are choices. */
 export interface OutputCard extends CardBase {
   kind: 'output';
+  lang?: 'js';
   program: string[];
   ask?: string;
   input?: string[];
@@ -348,6 +353,7 @@ export interface OutputCard extends CardBase {
 /** Put shuffled lines in order. Any order that passes the tests is right. */
 export interface ArrangeCard extends CardBase {
   kind: 'arrange';
+  lang?: 'js';
   prompt: string;
   given?: string[];
   files?: Record<string, string>;
@@ -630,7 +636,51 @@ export interface ModelCard extends CardBase {
   hint?: string;
 }
 
+// Web pages (src/js/page.ts). They're opened in a real browser, in the app and in the tests
+// (tests/javascript-course-*.test.ts).
+
+/** What a page is made of, as text. */
+export interface PageFiles {
+  html?: string;
+  css?: string;
+  js?: string;
+  /** Pictures (SVG) and data the page may ask for. */
+  files?: Record<string, string>;
+}
+export type PagePart = 'html' | 'css' | 'js';
+
+/** One thing that should be so on the page. */
+export interface PageTest {
+  /** Said in words, in lesson markup. */
+  that: string;
+  /** How it's found out: lines for an async function that gets the tools of src/js/harness.js. */
+  js: string[];
+  /** How wide the page is, in pixels; a phone's 360 unless it says otherwise. */
+  width?: number;
+  /** What the page's store holds when it opens. */
+  stored?: Record<string, string>;
+}
+
+/** Write a web page, or part of one; every test opens it afresh and tries it. */
+export interface PageCard extends CardBase {
+  kind: 'page';
+  prompt: string;
+  /** What's there at the start. The parts named in `edit` are the learner's; the others are shown. */
+  html?: string[];
+  css?: string[];
+  js?: string[];
+  edit: PagePart[];
+  files?: Record<string, string>;
+  /** The learner's parts as they could be. */
+  solution: Partial<Record<PagePart, string[]>>;
+  /** Shows what the page should look like. */
+  goal?: boolean;
+  tests: PageTest[];
+  hint?: string;
+}
+
 export type CardDef =
+  | PageCard
   | NumberCard
   | ChancesCard
   | NetworkCard
@@ -693,6 +743,12 @@ export type LessonBlock =
   /** A Python program with what it prints, and lines typed after it with what they give. */
   /** An algorithm at work, one step at a time. `by` is Python that makes the steps, into `states`. */
   | { watch: Board; states: BoardState[]; by: string[]; note?: string }
+  /** A JavaScript program with what it prints, and lines typed after it; like `python` below. */
+  | { js: string[]; folded?: string[]; out?: string; asks?: { ask: string; gives: string }[]; files?: Record<string, string>; note?: string }
+  /** A web page, live, with the parts of it that `show` names. `says` is what its script writes to the console. */
+  | { page: Partial<Record<PagePart, string[]>>; show?: PagePart[]; files?: Record<string, string>; says?: string; height?: number; note?: string }
+  /** Some TypeScript, only to read. `error` is the line and number of what the type checker says about it. */
+  | { typed: string[]; error?: string; note?: string }
   /** `folded`: code from earlier lessons that runs first, shown only when asked for. */
   | { python: string[]; folded?: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string }
   /** A chip, drawn with its values; the learner can switch its inputs and change it. `set` gives the inputs at first. */

@@ -128,6 +128,7 @@ const dbErrors = (c: { db?: unknown; with?: unknown }): string[] => [
   ...(c.db === undefined || text(c.db) || lines(c.db) ? [] : ['db must be a name, or lines of SQL']),
   ...(c.with === undefined || lines(c.with) ? [] : ['with must be lines of SQL']),
 ];
+const PAGE_PARTS = ['html', 'css', 'js'];
 const BITS_AS = ['plain', 'signed', 'hex', 'letter', 'twig'];
 function bitErrors(value: number, width: number, as?: readonly string[], fields?: readonly BitField[]): string[] {
   return [
@@ -169,6 +170,17 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       }
       if (!lines(b.by)) e.push('needs the Python that makes its steps (by)');
       return e.map((x) => `${where}: ${x}`);
+    }
+    if ('page' in b) {
+      const parts = Object.entries(b.page ?? {});
+      if (!parts.length || !parts.every(([k, v]) => PAGE_PARTS.includes(k) && lines(v))) return [`${where}: a page needs lines of html, css or js`];
+      return b.show?.some((k) => !b.page[k]) ? [`${where}: show names a part the page hasn’t got`] : [];
+    }
+    if ('typed' in b) return lines(b.typed) && (b.error === undefined || /^\d+: TS\d+$/.test(b.error)) ? [] : [`${where}: typed needs lines, and an error is written like "2: TS2322"`];
+    if ('js' in b) {
+      if (!lines(b.js) && !(Array.isArray(b.js) && !b.js.length && b.asks?.length)) return [`${where}: a js block needs a program, or lines to ask`];
+      if (b.folded !== undefined && !lines(b.folded)) return [`${where}: folded must be lines of program`];
+      return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every question needs ask and gives`];
     }
     if ('python' in b) {
       if (!lines(b.python) && !(Array.isArray(b.python) && !b.python.length && b.asks?.length)) return [`${where}: a python block needs a program, or lines to ask`];
@@ -354,6 +366,8 @@ function checkCard(card: CardDef): string[] {
         for (const k of ['given', 'starter'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be lines of program`);
         if (card.files !== undefined && !fileList(card.files)) e.push('files must be names with their text');
         if (card.without !== undefined && !lines(card.without)) e.push('without must be names');
+        if (card.lang !== undefined && card.lang !== 'js') e.push('lang must be js, or left out for Python');
+        if (card.file !== undefined && (card.lang !== 'js' || !lines(card.given))) e.push('file is for JavaScript, with the program that uses it as given');
         e.push(...pythonTests(card.tests));
         break;
       case 'output':
@@ -366,6 +380,16 @@ function checkCard(card: CardDef): string[] {
         if (!lines(card.lines) || card.lines.length < 3) e.push('needs at least three lines');
         else if (card.extra !== undefined && (!lines(card.extra) || card.extra.some((l) => card.lines.includes(l)))) e.push('extra must be lines that aren’t in the program');
         e.push(...pythonTests(card.tests));
+        break;
+      }
+      // Whether the pages do what's asked is proved by tests/javascript-course-*.test.ts, in a browser.
+      case 'page': {
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.edit) || !card.edit.every((k) => PAGE_PARTS.includes(k))) { e.push('edit must name the parts to write: html, css, js'); break; }
+        for (const k of ['html', 'css', 'js'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be lines`);
+        if (!card.solution || Object.keys(card.solution).sort().join() !== [...card.edit].sort().join() || !Object.values(card.solution).every(lines)) e.push('the solution must have lines for exactly the parts in edit');
+        if (card.files !== undefined && !fileList(card.files)) e.push('files must be names with their text');
+        if (!Array.isArray(card.tests) || !card.tests.length || !card.tests.every((t) => text(t?.that) && lines(t.js))) e.push('needs tests, each with that (in words) and js');
         break;
       }
       // Whether the answers and measurements are right is proved by tests/algorithms-course-*.test.ts.

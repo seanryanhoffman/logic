@@ -46,6 +46,11 @@ describe('scheduler', () => {
     expect(p[1].getTime()).toBeLessThan(p[3].getTime());
     expect(p[3].getTime()).toBeLessThan(p[4].getTime());
   });
+  it('brings a card back later the better the rating that was given', async () => {
+    const s = await getScheduler();
+    const due = ([1, 2, 3, 4] as const).map((r) => replay(s, [rec('a', 3, T0), rec('a', r, T0 + 5 * DAY)]).get('a')!.dueAt.getTime());
+    expect(due).toEqual([...new Set(due)].sort((a, b) => a - b));
+  });
 });
 
 describe('backup and merging', () => {

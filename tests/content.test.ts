@@ -141,6 +141,10 @@ describe('content validator', () => {
       { kind: 'bits', prompt: 'Set 5.', width: 4, value: 5, as: ['plain'], fields: [['a', 1], ['b', 3]] },
       { kind: 'asm', prompt: 'Set r1.', given: [{ regs: { r2: 1 }, mem: { 20: [1] }, key: 32 }], look: ['r1', '20..22', 'text', 'screen'], solution: ['  set r1, 5'] },
       { kind: 'trace', program: ['  set r1, 5'], ask: 'r1', answer: '5', choices: ['5', '6'] },
+      { kind: 'code', lang: 'js', prompt: 'Write `half.js`.', file: 'half.js', given: ['import { half } from "./half.js";', 'console.log(half(4));'], tests: [{ prints: '2' }], solution: ['export const half = (n) => n / 2;'] },
+      { kind: 'output', lang: 'js', program: ['const x = 1;'], ask: 'x + "1"', answer: '"11"' },
+      { kind: 'page', prompt: 'A heading.', edit: ['html'], solution: { html: ['<h1>coi</h1>'] }, tests: [{ that: 'There’s a heading.', js: ['ok($("h1"), "none");'], width: 600, stored: { a: '1' } }] },
+      { kind: 'page', prompt: 'Make it red.', html: ['<p>coi</p>'], css: ['p { }'], edit: ['css'], goal: true, solution: { css: ['p { color: red; }'] }, tests: [{ that: 'It’s red.', js: ['is(style("p", "color"), "rgb(255, 0, 0)");'] }] },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
@@ -157,6 +161,11 @@ describe('content validator', () => {
     expect(withCard({ kind: 'asm', prompt: 'x', look: ['r9'], solution: ['set r1, 5'] })).toMatch(/needs look/);
     expect(withCard({ kind: 'asm', prompt: 'x', look: ['r1'], given: [{ regs: { r0: 5 } }], solution: ['set r1, 5'] })).not.toBe('');
     expect(withCard({ kind: 'trace', program: ['set r1, 5'], ask: 'r1', answer: '5', choices: ['1', '2'] })).toMatch(/include the answer/);
+    expect(withCard({ kind: 'code', lang: 'ruby', prompt: 'x', tests: [{ prints: '1' }], solution: ['p 1'] })).toMatch(/lang must be js/);
+    expect(withCard({ kind: 'code', lang: 'js', file: 'a.js', prompt: 'x', tests: [{ prints: '1' }], solution: ['export const a = 1;'] })).toMatch(/the program that uses it/);
+    expect(withCard({ kind: 'page', prompt: 'x', edit: ['svg'], solution: { svg: ['a'] }, tests: [{ that: 'a', js: ['ok(1)'] }] })).toMatch(/edit must name/);
+    expect(withCard({ kind: 'page', prompt: 'x', edit: ['css'], solution: { html: ['a'] }, tests: [{ that: 'a', js: ['ok(1)'] }] })).toMatch(/exactly the parts in edit/);
+    expect(withCard({ kind: 'page', prompt: 'x', edit: ['css'], solution: { css: ['a'] }, tests: [{ js: ['ok(1)'] }] })).toMatch(/needs tests/);
   });
 
   it('catches wrong answers and broken content in checked kinds', () => {
@@ -228,6 +237,11 @@ describe('content validator', () => {
     expect(withCard(ask, [{ sql: ['SELECT 1;'], out: [{ columns: ['1'], rows: [[1]] }] }, { database: 'library', show: ['book'] }])).toBe('');
     expect(withCard(ask, [{ sql: ['SELECT 1;'], out: [{ columns: ['1'], rows: [[1, 2]] }] }])).toMatch(/must be tables/);
     expect(withCard(ask, [{ sql: [] }])).toMatch(/needs SQL/);
+    expect(withCard(ask, [{ js: ['const x = 1;'], asks: [{ ask: 'x', gives: '1' }] }, { page: { html: ['<p>a</p>'], css: ['p { }'] }, show: ['css'] }, { typed: ['const x: string = 1;'], error: '1: TS2322' }])).toBe('');
+    expect(withCard(ask, [{ js: [] }])).toMatch(/needs a program/);
+    expect(withCard(ask, [{ page: { html: ['a'] }, show: ['css'] }])).toMatch(/hasn’t got/);
+    expect(withCard(ask, [{ page: {} }])).toMatch(/needs lines of html/);
+    expect(withCard(ask, [{ typed: ['a'], error: 'wrong' }])).toMatch(/is written like/);
     expect(withCard(ask, [{ net: NET, asks: ['rain | wet'] }, { grid: [['a'], ['1']] }, { sum: '1/2 + 1/4' }, { problog: ['0.5::a.'], gives: { a: '1/2' } }])).toBe('');
     expect(withCard(ask, [{ net: NET, asks: ['rain | snow'] }])).toMatch(/nothing called/);
     expect(withCard(ask, [{ sum: '1/0' }])).toMatch(/divides by zero/);

@@ -33,6 +33,7 @@ const python = () => import('./PythonCards');
 const CodeView = lazy(() => python().then((m) => ({ default: m.CodeView })));
 const OutputView = lazy(() => python().then((m) => ({ default: m.OutputView })));
 const ArrangeView = lazy(() => python().then((m) => ({ default: m.ArrangeView })));
+const PageView = lazy(() => import('./PageCards').then((m) => ({ default: m.PageView })));
 const sql = () => import('./SqlCards');
 const SqlView = lazy(() => sql().then((m) => ({ default: m.SqlView })));
 const RowsView = lazy(() => sql().then((m) => ({ default: m.RowsView })));
@@ -150,6 +151,8 @@ function Body(props: Props) {
       return <Suspense fallback={null}><PredictView {...props} card={card} /></Suspense>;
     case 'code':
       return <Suspense fallback={null}><CodeView {...props} card={card} /></Suspense>;
+    case 'page':
+      return <Suspense fallback={null}><PageView {...props} card={card} /></Suspense>;
     case 'output':
       return <Suspense fallback={null}><OutputView {...props} card={card} /></Suspense>;
     case 'arrange':

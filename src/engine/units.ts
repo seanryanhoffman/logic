@@ -34,7 +34,7 @@ export function skippedCards(courses: readonly CourseDef[], records: readonly Re
 
 // What a check asks. Doing beats recognising, but a whole proof or table takes minutes, so at most
 // two of the long kinds; kinds you rate yourself can't show that you know the unit.
-const LONG: CardKind[] = ['proof', 'countermodel', 'truthtable', 'fixproof', 'program', 'code', 'model', 'network', 'chances'];
+const LONG: CardKind[] = ['proof', 'countermodel', 'truthtable', 'fixproof', 'program', 'code', 'page', 'model', 'network', 'chances'];
 const DOING: CardKind[] = ['task', 'query', 'predict', 'output', 'arrange', 'tap', 'write', 'think', 'symbolize', 'evaluate', 'places', 'listen', 'tfl', 'rule', 'number', 'independent', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace'];
 const selfRated = (c: CardDef) => c.kind === 'basic' || c.kind === 'say' || (c.kind === 'word' && c.ask === 'meaning');
 const MIN_QUESTIONS = 5;

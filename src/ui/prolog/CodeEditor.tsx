@@ -9,6 +9,10 @@ const PYTHON_LINE_KEYS = ['(', ')', '[', ']', "'", '"', '_', '.', '=', '{', '}',
 const PROBLOG_KEYS = ['::', ':-', ',', ';', '.', '(', ')', '\\+', '_', '=', '<', '[', ']'];
 const WEBPPL_KEYS = ['(', ')', '{', '}', '[', ']', ',', ';', ':', '=', '"', '?', '!', '&', '|', '+', '*', '<', '>'];
 
+const JS_KEYS = [TAB, '(', ')', '{', '}', '[', ']', '=>', '=', ';', '"', '`', '${', '.', ',', ':', '?', '!', '&', '|', '<', '>', '+', '/'];
+const HTML_KEYS = [TAB, '<', '>', '</', '"', '=', '/', '-', '#'];
+const CSS_KEYS = [TAB, '{', '}', ':', ';', '.', '#', '-', '(', ')', ',', '%', 'px'];
+
 const SQL_KEYS = ['SELECT ', 'FROM ', 'WHERE ', "'", ',', '*', '(', ')', '=', '<', '>', '%', '.', '_', ';'];
 
 const CHIP_KEYS = ['(', ')', ',', '=', '[', ']', '..', '->', ':'];
@@ -25,11 +29,13 @@ interface Props {
   minRows?: number;
   /** Other keys than the language's own. */
   keys?: string[];
-  lang?: 'prolog' | 'python' | 'problog' | 'webppl' | 'sql' | 'chip' | 'twig';
+  /** Signs the task needs that aren't on a keyboard; they come first. */
+  signs?: string[];
+  lang?: 'js' | 'html' | 'css' | 'prolog' | 'python' | 'problog' | 'webppl' | 'sql' | 'chip' | 'twig';
 }
 
 /** A plain code box with a row of the signs a phone keyboard hides. A new line keeps its indent. */
-export function CodeEditor({ value, onChange, label, testId, onEnter, placeholder, minRows = 4, lang = 'prolog', keys }: Props) {
+export function CodeEditor({ value, onChange, label, testId, onEnter, placeholder, minRows = 4, lang = 'prolog', keys, signs = [] }: Props) {
   const box = useRef<HTMLTextAreaElement>(null);
   const caret = useRef<number | null>(null);
   useLayoutEffect(() => {
@@ -63,7 +69,26 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
     e.preventDefault();
     return true;
   };
+  /** JavaScript, HTML and CSS: Tab and a new line inside brackets go in two spaces, and a closing bracket comes out again. */
+  const webKey = (e: React.KeyboardEvent): boolean => {
+    const el = box.current!;
+    const line = value.slice(0, el.selectionStart).split('\n').pop()!;
+    if (e.key === 'Tab' && !e.shiftKey && !onEnter) insert('  ');
+    else if (e.key === 'Enter' && !onEnter) {
+      const indent = /^ */.exec(line)![0];
+      insert(`\n${/[{([]\s*$|=>\s*$/.test(line) || (lang === 'html' && /<(?!br|img|input|meta|link|\/|!)[a-z][^>]*>\s*$/i.test(line)) ? `${indent}  ` : indent}`);
+    } else if ((e.key === '}' || e.key === ']' || e.key === ')') && el.selectionStart === el.selectionEnd && line.length > 1 && !line.trim()) {
+      const at = el.selectionStart;
+      caret.current = at - 1;
+      onChange(value.slice(0, at - 2) + e.key + value.slice(at));
+    } else return false;
+    e.preventDefault();
+    return true;
+  };
+  const web = lang === 'js' || lang === 'html' || lang === 'css';
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (web && !e.nativeEvent.isComposing && !e.ctrlKey && !e.metaKey && webKey(e)) return;
+    if (web && !onEnter) return;
     if (lang === 'python' && !e.nativeEvent.isComposing && pythonKey(e)) return;
     if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
     if (onEnter) {
@@ -99,12 +124,12 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
           ref={box} data-testid={testId} className={`source${lang === 'sql' ? ' wrap' : ''}`} value={value} placeholder={placeholder}
           rows={onEnter ? 1 : Math.max(minRows, value.split('\n').length + 1)}
           autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
-          onChange={(e) => onChange(tidyQuotes(e.target.value))} onKeyDown={onKeyDown}
+          onChange={(e) => onChange(lang === 'html' ? e.target.value : tidyQuotes(e.target.value))} onKeyDown={onKeyDown}
         />
       </label>
       <div className="sandbox-keys" role="toolbar" aria-label={`Signs for ${label.toLowerCase()}`}>
-        {(keys ?? (lang === 'sql' ? SQL_KEYS : lang === 'chip' ? CHIP_KEYS : lang === 'twig' ? TWIG_KEYS : lang === 'problog' ? PROBLOG_KEYS : lang === 'webppl' ? WEBPPL_KEYS : lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS)).map((k) => (
-          <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} aria-label={k === TAB ? 'Indent' : undefined} onClick={() => insert(k === TAB ? '    ' : k === ':-' || k === '-->' ? ` ${k} ` : k)}>{k.trim()}</button>
+        {[...signs, ...(keys ?? (lang === 'js' ? (onEnter ? JS_KEYS.slice(1) : JS_KEYS) : lang === 'html' ? HTML_KEYS : lang === 'css' ? CSS_KEYS : lang === 'sql' ? SQL_KEYS : lang === 'chip' ? CHIP_KEYS : lang === 'twig' ? TWIG_KEYS : lang === 'problog' ? PROBLOG_KEYS : lang === 'webppl' ? WEBPPL_KEYS : lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS))].map((k) => (
+          <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} aria-label={k === TAB ? 'Indent' : undefined} onClick={() => insert(k === TAB ? (web ? '  ' : '    ') : k === ':-' || k === '-->' ? ` ${k} ` : k)}>{k.trim()}</button>
         ))}
       </div>
     </div>

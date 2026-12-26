@@ -1,0 +1,730 @@
+[
+ {
+  "id": "javascript/first",
+  "title": "JavaScript names",
+  "summary": "const makes a name that stays, let one that can change; braces mark blocks.",
+  "decks": [
+   "first"
+  ],
+  "needs": [
+   "python/names"
+  ],
+  "same": [
+   "python/names"
+  ]
+ },
+ {
+  "id": "javascript/numbers-text",
+  "title": "Numbers and strings in JavaScript",
+  "summary": "One kind of number, + for sums and for joining, templates for putting values into text.",
+  "decks": [
+   "numbers-text"
+  ],
+  "needs": [
+   "javascript/first",
+   "python/arithmetic",
+   "python/text"
+  ],
+  "same": [
+   "python/arithmetic",
+   "python/text"
+  ]
+ },
+ {
+  "id": "javascript/equal",
+  "title": "Strict equality",
+  "summary": "=== compares without changing anything; undefined and null both mean nothing.",
+  "decks": [
+   "equal"
+  ],
+  "needs": [
+   "javascript/numbers-text",
+   "python/truth"
+  ]
+ },
+ {
+  "id": "javascript/blocks",
+  "title": "Blocks and scope",
+  "summary": "Names made with let and const live only inside their braces.",
+  "decks": [
+   "blocks"
+  ],
+  "needs": [
+   "javascript/equal",
+   "python/if",
+   "python/for",
+   "python/while"
+  ],
+  "same": [
+   "python/if",
+   "python/for"
+  ]
+ },
+ {
+  "id": "javascript/functions",
+  "title": "Functions in JavaScript",
+  "summary": "function name(…) { return … }; missing arguments are undefined, extra ones are ignored.",
+  "decks": [
+   "functions"
+  ],
+  "needs": [
+   "javascript/blocks",
+   "python/returning",
+   "python/defining"
+  ],
+  "same": [
+   "python/defining"
+  ]
+ },
+ {
+  "id": "javascript/arrows",
+  "title": "Arrow functions",
+  "summary": "x => … is a function without a name, made to be passed on.",
+  "decks": [
+   "arrows"
+  ],
+  "needs": [
+   "javascript/functions",
+   "python/functions-as-values"
+  ],
+  "same": [
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "javascript/trouble",
+  "title": "Errors in JavaScript",
+  "summary": "try and catch for what may fail; throw new Error to stop with a message.",
+  "decks": [
+   "trouble"
+  ],
+  "needs": [
+   "javascript/arrows",
+   "python/exceptions",
+   "python/mistakes"
+  ],
+  "same": [
+   "python/exceptions"
+  ]
+ },
+ {
+  "id": "javascript/arrays",
+  "title": "Arrays",
+  "summary": "JavaScript’s lists: push, length, slice, includes, spreading and taking apart.",
+  "decks": [
+   "arrays"
+  ],
+  "needs": [
+   "javascript/blocks",
+   "python/lists"
+  ],
+  "same": [
+   "python/lists"
+  ]
+ },
+ {
+  "id": "javascript/objects",
+  "title": "Objects",
+  "summary": "Values under names, in braces: a dictionary and a small record at once.",
+  "decks": [
+   "objects"
+  ],
+  "needs": [
+   "javascript/arrays",
+   "javascript/equal",
+   "python/dictionaries"
+  ],
+  "same": [
+   "python/dictionaries"
+  ]
+ },
+ {
+  "id": "javascript/map-filter",
+  "title": "map and filter",
+  "summary": "A new list with every item changed, or with only some of them.",
+  "decks": [
+   "map-filter"
+  ],
+  "needs": [
+   "javascript/arrows",
+   "javascript/objects",
+   "python/comprehensions"
+  ],
+  "same": [
+   "python/comprehensions"
+  ]
+ },
+ {
+  "id": "javascript/reduce-sort",
+  "title": "reduce and sort",
+  "summary": "reduce folds a list into one value; sort compares as text unless you say how.",
+  "decks": [
+   "reduce-sort"
+  ],
+  "needs": [
+   "javascript/map-filter",
+   "python/accumulate"
+  ],
+  "same": [
+   "python/accumulate"
+  ]
+ },
+ {
+  "id": "javascript/copies",
+  "title": "References",
+  "summary": "Lists and objects are passed on as themselves; spreading copies only the outermost layer.",
+  "decks": [
+   "copies"
+  ],
+  "needs": [
+   "javascript/objects",
+   "python/same-list"
+  ],
+  "same": [
+   "python/same-list"
+  ]
+ },
+ {
+  "id": "javascript/map-set",
+  "title": "Map and Set",
+  "summary": "Keys of any kind in the order they came, and a collection without repeats.",
+  "decks": [
+   "map-set"
+  ],
+  "needs": [
+   "javascript/objects",
+   "python/sets"
+  ],
+  "same": [
+   "python/sets"
+  ]
+ },
+ {
+  "id": "javascript/regex",
+  "title": "Regular expressions in JavaScript",
+  "summary": "A pattern between slashes, with test, match, matchAll and replaceAll.",
+  "decks": [
+   "regex"
+  ],
+  "needs": [
+   "javascript/arrays",
+   "python/patterns"
+  ],
+  "same": [
+   "python/patterns"
+  ]
+ },
+ {
+  "id": "javascript/json",
+  "title": "JSON in JavaScript",
+  "summary": "JSON.stringify writes data as text, JSON.parse reads it back; some things get lost.",
+  "decks": [
+   "json"
+  ],
+  "needs": [
+   "javascript/objects",
+   "javascript/trouble",
+   "python/tables"
+  ],
+  "same": [
+   "python/tables"
+  ]
+ },
+ {
+  "id": "javascript/closures",
+  "title": "Closures",
+  "summary": "A function keeps the names around the place where it was written.",
+  "decks": [
+   "closures"
+  ],
+  "needs": [
+   "javascript/arrows",
+   "javascript/blocks"
+  ],
+  "same": [
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "javascript/classes",
+  "title": "Classes in JavaScript",
+  "summary": "constructor sets a new object up, this is the object, new makes one, # keeps a field private.",
+  "decks": [
+   "classes"
+  ],
+  "needs": [
+   "javascript/objects",
+   "javascript/closures",
+   "python/classes"
+  ],
+  "same": [
+   "python/classes"
+  ]
+ },
+ {
+  "id": "javascript/kinds",
+  "title": "Tagged objects",
+  "summary": "Objects with a property that says what they are, and a switch to tell them apart.",
+  "decks": [
+   "kinds"
+  ],
+  "needs": [
+   "javascript/objects",
+   "python/formulas"
+  ],
+  "same": [
+   "python/formulas"
+  ]
+ },
+ {
+  "id": "javascript/modules",
+  "title": "Modules in JavaScript",
+  "summary": "export says what others may use; import fetches it from a file by its path.",
+  "decks": [
+   "modules"
+  ],
+  "needs": [
+   "javascript/functions",
+   "python/modules"
+  ],
+  "same": [
+   "python/modules"
+  ]
+ },
+ {
+  "id": "javascript/testing",
+  "title": "Tests that run by themselves",
+  "summary": "Small checks, each with a name, that run the code and compare; all of them again after every change.",
+  "decks": [
+   "testing"
+  ],
+  "needs": [
+   "javascript/modules",
+   "javascript/trouble",
+   "python/checking"
+  ],
+  "same": [
+   "python/checking"
+  ]
+ },
+ {
+  "id": "javascript/later",
+  "title": "The event loop",
+  "summary": "One thing at a time: what’s to happen later waits in a queue until the running code has ended.",
+  "decks": [
+   "later"
+  ],
+  "needs": [
+   "javascript/closures"
+  ],
+  "same": [
+   "algorithms/queues"
+  ]
+ },
+ {
+  "id": "javascript/promises",
+  "title": "Promises",
+  "summary": "An object for something that comes later; await waits for it without stopping the page.",
+  "decks": [
+   "promises"
+  ],
+  "needs": [
+   "javascript/later",
+   "javascript/trouble"
+  ]
+ },
+ {
+  "id": "javascript/fetching",
+  "title": "fetch",
+  "summary": "Asking a server for data: first the reply comes, then its contents; both have to be waited for.",
+  "decks": [
+   "fetching"
+  ],
+  "needs": [
+   "javascript/promises",
+   "javascript/json"
+  ]
+ },
+ {
+  "id": "javascript/together",
+  "title": "Waiting for several promises",
+  "summary": "Promise.all starts everything together and waits for all; await in a loop goes one by one.",
+  "decks": [
+   "together"
+  ],
+  "needs": [
+   "javascript/fetching",
+   "javascript/map-filter"
+  ]
+ },
+ {
+  "id": "javascript/opening",
+  "title": "How a website works",
+  "summary": "The browser asks a server for files and builds the page from HTML, CSS and JavaScript.",
+  "decks": [
+   "opening"
+  ],
+  "needs": [
+   "javascript/fetching",
+   "python/writing-files"
+  ]
+ },
+ {
+  "id": "javascript/html",
+  "title": "HTML",
+  "summary": "Elements inside elements, each with an opening and a closing tag; the tags say what a thing is.",
+  "decks": [
+   "html"
+  ],
+  "needs": [
+   "javascript/opening",
+   "python/formulas",
+   "algorithms/trees"
+  ],
+  "same": [
+   "algorithms/trees"
+  ]
+ },
+ {
+  "id": "javascript/attributes",
+  "title": "Attributes",
+  "summary": "name=\"value\" inside the opening tag: where a link goes, which picture, an id or a class.",
+  "decks": [
+   "attributes"
+  ],
+  "needs": [
+   "javascript/html"
+  ]
+ },
+ {
+  "id": "javascript/forms",
+  "title": "Forms",
+  "summary": "input, select and button, each with a label; the form sends what was filled in.",
+  "decks": [
+   "forms"
+  ],
+  "needs": [
+   "javascript/attributes"
+  ]
+ },
+ {
+  "id": "javascript/css",
+  "title": "CSS rules",
+  "summary": "A selector picks elements, and the block says how they look.",
+  "decks": [
+   "css"
+  ],
+  "needs": [
+   "javascript/attributes"
+  ],
+  "same": [
+   "sql/rows"
+  ]
+ },
+ {
+  "id": "javascript/box",
+  "title": "The box model",
+  "summary": "Contents, padding, border, margin, from the inside out.",
+  "decks": [
+   "box"
+  ],
+  "needs": [
+   "javascript/css"
+  ]
+ },
+ {
+  "id": "javascript/cascade",
+  "title": "The cascade",
+  "summary": "The more exact selector wins, then the later rule; text properties are handed down to children.",
+  "decks": [
+   "cascade"
+  ],
+  "needs": [
+   "javascript/box"
+  ]
+ },
+ {
+  "id": "javascript/flex",
+  "title": "Flexbox",
+  "summary": "display: flex puts children in a row; gap, justify-content and align-items share out the space.",
+  "decks": [
+   "flex"
+  ],
+  "needs": [
+   "javascript/box"
+  ]
+ },
+ {
+  "id": "javascript/screens",
+  "title": "Responsive pages",
+  "summary": "Written for the phone first; grids and media queries use the space of larger screens.",
+  "decks": [
+   "screens"
+  ],
+  "needs": [
+   "javascript/flex",
+   "javascript/cascade"
+  ]
+ },
+ {
+  "id": "javascript/dom",
+  "title": "The DOM",
+  "summary": "document.querySelector finds an element; its properties are the page.",
+  "decks": [
+   "dom"
+  ],
+  "needs": [
+   "javascript/css",
+   "javascript/objects"
+  ],
+  "same": [
+   "algorithms/trees"
+  ]
+ },
+ {
+  "id": "javascript/events",
+  "title": "Events",
+  "summary": "addEventListener hands over a function that’s called when something happens.",
+  "decks": [
+   "events"
+  ],
+  "needs": [
+   "javascript/dom",
+   "javascript/arrows",
+   "javascript/later"
+  ]
+ },
+ {
+  "id": "javascript/making",
+  "title": "Building the page from data",
+  "summary": "createElement and append; put text in as text, never as HTML.",
+  "decks": [
+   "making"
+  ],
+  "needs": [
+   "javascript/events",
+   "javascript/map-filter"
+  ]
+ },
+ {
+  "id": "javascript/sending",
+  "title": "Handling a form",
+  "summary": "preventDefault stops the browser from sending, and the script takes over.",
+  "decks": [
+   "sending"
+  ],
+  "needs": [
+   "javascript/making",
+   "javascript/forms"
+  ]
+ },
+ {
+  "id": "javascript/state",
+  "title": "State and drawing",
+  "summary": "Keep the facts in variables, and draw the page from them after every change.",
+  "decks": [
+   "state"
+  ],
+  "needs": [
+   "javascript/sending",
+   "javascript/copies"
+  ]
+ },
+ {
+  "id": "javascript/storing",
+  "title": "Storage in the browser",
+  "summary": "localStorage keeps text under a name for this site, on this device.",
+  "decks": [
+   "storing"
+  ],
+  "needs": [
+   "javascript/state",
+   "javascript/json"
+  ],
+  "same": [
+   "python/writing-files"
+  ]
+ },
+ {
+  "id": "javascript/review-page",
+  "title": "A small web app",
+  "summary": "State, drawing, a form and storage, put together.",
+  "decks": [
+   "review-page"
+  ],
+  "needs": [
+   "javascript/storing"
+  ]
+ },
+ {
+  "id": "javascript/types",
+  "title": "TypeScript",
+  "summary": "JavaScript with notes on what kind of value each name holds; a checker finds the contradictions.",
+  "decks": [
+   "types"
+  ],
+  "needs": [
+   "javascript/kinds",
+   "javascript/modules"
+  ],
+  "same": [
+   "python/checking"
+  ]
+ },
+ {
+  "id": "javascript/components",
+  "title": "Components and React",
+  "summary": "Functions that turn data into a description of the page; the library changes only what’s different.",
+  "decks": [
+   "components"
+  ],
+  "needs": [
+   "javascript/state",
+   "javascript/types"
+  ]
+ },
+ {
+  "id": "javascript/tour",
+  "title": "How this app is built",
+  "summary": "Content as data, rules without a screen, screens without rules, and a log that only grows.",
+  "decks": [
+   "tour"
+  ],
+  "needs": [
+   "javascript/components",
+   "javascript/storing"
+  ],
+  "same": [
+   "sql/one-place"
+  ]
+ },
+ {
+  "id": "javascript/changing",
+  "title": "Working on a real project",
+  "summary": "Get the project, run it, change something, check, save it on a branch, and let the tests decide.",
+  "decks": [
+   "changing"
+  ],
+  "needs": [
+   "javascript/tour",
+   "javascript/testing",
+   "skills/git-branches",
+   "skills/github"
+  ],
+  "same": [
+   "skills/git-branches"
+  ]
+ },
+ {
+  "id": "javascript/offline",
+  "title": "Offline apps",
+  "summary": "A service worker answers requests from a store on the device; the data was there all along.",
+  "decks": [
+   "offline"
+  ],
+  "needs": [
+   "javascript/tour",
+   "javascript/fetching"
+  ]
+ },
+ {
+  "id": "javascript/formula-pieces",
+  "title": "Tokens",
+  "summary": "Before a formula is understood, its text is cut into the pieces that mean something.",
+  "decks": [
+   "formula-pieces"
+  ],
+  "needs": [
+   "javascript/changing",
+   "javascript/regex"
+  ],
+  "same": [
+   "python/formulas"
+  ]
+ },
+ {
+  "id": "javascript/formula-tree",
+  "title": "Parsing by functions",
+  "summary": "One function for each kind of phrase; each takes its pieces and hands back a tree.",
+  "decks": [
+   "formula-tree"
+  ],
+  "needs": [
+   "javascript/formula-pieces",
+   "javascript/kinds"
+  ],
+  "same": [
+   "python/formulas",
+   "prolog/grammars"
+  ]
+ },
+ {
+  "id": "javascript/formula-same",
+  "title": "Comparing trees",
+  "summary": "Two formulas are the same if they have the same kind and the same parts.",
+  "decks": [
+   "formula-same"
+  ],
+  "needs": [
+   "javascript/formula-tree",
+   "javascript/equal"
+  ]
+ },
+ {
+  "id": "javascript/proof-data",
+  "title": "Reading a proof",
+  "summary": "Each line becomes an object: formula, rule, cited lines, and the subproofs it stands in.",
+  "decks": [
+   "proof-data"
+  ],
+  "needs": [
+   "javascript/formula-same"
+  ],
+  "same": [
+   "fol/subproof"
+  ]
+ },
+ {
+  "id": "javascript/citing",
+  "title": "Scope of a proof line",
+  "summary": "A line can be cited if every subproof it stands in is still open; a subproof only once it’s closed.",
+  "decks": [
+   "citing"
+  ],
+  "needs": [
+   "javascript/proof-data"
+  ],
+  "same": [
+   "fol/subproof"
+  ]
+ },
+ {
+  "id": "javascript/rule-table",
+  "title": "Rules as data",
+  "summary": "One table says for each rule how many lines and subproofs it cites, and a function that tests it.",
+  "decks": [
+   "rule-table"
+  ],
+  "needs": [
+   "javascript/citing"
+  ],
+  "same": [
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "javascript/proof-checker",
+  "title": "A proof checker",
+  "summary": "Read the proof, look at every line, name the wrong ones; tested on 400 proofs against another checker.",
+  "decks": [
+   "proof-checker"
+  ],
+  "needs": [
+   "javascript/rule-table",
+   "javascript/components"
+  ],
+  "same": [
+   "fol/capstone"
+  ]
+ }
+]

@@ -128,7 +128,7 @@ export const jobFor = (t: PythonTest, given: string[] | undefined, files: Record
 });
 
 const count = (n: number) => n.toLocaleString('en');
-const block = (s: string) => (!s ? 'nothing' : s.includes('\n') || s.length > 40 ? `\n\`${s}\`` : `\`${s}\``);
+export const block = (s: string) => (!s ? 'nothing' : s.includes('\n') || s.length > 40 ? `\n\`${s}\`` : `\`${s}\``);
 
 /** What's wrong with a program according to one test, in lesson markup; null when it passes. */
 export function judge(t: PythonTest, r: RunResult): string | null {

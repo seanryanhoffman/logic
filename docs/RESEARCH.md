@@ -117,7 +117,7 @@ For a free, personal, non-commercial app, there are three kinds of license. CC B
 
 *Python: Pyodide.* Checked: version 314.0.8 (December 2026), MPL-2.0. Ran `sum(x*x for x in range(10))` in Node: it returned 285, with 1.8 s startup. About 14 MB, cached for offline use. Includes numpy and scikit-learn.
 
-*JavaScript: the browser.* Run in a Web Worker with a time limit, so an infinite loop can't freeze the app.
+*JavaScript: QuickJS and the browser (updated 2026-12-26, M17).* Programs run in QuickJS compiled to WebAssembly (`quickjs-emscripten`, MIT) inside a Web Worker. The browser's own engine would give every program the app's rights and the reader's clock; QuickJS gives neither, can be stopped after a fixed amount of work, and gives the same result on every device. Pages need a real browser, so they run in a sandboxed frame without the app's origin.
 
 *Prolog: SWI-Prolog WebAssembly (`swipl-wasm`).* Checked: version 8.3.1 (November 2026), BSD-2-Clause. Ran a grandparent query in Node; it returned `W = ann` in 171 ms. About 14 MB. Full SWI-Prolog, including DCGs and constraint libraries. Tau Prolog is smaller but last released in 2022 and less complete. Trealla (MIT, 9.5 MB) is the backup choice.
 

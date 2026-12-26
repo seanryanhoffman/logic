@@ -140,6 +140,16 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M17 DETAILS
+
+*Two places to run things.* `src/js/`: programs run in QuickJS, a small JavaScript engine compiled to WebAssembly, in a worker. It can't reach the app, its work is limited, and waiting, the clock and fetching are only pretended, so a program that waits ten seconds is checked at once and always gives the same. Web pages run in the reader's own browser, in a closed-off frame (`page.ts`, `harness.js`) that has a store and files of its own and no way to the app or the internet. A loop that never ends is stopped in both.
+
+*New card kinds.* `page` (write HTML, CSS or a script; judged by opening the page at a given width, pressing and typing in it, and looking at what's there and where it stands). Code, output and arrange cards take `lang: "js"`, and a code card can ask for a `file` that another program imports. Lessons have `js`, `page` and `typed` (TypeScript) blocks.
+
+*The course.* `content/javascript/course.json`: 52 lessons and 308 cards in eight units, from `console.log` to a tour of this app's own code and a checker for natural-deduction proofs. The checker is compared with the app's own on 400 proofs (`scripts/build-proofs.mjs`). `tests/javascript-course-*.test.ts` run every program and page again; the pages in a real Chrome.
+
+*The Lab.* A JavaScript tab with two sides: a program, or a page of HTML, CSS and JavaScript that's built as you type.
+
 ## M16 DETAILS
 
 *Our own computer.* The design named Nand2Tetris. Its authors ask that solutions aren't posted in public, and this app is public and carries every solution; its licence is also stated in two ways. So the course follows the same path with a computer of its own, Twig (`docs/DESIGN.md`, Course 8 syllabus). Course 16's compiler will be written for Twig.

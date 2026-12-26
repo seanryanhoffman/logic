@@ -650,7 +650,8 @@ section('practice (phone)', async () => {
 
   // Everything practised is in the progress page and the backup, and comes back on another device.
   await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
-  check((await p.getByTestId('own-lines').textContent()) === '2', 'progress counts lines of your own');
+  await p.getByTestId('own-lines').getByText('2', { exact: true }).waitFor(); // the line is saved a moment after it's copied
+  check(true, 'progress counts lines of your own');
   await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
   const [download] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export backup' }).click()]);
   const saved = JSON.parse(readFileSync(await download.path(), 'utf8'));
@@ -1202,6 +1203,130 @@ section('Computers (phone)', async () => {
   await p.getByRole('textbox', { name: /^y, a number/ }).fill('-30');
   check((await p.getByTestId('chip-outs').textContent()) === 'out 70', 'chips from the course can be tried in the Lab');
   await shot(p, '96-chip-lab-phone');
+  await c.close();
+});
+
+section('JavaScript (phone)', async () => {
+  const course = JSON.parse(readFileSync('content/javascript/course.json', 'utf8'));
+  const cardOf = (id) => course.decks.flatMap((d) => d.cards).find((k) => k.id === `javascript/${id}`);
+  const { c, p } = await seededPhone('javascript', ['blocks/fizz', 'functions/count-all', 'arrows/no-return', 'modules/make-module', 'attributes/link', 'flex/row', 'events/counter', 'formula-pieces/pieces', 'proof-checker/wrong-lines'].map((x) => `javascript/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const program = p.getByTestId('program-input');
+  const press = (name) => p.getByRole('button', { name, exact: true }).click();
+  const right = () => feedback.getByText(/Right\.|Every test passes|does all of it/).first().waitFor({ timeout: 30_000 });
+  const next = () => p.getByRole('button', { name: /Good|Hard/ }).first().click();
+
+  // Lines in order: one of them doesn't belong.
+  const fizz = cardOf('blocks/fizz');
+  for (const l of fizz.lines) await p.getByTestId('pool').getByRole('button').filter({ hasText: l.trim() }).first().click();
+  await press('Run the tests');
+  await right();
+  check(true, 'JavaScript lines can be put in order');
+  await next();
+
+  // A program: a slip in the writing, a wrong one, then a right one.
+  await program.fill('function average(...numbers) {\n  return numbers.length;\n');
+  await press('Run the tests');
+  await p.getByTestId('program-notes').waitFor({ timeout: 30_000 });
+  await program.fill('function average(...numbers) {\n  return numbers.length;\n}');
+  await press('Run the tests');
+  await problem.getByText(/should give/).waitFor();
+  await shot(p, '97-js-wrong-phone');
+  await program.fill(cardOf('functions/count-all').solution.join('\n'));
+  await press('Run the tests');
+  await right();
+  check(true, 'a JavaScript program is judged by what it gives');
+  await next();
+
+  await p.getByTestId('output-input').fill('4');
+  await press('Check');
+  await feedback.getByText('Not quite.').waitFor();
+  check(true, '"what does it give" is graded for JavaScript');
+  await p.getByRole('button', { name: /Again/ }).click();
+
+  await program.fill('export const half = (n) => n / 2;\nexport const PI2 = Math.PI * 2;');
+  await press('Run the tests');
+  await right();
+  check(true, 'a file that another program imports can be written');
+  await next();
+
+  // Pages: HTML, CSS and a script, each wrong first.
+  await p.getByTestId('html-input').fill('<p>See <a>the dictionary</a>.</p>');
+  await press('Check the page');
+  await problem.waitFor({ timeout: 30_000 });
+  await p.getByTestId('html-input').fill('<p>See <a href="./words.html">the dictionary</a>.</p>');
+  await press('Check the page');
+  await right();
+  check(true, 'a page is judged by opening it and following its link');
+  await next();
+  await p.getByTestId('css-input').fill('.bar { gap: 12px; }');
+  await press('Check the page');
+  await problem.getByText(/should be about/).waitFor({ timeout: 30_000 });
+  await shot(p, '98-css-wrong-phone');
+  await p.getByTestId('css-input').fill('.bar { display: flex; gap: 12px; }');
+  await press('Check the page');
+  await right();
+  check(true, 'a layout is judged by where things stand');
+  await next();
+  await p.getByTestId('js-input').fill('document.querySelector("more").addEventListener("click", () => {});');
+  await press('Check the page');
+  await p.getByText(/a missing dot or/).waitFor({ timeout: 30_000 });
+  await p.getByTestId('js-input').fill(cardOf('events/counter').solution.js.join('\n'));
+  await press('Check the page');
+  await right();
+  await shot(p, '99-page-right-phone');
+  check(true, 'a script is tried by pressing the buttons, and a null is explained');
+  await next();
+
+  // Logic signs come first among the keys; the capstone runs on all its proofs.
+  await p.getByRole('toolbar').getByRole('button', { name: '¬', exact: true }).click();
+  check(/¬/.test(await program.inputValue()), 'signs that are on no keyboard have keys');
+  await program.fill(cardOf('formula-pieces/pieces').solution.join('\n'));
+  await press('Run the tests');
+  await right();
+  await next();
+  await program.fill('function wrongLines(text) {\n  return [];\n}');
+  await press('Run the tests');
+  await problem.waitFor({ timeout: 30_000 });
+  await program.fill(cardOf('proof-checker/wrong-lines').solution.join('\n'));
+  await press('Run the tests');
+  await right();
+  await shot(p, '100-checker-right-phone');
+  check(true, 'the proof checker is compared with the app’s on 400 proofs');
+  await next();
+
+  // A lesson with a live page, and the Lab, offline.
+  await p.reload();
+  await p.getByRole('button', { name: /^JavaScript and the web/ }).click();
+  await press('Read the lesson: When something is pressed');
+  const page = p.getByTestId('page-view').first();
+  await page.scrollIntoViewIfNeeded();
+  const inside = p.frameLocator('[data-testid=page-view] iframe').first();
+  await inside.getByRole('button', { name: 'Press me' }).click();
+  await inside.getByText('Pressed 1 times.').waitFor();
+  await shot(p, '101-js-lesson-phone');
+  check(true, 'pages in lessons are alive');
+
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'JavaScript' }).click();
+  await program.fill('const words = ["gerku", "mlatu"];\nsetTimeout(() => console.log("later"), 1000);\nconsole.log(words.map((w) => w.length));');
+  await press('Run');
+  await p.getByText('later').last().waitFor({ timeout: 30_000 });
+  await program.fill('while (true) {}');
+  await press('Run');
+  await p.getByText(/went on without end|goes on without end/).first().waitFor({ timeout: 30_000 });
+  check(true, 'JavaScript runs in the Lab without a connection, and one that never ends is stopped');
+  await p.getByRole('tab', { name: 'A page' }).click();
+  await p.frameLocator('[data-testid=page-view] iframe').first().getByRole('button', { name: 'Press me' }).click();
+  await p.frameLocator('[data-testid=page-view] iframe').first().getByText('Pressed 1 times.').waitFor();
+  await shot(p, '102-page-lab-phone');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a page can be made in the Lab, and it fits a phone');
   await c.close();
 });
 

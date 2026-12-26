@@ -29,6 +29,8 @@ const pyodideFiles = (): Plugin => ({
 // The app is served from https://seanryanhoffman.github.io/logic/, so every path starts with /logic/.
 export default defineConfig({
   base: '/logic/',
+  // `npm run dev` in a GitHub Codespace is opened under an address of this kind (Course 9 has the learner do it).
+  server: { allowedHosts: ['.app.github.dev'] },
   define: { __APP_VERSION__: JSON.stringify(pkg.version), __PYODIDE_VERSION__: JSON.stringify(pyodideVersion) },
   plugins: [
     react(),
