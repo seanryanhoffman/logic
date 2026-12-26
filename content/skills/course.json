@@ -3,7 +3,7 @@
   "title": "Computer skills",
   "order": 90,
   "lane": "side",
-  "source": "Written for this app. The command-line lessons draw on The Missing Semester of Your CS Education (MIT, CC BY-NC-SA 4.0) and William Shotts's The Linux Command Line (CC BY-NC-ND 3.0), in our own words; both are free online and worth reading. The WSL steps follow Microsoft's documentation (learn.microsoft.com/windows/wsl).",
+  "source": "Written for this app. The command-line lessons draw on The Missing Semester of Your CS Education (MIT, CC BY-NC-SA 4.0) and William Shotts's The Linux Command Line (CC BY-NC-ND 3.0), in our own words; both are free online and worth reading. The WSL steps follow Microsoft's documentation (learn.microsoft.com/windows/wsl). The git unit is written for this app; to read further, the book Pro Git by Scott Chacon and Ben Straub (git-scm.com/book, CC BY-NC-SA) is free online.",
   "units": [
     {
       "n": 1,
@@ -20,6 +20,10 @@
     {
       "n": 4,
       "title": "Linux on your laptop"
+    },
+    {
+      "n": 5,
+      "title": "Git: keeping every version"
     }
   ],
   "decks": [
@@ -2833,6 +2837,798 @@
           "kind": "basic",
           "front": "What does `sudo apt update && sudo apt upgrade` do?",
           "back": "Fetches the list of new versions, then installs them."
+        }
+      ]
+    },
+    {
+      "id": "git-saving",
+      "title": "Git: saving versions",
+      "unit": 5,
+      "lesson": [
+        "You've seen folders with `essay.doc`, `essay-final.doc` and `essay-final-2.doc` in them. *Git* does that job properly: it keeps every version of a folder that you tell it to save, with a note of what changed and when, and it can bring any of them back. Nearly all software is made with it, and it works just as well for notes and lessons.",
+        {
+          "h": "Start"
+        },
+        {
+          "code": [
+            "$ cd poems",
+            "$ git init"
+          ]
+        },
+        "`git init` turns the folder into a *repository*. The versions are kept in a hidden folder `.git` inside it. Everything happens on your own computer. Nothing is sent anywhere.",
+        "Git signs each version with a name and an email address, so tell it once who you are:",
+        {
+          "code": [
+            "$ git config --global user.name \"Ann\"",
+            "$ git config --global user.email ann@example.com"
+          ]
+        },
+        {
+          "h": "Save a version in two steps"
+        },
+        {
+          "code": [
+            "$ git add rain.txt",
+            "$ git commit -m \"Add a poem about rain\""
+          ]
+        },
+        {
+          "list": [
+            "`git add` picks what goes into the next version. `git add .` picks everything that has changed in this folder.",
+            "`git commit` saves the version. The text after `-m` is the note."
+          ]
+        },
+        "A saved version is called a *commit*. The two steps let you change five files and save them as two versions that each make sense.",
+        {
+          "h": "Where am I?"
+        },
+        "`git status` tells you what has changed, what's been picked, and usually what to type next. When in doubt, type `git status`. It never changes anything."
+      ],
+      "cards": [
+        {
+          "id": "skills/git-saving/repository",
+          "kind": "basic",
+          "front": "What is a git repository?",
+          "back": "A folder whose versions git keeps. They're stored in the hidden folder `.git` inside it."
+        },
+        {
+          "id": "skills/git-saving/commit",
+          "kind": "basic",
+          "front": "What is a commit?",
+          "back": "A saved version of the folder, with a note, a date and a name."
+        },
+        {
+          "id": "skills/git-saving/two-steps",
+          "kind": "choice",
+          "prompt": "You changed `a.txt` and `b.txt`, then typed `git add a.txt` and `git commit -m \"Fix\"`. What's saved?",
+          "choices": [
+            "Both changes",
+            "Nothing yet",
+            "Only the change to `a.txt`"
+          ],
+          "answer": 2,
+          "explain": "A commit holds what you picked with `git add`."
+        },
+        {
+          "id": "skills/git-saving/status",
+          "kind": "basic",
+          "front": "Which git command shows what has changed and what to do next?",
+          "back": "`git status`"
+        },
+        {
+          "id": "skills/git-saving/do-init",
+          "kind": "task",
+          "prompt": "There's a folder `poems`. Turn it into a git repository.",
+          "setup": "mkdir poems; echo \"Rain on the roof\" > poems/rain.txt",
+          "check": "[ -d poems/.git ] || { echo \"poems is not a repository yet.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git init"
+          ],
+          "hint": "Go into the folder first."
+        },
+        {
+          "id": "skills/git-saving/do-identity",
+          "kind": "task",
+          "prompt": "Tell git who you are: name `Kim`, email `kim@example.com`. Use `--global`, so it holds for every repository.",
+          "check": "export HOME=/home/learner\n[ \"$(git config --global user.name)\" = Kim ] || { echo \"The name is not Kim yet.\"; exit 1; }\n[ \"$(git config --global user.email)\" = kim@example.com ] || { echo \"The email is not kim@example.com yet.\"; exit 1; }",
+          "solution": [
+            "git config --global user.name Kim",
+            "git config --global user.email kim@example.com"
+          ]
+        },
+        {
+          "id": "skills/git-saving/do-commit",
+          "kind": "task",
+          "prompt": "In the repository `poems`, save `rain.txt` as a first version. Write any note you like.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; echo \"Rain on the roof\" > poems/rain.txt",
+          "check": "cd poems && git rev-parse -q --verify HEAD >/dev/null || { echo \"There is no commit yet.\"; exit 1; }\ngit cat-file -e HEAD:rain.txt 2>/dev/null || { echo \"The commit does not have rain.txt in it.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git add rain.txt",
+            "git commit -m \"Add a poem about rain\""
+          ]
+        },
+        {
+          "id": "skills/git-saving/do-one-of-two",
+          "kind": "task",
+          "prompt": "In `poems`, both files have changed. Save only the change to `sun.txt`.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo one > rain.txt; echo one > sun.txt; git add .; git commit -qm \"Two poems\"; echo two >> rain.txt; echo two >> sun.txt",
+          "check": "cd poems\n[ \"$(git show --name-only --format= HEAD)\" = sun.txt ] || { echo \"The newest commit should hold the change to sun.txt and nothing else.\"; exit 1; }\n[ -n \"$(git status --short rain.txt)\" ] || { echo \"The change to rain.txt should still be waiting.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git add sun.txt",
+            "git commit -m \"Change the sun poem\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-history",
+      "title": "Git: looking back",
+      "unit": 5,
+      "lesson": [
+        "Versions are only useful if you can find your way in them.",
+        {
+          "h": "The list of versions"
+        },
+        {
+          "code": [
+            "$ git log --oneline",
+            "8c1f0de Fix the last line",
+            "4b7a92c Add a second verse",
+            "a90d3e1 Add a poem about rain"
+          ]
+        },
+        "The newest is at the top. The odd number in front is the commit's name. It's worked out from the content, the note, your name, the time and the commit before it, so yours will differ. The first few characters are enough to use it. Plain `git log` also shows dates and names.",
+        {
+          "h": "What changed?"
+        },
+        {
+          "list": [
+            "`git diff`: what you've changed since your last `git add` or commit.",
+            "`git show 4b7a92c`: what that commit changed.",
+            "`git diff a90d3e1 8c1f0de`: the difference between two versions."
+          ]
+        },
+        {
+          "code": [
+            "-Rain on the roof",
+            "+Rain on the old roof"
+          ]
+        },
+        "Lines with `-` were taken out, lines with `+` were put in. A changed line shows up as one of each.",
+        {
+          "h": "Names for places"
+        },
+        "`HEAD` is the version you're on, nearly always the newest. `HEAD~1` is the one before it.",
+        "If git shows a long text one page at a time (it does on most computers, though not in this sandbox), the space bar goes on and `q` gets you out."
+      ],
+      "cards": [
+        {
+          "id": "skills/git-history/log",
+          "kind": "basic",
+          "front": "How do you list the saved versions, one per line?",
+          "back": "`git log --oneline`"
+        },
+        {
+          "id": "skills/git-history/diff",
+          "kind": "basic",
+          "front": "What does `git diff` show?",
+          "back": "What you've changed and not yet picked with `git add`."
+        },
+        {
+          "id": "skills/git-history/plus-minus",
+          "kind": "choice",
+          "prompt": "In a diff, what does a line starting with `-` mean?",
+          "choices": [
+            "It was in the old version and isn't in the new one",
+            "It's a comment",
+            "It was added"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/git-history/head",
+          "kind": "basic",
+          "front": "What are `HEAD` and `HEAD~1`?",
+          "back": "The version you're on, and the one before it."
+        },
+        {
+          "id": "skills/git-history/quit-pager",
+          "kind": "basic",
+          "front": "`git log` has filled the screen and doesn't take commands. How do you get out?",
+          "back": "Press `q`."
+        },
+        {
+          "id": "skills/git-history/do-count",
+          "kind": "task",
+          "prompt": "How many commits does the repository `poems` have? Write the number into a file `count.txt` in your home folder.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; for i in 1 2 3 4 5; do echo \"line $i\" >> rain.txt; git add .; git commit -qm \"Add line $i\"; done",
+          "check": "[ -f count.txt ] || { echo \"There is no count.txt in your home folder.\"; exit 1; }\n[ \"$(tr -d \" \\n\" < count.txt)\" = \"$(git -C poems rev-list --count HEAD)\" ] || { echo \"That is not the number of commits.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git log --oneline",
+            "cd ..",
+            "echo 5 > count.txt"
+          ]
+        },
+        {
+          "id": "skills/git-history/do-find",
+          "kind": "task",
+          "prompt": "In `poems`, one commit has the note *Oops*. Which word did it take out of `rain.txt`? Write the word into `word.txt` in your home folder.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; printf \"rain\\nthunder\\nwind\\n\" > rain.txt; git add .; git commit -qm \"Three words\"; printf \"rain\\nwind\\n\" > rain.txt; git commit -qam \"Oops\"; echo snow >> rain.txt; git commit -qam \"Add snow\"",
+          "check": "[ -f word.txt ] || { echo \"There is no word.txt in your home folder.\"; exit 1; }\n[ \"$(tr -d \" \\n\" < word.txt)\" = thunder ] || { echo \"That is not the word.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git log --oneline",
+            "git show HEAD~1",
+            "cd ..",
+            "echo thunder > word.txt"
+          ],
+          "hint": "`git log --oneline` gives you the commit's name. `git show` with that name shows what it changed."
+        }
+      ]
+    },
+    {
+      "id": "git-undo",
+      "title": "Git: undoing",
+      "unit": 5,
+      "lesson": [
+        "Which undo you need depends on how far you've got.",
+        {
+          "h": "Not saved yet: throw the change away"
+        },
+        {
+          "code": [
+            "$ git restore rain.txt"
+          ]
+        },
+        "The file goes back to how it was. *Careful: the change is gone for good*, because git never had it. `git restore --source`, further down, writes over the file too. So commit first if there's anything in it you want to keep.",
+        {
+          "h": "Picked by mistake"
+        },
+        {
+          "code": [
+            "$ git restore --staged rain.txt"
+          ]
+        },
+        "This undoes the `git add` and leaves the file itself alone.",
+        {
+          "h": "Already a commit"
+        },
+        {
+          "code": [
+            "$ git revert HEAD"
+          ]
+        },
+        "`git revert` makes a *new* commit that does the opposite of an old one. Nothing is erased, and the history says what happened. It opens an editor for the note; add `--no-edit` to accept the one it suggests.",
+        {
+          "h": "Get an old version of one file back"
+        },
+        {
+          "code": [
+            "$ git restore --source HEAD~2 rain.txt"
+          ]
+        },
+        "The file is now as it was two versions ago. If that's what you want, commit it.",
+        {
+          "h": "One to leave alone"
+        },
+        "You'll find advice online to use `git reset --hard`. It throws away work, including changes you haven't saved. Anything it does to your own work can be done more safely with the commands above."
+      ],
+      "cards": [
+        {
+          "id": "skills/git-undo/which-loses",
+          "kind": "choice",
+          "prompt": "Which of these can lose work that git can't bring back?",
+          "choices": [
+            "`git revert HEAD`",
+            "`git restore rain.txt`",
+            "`git restore --staged rain.txt`"
+          ],
+          "answer": 1,
+          "explain": "It throws away changes that were never committed."
+        },
+        {
+          "id": "skills/git-undo/revert",
+          "kind": "basic",
+          "front": "What does `git revert HEAD` do?",
+          "back": "It makes a new commit that undoes the last one. The history stays complete."
+        },
+        {
+          "id": "skills/git-undo/unstage",
+          "kind": "basic",
+          "front": "You typed `git add` for a file too many. How do you take it back without changing the file?",
+          "back": "`git restore --staged` and the file's name."
+        },
+        {
+          "id": "skills/git-undo/committed",
+          "kind": "choice",
+          "prompt": "A change was committed yesterday and turns out to be wrong. What's the safe way to undo it?",
+          "choices": [
+            "`git revert` with that commit's name",
+            "Delete the `.git` folder",
+            "`git reset --hard`"
+          ],
+          "answer": 0,
+          "explain": "Deleting `.git` would delete every version."
+        },
+        {
+          "id": "skills/git-undo/do-restore",
+          "kind": "task",
+          "prompt": "You've spoilt `poems/rain.txt` and haven't saved it. Put it back the way it was in the last version.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; echo \"asdfghjk\" > rain.txt",
+          "check": "cd poems; [ -z \"$(git status --short)\" ] || { echo \"rain.txt still differs from the last version.\"; exit 1; }\n[ \"$(git rev-list --count HEAD)\" = 1 ] || { echo \"No new commit is needed.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git restore rain.txt"
+          ]
+        },
+        {
+          "id": "skills/git-undo/do-revert",
+          "kind": "task",
+          "prompt": "The last commit in `poems` was a mistake. Undo it with a new commit.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; echo \"nonsense\" > rain.txt; git commit -qam \"Improve the poem\"",
+          "check": "cd poems; [ \"$(git rev-list --count HEAD)\" = 3 ] || { echo \"There should be one new commit, and the old ones should still be there.\"; exit 1; }\n[ -z \"$(git diff HEAD HEAD~2)\" ] || { echo \"The files should be as they were before the mistake.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git revert --no-edit HEAD"
+          ]
+        },
+        {
+          "id": "skills/git-undo/do-old-file",
+          "kind": "task",
+          "prompt": "`rain.txt` was better two versions ago. Bring that version of the file back and commit it.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo good > rain.txt; git add .; git commit -qm \"First\"; echo worse > rain.txt; git commit -qam \"Second\"; echo \"worse still\" > rain.txt; git commit -qam \"Third\"",
+          "check": "cd poems; [ \"$(git rev-list --count HEAD)\" = 4 ] || { echo \"There should be one new commit.\"; exit 1; }\n[ -z \"$(git diff HEAD HEAD~3 -- rain.txt)\" ] || { echo \"rain.txt is not what it was two versions before.\"; exit 1; }\n[ -z \"$(git status --short)\" ] || { echo \"Something is not committed yet.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git restore --source HEAD~2 rain.txt",
+            "git add rain.txt",
+            "git commit -m \"Bring the first version back\""
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-branches",
+      "title": "Git: branches",
+      "unit": 5,
+      "lesson": [
+        "You want to try something that may not work out, and keep the good version safe meanwhile. Make a *branch*: a second line of versions that starts from where you are.",
+        {
+          "code": [
+            "$ git switch -c new-ending",
+            "$ git commit -am \"Try another ending\"",
+            "$ git switch main"
+          ]
+        },
+        {
+          "list": [
+            "`git switch -c name` makes a branch and goes to it.",
+            "`git commit -am` saves in one go every changed file that git already knows. New files still need `git add`.",
+            "Commits you make now belong to that branch.",
+            "`git switch main` goes back. The files in the folder change with you: the new ending disappears from the folder and is safe on its branch.",
+            "`git branch` lists the branches, with a `*` at the one you're on."
+          ]
+        },
+        "`main` is the usual name for the first branch, and the one GitHub uses. On your own computer git may still call it `master`. `git config --global init.defaultBranch main` changes that for new repositories.",
+        {
+          "h": "Bringing it in"
+        },
+        "If you like the result, go to the branch that should get it and *merge* the other one into it:",
+        {
+          "code": [
+            "$ git switch main",
+            "$ git merge new-ending"
+          ]
+        },
+        "The branch has then done its job, and `git branch -d new-ending` removes its name. The commits stay. If you *don't* like the result, simply don't merge it.",
+        "Save or undo your changes before you switch. Git refuses to switch if that would overwrite something you haven't saved."
+      ],
+      "cards": [
+        {
+          "id": "skills/git-branches/branch",
+          "kind": "basic",
+          "front": "What is a branch for?",
+          "back": "Working on something without touching the main line, until you decide to bring it in."
+        },
+        {
+          "id": "skills/git-branches/switch-c",
+          "kind": "basic",
+          "front": "What does `git switch -c idea` do?",
+          "back": "It makes a branch called `idea` and goes to it."
+        },
+        {
+          "id": "skills/git-branches/merge-where",
+          "kind": "choice",
+          "prompt": "You want the work from `idea` in `main`. Which branch are you on when you type `git merge idea`?",
+          "choices": [
+            "`idea`",
+            "It doesn't matter",
+            "`main`"
+          ],
+          "answer": 2,
+          "explain": "Merging brings the other branch into the one you're on."
+        },
+        {
+          "id": "skills/git-branches/switch-files",
+          "kind": "choice",
+          "prompt": "You commit a new file on `idea` and switch to `main`. Where's the file?",
+          "choices": [
+            "Still in the folder",
+            "Not in the folder now, but safe on `idea`",
+            "Deleted for good"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/git-branches/do-branch",
+          "kind": "task",
+          "prompt": "In `poems`, make a branch `night`, and on it add and commit a file `moon.txt` with any text. End on `main`.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"",
+          "check": "cd poems; git rev-parse -q --verify night >/dev/null || { echo \"There is no branch called night.\"; exit 1; }\ngit cat-file -e night:moon.txt 2>/dev/null || { echo \"moon.txt is not saved on the branch night.\"; exit 1; }\n! git cat-file -e main:moon.txt 2>/dev/null || { echo \"moon.txt should not be on main.\"; exit 1; }\n[ \"$(git branch --show-current)\" = main ] || { echo \"Go back to main.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git switch -c night",
+            "echo Moon > moon.txt",
+            "git add moon.txt",
+            "git commit -m \"Add a moon poem\"",
+            "git switch main"
+          ]
+        },
+        {
+          "id": "skills/git-branches/do-merge",
+          "kind": "task",
+          "prompt": "The branch `night` is good. Bring it into `main`.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; git switch -qc night; echo Moon > moon.txt; git add .; git commit -qm \"Add a moon poem\"",
+          "check": "cd poems; [ \"$(git branch --show-current)\" = main ] || { echo \"Go to main first.\"; exit 1; }\ngit merge-base --is-ancestor night main || { echo \"main does not have the work from night yet.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git switch main",
+            "git merge night"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-conflicts",
+      "title": "Git: conflicts",
+      "unit": 5,
+      "lesson": [
+        "Git combines changes by itself when they're in different places. If both branches changed the *same* lines, it can't know which you want, and stops:",
+        {
+          "code": [
+            "CONFLICT (content): Merge conflict in rain.txt",
+            "Automatic merge failed; fix conflicts and then commit the result."
+          ]
+        },
+        "Nothing's broken. Git has written both versions into the file and is waiting:",
+        {
+          "code": [
+            "<<<<<<< HEAD",
+            "Rain on the old roof",
+            "=======",
+            "Rain on the tin roof",
+            ">>>>>>> night"
+          ]
+        },
+        "Above the `=======` is what the branch you're on says. Below it is what the other one says.",
+        {
+          "h": "What to do"
+        },
+        {
+          "list": [
+            "Open the file in an editor. Make it say what it should. That can be one version, the other, or a mix.",
+            "Delete the three marker lines.",
+            "`git add` the file: that tells git it's settled.",
+            "`git commit` to finish. Git suggests a note."
+          ]
+        },
+        "`git status` shows which files are left. And `git merge --abort` calls the whole thing off and puts everything back as it was before the merge.",
+        "Fewer conflicts happen if you commit often and don't let branches live for long."
+      ],
+      "cards": [
+        {
+          "id": "skills/git-conflicts/conflict",
+          "kind": "basic",
+          "front": "When does a merge conflict happen?",
+          "back": "When both branches changed the same lines, so git can't tell which to keep."
+        },
+        {
+          "id": "skills/git-conflicts/markers",
+          "kind": "choice",
+          "prompt": "In a conflict, whose version stands between `<<<<<<<` and `=======`?",
+          "choices": [
+            "That of the branch being merged in",
+            "That of the branch you're on",
+            "The older one"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/git-conflicts/abort",
+          "kind": "basic",
+          "front": "You're in the middle of a merge with conflicts and want out. What do you type?",
+          "back": "`git merge --abort`"
+        },
+        {
+          "id": "skills/git-conflicts/settle",
+          "kind": "choice",
+          "prompt": "You've edited the file so that it's right. How do you tell git that the conflict is settled?",
+          "choices": [
+            "`git add` the file, then `git commit`",
+            "`git merge` again",
+            "Nothing, it notices"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "skills/git-conflicts/do-conflict",
+          "kind": "task",
+          "prompt": "Merge `night` into `main` in the repository `poems`. There'll be a conflict in `rain.txt`. Settle it so that the file has just the line `Rain on the old tin roof`, and finish the merge.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; git switch -qc night; echo \"Rain on the tin roof\" > rain.txt; git commit -qam \"Tin\"; git switch -q main; echo \"Rain on the old roof\" > rain.txt; git commit -qam \"Old\"",
+          "check": "cd poems; git merge-base --is-ancestor night main || { echo \"night is not merged into main yet. If you have started the merge, finish it with git add and git commit.\"; exit 1; }\n[ \"$(git show main:rain.txt)\" = \"Rain on the old tin roof\" ] || { echo \"rain.txt should have the one line: Rain on the old tin roof\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git merge night",
+            "echo \"Rain on the old tin roof\" > rain.txt",
+            "git add rain.txt",
+            "git commit -m \"Merge night\""
+          ],
+          "hint": "After `git merge night`, edit the file with `nano rain.txt`, or write the line into it with `echo`."
+        },
+        {
+          "id": "skills/git-conflicts/do-abort",
+          "kind": "task",
+          "prompt": "Someone started a merge in `poems` and got stuck in a conflict. Call it off.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; git switch -qc night; echo \"Rain on the tin roof\" > rain.txt; git commit -qam \"Tin\"; git switch -q main; echo \"Rain on the old roof\" > rain.txt; git commit -qam \"Old\"; git merge -q night >/dev/null 2>&1 || true",
+          "check": "cd poems; [ ! -e .git/MERGE_HEAD ] || { echo \"The merge is still going on.\"; exit 1; }\n[ -z \"$(git status --short)\" ] && [ \"$(cat rain.txt)\" = \"Rain on the old roof\" ] || { echo \"The files are not back to how they were before the merge.\"; exit 1; }\n! git merge-base --is-ancestor night main || { echo \"It should be called off, not finished.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git merge --abort"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-remotes",
+      "title": "Git: two copies",
+      "unit": 5,
+      "lesson": [
+        "So far everything's in one folder. A repository can have a copy somewhere else, called a *remote*. That makes it a backup and lets several people, or your laptop and another computer, work on the same thing.",
+        "Usually the remote is on a website such as GitHub. The sandbox has no internet, so here it's another folder, `/home/learner/hub.git`. Every command is the same.",
+        {
+          "h": "Get a copy"
+        },
+        {
+          "code": [
+            "$ git clone /home/learner/hub.git poems"
+          ]
+        },
+        "`git clone` makes a folder with the whole history in it and remembers where it came from. That place gets the name `origin`.",
+        {
+          "h": "Send and fetch"
+        },
+        {
+          "list": [
+            "`git push` sends your new commits to the remote.",
+            "`git pull` gets the commits that others have sent, and merges them into your branch."
+          ]
+        },
+        "Tell git once, on each computer, that pulling should merge: `git config --global pull.rebase false`. Without that, git stops and asks when both sides have new commits. The sandbox has it set already.",
+        {
+          "code": [
+            "$ git pull",
+            "$ git add .",
+            "$ git commit -m \"Add a verse\"",
+            "$ git push"
+          ]
+        },
+        "That's a normal working day: pull, work, commit, push. If you get *rejected* when you push, someone was faster. Pull first, then push again.",
+        {
+          "h": "A folder that has no remote yet"
+        },
+        {
+          "code": [
+            "$ git remote add origin /home/learner/hub.git",
+            "$ git push -u origin main"
+          ]
+        },
+        "The `-u` makes git remember where this branch goes, so that `git push` is enough from then on.",
+        "Only commits travel. What you haven't committed stays on your computer."
+      ],
+      "cards": [
+        {
+          "id": "skills/git-remotes/clone",
+          "kind": "basic",
+          "front": "What does `git clone` do?",
+          "back": "It copies a repository with its whole history into a new folder, and remembers where it came from as `origin`."
+        },
+        {
+          "id": "skills/git-remotes/push-pull",
+          "kind": "choice",
+          "prompt": "Which command gets other people's new commits?",
+          "choices": [
+            "`git push`",
+            "`git commit`",
+            "`git pull`"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "skills/git-remotes/rejected",
+          "kind": "basic",
+          "front": "`git push` says *rejected*, because the remote has commits you don't have. What do you do?",
+          "back": "`git pull` first, then `git push` again. If the pull stops because the two sides *diverge*, set `git config --global pull.rebase false` once and pull again."
+        },
+        {
+          "id": "skills/git-remotes/uncommitted",
+          "kind": "choice",
+          "prompt": "You change a file and type `git push` without committing. What reaches the remote?",
+          "choices": [
+            "The changed file",
+            "The whole folder",
+            "Nothing new"
+          ],
+          "answer": 2,
+          "explain": "Only commits travel."
+        },
+        {
+          "id": "skills/git-remotes/do-clone",
+          "kind": "task",
+          "prompt": "Clone `/home/learner/hub.git` into a folder called `poems`.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q --bare hub.git; git clone -q hub.git tmp 2>/dev/null; cd tmp; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; git push -q origin main; cd ..; rm -r tmp",
+          "check": "[ \"$(git -C poems remote get-url origin 2>/dev/null)\" = /home/learner/hub.git ] && [ -f poems/rain.txt ] || { echo \"There is no clone of hub.git in the folder poems yet.\"; exit 1; }",
+          "solution": [
+            "git clone /home/learner/hub.git poems"
+          ]
+        },
+        {
+          "id": "skills/git-remotes/do-push",
+          "kind": "task",
+          "prompt": "In your clone `poems`, commit the change that's waiting and send it to the remote.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q --bare hub.git; git clone -q /home/learner/hub.git poems 2>/dev/null; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; git push -q -u origin main; echo \"all night\" >> rain.txt",
+          "check": "[ \"$(git -C hub.git show main:rain.txt 2>/dev/null | wc -l)\" -eq 2 ] || { echo \"The remote does not have your change yet.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git add .",
+            "git commit -m \"Add a line\"",
+            "git push"
+          ]
+        },
+        {
+          "id": "skills/git-remotes/do-pull",
+          "kind": "task",
+          "prompt": "A friend has sent a new poem to the remote. You've also made a commit, so your push would be rejected. Get theirs, and then send yours.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit config --global pull.rebase false; git init -q --bare hub.git; git clone -q /home/learner/hub.git poems 2>/dev/null; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; git push -q -u origin main; git clone -q /home/learner/hub.git ../friend; cd ../friend; echo Sun > sun.txt; git add .; git commit -qm \"Add a sun poem\"; git push -q; cd ../poems; rm -r ../friend; echo Moon > moon.txt; git add .; git commit -qm \"Add a moon poem\"",
+          "check": "cd poems; [ -f sun.txt ] || { echo \"You do not have your friend's poem yet.\"; exit 1; }\n[ \"$(git rev-parse main)\" = \"$(git -C ../hub.git rev-parse main)\" ] || { echo \"The remote does not have your work yet.\"; exit 1; }\ngit cat-file -e main:moon.txt && git cat-file -e main:sun.txt || { echo \"Both poems should be there.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git pull --no-edit",
+            "git push"
+          ],
+          "hint": "`git pull --no-edit` accepts the note git suggests for the merge."
+        },
+        {
+          "id": "skills/git-remotes/do-remote-add",
+          "kind": "task",
+          "prompt": "The repository `poems` has no remote. Connect it to `/home/learner/hub.git` as `origin` and send `main` there.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q --bare hub.git; git init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"",
+          "check": "[ \"$(git -C hub.git rev-parse -q --verify main)\" = \"$(git -C poems rev-parse main)\" ] || { echo \"hub.git does not have your main branch yet.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "git remote add origin /home/learner/hub.git",
+            "git push -u origin main"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "unit": 5,
+      "lesson": [
+        "Git is the program. *GitHub* is a website that keeps repositories and adds ways to work together. There are others, such as GitLab and Codeberg. This app itself lives in a repository on GitHub.",
+        {
+          "h": "On the page of a repository"
+        },
+        {
+          "list": [
+            "The files, and a `README.md` that says what it is and how to use it. Read that first.",
+            "*Commits*: the history, as in `git log`.",
+            "*Issues*: reported problems and wishes.",
+            "*Pull requests*: proposed changes.",
+            "A *licence*: what others may do with it. Without one, you may look but not reuse."
+          ]
+        },
+        {
+          "h": "Changing something that isn't yours"
+        },
+        "You make your own copy on GitHub (a *fork*) or a branch, commit your changes, and open a *pull request*: *please take this in*. Others can read the changes line by line, comment, and merge them. Many people use pull requests on their own projects too, as a last look before something goes into `main`.",
+        {
+          "h": "What must never go in"
+        },
+        "Everything you commit stays in the history, even if you delete the file in the next commit. So *never commit passwords, keys or private data*. If it happens anyway, treat the password as known to everyone and change it at once.",
+        "A file called `.gitignore` lists what git should leave alone, one pattern per line:",
+        {
+          "code": [
+            ".env",
+            "*.log",
+            "node_modules/"
+          ]
+        },
+        {
+          "h": "On your laptop"
+        },
+        "In Ubuntu on WSL, `sudo apt install git` installs it. On Windows, the program *GitHub Desktop* does the same with buttons. To push, GitHub wants to know it's you: GitHub Desktop signs you in through the browser. Your GitHub password doesn't work in the terminal. GitHub's help pages show the current way under *Authenticating*."
+      ],
+      "cards": [
+        {
+          "id": "skills/github/git-github",
+          "kind": "choice",
+          "prompt": "What's the difference between git and GitHub?",
+          "choices": [
+            "They're two names for one thing",
+            "Git is the program that keeps versions. GitHub is a website that stores repositories.",
+            "GitHub is the newer version of git"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/github/pull-request",
+          "kind": "basic",
+          "front": "What is a pull request?",
+          "back": "A proposal to take your changes into a branch, where others can look at them and comment first."
+        },
+        {
+          "id": "skills/github/fork",
+          "kind": "basic",
+          "front": "What is a fork on GitHub?",
+          "back": "Your own copy of someone else's repository, which you can change."
+        },
+        {
+          "id": "skills/github/secret",
+          "kind": "choice",
+          "prompt": "You committed a password, noticed, and deleted it in the next commit. Is that enough?",
+          "choices": [
+            "Yes, it's deleted",
+            "No: it's still in the history, so change the password",
+            "Yes, if nobody has starred the repository"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "skills/github/gitignore",
+          "kind": "basic",
+          "front": "What is a `.gitignore` file for?",
+          "back": "It lists files that git should leave alone, such as logs, or files with keys in them."
+        },
+        {
+          "id": "skills/github/no-licence",
+          "kind": "choice",
+          "prompt": "A public repository has no licence. May you use its code in your own project?",
+          "choices": [
+            "Yes, it's public",
+            "Yes, if you name the author",
+            "No, not without asking: public to read isn't free to reuse"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "skills/github/do-ignore",
+          "kind": "task",
+          "prompt": "In `poems`, make git leave the file `secret.env` alone, and all files ending in `.log`. Commit the `.gitignore`.",
+          "setup": "export HOME=/home/learner; git config --global user.name Learner; git config --global user.email learner@example.com\ngit init -q poems; cd poems; echo \"Rain on the roof\" > rain.txt; git add .; git commit -qm \"Add a poem\"; echo \"KEY=12345\" > secret.env; echo x > run.log",
+          "check": "cd poems; git check-ignore -q secret.env || { echo \"secret.env is not ignored yet.\"; exit 1; }\ngit check-ignore -q any.log || { echo \"Files ending in .log are not ignored yet.\"; exit 1; }\ngit cat-file -e HEAD:.gitignore 2>/dev/null || { echo \"The .gitignore is not committed yet.\"; exit 1; }\n! git cat-file -e HEAD:secret.env 2>/dev/null || { echo \"secret.env went into the commit.\"; exit 1; }",
+          "solution": [
+            "cd poems",
+            "echo secret.env > .gitignore",
+            "echo \"*.log\" >> .gitignore",
+            "git add .gitignore",
+            "git commit -m \"Ignore secrets and logs\""
+          ]
         }
       ]
     }

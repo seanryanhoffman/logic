@@ -258,5 +258,86 @@
       "skills/path",
       "skills/permission"
     ]
+  },
+  {
+    "id": "skills/git-saving",
+    "title": "Commits",
+    "summary": "A saved version of a whole folder, with a note on what changed.",
+    "decks": [
+      "git-saving"
+    ],
+    "needs": [
+      "skills/making-files",
+      "skills/editor"
+    ]
+  },
+  {
+    "id": "skills/git-history",
+    "title": "History",
+    "summary": "Which versions there are, and what changed in each.",
+    "decks": [
+      "git-history"
+    ],
+    "needs": [
+      "skills/git-saving"
+    ]
+  },
+  {
+    "id": "skills/git-undo",
+    "title": "Undoing with git",
+    "summary": "Going back, without losing the way forward.",
+    "decks": [
+      "git-undo"
+    ],
+    "needs": [
+      "skills/git-history"
+    ]
+  },
+  {
+    "id": "skills/git-branches",
+    "title": "Branches",
+    "summary": "A side line where you can try something out.",
+    "decks": [
+      "git-branches"
+    ],
+    "needs": [
+      "skills/git-undo"
+    ]
+  },
+  {
+    "id": "skills/git-conflicts",
+    "title": "Merge conflicts",
+    "summary": "Two changes to the same line: git asks you to choose.",
+    "decks": [
+      "git-conflicts"
+    ],
+    "needs": [
+      "skills/git-branches"
+    ]
+  },
+  {
+    "id": "skills/git-remotes",
+    "title": "Remotes",
+    "summary": "A second copy elsewhere, for safety and for working with others.",
+    "decks": [
+      "git-remotes"
+    ],
+    "needs": [
+      "skills/git-conflicts",
+      "skills/backup"
+    ]
+  },
+  {
+    "id": "skills/github",
+    "title": "GitHub",
+    "summary": "A website that holds repositories, and the ways people work together on them.",
+    "decks": [
+      "github"
+    ],
+    "needs": [
+      "skills/git-remotes",
+      "skills/two-factor",
+      "skills/password"
+    ]
   }
 ]

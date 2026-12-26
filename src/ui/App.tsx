@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { COURSES } from '../content';
 import { openStore } from '../db';
 import { placeCards } from '../engine/content';
@@ -41,6 +41,9 @@ export function App() {
     const skip = skippedCards(COURSES, data.records, (id) => data.states.has(id));
     return skip.size ? allCards.filter((c) => !skip.has(c.card.id)) : allCards;
   }, [allCards, data]);
+
+  // Every screen starts at its top.
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [screen]);
 
   const load = useCallback(async () => {
     const [scheduler, settings, records, practice] = await Promise.all([getScheduler(), store.getSettings(), store.allReviews(), store.allPractice()]);

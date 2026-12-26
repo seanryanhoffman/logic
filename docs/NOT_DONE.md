@@ -1,10 +1,10 @@
 # What isn't done, weak spots, and what I'd do next
 
-Written at the end of M9 (2026-12-26), when everything on the brief's v1 list was built. This is the honest list: what's missing, what could be wrong without a test noticing, and what I suggest for version 2.
+Written at the end of M9 (2026-12-26), when everything on the brief's v1 list was built, and updated after M10. This is the honest list: what's missing, what could be wrong without a test noticing, and what I suggest for version 2.
 
 ## NOT BUILT YET
 
-*The other courses.* Two courses are complete, first-order logic and Lojban, plus two of the side lane's three parts. The design has 23 more courses, and each is its own milestone: Prolog and git come next, then Python, and so on (`PLAN.md`).
+*The other courses.* Three courses are complete, first-order logic, Lojban and Prolog, plus the whole computer-skills lane. The design has 23 more, counting Lojprob, and each is its own milestone: Python comes next (`PLAN.md`).
 
 *Sync.* The code is finished and tested against a stand-in server, but it's switched off, because switching it on means adding two tables to your Supabase project. Until then each device has its own history. Move it by hand with Settings, Export backup on one device and Import backup on the other.
 
@@ -26,13 +26,15 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 *The learning settings.* Twenty new cards a day and an hour a session are the design's best guess from the research, not measured on you. After a month, look at the Progress page: if "recalled" is well under 85%, lower the new cards in Settings.
 
+*The Prolog lessons.* Every program and every reply in them has been run in the real Prolog, so those are right. The explanations around them were written by AI and checked by a second AI, not by a teacher. The Lojban translator at the end covers a small piece of the language and says so.
+
 *Not tried on your devices.* Everything was tested in Chrome at phone size, with a stand-in microphone. The iPhone's Safari can differ, most likely in recording, sound that plays by itself, and the sandbox's speed. If something misbehaves there, tell me what you tapped and what you saw.
 
 *First-order logic search.* "No counter-model found" means none in small worlds. It's evidence, not proof, and the app says so.
 
 ## SMALL THINGS
 
-The app downloads about 20 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
+The app downloads about 21 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. Prolog (4 MB) and the practice Linux computer (9 MB) are fetched the first time you use them, and work offline after that. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
 
 ## WHAT I'D DO FOR VERSION 2
 

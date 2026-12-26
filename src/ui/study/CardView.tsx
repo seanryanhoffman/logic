@@ -24,6 +24,11 @@ const ListenView = lazy(() => lang().then((m) => ({ default: m.ListenView })));
 const SayView = lazy(() => lang().then((m) => ({ default: m.SayView })));
 const WriteView = lazy(() => lang().then((m) => ({ default: m.WriteView })));
 
+const prolog = () => import('./PrologCards');
+const ProgramView = lazy(() => prolog().then((m) => ({ default: m.ProgramView })));
+const QueryView = lazy(() => prolog().then((m) => ({ default: m.QueryView })));
+const PredictView = lazy(() => prolog().then((m) => ({ default: m.PredictView })));
+
 /** Kinds whose answer is revealed by a button and rated by the learner. */
 export const isRecall = (card: CardDef): boolean => card.kind === 'basic' || (card.kind === 'word' && card.ask === 'meaning');
 
@@ -111,6 +116,12 @@ function Body(props: Props) {
       return <Suspense fallback={null}><ListenView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
     case 'say':
       return <Suspense fallback={null}><SayView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
+    case 'program':
+      return <Suspense fallback={null}><ProgramView {...props} card={card} /></Suspense>;
+    case 'query':
+      return <Suspense fallback={null}><QueryView {...props} card={card} /></Suspense>;
+    case 'predict':
+      return <Suspense fallback={null}><PredictView {...props} card={card} /></Suspense>;
     case 'write':
     case 'think':
       return <Suspense fallback={null}><WriteView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
@@ -119,7 +130,7 @@ function Body(props: Props) {
 
 // ---------- multiple choice (choice, tfl, rule) ----------
 
-function Options({ options, answer, picked, onPick }: { options: string[]; answer: number; picked: number | null; onPick: (i: number) => void }) {
+export function Options({ options, answer, picked, onPick }: { options: string[]; answer: number; picked: number | null; onPick: (i: number) => void }) {
   return (
     <div className="options" role="group" aria-label="Choices">
       {options.map((o, i) => {

@@ -399,3 +399,25 @@ a.button { text-decoration: none; }
 .back-row { margin: 0; }
 .actions + .panel { margin-top: 18px; }
 .panel details { margin-top: 14px; }
+
+/* Prolog */
+.prolog, .prolog code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.logic-input textarea.prolog { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.5; tab-size: 4; white-space: pre; overflow-x: auto; }
+code.prolog { font-size: 14.5px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.front code.prolog { font-size: 17px; }
+.c-var { color: var(--accent); }
+.c-text { color: var(--green); }
+.c-note { color: var(--muted); }
+.c-if { color: var(--warm); }
+.code-editor { margin: 12px 0; }
+.playground { border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px 14px; margin: 10px 0; }
+.panel .playground { border: 0; padding: 0; }
+.pl-asks { margin: 8px 0 0; padding-left: 12px; border-left: 2px solid var(--line); }
+.pl-asks p { margin: 6px 0; font-size: 14.5px; }
+.pl-says { padding-left: 1.2rem; display: inline-block; }
+.pl-reply { margin-top: 12px; padding-left: 12px; border-left: 2px solid var(--accent); }
+.pl-reply p { margin: 4px 0; }
+.pl-out { margin: 0 0 6px; font-size: 14px; white-space: pre-wrap; color: var(--ink2); }
+.pl-notes { list-style: none; margin: 8px 0; padding: 0; font-size: 14.5px; }
+.pl-notes li { padding: 6px 0 6px 12px; border-left: 2px solid var(--warm); margin: 6px 0; }
+.pl-notes li.warning { border-left-color: var(--line); color: var(--ink2); }

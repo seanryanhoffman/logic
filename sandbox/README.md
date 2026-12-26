@@ -4,13 +4,13 @@ The command-line lessons run on a small Linux computer inside the app: the [v86]
 
 ## What is in it
 
-`public/sandbox/linux.bin` is one file: a Linux 6.19.14 kernel (i686) with an initramfs holding BusyBox 1.37, bash 5.2 (with readline), nano, ncurses and the musl C library, built by [Buildroot](https://buildroot.org) 2026.02.3 with the Bootlin musl toolchain. `public/sandbox/seabios.bin` and `vgabios.bin` are the PC firmware, taken unchanged from v86's repository (`bios/`).
+`public/sandbox/linux.bin` is one file: a Linux 6.19.14 kernel (i686) with an initramfs holding BusyBox 1.37, bash 5.2 (with readline), nano, git 2.53, ncurses and the musl C library, built by [Buildroot](https://buildroot.org) 2026.02.3 with the Bootlin musl toolchain. `public/sandbox/seabios.bin` and `vgabios.bin` are the PC firmware, taken unchanged from v86's repository (`bios/`).
 
 At boot, the learner is logged in as `learner` on the first serial port, which the app shows in its terminal. A root-only checker, `overlay/sbin/checkd`, listens on the second serial port: the app sends `<id> <base64 script>`, and it answers `@@ <id> <exit code> <base64 output>`. Task checks run through it, with `$SHELL_CWD` set to the folder the learner's shell is in (see `src/sandbox/machine.ts`).
 
 ## Files
 
-`build.sh` downloads Buildroot and builds the image. `configs/sandbox_defconfig` is the Buildroot configuration, `linux.fragment` the kernel options it starts from (`linux.config` is generated from it by `build.sh --kernel-config`), `busybox.fragment` the extra BusyBox commands, `users.table` the learner account, and `overlay/` the files laid on top (start-up, login, the checker, the shell profile and the welcome note). `legal/` is described below.
+`build.sh` downloads Buildroot and builds the image. `configs/sandbox_defconfig` is the Buildroot configuration, `linux.fragment` the kernel options it starts from (`linux.config` is generated from it by `build.sh --kernel-config`), `busybox.fragment` the extra BusyBox commands, `users.table` the learner account, `trim.sh` a step after the build that takes out the parts of git that need Perl or a network and keeps one copy of the rest, and `overlay/` the files laid on top (start-up, login, the checker, the shell profile and the welcome note). `legal/` is described below.
 
 ## Rebuilding
 
@@ -36,6 +36,8 @@ The image contains free software under these licences (from Buildroot's `make le
 | readline | 8.3 | GPL-3.0-or-later |
 | nano | 8.7 | GPL-3.0-or-later |
 | ncurses | 6.6-20251231 | MIT-style |
+| git | 2.53.0 | GPL-2.0 and LGPL-2.1-or-later |
+| zlib | 1.3.2 | Zlib |
 | musl and the GCC runtime libraries (from the Bootlin toolchain 2025.08-1) | | MIT; GPL-3.0 with the GCC Runtime Library Exception |
 | SeaBIOS and the VGA BIOS (from v86) | | LGPL-3.0 |
 

@@ -121,3 +121,13 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *Drills.* `src/engine/drill.ts` makes questions only from cards already studied: words, words by ear, places, and naming rules for logic.
 
 *The Claude bridge.* `src/engine/bridge.ts` writes the message to paste and reads the answer back; `src/ui/practice/Bridge.tsx` runs each Lojban line through the parser. Nothing is sent by the app.
+
+## M10 DETAILS
+
+*The engine.* SWI-Prolog 10 as WebAssembly (`swipl-wasm`, BSD licence, about 4 MB, fetched when first needed and then kept). `src/prolog/driver.pl` loads a program and answers a question inside Prolog, `engine.ts` wraps it, `worker.ts` runs it away from the page, `client.ts` is the page's side. A question stops after ten million steps, so the limit is the same on every device; a 20-second clock is the backstop. `explain.ts` turns Prolog's complaints into plain English and grades answers.
+
+*New card kinds.* `program` (write or repair a program; it runs on test questions, some with other facts so the answers can't just be listed), `query` (write the question; right when its answers match) and `predict` (say what Prolog will reply). Lessons have a `prolog` block with a "Try it" button.
+
+*The course.* `content/prolog/course.json`: 44 lessons and 375 cards in nine units, ending in a Lojban-to-logic translator written as a grammar. `tests/prolog-course-*.test.ts` run every program and prove every reply shown; `tests/prolog.test.ts` puts every Lojban sentence a grammar accepts or makes through camxes.
+
+*Side lane part 3.* Unit 5 of `content/skills/course.json`: git, in 7 lessons and 49 cards, 18 of them sandbox tasks. The sandbox image now has git 2.53 (6.9 MB, was 4.8); a second folder stands in for GitHub, since the sandbox has no network.

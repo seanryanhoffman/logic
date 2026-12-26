@@ -64,6 +64,7 @@ export function validateCourses(courses: readonly unknown[]): string[] {
 }
 
 const text = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
+const lines = (l: unknown) => Array.isArray(l) && l.length > 0 && l.every((x) => typeof x === 'string');
 const MAX_TABLE_LETTERS = 3;
 const noGuillemets = (s: unknown) => typeof s === 'string' && !/[«»]/.test(s);
 const bareLojban = (s: unknown, what: string): string[] => (!text(s) ? [`${what} is missing`] : noGuillemets(s) ? [] : [`${what} is written without «»`]);
@@ -99,6 +100,10 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;
       return lettersOf([tryParseOk(b.table)]).length > 4 ? [`${where}: a table with more than 4 letters is too big for a phone`] : [];
+    }
+    if ('prolog' in b) {
+      if (!lines(b.prolog) && !(Array.isArray(b.prolog) && !b.prolog.length && b.asks?.length)) return [`${where}: a prolog block needs a program, or questions`];
+      return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every question needs ask and gives`];
     }
     if ('proof' in b) {
       const e = proofErrors(b.proof, `${where}: proof`);
@@ -229,6 +234,33 @@ function checkCard(card: CardDef): string[] {
         if (!e.length) counterModelProblem(card); // throws if the argument has no small counter-model
         break;
       }
+      // Prolog cards. Whether the programs pass and the replies are what Prolog really says is proved
+      // by tests/prolog-course.test.ts, which runs them all.
+      case 'program': {
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.solution)) e.push('needs a solution');
+        for (const k of ['given', 'starter'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be lines of program`);
+        if (!Array.isArray(card.tests) || !card.tests.length) e.push('needs tests');
+        else card.tests.forEach((t, i) => {
+          if (!text(t?.ask) || !Array.isArray(t.gives) || !t.gives.every(text)) e.push(`test ${i + 1} needs ask, and gives (a list of answers)`);
+          else if (t.first && !t.gives.length) e.push(`test ${i + 1}: first needs at least one answer`);
+          if (t?.with !== undefined && !lines(t.with)) e.push(`test ${i + 1}: with must be lines of program`);
+        });
+        break;
+      }
+      case 'query':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.program)) e.push('needs a program');
+        if (!text(card.answer)) e.push('needs an answer: the question to ask');
+        else if (card.about && !card.about.every((v) => card.answer.includes(v) && card.prompt.includes(v))) e.push('about must name variables of the prompt and the answer');
+        break;
+      case 'predict':
+        if (!text(card.ask)) e.push('needs a question to ask');
+        if (card.program !== undefined && !lines(card.program)) e.push('program must be lines of program');
+        if (!Array.isArray(card.choices) || card.choices.length < 2 || !card.choices.every(text)) e.push('needs at least two choices');
+        else if (new Set(card.choices).size !== card.choices.length) e.push('choices repeat');
+        else if (!Number.isInteger(card.answer) || !card.choices[card.answer]) e.push('answer must be the number of a choice');
+        break;
       // Language cards. Whether the Lojban parses, is in the dictionary and has audio is proved by
       // tests/lojban-course.test.ts, because the parser and dictionary are too large to load here.
       case 'word':

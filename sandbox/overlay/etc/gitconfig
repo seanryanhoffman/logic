@@ -1,0 +1,8 @@
+# The sandbox's own git settings. Your name and email go in ~/.gitconfig, which you set yourself.
+[init]
+	defaultBranch = main
+[core]
+	editor = nano
+	pager = cat
+[safe]
+	directory = *

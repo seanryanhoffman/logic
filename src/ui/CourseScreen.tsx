@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { CourseDef } from '../engine/types';
 import type { Practised } from '../engine/practice';
 import { skippedUnits, unitId } from '../engine/units';
@@ -18,6 +18,9 @@ interface Props {
 /** A course's units and lessons. Lessons can be reread here at any time, and a unit you know can be skipped. */
 export function CourseScreen({ course, data, onBack, onCheck, onReopen, onPractised }: Props) {
   const [open, setOpen] = useState<string | null>(null);
+  const leftAt = useRef(0);
+  // Coming back from a lesson, the list is where it was left.
+  useLayoutEffect(() => { if (!open && leftAt.current) window.scrollTo(0, leftAt.current); }, [open]);
   const [practice, setPractice] = useState<PracticeName | null>(null);
   const skipped = skippedUnits(data.records);
   if (practice) return <PracticeScreen name={practice} course={course} data={data} onDone={onPractised} backTo={course.title} onBack={() => setPractice(null)} />;
@@ -56,7 +59,7 @@ export function CourseScreen({ course, data, onBack, onCheck, onReopen, onPracti
                     <span className="lesson-name">{d.title}</span>
                     <span className="muted small">{seen} of {d.cards.length} cards started</span>
                   </div>
-                  {d.lesson && <button onClick={() => setOpen(d.id)} aria-label={`Read the lesson: ${d.title}`}>Read</button>}
+                  {d.lesson && <button onClick={() => { leftAt.current = window.scrollY; setOpen(d.id); }} aria-label={`Read the lesson: ${d.title}`}>Read</button>}
                 </li>
               );
             })}

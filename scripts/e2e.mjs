@@ -435,7 +435,7 @@ section('model cards, Lojban and the map (phone)', async () => {
   await p.getByRole('button', { name: '← Map' }).click();
   check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
   await p.getByRole('button', { name: 'All subjects' }).click();
-  await p.getByRole('button', { name: /^3\. Prolog, not built yet/ }).click();
+  await p.getByRole('button', { name: /^4\. Python, not built yet/ }).click();
   check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
   if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
   await c.close();
@@ -666,6 +666,110 @@ section('practice (phone)', async () => {
   await c.close();
 });
 
+section('Prolog (phone)', async () => {
+  const { c, p } = await seededPhone('prolog', ['prolog/variables/ask-who', 'prolog/rules/child', 'prolog/different/dif-1'], scale);
+  // The app installs itself for offline use on the first visit; files used before that aren't kept.
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const program = p.getByTestId('program-input');
+  const question = p.getByTestId('question-input');
+  const problem = p.getByTestId('test-problem');
+
+  // A question: one that asks something else, then the right one under another name.
+  await question.fill('parent(fay, X)');
+  await question.press('Enter');
+  await problem.getByText('That asks something else').waitFor({ timeout: 30_000 });
+  await question.fill('parent(Who, fay');
+  await p.getByRole('button', { name: 'Ask', exact: true }).click();
+  await problem.getByText('That question has a problem.').waitFor();
+  await question.fill('parent(Who, fay).');
+  await question.press('Enter');
+  await p.getByTestId('feedback').getByText('Right.').waitFor();
+  check((await p.getByTestId('reply').textContent()).includes('Who = eve'), 'a question is right when its answers match, whatever its variables are called');
+  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'after a wrong try it doesn’t count as easy');
+  await p.getByRole('button', { name: /Good|Hard/ }).first().click();
+  await p.getByText(/^1 done/).waitFor();
+
+  // A program: unreadable, wrong, then right.
+  await program.fill('child(C, P) :- parent(P, C)');
+  await p.getByRole('button', { name: 'Run the tests' }).click();
+  await p.getByTestId('program-notes').getByText(/full stop/).waitFor();
+  check(true, 'a missing full stop is explained in plain English');
+  await program.fill('child(C, P) :- parent(C, P).');
+  await p.getByRole('button', { name: 'Run the tests' }).click();
+  await problem.getByText(/should give/).waitFor();
+  await shot(p, '46-program-card-phone');
+  await program.fill('');
+  await program.pressSequentially('child(C, P)');
+  await p.getByRole('toolbar', { name: 'Signs for your program' }).getByRole('button', { name: ':-' }).click();
+  await program.pressSequentially('parent(P, C).');
+  check((await program.inputValue()) === 'child(C, P) :- parent(P, C).', 'the row of signs types into the program');
+  await p.getByRole('button', { name: 'Run the tests' }).click();
+  await p.getByTestId('feedback').getByText('Every test passes.').waitFor();
+  check(true, 'a program is run on its tests in the real Prolog');
+  await p.getByRole('button', { name: /Good|Hard/ }).first().click();
+  await p.getByText(/^2 done/).waitFor();
+
+  await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'false', exact: true }).click();
+  await p.getByTestId('feedback').getByText('Right.').waitFor();
+  check(true, 'a "what does Prolog say" card is graded');
+  await p.getByRole('button', { name: /Good/ }).click();
+  await p.getByRole('button', { name: 'Back to Today' }).first().click();
+
+  // The Lab: answers, more answers, printing, an endless question, and offline.
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Prolog' }).click();
+  const reply = p.getByTestId('reply');
+  await p.getByRole('button', { name: 'Ask', exact: true }).click();
+  await reply.getByText('Who = cat').waitFor();
+  await shot(p, '47-prolog-lab-phone');
+  await program.fill("n(X) :- between(1, 7, X).\nloop :- loop.\nhi :- format('Hello, ~w!~n', [world]).\n:- dynamic(seen/1).");
+  await question.fill('n(X)');
+  await question.press('Enter');
+  await reply.getByText('X = 5').waitFor();
+  check(!(await reply.textContent()).includes('X = 6'), 'answers come a few at a time');
+  await reply.getByRole('button', { name: 'More answers' }).click();
+  await reply.getByText('X = 7').waitFor();
+  check(!(await reply.getByRole('button', { name: 'More answers' }).count()), 'and end when there are no more');
+  await question.fill('hi, assertz(seen(it))');
+  await question.press('Enter');
+  await reply.getByText('Hello, world!').waitFor();
+  await question.fill('seen(X)');
+  await question.press('Enter');
+  await reply.getByText('X = it').waitFor();
+  check(true, 'printed text shows, and the Lab remembers facts between questions');
+  await question.fill('loop');
+  await question.press('Enter');
+  await reply.getByText(/went on searching without end/).waitFor({ timeout: 30_000 });
+  check(true, 'a question that never ends is stopped');
+  await question.fill('n(1)');
+  await question.press('Enter');
+  await reply.getByText('true').waitFor();
+
+  // A lesson, with its example run and changed on the spot.
+  const today = () => p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
+  await today();
+  await p.getByRole('button', { name: /^Prolog/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: Rules: if', exact: true }).click();
+  check((await p.evaluate(() => window.scrollY)) === 0, 'a lesson opens at its top');
+  await shot(p, '48-prolog-lesson-phone');
+  await p.getByRole('button', { name: 'Try it' }).first().click();
+  check((await program.inputValue()).includes('grandparent(X, Z) :-') && (await question.inputValue()) === 'grandparent(ann, Who)', '"Try it" opens a lesson’s example');
+  await question.fill('grandparent(X, dan)');
+  await question.press('Enter');
+  await reply.getByText('X = ann').waitFor();
+
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Prolog' }).click();
+  await p.getByRole('button', { name: 'Ask', exact: true }).click();
+  await reply.getByText('Who = cat').waitFor();
+  check(true, 'Prolog works offline once it has been used');
+  await c.close();
+});
+
 section('nano, and skipping a unit (phone)', async () => {
   const { c, p } = await seededPhone('skip', ['skills/editing/do-new', 'skills/wsl/'], scale);
   // The page itself pastes the command the moment "ready" first shows: a program started at once must
@@ -691,6 +795,14 @@ section('nano, and skipping a unit (phone)', async () => {
   await ctrl('o');
   await p.locator('.xterm-rows').getByText('Write to File: shopping.txt').waitFor();
   check((await p.locator('.xterm-rows > div').first().textContent()).includes('GNU nano'), 'nano draws to fit the screen');
+  const size = () => p.evaluate(() => [document.querySelectorAll('.xterm-rows > div').length, document.querySelector('.xterm-screen').style.width].join());
+  const before = await size();
+  for (const height of [700, 780, 844]) await p.setViewportSize({ width: 390, height });
+  await p.setViewportSize({ width: 800, height: 390 });
+  await p.waitForFunction((was) => document.querySelector('.xterm-screen').style.width !== was, before.split(',')[1]);
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.waitForFunction((was) => document.querySelector('.xterm-screen').style.width === was, before.split(',')[1]);
+  check((await size()) === before, 'the terminal follows a turned phone and keeps its height');
   await shot(p, '38-nano-phone');
   await p.keyboard.press('Enter');
   await p.locator('.xterm-rows').getByText(/Wrote 2 lines/).waitFor();

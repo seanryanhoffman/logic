@@ -1,0 +1,538 @@
+[
+  {
+    "id": "prolog/programs",
+    "title": "Facts",
+    "summary": "A program can be a list of things that are true.",
+    "decks": [
+      "programs"
+    ],
+    "needs": [
+      "fol/predicate"
+    ]
+  },
+  {
+    "id": "prolog/questions",
+    "title": "Questions",
+    "summary": "Prolog tries to prove what you ask from what you told it.",
+    "decks": [
+      "questions"
+    ],
+    "needs": [
+      "prolog/programs",
+      "fol/validity"
+    ]
+  },
+  {
+    "id": "prolog/variables",
+    "title": "Variables in questions",
+    "summary": "A capital letter stands for something to be found.",
+    "decks": [
+      "variables"
+    ],
+    "needs": [
+      "prolog/questions",
+      "fol/quantifier"
+    ],
+    "same": [
+      "lojban/questions"
+    ]
+  },
+  {
+    "id": "prolog/and",
+    "title": "Joining goals",
+    "summary": "A comma means and; a shared variable ties the parts together.",
+    "decks": [
+      "and"
+    ],
+    "needs": [
+      "prolog/variables",
+      "fol/and-not"
+    ],
+    "same": [
+      "lojban/connectives"
+    ]
+  },
+  {
+    "id": "prolog/errors",
+    "title": "Reading errors",
+    "summary": "An error message says what Prolog couldn’t make sense of, and roughly where.",
+    "decks": [
+      "errors"
+    ],
+    "needs": [
+      "prolog/programs",
+      "prolog/questions"
+    ]
+  },
+  {
+    "id": "prolog/rules",
+    "title": "Rules",
+    "summary": "Something holds if other things do: an implication read backwards.",
+    "decks": [
+      "rules"
+    ],
+    "needs": [
+      "prolog/and",
+      "fol/if",
+      "fol/quantifier"
+    ],
+    "same": [
+      "fol/if"
+    ]
+  },
+  {
+    "id": "prolog/more-rules",
+    "title": "Several clauses",
+    "summary": "Several clauses for one predicate mean or.",
+    "decks": [
+      "more-rules"
+    ],
+    "needs": [
+      "prolog/rules",
+      "fol/or"
+    ],
+    "same": [
+      "fol/or"
+    ]
+  },
+  {
+    "id": "prolog/different",
+    "title": "dif",
+    "summary": "Two things are the same unless you say they differ.",
+    "decks": [
+      "different"
+    ],
+    "needs": [
+      "prolog/more-rules",
+      "fol/identity"
+    ]
+  },
+  {
+    "id": "prolog/modelling",
+    "title": "Modelling",
+    "summary": "What you make a predicate, and what an argument, decides what you can ask.",
+    "decks": [
+      "modelling"
+    ],
+    "needs": [
+      "prolog/more-rules",
+      "lojban/places"
+    ]
+  },
+  {
+    "id": "prolog/terms",
+    "title": "Terms",
+    "summary": "Atoms, numbers, variables, and things built out of them.",
+    "decks": [
+      "terms"
+    ],
+    "needs": [
+      "prolog/modelling",
+      "fol/predicate"
+    ]
+  },
+  {
+    "id": "prolog/matching",
+    "title": "Unification",
+    "summary": "Two terms match if filling in variables can make them the same.",
+    "decks": [
+      "matching"
+    ],
+    "needs": [
+      "prolog/terms",
+      "fol/identity"
+    ]
+  },
+  {
+    "id": "prolog/search",
+    "title": "Search and backtracking",
+    "summary": "Try clauses from the top; when stuck, go back to the last choice.",
+    "decks": [
+      "search"
+    ],
+    "needs": [
+      "prolog/matching",
+      "prolog/more-rules"
+    ]
+  },
+  {
+    "id": "prolog/order",
+    "title": "Order of goals",
+    "summary": "The same logic can be quick, slow or endless, depending on the order.",
+    "decks": [
+      "order"
+    ],
+    "needs": [
+      "prolog/search"
+    ]
+  },
+  {
+    "id": "prolog/recursion",
+    "title": "Recursion",
+    "summary": "A rule defined with the help of itself, on something one step closer to the end.",
+    "decks": [
+      "recursion"
+    ],
+    "needs": [
+      "prolog/order",
+      "fol/relations"
+    ]
+  },
+  {
+    "id": "prolog/stopping",
+    "title": "Termination",
+    "summary": "Each round has to bring something closer to the end.",
+    "decks": [
+      "stopping"
+    ],
+    "needs": [
+      "prolog/recursion"
+    ]
+  },
+  {
+    "id": "prolog/numbers-from-nothing",
+    "title": "Recursive structures",
+    "summary": "A term can hold a term of the same kind: that builds things of any size.",
+    "decks": [
+      "numbers-from-nothing"
+    ],
+    "needs": [
+      "prolog/stopping",
+      "prolog/terms"
+    ]
+  },
+  {
+    "id": "prolog/trees",
+    "title": "Trees",
+    "summary": "Things with two smaller things inside.",
+    "decks": [
+      "trees"
+    ],
+    "needs": [
+      "prolog/numbers-from-nothing"
+    ]
+  },
+  {
+    "id": "prolog/lists",
+    "title": "Lists",
+    "summary": "Any number of things in a row: the first one, and the rest.",
+    "decks": [
+      "lists"
+    ],
+    "needs": [
+      "prolog/numbers-from-nothing",
+      "prolog/matching"
+    ]
+  },
+  {
+    "id": "prolog/member",
+    "title": "Going through a list",
+    "summary": "Look at the head, then do the same with the tail.",
+    "decks": [
+      "member"
+    ],
+    "needs": [
+      "prolog/lists",
+      "prolog/recursion"
+    ]
+  },
+  {
+    "id": "prolog/append",
+    "title": "append",
+    "summary": "One relation between three lists that joins, splits and searches.",
+    "decks": [
+      "append"
+    ],
+    "needs": [
+      "prolog/member"
+    ]
+  },
+  {
+    "id": "prolog/building",
+    "title": "Building lists",
+    "summary": "Say what the new list looks like, element by element.",
+    "decks": [
+      "building"
+    ],
+    "needs": [
+      "prolog/append",
+      "prolog/trees"
+    ]
+  },
+  {
+    "id": "prolog/accumulators",
+    "title": "Accumulators",
+    "summary": "An extra argument that collects the result on the way down.",
+    "decks": [
+      "accumulators"
+    ],
+    "needs": [
+      "prolog/building"
+    ]
+  },
+  {
+    "id": "prolog/list-library",
+    "title": "The list library",
+    "summary": "The usual jobs are already written.",
+    "decks": [
+      "list-library"
+    ],
+    "needs": [
+      "prolog/accumulators"
+    ]
+  },
+  {
+    "id": "prolog/arithmetic",
+    "title": "Arithmetic",
+    "summary": "is works out the right side and matches it with the left.",
+    "decks": [
+      "arithmetic"
+    ],
+    "needs": [
+      "prolog/matching",
+      "prolog/errors"
+    ]
+  },
+  {
+    "id": "prolog/counting",
+    "title": "Recursion with numbers",
+    "summary": "Work out the rest first, then add this one.",
+    "decks": [
+      "counting"
+    ],
+    "needs": [
+      "prolog/arithmetic",
+      "prolog/member"
+    ]
+  },
+  {
+    "id": "prolog/constraints",
+    "title": "Constraints",
+    "summary": "State how numbers are related, and let Prolog work out any of them.",
+    "decks": [
+      "constraints"
+    ],
+    "needs": [
+      "prolog/arithmetic"
+    ]
+  },
+  {
+    "id": "prolog/puzzles",
+    "title": "Solving puzzles",
+    "summary": "Say what a solution looks like. Prolog searches.",
+    "decks": [
+      "puzzles"
+    ],
+    "needs": [
+      "prolog/constraints",
+      "prolog/member"
+    ]
+  },
+  {
+    "id": "prolog/not",
+    "title": "Negation as failure",
+    "summary": "\\+ holds when Prolog can’t prove the goal.",
+    "decks": [
+      "not"
+    ],
+    "needs": [
+      "prolog/questions",
+      "prolog/different",
+      "fol/and-not"
+    ]
+  },
+  {
+    "id": "prolog/choosing",
+    "title": "Choosing",
+    "summary": "Conditions that exclude each other; if-then-else; and the cut.",
+    "decks": [
+      "choosing"
+    ],
+    "needs": [
+      "prolog/not",
+      "prolog/arithmetic"
+    ]
+  },
+  {
+    "id": "prolog/all-answers",
+    "title": "All solutions",
+    "summary": "findall and setof put the answers of a question in a list; forall checks them all.",
+    "decks": [
+      "all-answers"
+    ],
+    "needs": [
+      "prolog/not",
+      "prolog/member"
+    ]
+  },
+  {
+    "id": "prolog/output",
+    "title": "Output",
+    "summary": "Goals that do something instead of saying something.",
+    "decks": [
+      "output"
+    ],
+    "needs": [
+      "prolog/all-answers"
+    ]
+  },
+  {
+    "id": "prolog/remembering",
+    "title": "Changing facts",
+    "summary": "assertz and retract change the program while it runs.",
+    "decks": [
+      "remembering"
+    ],
+    "needs": [
+      "prolog/output"
+    ]
+  },
+  {
+    "id": "prolog/text",
+    "title": "Text as lists",
+    "summary": "Take a word apart into letters, or a sentence into words, and work with the list.",
+    "decks": [
+      "text"
+    ],
+    "needs": [
+      "prolog/list-library"
+    ]
+  },
+  {
+    "id": "prolog/grammars",
+    "title": "DCGs",
+    "summary": "Say what a sentence is made of, and Prolog can check, take apart and make sentences.",
+    "decks": [
+      "grammars"
+    ],
+    "needs": [
+      "prolog/text",
+      "prolog/more-rules"
+    ]
+  },
+  {
+    "id": "prolog/grammar-inside",
+    "title": "Inside a DCG",
+    "summary": "A grammar rule is a clause with two more arguments: the words before and the words left over.",
+    "decks": [
+      "grammar-inside"
+    ],
+    "needs": [
+      "prolog/grammars",
+      "prolog/accumulators"
+    ]
+  },
+  {
+    "id": "prolog/agreement",
+    "title": "Features",
+    "summary": "An argument makes parts of a sentence agree with each other.",
+    "decks": [
+      "agreement"
+    ],
+    "needs": [
+      "prolog/grammar-inside"
+    ]
+  },
+  {
+    "id": "prolog/parse-trees",
+    "title": "Parse trees",
+    "summary": "An argument can build a picture of the sentence while it’s being read.",
+    "decks": [
+      "parse-trees"
+    ],
+    "needs": [
+      "prolog/agreement",
+      "prolog/trees"
+    ]
+  },
+  {
+    "id": "prolog/letter-grammars",
+    "title": "Letter-level grammars",
+    "summary": "The same rules work on letters: digits, numbers, the shapes of Lojban words.",
+    "decks": [
+      "letter-grammars"
+    ],
+    "needs": [
+      "prolog/grammar-inside",
+      "prolog/text",
+      "lojban/word-shapes"
+    ]
+  },
+  {
+    "id": "prolog/family-project",
+    "title": "A small database",
+    "summary": "Facts, rules built on rules, and questions nobody planned for.",
+    "decks": [
+      "family-project"
+    ],
+    "needs": [
+      "prolog/different",
+      "prolog/recursion",
+      "prolog/all-answers"
+    ]
+  },
+  {
+    "id": "prolog/word-relations",
+    "title": "Word relations",
+    "summary": "Kinds, opposites and sameness of meaning as a program.",
+    "decks": [
+      "word-relations"
+    ],
+    "needs": [
+      "prolog/family-project",
+      "prolog/stopping",
+      "lojban/places"
+    ]
+  },
+  {
+    "id": "prolog/lojban-grammar",
+    "title": "A grammar for Lojban",
+    "summary": "A piece of Lojban’s grammar in a dozen rules.",
+    "decks": [
+      "lojban-grammar"
+    ],
+    "needs": [
+      "prolog/parse-trees",
+      "lojban/predication",
+      "lojban/names"
+    ]
+  },
+  {
+    "id": "prolog/sentence-meaning",
+    "title": "Building meanings",
+    "summary": "Each rule says how the meaning of the whole is made from the meanings of the parts.",
+    "decks": [
+      "sentence-meaning"
+    ],
+    "needs": [
+      "prolog/lojban-grammar",
+      "fol/jbo-place"
+    ]
+  },
+  {
+    "id": "prolog/lojban-quantifiers",
+    "title": "Quantifiers in a grammar",
+    "summary": "A quantified sumti takes the rest of the sentence as its scope.",
+    "decks": [
+      "lojban-quantifiers"
+    ],
+    "needs": [
+      "prolog/sentence-meaning",
+      "fol/jbo-quantifier",
+      "fol/multiple-generality"
+    ]
+  },
+  {
+    "id": "prolog/lojban-to-logic",
+    "title": "Lojban-to-logic translator",
+    "summary": "Grammar and meaning together: sentences in, formulas out.",
+    "decks": [
+      "lojban-to-logic"
+    ],
+    "needs": [
+      "prolog/lojban-quantifiers",
+      "prolog/word-relations",
+      "fol/capstone"
+    ]
+  }
+]

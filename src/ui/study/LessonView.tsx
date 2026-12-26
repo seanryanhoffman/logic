@@ -1,14 +1,17 @@
+import { useLayoutEffect } from 'react';
 import { parseBarProof } from '../../logic/barproof';
 import { parse } from '../../logic/parse';
 import { print } from '../../logic/print';
 import type { DeckDef, LessonBlock } from '../../engine/types';
 import { PlayButtons } from '../audio/Speak';
 import { TruthTable } from '../logic/TruthTable';
+import { LessonProgram } from '../prolog/LessonProgram';
 import { ProofView } from './ProofView';
 import { Rich } from './Rich';
 
 /** A deck's lesson: short explanation and worked examples, read before its cards. */
 export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: string }) {
+  useLayoutEffect(() => { window.scrollTo(0, 0); }, [deck.id]);
   return (
     <article className="lesson" data-testid="lesson">
       {unitTitle && <p className="label">{unitTitle}</p>}
@@ -49,6 +52,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <pre className="commands">{b.code.join('\n')}</pre>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('prolog' in b)
+          return (
+            <div key={i} className="code-block">
+              <LessonProgram prolog={b.prolog} asks={b.asks} />
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

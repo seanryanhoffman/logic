@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M9)
+## WHERE THINGS STAND (2026-12-26, after M10)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -24,13 +24,15 @@ M8, Lojban part 1 and side lane part 2, is done. Course 2 now has its first 22 l
 
 M9, Lojban part 2, is done, and with it everything on the brief's v1 list. The Lojban course is complete: 47 lessons and 1,272 cards in nine units, ending in a mixed capstone. A new card type asks in Lojban, or with a picture, and shows no English until you've answered. Outside the reviews there's now a Practice list on the course page: a line a day about your own life, one-minute drills (one for logic rules too), eight readings with tap-a-word meanings and a listen-first mode, speaking, and "Talk with Claude", which writes a message to paste into claude.ai and checks every line of the answer. What you practise is kept in its own log, is in the backup file (old backups still import), and never changes when cards come back. A second AI pass read all the new Lojban for meaning and found 18 problems that the parser can't see, such as a "because" that pointed the wrong way; the clear ones are fixed. Fixed on the way: the sandbox said "ready" a moment too early, so a program started at once could draw for the wrong screen size (M8's fix was incomplete; the browser test now starts nano at that exact moment). Tests: 316 unit tests. `docs/NOT_DONE.md` lists what's missing, the weak spots and suggestions for version 2.
 
+M10, Prolog and git, is done. Course 3 is complete: 44 lessons and 375 cards that teach programming from zero through Prolog, from the first fact to a program that reads Lojban sentences and writes them in first-order logic. The real SWI-Prolog runs inside the app, offline once used. Three new card types: write a program that has to pass tests, write a question that gets the right answers, and predict what Prolog will say. Mistakes are explained in plain English, and a program that never ends is stopped. Every lesson example has a "Try it" button, and the Lab has a Prolog tab. The computer-skills lane is now complete as designed, with a git unit: 7 lessons and 49 cards, 18 of them tasks in the sandbox, from the first saved version to conflicts and working with a remote copy. Tests run every program in the course, prove every reply it shows, and put the Lojban its grammars accept or make through camxes. Fixed on the way: the sandbox terminal grew a row every time the page changed size (on a phone, whenever the address bar slides away); lessons and screens now open at their top, and going back to a course page returns to where you were; code inside italics showed its raw marks. A second AI pass read every lesson and card and found 29 inaccuracies, all fixed.
+
 Lojprob (Sean's add-on language, github.com/seanryanhoffman/lojprob at commit 007da8f) is placed as Course 5L, right after Course 5, with its own milestone then (`docs/DESIGN.md`, ADDING LANGUAGES LATER).
 
 ## OPEN ITEMS
 
 Waiting on Sean: switching sync on. The recommendation is to reuse his existing free Supabase project, which another of his apps uses, by adding two tables. That changes a live project of his, and two sign-in settings can only be changed in the Supabase dashboard, so it needs his go-ahead. The steps are in `docs/SYNC_SETUP.md`.
 
-Sandbox source offer: the sandbox image contains GPL software (Linux, BusyBox, bash, readline, nano). `sandbox/README.md` lists every package, licence and exact source archive, the patches and configuration are committed, and the README says the repository owner will provide the source on request for three years. That promise is Sean's as the publisher; if he'd rather not carry it, the alternative is to attach the collected sources (about 250 MB) to a GitHub release once, which Claude can do on his OK.
+Sandbox source offer: the sandbox image contains GPL software (Linux, BusyBox, bash, readline, nano, and since M10 git). `sandbox/README.md` lists every package, licence and exact source archive, the patches and configuration are committed, and the README says the repository owner will provide the source on request for three years. That promise is Sean's as the publisher; if he'd rather not carry it, the alternative is to attach the collected sources (about 250 MB) to a GitHub release once, which Claude can do on his OK.
 
 Known limits: the whole log is replayed on every app start (fine now; needs a cache before tens of thousands of reviews). No undo for a mis-tapped rating yet (needs a "void" record). ts-fsrs 6 declares Node 24 while CI uses Node 22; it works and the tests would catch a break. The first-order model search only looks at small domains within a budget, so "no counter-model found" is evidence, not proof, and the app says so. The lab doesn't save its contents between visits. A proof card doesn't save a half-written proof if you leave the session.
 
@@ -38,4 +40,6 @@ Known Lojban limits: the glosses and place labels are a reading aid, not a trans
 
 Known sandbox limits: the first boot takes a few seconds (longer on the phone), and the image has no manual pages or network.
 
-Next: M10, Course 3, Prolog, with side lane part 3 (git) alongside. Sean asked for milestones to follow one another without a pause (2026-12-26).
+Known Prolog limits: a program can't read the keyboard, open files or use the network. The step limit is generous but fixed, so a very slow yet correct program is stopped too. The lessons were written by AI and read by a second AI pass; the programs are proven by running them, the explanations aren't.
+
+Next: M11, Course 4, Python. Sean asked for milestones to follow one another without a pause (2026-12-26).

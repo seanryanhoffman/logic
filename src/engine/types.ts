@@ -24,7 +24,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'program', 'query', 'predict'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -221,6 +221,58 @@ export interface ThinkCard extends CardBase {
   hint?: string;
 }
 
+// Prolog cards. The programs and questions run in the real SWI-Prolog, in the app and in the tests
+// (tests/prolog-course.test.ts), which prove that every answer written here is what Prolog says.
+
+/** A question the learner's program is tried on. */
+export interface ProgramTest {
+  ask: string;
+  /** Every answer, written as Prolog writes them ("X = ann"); empty when the answer is false. */
+  gives: string[];
+  /** Only the first answers matter: there may be more, or no end to them. */
+  first?: boolean;
+  /** The answers have to come in this order. */
+  ordered?: boolean;
+  /** What the program has to print. */
+  prints?: string;
+  /** Facts to use in place of the card's `given`, so a program can't just list the answers. */
+  with?: string[];
+}
+
+/** Write (or repair) a program; it passes when every test question gets the right answers. */
+export interface ProgramCard extends CardBase {
+  kind: 'program';
+  prompt: string;
+  /** Clauses that are already there and can't be changed. */
+  given?: string[];
+  /** What's in the editor to begin with. */
+  starter?: string[];
+  tests: ProgramTest[];
+  solution: string[];
+  hint?: string;
+}
+
+/** Write the question that gets what's asked for out of a program. Right when its answers match. */
+export interface QueryCard extends CardBase {
+  kind: 'query';
+  prompt: string;
+  program: string[];
+  answer: string;
+  /** The variables the prompt names; any others in the learner's question don't count. */
+  about?: string[];
+  hint?: string;
+}
+
+/** Say what Prolog will answer. The right choice is Prolog's own reply (`summary` in prolog/explain.ts). */
+export interface PredictCard extends CardBase {
+  kind: 'predict';
+  program?: string[];
+  ask: string;
+  choices: string[];
+  answer: number;
+  explain?: string;
+}
+
 export type CardDef =
   | BasicCard
   | ChoiceCard
@@ -238,7 +290,10 @@ export type CardDef =
   | ListenCard
   | SayCard
   | WriteCard
-  | ThinkCard;
+  | ThinkCard
+  | ProgramCard
+  | QueryCard
+  | PredictCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -256,7 +311,9 @@ export type LessonBlock =
   | { proof: string[]; note?: string }
   | { table: string }
   /** Lines typed at a terminal, shown in a terminal-style box. A line starting `$ ` is a command. */
-  | { code: string[]; note?: string };
+  | { code: string[]; note?: string }
+  /** A Prolog program and questions put to it, each with Prolog's reply; the learner can change both and run them. */
+  | { prolog: string[]; asks?: { ask: string; gives: string }[]; note?: string };
 
 export interface DeckDef {
   id: string;

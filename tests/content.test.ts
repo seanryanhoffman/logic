@@ -99,6 +99,9 @@ describe('content validator', () => {
       { kind: 'listen', text: 'mi klama' },
       { kind: 'say', text: 'mi prami do', en: 'I love you.', tip: 'Keep the *o* still.' },
       { kind: 'write', en: 'I love you.', answer: 'mi prami do', also: ['do se prami mi'], hint: 'x1 loves x2' },
+      { kind: 'program', prompt: 'Say that Tom is a cat.', tests: [{ ask: 'cat(X)', gives: ['X = tom'] }], solution: ['cat(tom).'] },
+      { kind: 'query', prompt: 'Who is a cat? Call it `X`.', program: ['cat(tom).'], answer: 'cat(X)', about: ['X'] },
+      { kind: 'predict', program: ['cat(tom).'], ask: 'cat(rex)', choices: ['true', 'false'], answer: 1 },
       { kind: 'think', show: '🐈 💤', ask: 'lo mlatu cu mo', answer: 'lo mlatu cu sipna', also: ['sipna'], en: 'The cat is asleep.' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
@@ -139,6 +142,14 @@ describe('content validator', () => {
     expect(withCard({ kind: 'listen', text: '.ui', hear: ['.ui', 'ui'] })).toMatch(/sound the same/);
     expect(withCard({ kind: 'say', text: 'mi prami do' })).toMatch(/needs its English/);
     expect(withCard({ kind: 'write', en: 'I love you.', answer: '' })).toMatch(/answer is missing/);
+    expect(withCard({ kind: 'program', prompt: 'x', tests: [], solution: ['a.'] })).toMatch(/needs tests/);
+    expect(withCard({ kind: 'program', prompt: 'x', tests: [{ ask: 'a' }], solution: ['a.'] })).toMatch(/test 1 needs ask, and gives/);
+    expect(withCard({ kind: 'program', prompt: 'x', tests: [{ ask: 'a', gives: [], first: true }], solution: ['a.'] })).toMatch(/first needs/);
+    expect(withCard({ kind: 'program', prompt: 'x', tests: [{ ask: 'a', gives: [] }], solution: [] })).toMatch(/needs a solution/);
+    expect(withCard({ kind: 'query', prompt: 'x', program: [], answer: 'a' })).toMatch(/needs a program/);
+    expect(withCard({ kind: 'query', prompt: 'x', program: ['a.'], answer: 'a', about: ['N'] })).toMatch(/about must name/);
+    expect(withCard({ kind: 'predict', ask: 'a', choices: ['true', 'true'], answer: 0 })).toMatch(/choices repeat/);
+    expect(withCard({ kind: 'predict', ask: 'a', choices: ['true', 'false'], answer: 2 })).toMatch(/number of a choice/);
     expect(withCard({ kind: 'write', en: 'I love you.', answer: 'mi prami do', also: 'x' })).toMatch(/also must be a list/);
     expect(withCard({ kind: 'think', en: 'The cat is asleep.', answer: 'lo mlatu cu sipna' })).toMatch(/needs a picture or a question/);
     expect(withCard({ kind: 'think', show: 'cat 🐈', en: 'The cat is asleep.', answer: 'lo mlatu cu sipna' })).toMatch(/without words/);

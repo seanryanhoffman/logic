@@ -47,11 +47,11 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
     t.loadAddon(fit);
     t.open(box.current);
     const resize = () => {
-      try {
-        fit.fit();
-      } catch {
-        // not laid out yet
-      }
+      // Only the columns follow the page: the box grows with its rows, so fitting those too would add
+      // a row at every resize (a phone's address bar sliding away is one). Under 20 columns the page
+      // is hidden or not laid out yet.
+      const cols = fit.proposeDimensions()?.cols ?? 0;
+      if (cols >= 20 && cols !== t.cols) t.resize(cols, height);
       void setTerminalSize(t.cols, t.rows);
     };
     resize();

@@ -36,10 +36,10 @@ export default defineConfig({
         // The Lojban parser and dictionary are 2 to 3 MB each before compression (about 760 KB together after).
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: '/logic/index.html',
-        // The practice Linux computer (~7 MB) is only fetched once someone opens the sandbox, then kept.
+        // The practice Linux computer (~9 MB) and Prolog (~4 MB) are only fetched once they're needed, then kept.
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => url.pathname.startsWith('/logic/sandbox/') || url.pathname.endsWith('.wasm'),
+            urlPattern: ({ url }) => url.pathname.startsWith('/logic/sandbox/') || /\.(wasm|data)$/.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'sandbox', expiration: { maxEntries: 12 } },
           },

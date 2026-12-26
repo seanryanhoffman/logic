@@ -9,11 +9,12 @@ import { KeyboardProvider, LogicInput } from './logic/keyboard';
 import { ProofEditor } from './logic/ProofEditor';
 import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
 
-type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'linux';
-const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['linux', 'Linux']];
+type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'linux';
+const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['linux', 'Linux']];
 
 // The sandbox (v86 and xterm) is large, so it loads only when the Linux tab is opened.
 const SandboxTerminal = lazy(() => import('../sandbox/SandboxTerminal').then((m) => ({ default: m.SandboxTerminal })));
+const PrologLab = lazy(() => import('./prolog/PrologLab').then((m) => ({ default: m.PrologLab })));
 const LojbanLab = lazy(() => import('./lojban/LojbanLab').then((m) => ({ default: m.LojbanLab })));
 
 /** A workbench: check a sentence, test an argument, write a proof, write Lojban, or practise in the Linux sandbox. */
@@ -24,6 +25,7 @@ export function LogicLab() {
   const [conclusion, setConclusion] = useState('');
   const [lines, setLines] = useState<ProofLineInput[]>([{ depth: 0, formula: '', rule: 'PR' }]);
   const [lojban, setLojban] = useState('');
+  const [program, setProgram] = useState<string | null>(null);
   const [problem, setProblem] = useState<Problem | undefined>(undefined);
 
   const startProof = (p: Problem) => {
@@ -36,7 +38,7 @@ export function LogicLab() {
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, or try things on the practice Linux computer.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {TABS.map(([t, name]) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
@@ -65,6 +67,11 @@ export function LogicLab() {
         {tab === 'lojban' && (
           <Suspense fallback={<p className="muted small">Loading…</p>}>
             <LojbanLab value={lojban} onChange={setLojban} />
+          </Suspense>
+        )}
+        {tab === 'prolog' && (
+          <Suspense fallback={<p className="muted small">Loading…</p>}>
+            <PrologLab value={program} onChange={setProgram} />
           </Suspense>
         )}
         {tab === 'linux' && (

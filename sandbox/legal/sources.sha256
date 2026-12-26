@@ -1,5 +1,7 @@
 9599b22ecd1d5787ad7d3b7bf0c59f312b3396d1e281175dd1f8a4014da621ff  sources/bash-5.2.37/bash-5.2.37.tar.gz
 3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4  sources/busybox-1.37.0/busybox-1.37.0.tar.bz2
+5818bd7d80b061bbbdfec8a433d609dc8818a05991f731ffc4a561e2ca18c653  sources/git-2.53.0/git-2.53.0.tar.xz
+d7a0654783a4da529d1bb793b7ad9c3318020af77667bcae35f95d0e42a792f3  sources/libzlib-1.3.2/zlib-1.3.2.tar.xz
 cde8bf6739be4a0777fedbbba5330b8188c55680c45a922a4dfa289cbec6f185  sources/linux-6.19.14/linux-6.19.14.tar.xz
 afd287aa672c48b8e1a93fdb6c6588453d527510d966822b687f2835f0d986e9  sources/nano-8.7/nano-8.7.tar.xz
 9796dfb0e790bac2a994a86df83adddc1a96021cbc02c44c4f2ea886069bd91d  sources/ncurses-6.6-20251231/ncurses-6.6-20251231.tar.gz
