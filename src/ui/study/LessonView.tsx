@@ -17,6 +17,7 @@ import { Rich } from './Rich';
 
 const LessonPage = lazy(() => import('../js/LessonPage').then((m) => ({ default: m.LessonPage })));
 const LessonSql = lazy(() => import('../sql/LessonSql').then((m) => ({ default: m.LessonSql })));
+const LessonLang = lazy(() => import('../automata/LiveLang').then((m) => ({ default: m.LessonLang })));
 const LessonChip = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonChip })));
 const LessonTwig = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonTwig })));
 const LessonBits = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonBits })));
@@ -123,6 +124,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}>{'chip' in b ? <LessonChip {...b} /> : 'twig' in b ? <LessonTwig {...b} /> : <LessonBits {...b} />}</Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('lang' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}><LessonLang {...b} /></Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

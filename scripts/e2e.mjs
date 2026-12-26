@@ -1330,6 +1330,169 @@ section('JavaScript (phone)', async () => {
   await c.close();
 });
 
+section('Automata (phone)', async () => {
+  const course = JSON.parse(readFileSync('content/automata/course.json', 'utf8'));
+  const cardOf = (id) => course.decks.flatMap((d) => d.cards).find((k) => k.id === `automata/${id}`);
+  const { c, p } = await seededPhone('automata', ['languages/ends-zero', 'following/walk-three', 'building/begins-ab', 'every-way/walk-ends', 'operations/diff-star', 'pumping/pump-anbn', 'two-trees/two-ways-1', 'tape/append', 'lojban-last/lojban-grammar'].map((x) => `automata/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).click();
+  const right = () => feedback.getByText(/Right\.|Every test passes|You win/).first().waitFor({ timeout: 60_000 });
+  const next = () => p.getByRole('button', { name: /Good|Hard/ }).first().click();
+  const again = () => p.getByRole('button', { name: /Again/ }).click();
+  const state = (name) => p.getByRole('button', { name: new RegExp(`^State ${name}\\b`) }).click();
+  const lang = p.getByTestId('lang-input');
+  const word = p.getByTestId('word-input');
+
+  // Which words belong: one left out.
+  for (const w of ['100', '10']) await press(w);
+  await press('Check 2 words');
+  await feedback.getByText('Not quite.').waitFor();
+  check(/0110/.test(await feedback.textContent()), 'the words of a language are picked, and a missing one is shown');
+  await shot(p, '103-belongs-phone');
+  await again();
+
+  // Follow a machine through a word, with a step back.
+  for (const s of ['B', 'A']) await state(s);
+  await press('Undo');
+  for (const s of ['C', 'B', 'B', 'C']) await state(s);
+  await shot(p, '104-walk-phone');
+  await press('Taken');
+  await right();
+  check(true, 'a machine is followed by tapping its states');
+  await next();
+
+  // Write a machine: a slip, one that's wrong, one that's right.
+  await lang.fill('start S\naccept yes\nS a -> A\nA b ->');
+  await press('Check');
+  await p.getByTestId('slip').waitFor();
+  await lang.fill('start S\naccept yes\nS a -> A\nA b -> yes');
+  await press('Check');
+  check(/aba/.test(await problem.textContent()), 'a wrong machine is shown the shortest word it gets wrong');
+  await shot(p, '105-machine-wrong-phone');
+  await press('Try a word');
+  await word.fill('aba');
+  await press('To the end');
+  await p.getByTestId('lang-says').getByText(/isn’t taken/).waitFor();
+  await lang.fill('start S\naccept yes\nS a -> one\none b -> yes\nyes a,b -> yes\nS b -> no\none a -> no\nno a,b -> no');
+  await press('Check');
+  await right();
+  check(true, 'a machine that differs from the solution, but takes the same words, is right');
+  await next();
+
+  // A machine with guesses can be in several states.
+  for (const [n, states] of [['a', 'AB'], ['b', 'AC'], ['a', 'AB'], ['b', 'AC']]) {
+    for (const s of states) await state(s);
+    await press(`After ${n}: 2`);
+  }
+  await press('Taken');
+  await right();
+  await shot(p, '106-guesses-phone');
+  check(true, 'with guesses, every state it can be in is tapped');
+  await next();
+
+  await word.fill('ab');
+  await press('Check');
+  await problem.getByText(/is taken by the second/).waitFor();
+  await word.fill('ba');
+  await press('Check');
+  await right();
+  check(true, 'a word that tells two expressions apart is found');
+  await next();
+
+  // The pumping game: a word that's too short, then a win.
+  await word.fill('aabb');
+  await press('Play this word');
+  await p.getByTestId('split').waitFor();
+  await press('Another word');
+  await word.fill('aaaabbbb');
+  await press('Play this word');
+  await press('Once');
+  await problem.getByText(/still in the language/).waitFor();
+  await press('Twice');
+  await right();
+  await shot(p, '107-pumping-phone');
+  check(true, 'the pumping game can be won');
+  await next();
+
+  // One word, two trees; the same tree twice doesn't count.
+  const rule = async (...which) => { for (const r of which) await press(r === 'S' ? 'S → S S' : 'S → ( )'); };
+  await rule('S', 'S', '(', '(', '(');
+  await problem.getByText(/one tree/).waitFor();
+  await rule('S', 'S', '(', '(', '(');
+  await problem.getByText(/same tree/).waitFor();
+  for (let i = 0; i < 5; i++) await press('Undo');
+  await rule('S', '(', 'S', '(', '(');
+  await right();
+  check((await feedback.getByTestId('tree').count()) === 2, 'a word is derived in two ways, and both trees are drawn');
+  await shot(p, '108-two-trees-phone');
+  await next();
+
+  // A Turing machine is judged by what it leaves.
+  await lang.fill('start go\naccept done\ngo 0,1 -> R go\ngo _ -> 1 S done');
+  await press('Check');
+  await problem.waitFor();
+  await lang.fill(cardOf('tape/append').solution.join('\n'));
+  await press('Check');
+  await right();
+  check(true, 'a Turing machine is judged by what it leaves on the tape');
+  await next();
+
+  // The capstone: a grammar against camxes.
+  await press('Run the tests');
+  await problem.waitFor({ timeout: 90_000 });
+  await shot(p, '109-grammar-wrong-phone');
+  await p.getByTestId('program-input').fill(cardOf('lojban-last/lojban-grammar').solution.join('\n'));
+  await press('Run the tests');
+  await right();
+  check(true, 'a grammar is compared with camxes on thousands of rows of words');
+  await next();
+
+  // A lesson with a machine that can be stepped through and changed.
+  await p.reload();
+  await p.getByRole('button', { name: /^Automata and formal languages/ }).click();
+  await press('Read the lesson: Building Turing machines');
+  const live = p.getByTestId('live-lang').first();
+  await live.getByRole('button', { name: 'Step', exact: true }).click();
+  await live.getByRole('button', { name: 'To the end' }).click();
+  check(/1100/.test(await live.getByTestId('lang-says').textContent()), 'a Turing machine in a lesson adds one');
+  await shot(p, '110-automata-lesson-phone');
+  await live.getByRole('button', { name: 'Change it' }).click();
+  await live.getByTestId('lang-input').fill('start right\naccept right');
+  await live.getByText('0 of 0').waitFor();
+  await live.getByTestId('lang-input').fill('start right\nright 0 ->');
+  await live.getByTestId('slip').waitFor();
+  await live.getByRole('button', { name: 'Back to the example' }).click();
+  await live.getByTestId('machine').waitFor();
+
+  // The Lab, offline.
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Machines' }).click();
+  await p.getByRole('tab', { name: 'Expression', exact: true }).click();
+  await press('The smallest machine');
+  check(((await lang.inputValue()).match(/->/g) ?? []).length === 8, 'an expression is turned into its smallest machine');
+  await press('Compare it with another');
+  await p.getByRole('textbox', { name: 'The other one' }).fill('(a|b)*ab');
+  check(/differ/.test(await p.getByTestId('compared').textContent()), 'two languages are compared');
+  await p.getByRole('textbox', { name: 'The other one' }).fill('(a|b)*abb');
+  check(/exactly the same/.test(await p.getByTestId('compared').textContent()), 'and are proved to be the same');
+  await shot(p, '111-machine-lab-phone');
+  await p.getByRole('tab', { name: 'Rules in order' }).click();
+  await press('Open camxes’s grammar');
+  await p.waitForFunction(() => document.querySelector('[data-testid=word-input]').value === 'mi nelci lo mlatu', null, { timeout: 30_000 });
+  await p.getByTestId('lang-says').getByText('It fits, from beginning to end.').waitFor({ timeout: 30_000 });
+  await word.fill('mi nelci lo lo');
+  await p.getByTestId('lang-says').getByText(/It fits only|It doesn’t fit/).waitFor({ timeout: 30_000 });
+  await shot(p, '112-camxes-lab-phone');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'all of camxes runs in the Lab from its own text, and it fits a phone');
+  await c.close();
+});
+
 section('Probability (phone)', async () => {
   const { c, p } = await seededPhone('probability', ['base-rates/burglar', 'separation/two-paths', 'building/plant', 'sentences/first-table', 'evidence/test', 'conditioning/repair'].map((x) => `probability/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

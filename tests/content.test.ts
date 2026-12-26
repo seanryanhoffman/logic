@@ -137,6 +137,13 @@ describe('content validator', () => {
       SQL_ROWS,
       { kind: 'result', sql: ['SELECT 1;'], answer: '1' },
       { kind: 'chip', prompt: 'Build it.', parts: ['Nand'], most: 1, tries: [{ a: 1 }], solution: ['chip Not(a) -> out', '  out = Nand(a, a)'] },
+      { kind: 'language', prompt: 'At least one a.', form: 'expression', letters: 'ab', solution: ['(a|b)*a(a|b)*'], starter: ['a'], show: [{ form: 'dfa', text: ['start A', 'accept B', 'A a -> B'] }] },
+      { kind: 'language', prompt: 'All ones.', form: 'turing', letters: '01', solution: ['start A', 'accept B', 'A 0 -> 1 R A', 'A 1 -> R A', 'A _ -> S B'], tape: [['01', '11']] },
+      { kind: 'walk', form: 'nfa', machine: ['start A', 'accept B', 'A a -> A', 'A a -> B'], word: 'aa' },
+      { kind: 'belongs', lang: { form: 'expression', text: ['a*b'] }, words: ['ab', 'ba', 'b'] },
+      { kind: 'derive', grammar: ['S -> S S | a'], word: 'aaa', trees: 2 },
+      { kind: 'example', prompt: 'One that fits.', letters: 'ab', needs: [{ lang: { form: 'expression', text: ['a*b'] }, in: true }], most: 1, solution: 'b' },
+      { kind: 'pump', prompt: 'Win.', lang: { form: 'grammar', text: ['S -> a S b | ε'] }, letters: 'ab', states: 3, solution: 'aaabbb' },
       { kind: 'wires', chip: ['chip A(a) -> out', '  out = Not(a)'], set: { a: 1 } },
       { kind: 'bits', prompt: 'Set 5.', width: 4, value: 5, as: ['plain'], fields: [['a', 1], ['b', 3]] },
       { kind: 'asm', prompt: 'Set r1.', given: [{ regs: { r2: 1 }, mem: { 20: [1] }, key: 32 }], look: ['r1', '20..22', 'text', 'screen'], solution: ['  set r1, 5'] },
@@ -155,6 +162,18 @@ describe('content validator', () => {
     expect(withCard({ kind: 'result', sql: ['SELECT 1;'], answer: '1', choices: ['2', '3'] })).toMatch(/include the answer/);
     expect(withCard({ kind: 'chip', prompt: 'x', parts: ['Nand'], solution: ['out = a'] })).toMatch(/begins with `chip`/);
     expect(withCard({ kind: 'chip', prompt: 'x', solution: ['chip A(a) -> b'] })).toMatch(/needs parts/);
+    const LANG = { kind: 'language', prompt: 'x', form: 'expression', letters: 'ab', solution: ['a*'] };
+    for (const bad of [{ letters: '' }, { solution: ['(a'] }, { solution: [] }, { form: 'nonsense' }, { starter: ['(a|a)*'] }, { show: [{ form: 'dfa', text: ['A a -> B'] }] }]) expect(withCard({ ...LANG, ...bad }), JSON.stringify(bad)).not.toBe('');
+    expect(withCard({ kind: 'walk', form: 'dfa', machine: ['start A', 'accept A', 'A a -> A'], word: 'ab' })).not.toBe('');
+    expect(withCard({ kind: 'walk', form: 'dfa', machine: ['start A', 'accept A', 'A a -> A', 'A a -> B'], word: 'a' })).not.toBe('');
+    expect(withCard({ kind: 'belongs', lang: { form: 'expression', text: ['a*'] }, words: ['a', 'aa', 'aaa'] })).toMatch(/some words must belong/);
+    expect(withCard({ kind: 'belongs', hidden: true, lang: { form: 'expression', text: ['a*'] }, words: ['a', 'b', 'aa'] })).toMatch(/needs a prompt/);
+    expect(withCard({ kind: 'derive', grammar: ['S -> a S b | a b'], word: 'aab' })).not.toBe('');
+    expect(withCard({ kind: 'derive', grammar: ['S -> a S b | a b'], word: 'aabb', trees: 2 })).not.toBe('');
+    expect(withCard({ kind: 'example', prompt: 'x', letters: 'ab', needs: [{ lang: { form: 'expression', text: ['a*b'] }, in: true }], solution: 'a' })).not.toBe('');
+    expect(withCard({ kind: 'pump', prompt: 'x', lang: { form: 'expression', text: ['a*'] }, letters: 'a', states: 3, solution: 'aaa' })).not.toBe('');
+    expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ lang: 'expression', text: ['a*b'], word: 'aab' }])).toBe('');
+    expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ lang: 'expression', text: ['a*(b'] }])).not.toBe('');
     expect(withCard({ kind: 'wires', chip: ['chip A(a) -> out'], set: { a: 2 } })).toMatch(/a 0 or 1/);
     expect(withCard({ kind: 'bits', prompt: 'x', width: 4, value: 16 })).not.toBe('');
     expect(withCard({ kind: 'bits', prompt: 'x', width: 4, value: 1, fields: [['a', 1]] })).not.toBe('');

@@ -1,0 +1,773 @@
+[
+ {
+  "id": "automata/languages",
+  "title": "Words and languages",
+  "summary": "A language is a set of words, and a word is a row of letters from a fixed list.",
+  "decks": [
+   "languages"
+  ],
+  "needs": [
+   "algorithms/recipes",
+   "lojban/word-shapes",
+   "fol/tfl-syntax"
+  ],
+  "same": [
+   "python/sets"
+  ]
+ },
+ {
+  "id": "automata/following",
+  "title": "Following a machine",
+  "summary": "A machine is always in one of finitely many states; each letter moves it, and at the end the state decides.",
+  "decks": [
+   "following"
+  ],
+  "needs": [
+   "automata/languages",
+   "computers/registers"
+  ]
+ },
+ {
+  "id": "automata/building",
+  "title": "Building a machine",
+  "summary": "Write one line for the start, one for the accepting states and one for each arrow; a missing arrow means no.",
+  "decks": [
+   "building"
+  ],
+  "needs": [
+   "automata/following"
+  ]
+ },
+ {
+  "id": "automata/remembering",
+  "title": "States as memory",
+  "summary": "With n states a machine can count up to n, or count round and round, as in remainders.",
+  "decks": [
+   "remembering"
+  ],
+  "needs": [
+   "automata/building"
+  ],
+  "same": [
+   "computers/counter"
+  ]
+ },
+ {
+  "id": "automata/endings",
+  "title": "Looking for a pattern",
+  "summary": "To find a pattern, the state remembers how much of it the last letters could be the beginning of.",
+  "decks": [
+   "endings"
+  ],
+  "needs": [
+   "automata/remembering",
+   "algorithms/tries"
+  ],
+  "same": [
+   "algorithms/hidden"
+  ]
+ },
+ {
+  "id": "automata/two-at-once",
+  "title": "Two machines at once",
+  "summary": "Run two machines side by side and their pair of states is a new machine: and, or, not and difference all stay within reach.",
+  "decks": [
+   "two-at-once"
+  ],
+  "needs": [
+   "automata/endings",
+   "fol/truth-function"
+  ],
+  "same": [
+   "fol/and-not"
+  ]
+ },
+ {
+  "id": "automata/machine-in-python",
+  "title": "A machine as data",
+  "summary": "The arrows are a dictionary from state and letter to state; five lines run any machine.",
+  "decks": [
+   "machine-in-python"
+  ],
+  "needs": [
+   "automata/two-at-once",
+   "python/dictionaries",
+   "algorithms/bfs"
+  ],
+  "same": [
+   "python/dictionaries",
+   "algorithms/bfs"
+  ]
+ },
+ {
+  "id": "automata/guessing",
+  "title": "Guessing",
+  "summary": "A machine with guesses may have several arrows for one letter; it takes a word if some way through ends well.",
+  "decks": [
+   "guessing"
+  ],
+  "needs": [
+   "automata/endings",
+   "prolog/search"
+  ],
+  "same": [
+   "prolog/search"
+  ]
+ },
+ {
+  "id": "automata/every-way",
+  "title": "Following every way",
+  "summary": "Instead of trying the ways one by one, keep the set of all states it could be in.",
+  "decks": [
+   "every-way"
+  ],
+  "needs": [
+   "automata/guessing",
+   "python/sets",
+   "algorithms/choices"
+  ],
+  "same": [
+   "prolog/search",
+   "algorithms/backtracking"
+  ]
+ },
+ {
+  "id": "automata/empty-moves",
+  "title": "Moves without reading",
+  "summary": "An arrow marked ε may be taken without reading a letter; it glues machines together.",
+  "decks": [
+   "empty-moves"
+  ],
+  "needs": [
+   "automata/every-way"
+  ]
+ },
+ {
+  "id": "automata/sets-as-states",
+  "title": "Turning guesses into sets",
+  "summary": "The sets of states a guessing machine can be in are the states of a machine that never guesses.",
+  "decks": [
+   "sets-as-states"
+  ],
+  "needs": [
+   "automata/every-way",
+   "automata/empty-moves"
+  ],
+  "same": [
+   "fol/quantifier"
+  ]
+ },
+ {
+  "id": "automata/savings",
+  "title": "What guessing saves",
+  "summary": "Without guesses a machine may need exponentially many states; both are the same in what they can do.",
+  "decks": [
+   "savings"
+  ],
+  "needs": [
+   "automata/sets-as-states",
+   "algorithms/growth"
+  ],
+  "same": [
+   "algorithms/growth"
+  ]
+ },
+ {
+  "id": "automata/operations",
+  "title": "Three operations",
+  "summary": "From single letters, “or”, “one after the other” and “again and again” build exactly the languages that machines with states recognise.",
+  "decks": [
+   "operations"
+  ],
+  "needs": [
+   "automata/empty-moves",
+   "python/patterns"
+  ],
+  "same": [
+   "python/patterns"
+  ]
+ },
+ {
+  "id": "automata/writing",
+  "title": "Writing expressions",
+  "summary": "Describe the shape of the whole word, piece by piece, and test it on the shortest words.",
+  "decks": [
+   "writing"
+  ],
+  "needs": [
+   "automata/operations"
+  ]
+ },
+ {
+  "id": "automata/expression-to-machine",
+  "title": "From an expression to a machine",
+  "summary": "Every operation has a small recipe with ε arrows, so an expression becomes a machine with guesses, part by part.",
+  "decks": [
+   "expression-to-machine"
+  ],
+  "needs": [
+   "automata/writing",
+   "automata/empty-moves"
+  ],
+  "same": [
+   "fol/tfl-syntax"
+  ]
+ },
+ {
+  "id": "automata/machine-to-expression",
+  "title": "From a machine to an expression",
+  "summary": "Take out one state after another and write what it did on the arrows; what’s left is an expression.",
+  "decks": [
+   "machine-to-expression"
+  ],
+  "needs": [
+   "automata/expression-to-machine"
+  ]
+ },
+ {
+  "id": "automata/python-re",
+  "title": "What re adds",
+  "summary": "Most extra signs are shorthand, but a back-reference goes beyond every machine with states.",
+  "decks": [
+   "python-re"
+  ],
+  "needs": [
+   "automata/machine-to-expression"
+  ],
+  "same": [
+   "python/patterns"
+  ]
+ },
+ {
+  "id": "automata/slow",
+  "title": "Expressions that take for ever",
+  "summary": "Engines that try one way after another can need exponentially many steps; keeping the set of states never does.",
+  "decks": [
+   "slow"
+  ],
+  "needs": [
+   "automata/every-way",
+   "automata/python-re",
+   "algorithms/choices"
+  ],
+  "same": [
+   "algorithms/growth"
+  ]
+ },
+ {
+  "id": "automata/too-few",
+  "title": "Too few states",
+  "summary": "On a word longer than its number of states, a machine is in some state twice, and then it can’t tell the two moments apart.",
+  "decks": [
+   "too-few"
+  ],
+  "needs": [
+   "automata/machine-to-expression",
+   "fol/contradiction"
+  ],
+  "same": [
+   "fol/contradiction"
+  ]
+ },
+ {
+  "id": "automata/apart",
+  "title": "Telling words apart",
+  "summary": "Two beginnings need different states exactly if some ending is right for one and wrong for the other.",
+  "decks": [
+   "apart"
+  ],
+  "needs": [
+   "automata/too-few",
+   "fol/quantifier"
+  ],
+  "same": [
+   "fol/counter-model"
+  ]
+ },
+ {
+  "id": "automata/smallest",
+  "title": "The smallest machine",
+  "summary": "Two states that no ending tells apart can be merged; what remains is the one smallest machine for the language.",
+  "decks": [
+   "smallest"
+  ],
+  "needs": [
+   "automata/apart"
+  ],
+  "same": [
+   "algorithms/groups"
+  ]
+ },
+ {
+  "id": "automata/pumping",
+  "title": "The pumping lemma",
+  "summary": "In a long enough word of a regular language some piece near the front can be repeated or left out, and the word still belongs.",
+  "decks": [
+   "pumping"
+  ],
+  "needs": [
+   "automata/too-few",
+   "fol/multiple-generality"
+  ],
+  "same": [
+   "fol/multiple-generality"
+  ]
+ },
+ {
+  "id": "automata/no-machine",
+  "title": "Proofs of impossibility",
+  "summary": "Tell beginnings apart, pump, or reduce to a known case; and check that every step really holds.",
+  "decks": [
+   "no-machine"
+  ],
+  "needs": [
+   "automata/pumping",
+   "automata/two-at-once"
+  ],
+  "same": [
+   "fol/strategy",
+   "algorithms/reductions"
+  ]
+ },
+ {
+  "id": "automata/rules",
+  "title": "Grammars",
+  "summary": "A grammar replaces kinds by what they may be made of, until only letters are left; a kind may contain itself.",
+  "decks": [
+   "rules"
+  ],
+  "needs": [
+   "automata/no-machine",
+   "prolog/grammars"
+  ],
+  "same": [
+   "prolog/grammars"
+  ]
+ },
+ {
+  "id": "automata/trees",
+  "title": "Derivations and trees",
+  "summary": "A tree shows which rule made which part of a word; the order of the steps is left out.",
+  "decks": [
+   "trees"
+  ],
+  "needs": [
+   "automata/rules"
+  ],
+  "same": [
+   "prolog/parse-trees",
+   "algorithms/trees"
+  ]
+ },
+ {
+  "id": "automata/combining",
+  "title": "Building with grammars",
+  "summary": "Grammars can do “or”, “after” and star, so they can do all regular languages and more; “and” and “not” are lost.",
+  "decks": [
+   "combining"
+  ],
+  "needs": [
+   "automata/trees",
+   "automata/operations"
+  ],
+  "same": [
+   "prolog/rules"
+  ]
+ },
+ {
+  "id": "automata/two-trees",
+  "title": "Ambiguity",
+  "summary": "A grammar is ambiguous if some word has two trees; then its meaning isn’t settled by the grammar.",
+  "decks": [
+   "two-trees"
+  ],
+  "needs": [
+   "automata/combining",
+   "lojban/tanru",
+   "fol/tfl-syntax"
+  ],
+  "same": [
+   "lojban/tanru"
+  ]
+ },
+ {
+  "id": "automata/binding",
+  "title": "Precedence and grouping",
+  "summary": "One kind for each level makes × bind tighter than +, and the side on which a kind repeats decides the grouping.",
+  "decks": [
+   "binding"
+  ],
+  "needs": [
+   "automata/two-trees",
+   "fol/tfl-syntax"
+  ],
+  "same": [
+   "fol/tfl-syntax"
+  ]
+ },
+ {
+  "id": "automata/table-parser",
+  "title": "Parsing with a table",
+  "summary": "For every piece of the word, note which kinds can make it, short pieces first; that works for every grammar in n³ steps.",
+  "decks": [
+   "table-parser"
+  ],
+  "needs": [
+   "automata/trees",
+   "algorithms/tables"
+  ],
+  "same": [
+   "algorithms/tables",
+   "algorithms/edit-distance"
+  ]
+ },
+ {
+  "id": "automata/stack-machine",
+  "title": "Machines with a stack",
+  "summary": "Give a machine a stack, of which only the top can be seen, and it can match brackets of any depth.",
+  "decks": [
+   "stack-machine"
+  ],
+  "needs": [
+   "automata/binding",
+   "algorithms/stacks"
+  ],
+  "same": [
+   "algorithms/stacks"
+  ]
+ },
+ {
+  "id": "automata/grammar-stack",
+  "title": "Grammars and stacks are one",
+  "summary": "A stack machine can carry out a leftmost derivation: replace the kind on top, or match the letter on top.",
+  "decks": [
+   "grammar-stack"
+  ],
+  "needs": [
+   "automata/stack-machine",
+   "automata/trees"
+  ],
+  "same": [
+   "computers/stack-use"
+  ]
+ },
+ {
+  "id": "automata/beyond-stack",
+  "title": "The limits of a stack",
+  "summary": "Three equal numbers, or a word twice, are out of reach for grammars; some human languages do such things.",
+  "decks": [
+   "beyond-stack"
+  ],
+  "needs": [
+   "automata/grammar-stack",
+   "automata/pumping"
+  ],
+  "same": [
+   "algorithms/queues"
+  ]
+ },
+ {
+  "id": "automata/ladder",
+  "title": "The ladder of languages",
+  "summary": "Four steps: states, a stack, a tape as long as the word, a tape without end; each can do strictly more than the one before.",
+  "decks": [
+   "ladder"
+  ],
+  "needs": [
+   "automata/beyond-stack"
+  ]
+ },
+ {
+  "id": "automata/tokens",
+  "title": "Tokens",
+  "summary": "First cut the text into words and signs with a regular expression, always taking the longest; then parse the row of tokens.",
+  "decks": [
+   "tokens"
+  ],
+  "needs": [
+   "automata/ladder",
+   "automata/python-re",
+   "python/patterns"
+  ],
+  "same": [
+   "prolog/letter-grammars"
+  ]
+ },
+ {
+  "id": "automata/one-per-rule",
+  "title": "Recursive descent",
+  "summary": "Write one function for each kind; it reads its piece, calls the others, and says where it stopped.",
+  "decks": [
+   "one-per-rule"
+  ],
+  "needs": [
+   "automata/tokens",
+   "automata/grammar-stack",
+   "python/recursion"
+  ],
+  "same": [
+   "python/recursion",
+   "javascript/formula-tree"
+  ]
+ },
+ {
+  "id": "automata/left",
+  "title": "Left recursion",
+  "summary": "A function for E -> E - T would call itself without reading anything; write a loop instead, and build the tree to the left.",
+  "decks": [
+   "left"
+  ],
+  "needs": [
+   "automata/one-per-rule",
+   "automata/binding",
+   "prolog/grammar-inside"
+  ],
+  "same": [
+   "prolog/grammar-inside"
+  ]
+ },
+ {
+  "id": "automata/ordered",
+  "title": "Parsing expression grammars",
+  "summary": "A PEG tries its choices from left to right and keeps the first that fits: no ambiguity, but the order matters.",
+  "decks": [
+   "ordered"
+  ],
+  "needs": [
+   "automata/left",
+   "automata/slow"
+  ],
+  "same": [
+   "algorithms/memo",
+   "prolog/search"
+  ]
+ },
+ {
+  "id": "automata/looking",
+  "title": "Looking ahead",
+  "summary": "& and ! look at what comes next without reading it; ! is how a grammar says “anything but”.",
+  "decks": [
+   "looking"
+  ],
+  "needs": [
+   "automata/ordered"
+  ],
+  "same": [
+   "prolog/not"
+  ]
+ },
+ {
+  "id": "automata/camxes",
+  "title": "Reading camxes",
+  "summary": "Lojban’s grammar is a PEG of 777 rules, from texts down to single sounds, and you can read it.",
+  "decks": [
+   "camxes"
+  ],
+  "needs": [
+   "automata/looking",
+   "lojban/descriptions",
+   "lojban/tanru"
+  ],
+  "same": [
+   "prolog/lojban-grammar"
+  ]
+ },
+ {
+  "id": "automata/tape",
+  "title": "Turing machines",
+  "summary": "A machine with states that may write on an endless tape and move both ways; it can say yes, stop without a yes, or never stop.",
+  "decks": [
+   "tape"
+  ],
+  "needs": [
+   "automata/ladder",
+   "computers/whole-machine"
+  ],
+  "same": [
+   "computers/whole-machine"
+  ]
+ },
+ {
+  "id": "automata/building-tm",
+  "title": "Programming a tape",
+  "summary": "Mark what’s been dealt with, run back and forth, and look at each piece of the job as a few states.",
+  "decks": [
+   "building-tm"
+  ],
+  "needs": [
+   "automata/tape"
+  ],
+  "same": [
+   "computers/adding"
+  ]
+ },
+ {
+  "id": "automata/universal",
+  "title": "The universal machine",
+  "summary": "A machine can be written down as text, and one fixed machine can run them all; every computer and language since has the same power.",
+  "decks": [
+   "universal"
+  ],
+  "needs": [
+   "automata/building-tm",
+   "automata/machine-in-python",
+   "computers/instruction-bits"
+  ],
+  "same": [
+   "computers/instruction-bits",
+   "computers/machine-in-python"
+  ]
+ },
+ {
+  "id": "automata/halting",
+  "title": "The halting problem",
+  "summary": "No program can tell for every program whether it ever stops; one that could would contradict itself.",
+  "decks": [
+   "halting"
+  ],
+  "needs": [
+   "automata/universal",
+   "fol/contradiction"
+  ],
+  "same": [
+   "fol/contradiction"
+  ]
+ },
+ {
+  "id": "automata/more-impossible",
+  "title": "Undecidable questions",
+  "summary": "If answering a question would settle the halting problem, it can’t be answered either; that rules out most questions about what programs do.",
+  "decks": [
+   "more-impossible"
+  ],
+  "needs": [
+   "automata/halting",
+   "automata/no-machine",
+   "algorithms/reductions"
+  ],
+  "same": [
+   "algorithms/reductions",
+   "fol/provability"
+  ]
+ },
+ {
+  "id": "automata/busy",
+  "title": "Busy beavers",
+  "summary": "How long can a machine with n states run before it stops? The numbers grow faster than anything a program can compute.",
+  "decks": [
+   "busy"
+  ],
+  "needs": [
+   "automata/halting"
+  ],
+  "same": [
+   "algorithms/growth"
+  ]
+ },
+ {
+  "id": "automata/engine-read",
+  "title": "Reading an expression",
+  "summary": "The first part of a regular-expression engine is a small parser that turns the text into a tree.",
+  "decks": [
+   "engine-read"
+  ],
+  "needs": [
+   "automata/left",
+   "automata/busy",
+   "automata/expression-to-machine"
+  ],
+  "same": [
+   "javascript/formula-tree"
+  ]
+ },
+ {
+  "id": "automata/engine-build",
+  "title": "Building the machine",
+  "summary": "Walk through the tree and make each part a machine with one way in and one way out.",
+  "decks": [
+   "engine-build"
+  ],
+  "needs": [
+   "automata/engine-read"
+  ],
+  "same": [
+   "computers/assembler"
+  ]
+ },
+ {
+  "id": "automata/engine-run",
+  "title": "The finished engine",
+  "summary": "Follow all states at once: the time is at most the length of the text times the size of the expression.",
+  "decks": [
+   "engine-run"
+  ],
+  "needs": [
+   "automata/engine-build",
+   "automata/slow"
+  ],
+  "same": [
+   "algorithms/big-o"
+  ]
+ },
+ {
+  "id": "automata/generator-read",
+  "title": "A grammar as data",
+  "summary": "The notation for grammars has a grammar of its own, so a small parser can read other parsers’ grammars.",
+  "decks": [
+   "generator-read"
+  ],
+  "needs": [
+   "automata/engine-run",
+   "automata/ordered"
+  ],
+  "same": [
+   "prolog/grammar-inside"
+  ]
+ },
+ {
+  "id": "automata/generator-run",
+  "title": "Running any grammar",
+  "summary": "One function carries out every kind of tree, and a notebook for rule and place keeps it fast.",
+  "decks": [
+   "generator-run"
+  ],
+  "needs": [
+   "automata/generator-read",
+   "algorithms/memo"
+  ],
+  "same": [
+   "algorithms/memo"
+  ]
+ },
+ {
+  "id": "automata/lojban-first",
+  "title": "A piece of Lojban",
+  "summary": "Write a small grammar, let camxes judge every short row of words, and look at the shortest disagreement.",
+  "decks": [
+   "lojban-first"
+  ],
+  "needs": [
+   "automata/generator-run",
+   "automata/camxes",
+   "lojban/descriptions"
+  ],
+  "same": [
+   "prolog/lojban-grammar"
+  ]
+ },
+ {
+  "id": "automata/lojban-last",
+  "title": "The same verdict as camxes",
+  "summary": "Seven rules that agree with camxes on every row of eight words that was tried; testing can’t prove more.",
+  "decks": [
+   "lojban-last"
+  ],
+  "needs": [
+   "automata/lojban-first",
+   "automata/two-trees"
+  ],
+  "same": [
+   "lojban/linked-places"
+  ]
+ }
+]

@@ -9,6 +9,7 @@ import { ask as askNet, networkProblems, pathsBetween, query, type Network } fro
 import { evaluate } from '../prob/num';
 import { chancesProblem, numberAnswer } from '../prob/cards';
 import { splitCondition } from '../prob/worlds';
+import { askedErrors, belongsErrors, deriveErrors, exampleErrors, langErrors, pumpErrors, walkErrors } from '../automata/langs';
 import type { SqlTable } from '../sql/engine';
 import { isPlace } from '../chips/judge';
 import { clipName } from '../lang/audio';
@@ -189,6 +190,10 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every ask needs what it gives`];
     }
     const at = (e: string[]) => e.map((x) => `${where}: ${x}`);
+    if ('lang' in b) {
+      const errors = langErrors({ form: b.lang, text: b.text });
+      return at(errors.length || b.word === undefined || text(b.word) ? errors : ['the word is empty: write ε']);
+    }
     if ('chip' in b) return at(lines(b.chip) ? [] : ['needs a chip']);
     if ('twig' in b) return at([...(lines(b.twig) ? [] : ['needs a program']), ...givenErrors(b.given), ...((b.show ?? []).every(isPlace) ? [] : ['show must be places'])]);
     if ('bits' in b) return at(bitErrors(b.bits, b.width, b.as, b.fields));
@@ -510,6 +515,25 @@ function checkCard(card: CardDef): string[] {
         e.push(...givenErrors(card.given));
         if (!text(card.answer)) e.push('needs an answer');
         if (card.choices && (card.choices.length < 2 || !card.choices.every(text) || new Set(card.choices).size !== card.choices.length || !card.choices.includes(card.answer))) e.push('choices must differ and include the answer');
+        break;
+      // Cards about machines and grammars: everything they ask is worked out here again.
+      case 'language':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...askedErrors(card), ...(card.show ?? []).flatMap(langErrors));
+        break;
+      case 'walk': e.push(...walkErrors(card)); break;
+      case 'belongs':
+        if (card.hidden && !text(card.prompt)) e.push('a hidden language needs a prompt that describes it');
+        e.push(...belongsErrors(card));
+        break;
+      case 'derive': e.push(...deriveErrors(card)); break;
+      case 'example':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...exampleErrors(card));
+        break;
+      case 'pump':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...pumpErrors(card));
         break;
       case 'rows':
         if (!lines(card.sql)) e.push('needs SQL');

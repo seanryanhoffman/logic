@@ -31,7 +31,7 @@ interface Props {
   keys?: string[];
   /** Signs the task needs that aren't on a keyboard; they come first. */
   signs?: string[];
-  lang?: 'js' | 'html' | 'css' | 'prolog' | 'python' | 'problog' | 'webppl' | 'sql' | 'chip' | 'twig';
+  lang?: 'plain' | 'js' | 'html' | 'css' | 'prolog' | 'python' | 'problog' | 'webppl' | 'sql' | 'chip' | 'twig';
 }
 
 /** A plain code box with a row of the signs a phone keyboard hides. A new line keeps its indent. */
@@ -97,7 +97,7 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
       return;
     }
     const line = value.slice(0, box.current!.selectionStart).split('\n').pop()!;
-    if (lang === 'sql') return;
+    if (lang === 'sql' || lang === 'plain') return;
     if (lang === 'chip' || lang === 'twig') {
       const in0 = /^ */.exec(line)![0];
       const deeper = lang === 'chip' && /^\s*(chip\b.*->.*|for\b.*:\s*)$/.test(line);

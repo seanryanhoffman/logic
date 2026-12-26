@@ -24,6 +24,13 @@ const ListenView = lazy(() => lang().then((m) => ({ default: m.ListenView })));
 const SayView = lazy(() => lang().then((m) => ({ default: m.SayView })));
 const WriteView = lazy(() => lang().then((m) => ({ default: m.WriteView })));
 
+const automata = () => import('./AutomataCards');
+const LanguageView = lazy(() => automata().then((m) => ({ default: m.LanguageView })));
+const WalkView = lazy(() => automata().then((m) => ({ default: m.WalkView })));
+const BelongsView = lazy(() => automata().then((m) => ({ default: m.BelongsView })));
+const DeriveView = lazy(() => automata().then((m) => ({ default: m.DeriveView })));
+const ExampleView = lazy(() => automata().then((m) => ({ default: m.ExampleView })));
+const PumpView = lazy(() => automata().then((m) => ({ default: m.PumpView })));
 const UpdateView = lazy(() => import('./UpdateCard').then((m) => ({ default: m.UpdateView })));
 
 const prolog = () => import('./PrologCards');
@@ -177,6 +184,18 @@ function Body(props: Props) {
       return <Suspense fallback={null}><AsmView {...props} card={card} /></Suspense>;
     case 'trace':
       return <Suspense fallback={null}><TraceView {...props} card={card} /></Suspense>;
+    case 'language':
+      return <Suspense fallback={null}><LanguageView {...props} card={card} /></Suspense>;
+    case 'walk':
+      return <Suspense fallback={null}><WalkView {...props} card={card} /></Suspense>;
+    case 'belongs':
+      return <Suspense fallback={null}><BelongsView {...props} card={card} /></Suspense>;
+    case 'derive':
+      return <Suspense fallback={null}><DeriveView {...props} card={card} /></Suspense>;
+    case 'example':
+      return <Suspense fallback={null}><ExampleView {...props} card={card} /></Suspense>;
+    case 'pump':
+      return <Suspense fallback={null}><PumpView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

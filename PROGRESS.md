@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M17)
+## WHERE THINGS STAND (2026-12-26, after M18)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -52,6 +52,8 @@ Known sandbox limits: the first boot takes a few seconds (longer on the phone), 
 
 M17, JavaScript and the web, is done. Course 9 is complete: 52 lessons and 308 cards, from JavaScript for someone who knows Python to web pages that react, a tour of this app's own code with a first change to it made safely, and a proof checker of your own that agrees with the app's on 400 proofs. A new card type asks for a web page or a part of one, and the app opens it, presses its buttons and measures where things stand. The Lab has a JavaScript tab for programs and for pages. Everything runs closed off from the app, offline. Tests run every program and every page again. Three AI passes read the course and found about 85 things, nearly all fixed: among them a card that would have refused right answers on a Windows laptop with a scaled screen, wrong statements about how the app keeps its files, and signs that no keyboard has (they have keys now). Fixed on the way: no test would have noticed if the Hard and Easy buttons had been mixed up. They weren't, and there's a test now.
 
+M18, automata and formal languages, is done. Course 10 is complete: 52 lessons and 324 cards, from a machine with two states to Turing machines and the question no program can answer. It ends with three things you write yourself in Python: a regular-expression engine that can't get slow, a program that turns any grammar into a parser, and a seven-line grammar for eight Lojban words that gives the same verdict as camxes on every one of the 37,448 rows of up to five of them. You write machines, expressions and grammars on the cards, see them drawn as you type, and a wrong one is answered with the shortest word it gets wrong. The Lab has a Machines tab, where the whole of camxes can be opened and changed. Three AI passes read the course and found about 80 things, nearly all fixed: among them a card that took its own question as the answer, Rice's theorem stated too strongly, and a drawing that didn't match its recipe. The browser test found a crash when a machine in a lesson was changed after stepping through it; fixed.
+
 Known Prolog limits: a program can't read the keyboard, open files or use the network. The step limit is generous but fixed, so a very slow yet correct program is stopped too. The lessons were written by AI and read by a second AI pass; the programs are proven by running them, the explanations aren't.
 
 Known probability limits: the facts behind the claims are as good as Wikidata was on the day they were fetched (26 December 2026), so a population may be a few years old; the year is shown. The browser can't remind you of a forecast; the app asks when you next open it.
@@ -64,4 +66,6 @@ Known algorithms limits: the step counter sees calls and loops, not the work ins
 
 Known JavaScript limits: pages are tested in Chrome only. Safari on the iPhone should agree on everything the course uses, but no test proves it. Programs run in a small engine, not in the browser's own, so sorting words by a language's own alphabet doesn't work there. The steps for changing the app in a Codespace were checked against GitHub's documentation, not walked through.
 
-Next: M18, automata and formal languages (Course 10). Sean asked for milestones to follow one another without a pause (2026-12-26).
+Known automata limits: machines with states and expressions are compared by proof, but no program can do that for grammars and Turing machines, so those are tried on every word up to a length (usually eight letters). An answer that only goes wrong on longer words would pass. In the Lab, camxes runs from its own text, without the few lines of ordinary program behind `zoi` and its like, so on those it can differ from the Lojban tab.
+
+Next: M19, metalogic and computability (Course 11). Sean asked for milestones to follow one another without a pause (2026-12-26).

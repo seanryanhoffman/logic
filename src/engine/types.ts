@@ -1,6 +1,7 @@
 import type { Board, BoardState, Growth } from '../algo/board';
 import type { Network } from '../prob/network';
 import type { SqlTable } from '../sql/engine';
+import type { Asked, Lang, MachineForm, Need } from '../automata/langs';
 
 // Core data types. The review log is the only source of truth for scheduling: every review is a
 // permanent record, and card schedules are recomputed from those records.
@@ -28,7 +29,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'page'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'page'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -541,6 +542,82 @@ export interface TraceCard extends CardBase {
   explain?: string;
 }
 
+// Cards about machines, expressions and grammars (src/automata/). What belongs to a language, where a
+// machine goes and whether two of them are the same is always worked out by the app.
+
+/** Write a machine, an expression or a grammar. Right when it takes the same words as the solution. */
+export interface LanguageCard extends CardBase, Asked {
+  kind: 'language';
+  prompt: string;
+  /** Something to start from: it's shown, but can't be changed. */
+  show?: Lang[];
+  starter?: string[];
+  hint?: string;
+  explain?: string;
+}
+
+/** Follow a machine through a word by tapping where it is after each letter; with guesses, every place it can be. */
+export interface WalkCard extends CardBase {
+  kind: 'walk';
+  prompt?: string;
+  form: Extract<MachineForm, 'dfa' | 'nfa'>;
+  machine: string[];
+  word: string;
+  explain?: string;
+}
+
+/** Tap the words that belong to a language. */
+export interface BelongsCard extends CardBase {
+  kind: 'belongs';
+  prompt?: string;
+  lang: Lang;
+  /** Hides the language itself, when the prompt describes it. */
+  hidden?: boolean;
+  words: string[];
+  explain?: string;
+}
+
+/** Get from a grammar's first kind to a word, one rule at a time; with `trees: 2`, in two ways that differ. */
+export interface DeriveCard extends CardBase {
+  kind: 'derive';
+  prompt?: string;
+  grammar: string[];
+  /** Its letters are whole words. */
+  sentences?: boolean;
+  word: string;
+  trees?: 2;
+  explain?: string;
+}
+
+/** Find a word that meets every need. The languages in `show` are shown. */
+export interface ExampleCard extends CardBase {
+  kind: 'example';
+  prompt: string;
+  letters: string;
+  needs: Need[];
+  show?: Lang[];
+  /** The most letters it may have. */
+  most?: number;
+  solution: string;
+  hint?: string;
+  explain?: string;
+}
+
+/**
+ * The pumping game: choose a word of the language with at least `states` letters; the app splits it
+ * in the way that's worst for you; then say how often the middle has to stand for the word to fall out.
+ */
+export interface PumpCard extends CardBase {
+  kind: 'pump';
+  prompt: string;
+  lang: Lang;
+  letters: string;
+  states: number;
+  solution: string;
+  hint?: string;
+  explain?: string;
+}
+
 /** Say what a query gives (`resultOf` in sql/explain.ts), typed or picked. */
 export interface ResultCard extends CardBase {
   kind: 'result';
@@ -719,7 +796,13 @@ export type CardDef =
   | WiresCard
   | BitsCard
   | AsmCard
-  | TraceCard;
+  | TraceCard
+  | LanguageCard
+  | WalkCard
+  | BelongsCard
+  | DeriveCard
+  | ExampleCard
+  | PumpCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -763,6 +846,8 @@ export type LessonBlock =
   | { database: string | string[]; show?: string[]; note?: string }
   /** A network, drawn, with its tables, and questions put to it ("rain | wet"); the app works out the answers. */
   | { net: Network; asks?: string[]; tables?: boolean; note?: string }
+  /** A machine, expression or grammar, drawn where that's possible, with a word to try; the learner can change both. */
+  | { lang: Lang['form']; text: string[]; word?: string; letters?: string; note?: string }
   /** A small table; the first row is the headings. */
   | { grid: string[][]; note?: string }
   /** A sum with what it comes to, worked out by the app. */

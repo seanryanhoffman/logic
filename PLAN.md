@@ -140,6 +140,16 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M18 DETAILS
+
+*Machines and grammars.* `src/automata/`: `machine.ts` (machines with states, with guesses, with a stack, and Turing machines, in one notation; turning guesses into sets, the smallest machine, and the shortest word on which two differ), `regex.ts` (strict expressions, to and from machines), `grammar.ts` (derivations, trees, every word up to a length), `peg.ts` (the notation of camxes), `langs.ts` (judging what a learner writes) and `layout.ts` (the drawings).
+
+*New card kinds.* `language` (write a machine, an expression or a grammar), `walk` (follow a machine by tapping its states), `belongs` (tap the words that belong), `derive` (get to a word by rules, or in two ways), `example` (find a word that meets the needs) and `pump` (the pumping game). Lessons have a `lang` block: a machine, expression or grammar that can be tried, stepped through and changed.
+
+*The course.* `content/automata/course.json`: 52 lessons and 324 cards in nine units. For the last project `scripts/build-camxes-judged.mjs` writes camxes's verdict on 4,680 short rows of eight words and on 300 longer ones; `tests/automata-course-*.test.ts` asks camxes again and runs every program.
+
+*The Lab.* A Machines tab: write any of the six kinds, try words, turn one into another, compare two, or open camxes's own grammar and change it.
+
 ## M17 DETAILS
 
 *Two places to run things.* `src/js/`: programs run in QuickJS, a small JavaScript engine compiled to WebAssembly, in a worker. It can't reach the app, its work is limited, and waiting, the clock and fetching are only pretended, so a program that waits ten seconds is checked at once and always gives the same. Web pages run in the reader's own browser, in a closed-off frame (`page.ts`, `harness.js`) that has a store and files of its own and no way to the app or the internet. A loop that never ends is stopped in both.

@@ -72,6 +72,7 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   model: { review: 90, first: 180 },
   sql: { review: 60, first: 120 }, rows: { review: 25, first: 50 }, result: { review: 20, first: 40 },
   chip: { review: 75, first: 150 }, wires: { review: 20, first: 40 }, bits: { review: 20, first: 35 }, asm: { review: 90, first: 180 }, trace: { review: 40, first: 60 },
+  language: { review: 75, first: 150 }, walk: { review: 25, first: 45 }, belongs: { review: 20, first: 40 }, derive: { review: 45, first: 80 }, example: { review: 30, first: 60 }, pump: { review: 45, first: 90 },
 };
 
 /** Median answer time of recent reviews, in seconds, or a default with no history. */

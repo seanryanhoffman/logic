@@ -703,3 +703,57 @@ pre.commands.sql { white-space: pre-wrap; overflow-wrap: anywhere; }
 .chip-outs b { color: var(--gold); font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .lesson .live-chip { margin-bottom: 14px; }
 .lesson .live-chip p { font-size: 14px; margin: 4px 0; }
+
+/* Machines, expressions and grammars */
+.machine-svg, .tree-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.machine-svg text { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.machine-svg text.on { fill: var(--gold); font-weight: 600; }
+.machine-svg .arrow { fill: none; stroke: #8a8a8a; stroke-width: 1.5; }
+.machine-svg .arrow.on { stroke: var(--gold); stroke-width: 2.4; }
+.machine-svg marker path { fill: #a5a5a5; }
+.machine-svg marker.tip-on path { fill: var(--gold); }
+.machine-svg .state circle { fill: var(--panel2); stroke: #9a9a9a; stroke-width: 1.5; }
+.machine-svg .state circle.inner { fill: none; }
+.machine-svg .state text { stroke: none; font-size: 13.5px; }
+.machine-svg .state.on circle { stroke: var(--gold); stroke-width: 2.4; }
+.machine-svg .state.on circle:first-child { fill: #3a3118; }
+.machine-svg .state.picked circle { stroke: var(--blue); stroke-width: 2.4; }
+.machine-svg .state.picked circle:first-child { fill: #16283a; }
+.machine-svg .state .touch { fill: transparent; stroke: none; }
+.machine-svg .state.tap { cursor: pointer; }
+.machine-svg .state.tap:focus { outline: none; }
+.machine-svg .state.tap:focus-visible circle:first-child { stroke: var(--ink); stroke-width: 3; }
+.tree-svg line { stroke: #6a6a6a; stroke-width: 1.4; }
+.tree-svg text { font: 14px var(--sans); fill: var(--muted); text-anchor: middle; }
+.tree-svg text.leaf { fill: var(--gold); font-weight: 600; }
+.tape { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0; font: 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tape span { min-width: 1.6rem; padding: 2px 6px; text-align: center; border: 1px solid var(--line); border-radius: 5px; background: var(--panel2); }
+.tape .read { opacity: 0.45; }
+.tape .now { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.tape.squares { gap: 0; }
+.tape.squares span { min-height: 1.9rem; border-radius: 0; margin-left: -1px; }
+.pile { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; margin: 6px 0; }
+.pile .cell { min-width: 1.6rem; padding: 1px 6px; text-align: center; border: 1px solid var(--line); background: var(--panel2); font: 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.pile .top { border-color: var(--gold); }
+.steps { align-items: center; margin: 6px 0; }
+.says { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--warm); }
+.says.yes { border-left-color: var(--green); }
+.live-lang > .link { margin-top: 4px; }
+.try-word { margin: 8px 0; }
+.shown-lang { margin: 10px 0; }
+.way { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0; padding: 0; }
+.way li { display: flex; flex-direction: column; align-items: center; min-width: 2.8rem; margin: 0; padding: 3px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); }
+.way li.good { border-color: var(--green); }
+.way li.missed { border-color: var(--warm); }
+.word-picks, .rule-picks { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.word-picks button, .rule-picks button { min-height: 44px; font: 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.rule-picks button { font-size: 14.5px; }
+.word-picks button.on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.word-picks button:disabled { opacity: 1; }
+.word-picks button.good { border-color: var(--green); padding-left: 16px; }
+.word-picks button.missed { border-color: var(--warm); box-shadow: inset 0 0 0 1px var(--warm); padding-left: 16px; }
+.form-now { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; font: 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.form-now .kind { color: var(--blue); }
+.form-now .next { color: var(--gold); border-bottom: 2px solid var(--gold); }
+.split { font: 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
+.split b { color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; padding: 0 4px; margin: 0 3px; }

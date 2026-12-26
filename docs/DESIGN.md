@@ -282,6 +282,20 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *In the Lab.* A JavaScript tab with two sides: a program with its output, and a page with its HTML, CSS and JavaScript next to what it looks like.
 
+## COURSE 10 SYLLABUS: AUTOMATA AND FORMAL LANGUAGES
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It fills in the outline of Course 10 and changes nothing in it.
+
+*The material.* Two good books on this are free to read: Jeff Erickson's notes "Models of Computation" (CC BY-NC-SA) and "Introduction to Theory of Computation" by Maheshwari and Smid (CC BY-SA). Both ask that changed versions keep their licence, so nothing is copied; the lessons are our own, in the usual order, and the course page links to both.
+
+*Where it starts and ends.* It starts from a question you already know from Lojban: is this sentence grammatical, yes or no? A language is taken as nothing but the set of its sentences, and the course asks what kind of machine can tell what's in and what's out. It ends with two programs of yours in Python: a regular-expression engine that never gets slow, and a parser generator, which takes a grammar as text and gives a parser. You write a grammar for a piece of Lojban, and its verdicts are compared with those of camxes.
+
+*Unit outline.* Unit 1, machines with states: words and languages, following a machine, building one, counting with states, endings, two machines at once, a machine in Python. Unit 2, several ways at once: guessing, following every way, moves without reading, turning guesses into sets, what guessing saves. Unit 3, expressions: the three operations, writing them, from an expression to a machine and back, what Python's `re` adds, patterns that take forever. Unit 4, what states can't do: too few states, telling words apart, the smallest machine, the pumping game, proofs that no machine exists. Unit 5, grammars: rules that make words, derivations and trees, two trees for one sentence, who binds tighter, a parser by tables. Unit 6, a stack: machines with a stack, grammars and stacks, what one stack can't do, the ladder of languages. Unit 7, parsing in practice: words before sentences, one function per rule, rules that call themselves first, choosing in order (PEG), looking ahead, reading camxes. Unit 8, machines that can do everything: Turing machines, building them, one machine for all programs, the question no program can answer, what else follows from it. Unit 9, the project: the expression engine, then the parser generator, then Lojban.
+
+*How you practise.* Six new card kinds. You write a machine, an expression or a grammar; machines are drawn while you type. You follow a machine letter by letter by tapping its states. You tap the words that belong to a language. You derive a word from a grammar, one rule at a time. You find an example, such as a word that one expression takes and another doesn't. And you play the pumping game against the app, which always makes the split that's worst for you. For machines with states and for expressions, the app doesn't try examples: it proves that yours and the model answer take exactly the same words, or shows the shortest word on which they differ. For grammars and stronger machines no such method can exist (Unit 8 says why), so there it compares every word up to a fixed length. The programs are in Python, with its steps counted, as in Course 6.
+
+*In the Lab.* A Machines tab: write a machine, an expression or a grammar, see it drawn, try words on it step by step, turn one form into another, and ask whether two of them are the same.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

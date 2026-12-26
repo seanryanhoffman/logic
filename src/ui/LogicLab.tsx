@@ -9,12 +9,13 @@ import type { CourseDef, ReviewRecord } from '../engine/types';
 import type { SqlDraft } from './sql/SqlLab';
 import type { WebDraft } from './js/JsLab';
 import type { ComputerDraft } from './chips/ComputerLab';
+import type { LangDraft } from './automata/MachineLab';
 import { KeyboardProvider, LogicInput } from './logic/keyboard';
 import { ProofEditor } from './logic/ProofEditor';
 import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
 
-type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'javascript' | 'sql' | 'computer' | 'probability' | 'linux';
-const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['javascript', 'JavaScript'], ['sql', 'SQL'], ['computer', 'Computer'], ['probability', 'Probability'], ['linux', 'Linux']];
+type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'javascript' | 'sql' | 'computer' | 'machines' | 'probability' | 'linux';
+const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['javascript', 'JavaScript'], ['sql', 'SQL'], ['computer', 'Computer'], ['machines', 'Machines'], ['probability', 'Probability'], ['linux', 'Linux']];
 
 // The sandbox (v86 and xterm) is large, so it loads only when the Linux tab is opened.
 const SandboxTerminal = lazy(() => import('../sandbox/SandboxTerminal').then((m) => ({ default: m.SandboxTerminal })));
@@ -22,6 +23,7 @@ const PythonLab = lazy(() => import('./python/PythonLab').then((m) => ({ default
 const JsLab = lazy(() => import('./js/JsLab').then((m) => ({ default: m.JsLab })));
 const ProbLab = lazy(() => import('./prob/ProbLab').then((m) => ({ default: m.ProbLab })));
 const ComputerLab = lazy(() => import('./chips/ComputerLab').then((m) => ({ default: m.ComputerLab })));
+const MachineLab = lazy(() => import('./automata/MachineLab').then((m) => ({ default: m.MachineLab })));
 const SqlLab = lazy(() => import('./sql/SqlLab').then((m) => ({ default: m.SqlLab })));
 const PrologLab = lazy(() => import('./prolog/PrologLab').then((m) => ({ default: m.PrologLab })));
 const LojbanLab = lazy(() => import('./lojban/LojbanLab').then((m) => ({ default: m.LojbanLab })));
@@ -38,6 +40,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
   const [script, setScript] = useState<string | null>(null);
   const [web, setWeb] = useState<WebDraft | null>(null);
   const [machine, setMachine] = useState<ComputerDraft | null>(null);
+  const [lang, setLang] = useState<LangDraft | null>(null);
   const [query, setQuery] = useState<SqlDraft | null>(null);
   const [problem, setProblem] = useState<Problem | undefined>(undefined);
 
@@ -51,7 +54,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, work with chances, or try things on the practice Linux computer.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, machines and grammars, work with chances, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {TABS.map(([t, name]) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
@@ -102,6 +105,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
             <SqlLab value={query} onChange={setQuery} records={records} courses={courses} />
           </Suspense>
         )}
+        {tab === 'machines' && <Suspense fallback={<p className="muted small">Loading…</p>}><MachineLab value={lang} onChange={setLang} /></Suspense>}
         {tab === 'javascript' && <Suspense fallback={<p className="muted small">Loading…</p>}><JsLab value={web} onChange={setWeb} /></Suspense>}
         {tab === 'probability' && <Suspense fallback={<p className="muted small">Loading…</p>}><ProbLab /></Suspense>}
         {tab === 'linux' && (
