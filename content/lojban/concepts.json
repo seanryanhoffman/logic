@@ -242,5 +242,285 @@
     "needs": [
       "lojban/questions"
     ]
+  },
+  {
+    "id": "lojban/events",
+    "title": "Happenings",
+    "summary": "«nu» turns a claim into something that happens, so you can want it, try it or find it hard.",
+    "decks": [
+      "events",
+      "shortcuts"
+    ],
+    "needs": [
+      "lojban/descriptions",
+      "lojban/places"
+    ]
+  },
+  {
+    "id": "lojban/facts",
+    "title": "Facts and opinions",
+    "summary": "«du'u» turns a claim into something that can be known, thought or said.",
+    "decks": [
+      "facts"
+    ],
+    "needs": [
+      "lojban/events"
+    ]
+  },
+  {
+    "id": "lojban/relative-clauses",
+    "title": "The one that …",
+    "summary": "«poi» picks something out with a whole claim, «noi» adds a remark.",
+    "decks": [
+      "which-one"
+    ],
+    "needs": [
+      "lojban/events",
+      "lojban/possession"
+    ]
+  },
+  {
+    "id": "lojban/qualities",
+    "title": "Qualities",
+    "summary": "«ka» leaves a gap in a claim, and what fits the gap has the quality.",
+    "decks": [
+      "qualities"
+    ],
+    "needs": [
+      "lojban/events"
+    ],
+    "same": [
+      "fol/predicate"
+    ]
+  },
+  {
+    "id": "lojban/comparison",
+    "title": "Comparing",
+    "summary": "«zmadu», «mleca», «dunli», «traji»: more, less, the same, the most.",
+    "decks": [
+      "comparing"
+    ],
+    "needs": [
+      "lojban/qualities"
+    ]
+  },
+  {
+    "id": "lojban/indirect-questions",
+    "title": "Questions you don’t ask",
+    "summary": "«kau» turns a question word into its answer: *I know who*.",
+    "decks": [
+      "inner-questions"
+    ],
+    "needs": [
+      "lojban/facts",
+      "lojban/questions"
+    ]
+  },
+  {
+    "id": "lojban/contours",
+    "title": "Stages of an event",
+    "summary": "About to, starting, going on, stopping, finished, over.",
+    "decks": [
+      "stages"
+    ],
+    "needs": [
+      "lojban/tense"
+    ]
+  },
+  {
+    "id": "lojban/time-clauses",
+    "title": "When, then, how often",
+    "summary": "«ca lo nu», «.i ba bo», «roi».",
+    "decks": [
+      "when-clauses"
+    ],
+    "needs": [
+      "lojban/contours",
+      "lojban/events"
+    ]
+  },
+  {
+    "id": "lojban/calendar",
+    "title": "Clock and calendar",
+    "summary": "«tcika», «cacra», and *for* a stretch of time.",
+    "decks": [
+      "clock"
+    ],
+    "needs": [
+      "lojban/time-clauses",
+      "lojban/numbers"
+    ]
+  },
+  {
+    "id": "lojban/space",
+    "title": "Where",
+    "summary": "A predicate if the place is the point, a tag if it’s the backdrop.",
+    "decks": [
+      "where"
+    ],
+    "needs": [
+      "lojban/tense"
+    ]
+  },
+  {
+    "id": "lojban/reasons",
+    "title": "Four kinds of because",
+    "summary": "Cause, motive, justification, logic.",
+    "decks": [
+      "why"
+    ],
+    "needs": [
+      "lojban/time-clauses"
+    ],
+    "same": [
+      "fol/argument"
+    ]
+  },
+  {
+    "id": "lojban/roles",
+    "title": "Extra roles",
+    "summary": "«bau», «sepi'o», «gau» add a place the predicate lacks.",
+    "decks": [
+      "extra-roles"
+    ],
+    "needs": [
+      "lojban/reasons",
+      "lojban/place-tags"
+    ]
+  },
+  {
+    "id": "lojban/evidentials",
+    "title": "How you know",
+    "summary": "«za'a», «ti'e», «pe'i», «ja'o» say where a claim comes from.",
+    "decks": [
+      "evidence"
+    ],
+    "needs": [
+      "lojban/attitudinals"
+    ]
+  },
+  {
+    "id": "lojban/feeling-scales",
+    "title": "Feelings on a scale",
+    "summary": "«pei» asks, «cu'i» is the middle, «sai» and «cai» are stronger.",
+    "decks": [
+      "more-feelings"
+    ],
+    "needs": [
+      "lojban/attitudinals"
+    ]
+  },
+  {
+    "id": "lojban/discourse",
+    "title": "Fitting into the conversation",
+    "summary": "Also, only, by the way, for example, just joking.",
+    "decks": [
+      "discourse"
+    ],
+    "needs": [
+      "lojban/connectives"
+    ]
+  },
+  {
+    "id": "lojban/scalar-negation",
+    "title": "Shades of not",
+    "summary": "«na» denies the claim; «na'e», «no'e», «to'e» pick another point on the scale.",
+    "decks": [
+      "shades-of-not"
+    ],
+    "needs": [
+      "lojban/yes-no"
+    ],
+    "same": [
+      "fol/and-not"
+    ]
+  },
+  {
+    "id": "lojban/masses",
+    "title": "Together",
+    "summary": "«joi», «loi», «mei», «simxu»: as one, not one by one.",
+    "decks": [
+      "together"
+    ],
+    "needs": [
+      "lojban/connectives",
+      "lojban/quantity"
+    ]
+  },
+  {
+    "id": "lojban/subjective-numbers",
+    "title": "Enough and too many",
+    "summary": "Numbers that carry a judgement or a rough size.",
+    "decks": [
+      "amounts"
+    ],
+    "needs": [
+      "lojban/quantity"
+    ]
+  },
+  {
+    "id": "lojban/quotation",
+    "title": "Quoting",
+    "summary": "«zo», «lu», «di'u», and the difference between words and what they’re about.",
+    "decks": [
+      "quoting"
+    ],
+    "needs": [
+      "lojban/facts"
+    ],
+    "same": [
+      "fol/use-mention"
+    ]
+  },
+  {
+    "id": "lojban/lojban-variables",
+    "title": "Letters and short names",
+    "summary": "First letters as pronouns, «goi» to hand out names.",
+    "decks": [
+      "letters"
+    ],
+    "needs": [
+      "lojban/pronouns"
+    ],
+    "same": [
+      "fol/quantifier"
+    ]
+  },
+  {
+    "id": "lojban/lujvo",
+    "title": "Compound words",
+    "summary": "Pieces squeezed into one word with one fixed meaning.",
+    "decks": [
+      "building-words"
+    ],
+    "needs": [
+      "lojban/tanru",
+      "lojban/word-shapes"
+    ]
+  },
+  {
+    "id": "lojban/repair",
+    "title": "Getting unstuck",
+    "summary": "Ask again, ask what a word means, buy time, all in Lojban.",
+    "decks": [
+      "unstuck"
+    ],
+    "needs": [
+      "lojban/requests",
+      "lojban/quotation"
+    ]
+  },
+  {
+    "id": "lojban/thinking",
+    "title": "Thinking in Lojban",
+    "summary": "From what you see to Lojban, with no English between.",
+    "decks": [
+      "no-english",
+      "capstone"
+    ],
+    "needs": [
+      "lojban/repair",
+      "lojban/indirect-questions"
+    ]
   }
 ]

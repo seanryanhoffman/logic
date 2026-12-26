@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { clipName, sameSounds, SHARDS, shardOf, shownLojban, spellingToIpa } from '../src/lang/audio.ts';
+import { clipName, practiceLojban, sameSounds, SHARDS, shardOf, shownLojban, spellingToIpa } from '../src/lang/audio.ts';
 
 const run = promisify(execFile);
 const DIR = 'packs/lojban/audio';
@@ -16,7 +16,8 @@ const sounds = JSON.parse(readFileSync('packs/lojban/sounds.json', 'utf8'));
 const fresh = process.argv.includes('--all');
 
 const courses = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => JSON.parse(readFileSync(join('content', d.name, 'course.json'), 'utf8')));
-const wanted = [...new Set(shownLojban(courses).map((t) => clipName(t.text)))].filter(Boolean).sort();
+const read = (f) => JSON.parse(readFileSync(join('content/lojban', f), 'utf8'));
+const wanted = [...new Set([...shownLojban(courses), ...practiceLojban(read('readings.json'), read('prompts.json'))].map((t) => clipName(t.text)))].filter(Boolean).sort();
 
 mkdirSync(DIR, { recursive: true });
 const file = (n) => join(DIR, `${String(n).padStart(2, '0')}.json`);

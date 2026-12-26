@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import type { CourseDef } from '../engine/types';
+import type { Practised } from '../engine/practice';
 import { skippedUnits, unitId } from '../engine/units';
 import type { AppData } from './App';
-import { SpeakingPractice } from './SpeakingPractice';
+import { PracticeList, PracticeScreen, type PracticeName } from './practice/Practice';
 import { LessonView } from './study/LessonView';
 
 interface Props {
@@ -11,14 +12,15 @@ interface Props {
   onBack: () => void;
   onCheck: (unit: number) => void;
   onReopen: (unit: number) => void;
+  onPractised: (p: Practised) => Promise<void>;
 }
 
 /** A course's units and lessons. Lessons can be reread here at any time, and a unit you know can be skipped. */
-export function CourseScreen({ course, data, onBack, onCheck, onReopen }: Props) {
+export function CourseScreen({ course, data, onBack, onCheck, onReopen, onPractised }: Props) {
   const [open, setOpen] = useState<string | null>(null);
-  const [speaking, setSpeaking] = useState(false);
+  const [practice, setPractice] = useState<PracticeName | null>(null);
   const skipped = skippedUnits(data.records);
-  if (speaking) return <SpeakingPractice course={course} data={data} onBack={() => setSpeaking(false)} />;
+  if (practice) return <PracticeScreen name={practice} course={course} data={data} onDone={onPractised} backTo={course.title} onBack={() => setPractice(null)} />;
   const deck = course.decks.find((d) => d.id === open);
   if (deck) {
     return (
@@ -36,9 +38,7 @@ export function CourseScreen({ course, data, onBack, onCheck, onReopen }: Props)
       <button className="link" onClick={onBack}>← Today</button>
       <h1>{course.title}</h1>
       {course.source && <p className="lede small-lede">{course.source}</p>}
-      {course.decks.some((d) => d.cards.some((c) => c.kind === 'say')) && (
-        <div className="actions"><button onClick={() => setSpeaking(true)}>Speaking practice</button></div>
-      )}
+      <PracticeList course={course} data={data} onOpen={(n) => { setPractice(n); window.scrollTo(0, 0); }} />
       {groups.map((g, gi) => {
         const isSkipped = skipped.has(unitId(course.id, g.n));
         const fresh = !g.decks.some((d) => d.cards.some((c) => data.states.has(c.id)));

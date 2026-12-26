@@ -19,12 +19,13 @@ export default function TaskView({ card, outcome, onAnswer }: { card: TaskCard; 
   const resetting = status.phase === 'resetting';
   useEffect(() => setMessage(null), [generation, resetting]);
 
-  // Every task starts on a freshly reset machine with its own files in place.
+  // Every task starts on a freshly reset machine with its own files in place. Asked for at once, so
+  // "ready" can't show before it's done.
   useEffect(() => {
-    if (!machine || setUp.current) return;
+    if (setUp.current) return;
     setUp.current = true;
     void resetMachine(card.setup);
-  }, [machine, card.setup]);
+  }, [card.setup]);
 
   async function check() {
     if (!machine) return;

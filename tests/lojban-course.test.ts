@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import type { JournalPrompt, Reading } from '../src/engine/practice';
 import type { CourseDef } from '../src/engine/types';
-import { clipName, sameSounds, SHARDS, shardOf, shownLojban, spellingToIpa, type Shard } from '../src/lang/audio';
+import { clipName, practiceLojban, sameSounds, SHARDS, shardOf, shownLojban, spellingToIpa, type Shard } from '../src/lang/audio';
+import { splitLujvo } from '../src/lang/lojban/lujvo';
 import { distance, gradeWriting } from '../src/lang/lojban/grade';
 import { LojbanViewer, type Item } from '../src/lang/lojban/view';
 import type { SoundTable } from '../src/lang/pack';
@@ -17,12 +19,15 @@ const json = <T,>(p: string) => JSON.parse(readFileSync(p, 'utf8')) as T;
 const courses = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => json<CourseDef>(`content/${d.name}/course.json`));
 const course = courses.find((c) => c.id === 'lojban')!;
 const cards = course.decks.flatMap((d) => d.cards);
+const readings = json<Reading[]>('content/lojban/readings.json');
+const prompts = json<JournalPrompt[]>('content/lojban/prompts.json');
+const extra = practiceLojban(readings, prompts);
 const sounds = json<SoundTable>('packs/lojban/sounds.json');
 const words = new Map(json<{ words: { word: string; definition: string }[] }>('packs/lojban/dictionary.json').words.map((w) => [w.word, w]));
 
 describe('audio clips', () => {
   const shards = Array.from({ length: SHARDS }, (_, n) => json<Shard>(`packs/lojban/audio/${String(n).padStart(2, '0')}.json`));
-  const wanted = new Set(shownLojban(courses).map((t) => clipName(t.text)));
+  const wanted = new Set([...shownLojban(courses), ...extra].map((t) => clipName(t.text)));
   it('has a clip for every piece of Lojban shown, and no leftovers (run node scripts/build-audio.mjs)', () => {
     const missing = [...wanted].filter((n) => !shards[shardOf(n)]![n]);
     const extra = shards.flatMap((s) => Object.keys(s)).filter((n) => !wanted.has(n));
@@ -76,7 +81,7 @@ describe('sentences', () => {
   it('make a claim when their English is a full sentence', () => {
     const pairs = course.decks.flatMap((d) => [
       ...(d.lesson ?? []).flatMap((b) => (typeof b === 'object' && 'jbo' in b ? [b] : [])),
-      ...d.cards.flatMap((c) => (c.kind === 'say' ? [{ jbo: c.text, en: c.en }] : c.kind === 'write' ? [{ jbo: c.answer, en: c.en }] : c.kind === 'word' && c.example ? [c.example] : c.kind === 'listen' && c.en ? [{ jbo: c.text, en: c.en }] : [])),
+      ...d.cards.flatMap((c) => (c.kind === 'say' ? [{ jbo: c.text, en: c.en }] : c.kind === 'write' || c.kind === 'think' ? [{ jbo: c.answer, en: c.en }] : c.kind === 'word' && c.example ? [c.example] : c.kind === 'listen' && c.en ? [{ jbo: c.text, en: c.en }] : [])),
     ]);
     const bare = pairs.filter(({ jbo, en }) => {
       if (!/^[A-Z*(].*[.?!)]$/.test(en) || !/\s/.test(jbo)) return false; // a word, a phrase, or a one-word answer
@@ -86,6 +91,33 @@ describe('sentences', () => {
       return !v.items.some((i) => i.kind === 'claim') && !v.asides.length;
     });
     expect(bare).toEqual([]);
+  });
+});
+
+describe('readings and daily prompts', () => {
+  it('parse, with dictionary words only', () => {
+    const problems = extra.flatMap(({ where, text }) => {
+      const r = lang.parse(text);
+      // A single little word named in an explanation can't always parse alone.
+      if (!r.ok) return /\s/.test(text.trim()) ? [`${where}: ${text}`] : [];
+      return lang.words(r.tree).filter((w) => !['cmevla', 'foreign'].includes(w.cls) && !lang.gloss(w.text) && !splitLujvo(lang, w.text)).map((w) => `${where}: ${w.text}`);
+    });
+    expect(problems).toEqual([]);
+  });
+  it('say where they come from, in the right words', () => {
+    for (const r of readings) {
+      expect(r.credit, r.id).toMatch(r.made === 'written' ? /by Claude, an AI/ : r.made === 'quoted' ? /tatoeba\.org.*CC BY 2\.0 FR/ : /Lojban for Beginners.*CC BY 2\.5/);
+      expect(r.lines.length, r.id).toBeGreaterThan(5);
+      expect(r.lines.every((l) => l.jbo && l.en), r.id).toBe(true);
+      expect(r.questions.length, r.id).toBeGreaterThan(1);
+      for (const q of r.questions) expect(q.choices[q.answer], `${r.id}: ${q.q}`).toBeTruthy();
+      expect(course.units!.some((u) => u.n === r.after), r.id).toBe(true);
+    }
+    expect(new Set(readings.map((r) => r.id)).size).toBe(readings.length);
+  });
+  it('has a prompt to answer from the first sentences on', () => {
+    expect(prompts.some((p) => p.after === 2)).toBe(true);
+    for (const p of prompts) expect(lang.parse(p.jbo).ok, p.jbo).toBe(true);
   });
 });
 
@@ -102,7 +134,7 @@ describe('teaching order', () => {
       for (const c of d.cards) if (c.kind === 'word' && c.ask === 'meaning') learn(c.word);
       if (d.unit === 1) continue; // the sounds unit plays words for their sound alone
       for (const c of d.cards) {
-        const uses = c.kind === 'write' ? [c.answer] : c.kind === 'say' || c.kind === 'listen' ? [c.text] : c.kind === 'word' && c.example ? [c.example.jbo] : c.kind === 'places' ? [c.word] : [];
+        const uses = c.kind === 'write' ? [c.answer] : c.kind === 'think' ? [c.answer, c.ask ?? ''] : c.kind === 'say' || c.kind === 'listen' ? [c.text] : c.kind === 'word' && c.example ? [c.example.jbo] : c.kind === 'places' ? [c.word] : [];
         for (const w of uses.flatMap((t) => clipName(t).split(' '))) if (!known.has(w) && /[aeiouy]$/.test(w)) problems.push(`${c.id}: ${w}`);
       }
     }
@@ -113,7 +145,7 @@ describe('teaching order', () => {
 describe('grading writing', () => {
   const grade = (t: string, ...answers: string[]) => gradeWriting(t, answers, lang, viewer).verdict;
   it('accepts every stored answer, and does not need the alternatives that only reorder', () => {
-    for (const c of cards) if (c.kind === 'write') for (const a of [c.answer, ...(c.also ?? [])]) expect(grade(a, c.answer, ...(c.also ?? [])), a).toBe('right');
+    for (const c of cards) if (c.kind === 'write' || c.kind === 'think') for (const a of [c.answer, ...(c.also ?? [])]) expect(grade(a, c.answer, ...(c.also ?? [])), a).toBe('right');
   });
   it.each([
     ['mi prami do', 'do se prami mi'],
@@ -144,7 +176,8 @@ describe('grading writing', () => {
     ['ti cmalu nixli bo ckule', 'ti cmalu nixli ckule'],
   ])('tells %s from %s', (a, b) => expect(grade(b, a)).toBe('different'));
   it('never counts an answer as right without the «cu» that a description needs', () => {
-    const needs = cards.flatMap((c) => (c.kind === 'write' && /^(\S+ )?lo .* cu /.test(c.answer) ? [c] : []));
+    // After a pronoun or a name, or before «na», nothing can run together, so «cu» is optional there.
+    const needs = cards.flatMap((c) => (c.kind === 'write' && /^(\S+ )?lo (.* )?[^ .']{4,}[aeiou] cu (?!na )/.test(c.answer) ? [c] : []));
     expect(needs.length).toBeGreaterThan(10);
     for (const c of needs) expect(grade(c.answer.replace(' cu ', ' '), c.answer, ...(c.also ?? [])), c.answer).not.toBe('right');
   });

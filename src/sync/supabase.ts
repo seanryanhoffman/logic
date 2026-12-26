@@ -1,9 +1,11 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { PracticeRecord } from '../engine/practice';
 import type { ReviewRecord } from '../engine/types';
 import { SUPABASE_KEY, SUPABASE_URL } from './config';
 import type { ServerRecord, SyncBackend } from './sync';
 
-// The real server: one append-only table, `logic_reviews`, readable and writable only by its owner.
+// The real server: two append-only tables, `logic_reviews` and `logic_practice`, readable and
+// writable only by their owner.
 
 const TABLE = 'logic_reviews';
 
@@ -29,7 +31,7 @@ export function getClient(): Promise<SupabaseClient> {
   return client;
 }
 
-export function supabaseBackend(sb: SupabaseClient): SyncBackend {
+export function reviewBackend(sb: SupabaseClient): SyncBackend<ReviewRecord> {
   return {
     async push(records: readonly ReviewRecord[]) {
       const rows = records.map((r) => ({
@@ -44,7 +46,7 @@ export function supabaseBackend(sb: SupabaseClient): SyncBackend {
       const { error } = await sb.from(TABLE).upsert(rows, { onConflict: 'user_id,id', ignoreDuplicates: true });
       if (error) throw new Error(error.message);
     },
-    async pull(after: number, limit: number): Promise<ServerRecord[]> {
+    async pull(after: number, limit: number): Promise<ServerRecord<ReviewRecord>[]> {
       const { data, error } = await sb
         .from(TABLE)
         .select('id, card_id, rating, reviewed_at, duration_ms, device_id, scheduler, seq, created_at')
@@ -65,6 +67,21 @@ export function supabaseBackend(sb: SupabaseClient): SyncBackend {
           scheduler: x.scheduler,
         },
       }));
+    },
+  };
+}
+
+/** The practice log. The server keeps each record whole, so a new field needs no change there. */
+export function practiceBackend(sb: SupabaseClient): SyncBackend<PracticeRecord> {
+  return {
+    async push(records) {
+      const { error } = await sb.from('logic_practice').upsert(records.map((r) => ({ id: r.id, data: r })), { onConflict: 'user_id,id', ignoreDuplicates: true });
+      if (error) throw new Error(error.message);
+    },
+    async pull(after, limit) {
+      const { data, error } = await sb.from('logic_practice').select('data, seq, created_at').gt('seq', after).order('seq').limit(limit);
+      if (error) throw new Error(error.message);
+      return (data as { data: PracticeRecord; seq: number; created_at: string }[]).map((x) => ({ seq: Number(x.seq), receivedAt: Date.parse(x.created_at), record: x.data }));
     },
   };
 }

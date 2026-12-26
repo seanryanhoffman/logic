@@ -22,7 +22,7 @@ M8, Lojban part 1. Sounds lessons, the audio pipeline, record-and-compare and sh
 
 M9, Lojban part 2. The rest of la karda's coverage, reading and listening with tap-to-gloss, "think in it" and timed drills, the Claude copy-and-paste bridge, Sean's README, and the list of what isn't done. This completes BRIEF.md's v1 done list.
 
-M10 onward. One milestone per course, in the design's order, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus for Sean's approval and ends with its capstone. Course 5's milestone adds ProbLog, WebPPL, the Bayesian-network engine and the calibration track. Course 13's milestone builds the Codespace runner and the one-time Rattle and AnTT build. Lojprob (Course 5L) gets its own milestone right after Course 5's: import the lojprob repo's lexicon, corpus, course and grammar from a pinned commit as the second language pack (extending Lojban), build its parser, port its trap checker, and generate its cards (see the design's Lojprob paragraph, decided 2026-12-19 under BRIEF.md Addendum 9).
+M10 onward. One milestone per course, in the design's order, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus (Claude's choice while Sean has delegated approvals, BRIEF.md Addendum 9) and ends with its capstone. Course 5's milestone adds ProbLog, WebPPL, the Bayesian-network engine and the calibration track. Course 13's milestone builds the Codespace runner and the one-time Rattle and AnTT build. Lojprob (Course 5L) gets its own milestone right after Course 5's: import the lojprob repo's lexicon, corpus, course and grammar from a pinned commit as the second language pack (extending Lojban), build its parser, port its trap checker, and generate its cards (see the design's Lojprob paragraph, decided 2026-12-19 under BRIEF.md Addendum 9).
 
 ## M1 DETAILS
 
@@ -107,3 +107,17 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *Skipping a unit.* `src/engine/units.ts`: five to eight questions from across a unit, one slip allowed. Passing adds one entry to the review log under the unit's own id ("skills/unit-3"), so it syncs and backs up like a review; bringing the unit back adds another, and the latest counts.
 
 *Tests.* The sandbox tasks run in four files side by side (`tests/sandboxTasks.ts`), and the browser test's sections run three at a time (`ONLY=word node scripts/e2e.mjs` runs just the matching ones).
+
+## M9 DETAILS
+
+*The course's second half.* Units 6 to 9 of `content/lojban/course.json`: sentences inside sentences, time, place and reasons, shades of meaning, words and real talk, ending with a mixed capstone. The whole course is now 47 lessons and 1,272 cards.
+
+*Think cards.* A new kind, `think`: a picture in emoji, a question in Lojban, or both, answered in Lojban. The English shows only after the answer. Graded like `write`.
+
+*Readings.* `content/lojban/readings.json`: eight texts, each marked as quoted (Tatoeba, CC BY 2.0 FR), adapted (Lojban for Beginners, CC BY 2.5) or written by AI, with the credit on the page. The list shows how many of the words you've met.
+
+*The practice log.* `src/engine/practice.ts`: one record for each line, drill, reading or chat answer, in its own append-only table. It never touches the schedule. Backups are now version 2 and hold it; version 1 files still import. `supabase/migrations/0002_logic_practice.sql` is its sync table, not applied yet.
+
+*Drills.* `src/engine/drill.ts` makes questions only from cards already studied: words, words by ear, places, and naming rules for logic.
+
+*The Claude bridge.* `src/engine/bridge.ts` writes the message to paste and reads the answer back; `src/ui/practice/Bridge.tsx` runs each Lojban line through the parser. Nothing is sent by the app.

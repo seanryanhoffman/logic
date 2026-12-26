@@ -20,6 +20,14 @@ describe('local store', () => {
     await expect(store.addReview({ ...r('one', 1), rating: 1 })).rejects.toThrow();
     expect((await store.allReviews())[0].rating).toBe(3);
   });
+  it('keeps practice the same way: added once, merged, never overwritten', async () => {
+    const store = openStore('t-practice');
+    const p = { id: 'p', at: 1, kind: 'drill' as const, course: 'lojban', ref: 'meaning', right: 9, asked: 10, durationMs: 60_000, deviceId: 'd' };
+    await store.addPractice(p);
+    await expect(store.addPractice({ ...p, right: 0 })).rejects.toThrow();
+    expect(await store.importPractice([{ ...p, right: 0 }, { ...p, id: 'q', at: 2 }])).toBe(1);
+    expect((await store.allPractice()).map((x) => [x.id, x.right])).toEqual([['p', 9], ['q', 9]]);
+  });
   it('imports by merging, so importing twice adds nothing the second time', async () => {
     const store = openStore('t-import');
     await store.addReview(r('a', 1));

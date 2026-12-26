@@ -7,7 +7,7 @@ const day = (d: Date) => d.toLocaleDateString([], { month: 'long', day: 'numeric
 
 /** What you know and how fast the courses are moving. No streaks, by design. */
 export function ProgressScreen({ data, courses }: { data: AppData; courses: CourseDef[] }) {
-  const p = computeProgress({ courses, records: data.records, states: data.states, now: new Date(), newCardsPerDay: data.settings.newCardsPerDay });
+  const p = computeProgress({ courses, records: data.records, practice: data.practice, states: data.states, now: new Date(), newCardsPerDay: data.settings.newCardsPerDay });
   const perDay = p.pace.perDay < 10 ? p.pace.perDay.toFixed(1).replace(/\.0$/, '') : String(Math.round(p.pace.perDay));
   return (
     <main className="page">
@@ -42,6 +42,7 @@ export function ProgressScreen({ data, courses }: { data: AppData; courses: Cour
           <div className="stat"><span className="stat-n" data-testid="words">{p.language.words}</span><span className="stat-l">Lojban words</span><span className="stat-d">studied so far</span></div>
           <div className="stat"><span className="stat-n">{p.language.written}</span><span className="stat-l">sentences written</span><span className="stat-d">that you got right</span></div>
           <div className="stat"><span className="stat-n">{p.language.minutesSpeaking}</span><span className="stat-l">minutes speaking</span><span className="stat-d">on speaking cards</span></div>
+          <div className="stat"><span className="stat-n" data-testid="own-lines">{p.language.lines}</span><span className="stat-l">lines of your own</span><span className="stat-d">in the daily line and with Claude</span></div>
         </section>
       )}
 

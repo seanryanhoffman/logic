@@ -38,8 +38,11 @@ export function useSync(store: Store, onReceived: () => void): SyncController {
     running.current = true;
     setBusy(true);
     try {
-      const { getClient, supabaseBackend } = await import('./supabase');
-      const res = await syncOnce(supabaseBackend(await getClient()), store);
+      const { getClient, practiceBackend, reviewBackend } = await import('./supabase');
+      const sb = await getClient();
+      const reviews = await syncOnce(reviewBackend(sb), store.reviewLog);
+      const practice = await syncOnce(practiceBackend(sb), store.practiceLog);
+      const res = { sent: reviews.sent + practice.sent, received: reviews.received + practice.received };
       setLast({ at: new Date(), ...res });
       setError(null);
       if (res.received) onReceived();

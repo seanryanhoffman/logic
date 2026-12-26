@@ -35,7 +35,7 @@ export function SettingsScreen({ data, store, onChanged, sync }: Props) {
   }
 
   function exportBackup() {
-    const backup = makeBackup(data.records, data.settings);
+    const backup = makeBackup(data.records, data.practice, data.settings);
     const blob = new Blob([JSON.stringify(backup, null, 1)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -44,17 +44,18 @@ export function SettingsScreen({ data, store, onChanged, sync }: Props) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-    setMessage({ kind: 'ok', text: `Exported ${backup.reviews.length} reviews.` });
+    setMessage({ kind: 'ok', text: `Exported ${backup.reviews.length} reviews${backup.practice.length ? ` and ${backup.practice.length} practice entries` : ''}.` });
   }
 
   async function importBackup(file: File) {
     try {
       const backup = parseBackup(await file.text());
       const added = await store.importReviews(backup.reviews);
+      const practice = await store.importPractice(backup.practice);
       await onChanged();
       setMessage({
         kind: 'ok',
-        text: `Imported: ${added} new ${added === 1 ? 'review' : 'reviews'} added, ${backup.reviews.length - added} already here. Nothing was removed.`,
+        text: `Imported: ${added} new ${added === 1 ? 'review' : 'reviews'} added, ${backup.reviews.length - added} already here.${backup.practice.length ? ` Practice: ${practice} new.` : ''} Nothing was removed.`,
       });
     } catch (e) {
       setMessage({ kind: 'error', text: e instanceof Error ? e.message : String(e) });

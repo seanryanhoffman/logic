@@ -1,0 +1,197 @@
+[
+ {
+  "jbo": "do nelci ma",
+  "en": "What do you like?",
+  "after": 2
+ },
+ {
+  "jbo": "ma cmene do",
+  "en": "What's your name?",
+  "after": 2
+ },
+ {
+  "jbo": ".ui pei",
+  "en": "Are you happy about something?",
+  "after": 3
+ },
+ {
+  "jbo": "ma mamta do",
+  "en": "Who is your mother?",
+  "after": 3
+ },
+ {
+  "jbo": "do nitcu ma",
+  "en": "What do you need?",
+  "after": 3
+ },
+ {
+  "jbo": "do catlu ma",
+  "en": "What are you looking at?",
+  "after": 3
+ },
+ {
+  "jbo": "do ponse ma",
+  "en": "What do you have?",
+  "after": 4
+ },
+ {
+  "jbo": "do tcidu ma",
+  "en": "What are you reading?",
+  "after": 4
+ },
+ {
+  "jbo": "ma pendo do",
+  "en": "Who is your friend?",
+  "after": 4
+ },
+ {
+  "jbo": "lo do zdani cu mo",
+  "en": "What's your home like?",
+  "after": 4
+ },
+ {
+  "jbo": "do citka ma gi'e pinxe ma",
+  "en": "What do you eat, and what do you drink?",
+  "after": 4
+ },
+ {
+  "jbo": "do ca mo",
+  "en": "What are you doing now?",
+  "after": 5
+ },
+ {
+  "jbo": "do pu mo ca lo cerni",
+  "en": "What did you do in the morning?",
+  "after": 5
+ },
+ {
+  "jbo": "xo lo prenu cu xabju lo do zdani",
+  "en": "How many people live in your home?",
+  "after": 5
+ },
+ {
+  "jbo": "do djica lo nu mo",
+  "en": "What do you want to do?",
+  "after": 6
+ },
+ {
+  "jbo": "ma cinri do",
+  "en": "What interests you?",
+  "after": 6
+ },
+ {
+  "jbo": "do bilga lo nu mo",
+  "en": "What do you have to do?",
+  "after": 6
+ },
+ {
+  "jbo": "do kakne lo nu mo",
+  "en": "What can you do?",
+  "after": 6
+ },
+ {
+  "jbo": "ma nandu do",
+  "en": "What is hard for you?",
+  "after": 6
+ },
+ {
+  "jbo": "do morji ma",
+  "en": "What do you remember?",
+  "after": 6
+ },
+ {
+  "jbo": "do ba mo ca lo bavlamdei",
+  "en": "What will you do tomorrow?",
+  "after": 7
+ },
+ {
+  "jbo": "do pu viska ma ca lo cabdei",
+  "en": "What did you see today?",
+  "after": 7
+ },
+ {
+  "jbo": "mu'i ma do cilre fi la .lojban.",
+  "en": "Why are you learning Lojban?",
+  "after": 7
+ },
+ {
+  "jbo": "ma tcika lo nu do co'a cikna",
+  "en": "What time do you wake up?",
+  "after": 7
+ },
+ {
+  "jbo": "do pu mo ca lo prulamdei",
+  "en": "What did you do yesterday?",
+  "after": 7
+ },
+ {
+  "jbo": "do mo ca lo nu do tatpi",
+  "en": "What do you do when you're tired?",
+  "after": 7
+ },
+ {
+  "jbo": "do so'i roi mo",
+  "en": "What do you often do?",
+  "after": 7
+ },
+ {
+  "jbo": "ma cpana lo do jubme",
+  "en": "What's on your table?",
+  "after": 7
+ },
+ {
+  "jbo": "do gleki mu'i ma",
+  "en": "Why are you happy?",
+  "after": 7
+ },
+ {
+  "jbo": "do jinvi lo du'u la .lojban. cu mo",
+  "en": "What do you think of Lojban?",
+  "after": 8
+ },
+ {
+  "jbo": "ma kargu do",
+  "en": "What is expensive for you?",
+  "after": 8
+ },
+ {
+  "jbo": "do to'e nelci ma",
+  "en": "What do you dislike?",
+  "after": 8
+ },
+ {
+  "jbo": "do pinxe du'e ma",
+  "en": "What do you drink too much of?",
+  "after": 8
+ },
+ {
+  "jbo": "ma xamgu ca lo cabdei",
+  "en": "What was good today?",
+  "after": 8
+ },
+ {
+  "jbo": "ko tavla fi lo do lanzu",
+  "en": "Talk about your family.",
+  "after": 9
+ },
+ {
+  "jbo": "lo prulamdei cu mo",
+  "en": "What was yesterday like?",
+  "after": 9
+ },
+ {
+  "jbo": "do pu cilre ma",
+  "en": "What have you learned?",
+  "after": 9
+ },
+ {
+  "jbo": "ko tavla fi lo cinri cukta",
+  "en": "Talk about an interesting book.",
+  "after": 9
+ },
+ {
+  "jbo": "ma pu cmila gau do",
+  "en": "Who did you make laugh?",
+  "after": 9
+ }
+]

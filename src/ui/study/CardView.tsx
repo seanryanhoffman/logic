@@ -112,6 +112,7 @@ function Body(props: Props) {
     case 'say':
       return <Suspense fallback={null}><SayView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
     case 'write':
+    case 'think':
       return <Suspense fallback={null}><WriteView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
   }
 }

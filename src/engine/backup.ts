@@ -1,10 +1,12 @@
+import { isPracticeRecord, type PracticeRecord } from './practice';
 import type { Rating, ReviewRecord, Settings } from './types';
 
-// The backup file is the whole review log plus settings. Importing merges by record id, so it can
+// The backup file is the whole review log and practice log, plus settings. Version 1 had no practice
+// log; those files still import. Importing merges by record id, so it can
 // never remove or change a review that's already there.
 
 export const BACKUP_FORMAT = 'logic-backup';
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 
 export interface Backup {
   format: typeof BACKUP_FORMAT;
@@ -13,9 +15,10 @@ export interface Backup {
   deviceId: string;
   settings: Omit<Settings, 'deviceId'>;
   reviews: ReviewRecord[];
+  practice: PracticeRecord[];
 }
 
-export function makeBackup(reviews: readonly ReviewRecord[], settings: Settings, now = new Date()): Backup {
+export function makeBackup(reviews: readonly ReviewRecord[], practice: readonly PracticeRecord[], settings: Settings, now = new Date()): Backup {
   const { deviceId, ...rest } = settings;
   return {
     format: BACKUP_FORMAT,
@@ -24,6 +27,7 @@ export function makeBackup(reviews: readonly ReviewRecord[], settings: Settings,
     deviceId,
     settings: rest,
     reviews: [...reviews].sort((a, b) => a.reviewedAt - b.reviewedAt || (a.id < b.id ? -1 : 1)),
+    practice: [...practice].sort((a, b) => a.at - b.at || (a.id < b.id ? -1 : 1)),
   };
 }
 
@@ -61,13 +65,17 @@ export function parseBackup(text: string): Backup {
   if (!Array.isArray(d.reviews)) throw new Error('This backup has no review list.');
   const bad = d.reviews.findIndex((r) => !isRecord(r));
   if (bad >= 0) throw new Error(`Review number ${bad + 1} in this backup is damaged, so nothing was imported.`);
-  return d as Backup;
+  const practice = d.practice ?? []; // version 1 had none
+  if (!Array.isArray(practice) || (d.version >= 2 && d.practice === undefined)) throw new Error('This backup has no practice list.');
+  const badPractice = practice.findIndex((r) => !isPracticeRecord(r));
+  if (badPractice >= 0) throw new Error(`Practice entry number ${badPractice + 1} in this backup is damaged, so nothing was imported.`);
+  return { ...(d as Backup), practice };
 }
 
-/** The reviews from `incoming` that `existing` doesn't already have. */
-export function newRecords(existing: readonly ReviewRecord[], incoming: readonly ReviewRecord[]): ReviewRecord[] {
+/** The records from `incoming` that `existing` doesn't already have. */
+export function newRecords<T extends { id: string }>(existing: readonly T[], incoming: readonly T[]): T[] {
   const have = new Set(existing.map((r) => r.id));
-  const out: ReviewRecord[] = [];
+  const out: T[] = [];
   for (const r of incoming) {
     if (!have.has(r.id)) {
       have.add(r.id);

@@ -529,7 +529,7 @@ section('Lojban cards (phone)', async () => {
   check(true, 'lesson examples can be heard');
   await shot(p, '37-lojban-lesson-phone');
   await p.getByRole('button', { name: '← Lojban' }).click();
-  await p.getByRole('button', { name: 'Speaking practice' }).click();
+  await p.getByRole('button', { name: 'Open: Speaking practice' }).click();
   await p.getByTestId('speak-panel').waitFor();
   await p.getByRole('button', { name: 'Next sentence' }).click();
   check(true, 'speaking practice walks through studied sentences');
@@ -550,14 +550,142 @@ section('Lojban cards (phone)', async () => {
   await c.close();
 });
 
+section('practice (phone)', async () => {
+  const { c, p } = await seededPhone('practice', ['lojban/no-english/think-lo-gerku-cu-sipna'], scale);
+  await c.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const home = () => p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
+
+  // A card with a picture and a Lojban question, and no English until it's answered.
+  await p.getByRole('button', { name: /^Start today's session/ }).click();
+  const front = p.getByTestId('card-front');
+  await front.waitFor();
+  check((await front.textContent()).includes('ma sipna') && !(await p.locator('.card').textContent()).includes('The dog'), 'a «think» card shows a picture and a Lojban question, and no English');
+  await p.getByTestId('jbo-input').fill("lo gerku");
+  await p.getByTestId('jbo-input').press('Enter');
+  await p.getByTestId('feedback').getByText('Right.').waitFor();
+  check((await p.getByTestId('feedback').textContent()).includes('The dog is asleep.'), 'a short answer to the question counts, and then the English shows');
+  await shot(p, '40-think-card-phone');
+  await p.getByRole('button', { name: /Good/ }).click();
+  await p.getByRole('button', { name: 'Back to Today' }).first().click();
+
+  // The daily line, checked as it's typed, kept, and counted.
+  await p.getByRole('button', { name: 'Write today’s line' }).click();
+  await p.getByTestId('prompt').waitFor();
+  await p.getByTestId('lojban-input').fill('mi gunka gi’e tatpi');
+  await p.getByText('Grammatical.', { exact: true }).waitFor();
+  await shot(p, '41-daily-line-phone');
+  await p.getByRole('button', { name: 'Save the line' }).click();
+  await p.getByTestId('journal').getByText('mi gunka gi’e tatpi').waitFor();
+  await p.reload();
+  await p.getByText('You’ve written your line for today.').waitFor();
+  check(true, 'the daily line is checked, saved, and still there after a reload');
+
+  // A drill: right and wrong answers, a result, and no review added.
+  const before = await p.getByText(/reviews recorded/).textContent();
+  await p.getByRole('button', { name: 'One-minute drill' }).click();
+  await p.getByRole('button', { name: 'Start: Words' }).waitFor();
+  await shot(p, '42-drills-phone');
+  await p.getByRole('button', { name: 'Start: Words' }).click();
+  for (let i = 0; i < 4; i++) {
+    await p.locator('[data-testid=drill-question] .option:not([disabled])').first().click();
+    await p.locator('[data-testid=drill-question] .option.right').waitFor();
+    if (i === 0) await shot(p, '43-drill-phone');
+    await p.locator('[data-testid=drill-question] .option:not([disabled])').first().waitFor();
+  }
+  await p.getByRole('button', { name: 'Stop' }).click();
+  await p.getByTestId('drill-result').getByText(/^\d of 4 right$/).waitFor();
+  await p.getByRole('button', { name: 'Other drills' }).click();
+  await p.getByRole('button', { name: 'Start: Places' }).click();
+  await p.getByTestId('drill-question').getByText(/^Place \d of/).waitFor();
+  await p.getByRole('button', { name: 'Stop' }).click();
+  await home();
+  check((await p.getByText(/reviews recorded/).textContent()) === before, 'drills run, give a result, and add no review');
+
+  // A reading: tap a word, listen first, English on request, the questions.
+  await p.getByRole('button', { name: /^Lojban/ }).click();
+  await p.getByRole('button', { name: 'Open: Readings' }).click();
+  await p.getByTestId('readings').getByText(/You know \d+% of the words/).first().waitFor();
+  await shot(p, '44-readings-phone');
+  await p.getByRole('button', { name: 'Read: The new cat' }).click();
+  const third = p.getByTestId('reading-line').nth(2);
+  await third.getByRole('button', { name: 'barda', exact: true }).click();
+  await third.getByTestId('word-card').waitFor();
+  check((await third.getByTestId('word-card').textContent()).includes('x1 is big'), 'tapping a word in a reading shows its dictionary entry');
+  check(!(await third.textContent()).includes('The dog is big'), 'the English stays hidden until asked for');
+  await third.getByRole('button', { name: 'English' }).click();
+  await third.getByText('The dog is big and red.').waitFor();
+  await shot(p, '45-reading-phone');
+  await p.getByRole('button', { name: 'Listen first' }).click();
+  check(!(await third.textContent()).includes('lo gerku cu barda'), 'listen first hides the text');
+  await p.getByRole('button', { name: 'Show the text' }).click();
+  await p.getByRole('button', { name: 'a friend' }).click();
+  await p.getByRole('button', { name: "the dog's bread" }).click();
+  await p.getByRole('button', { name: 'lo gerku', exact: true }).last().click();
+  await p.getByTestId('reading-done').waitFor();
+  check(true, 'a reading’s questions are checked and kept');
+  await p.getByRole('button', { name: '← Lojban' }).click();
+
+  // The bridge to Claude: the message, a pasted answer with a good line and a bad one, and a reply.
+  await p.getByRole('button', { name: 'Open: Talk with Claude' }).click();
+  await p.getByRole('button', { name: 'Animals' }).click();
+  await p.getByRole('button', { name: 'Copy the message' }).click();
+  await p.getByText(/copied\. Paste it/).waitFor();
+  const message = await p.evaluate(() => navigator.clipboard.readText());
+  check(message.includes('animals') && message.includes(' gerku') && message.includes('"J:"'), 'the message for Claude has the topic, the words studied and the layout');
+  await shot(p, '46-claude-phone');
+  await p.getByTestId('bridge-reply').fill('**J:** xu do nelci lo mlatu\nE: Do you like cats?\nJ: mi nelci lo\nE: I like it.');
+  await p.getByTestId('line-ok').waitFor();
+  await p.getByTestId('line-bad').getByText(/Don’t learn from this line/).waitFor();
+  await p.getByRole('button', { name: /Copy a note asking Claude to fix it/ }).click();
+  await p.getByText(/A note about the rejected lines/).waitFor();
+  check((await p.evaluate(() => navigator.clipboard.readText())).includes('J: mi nelci lo'), 'a pasted answer is checked line by line, with a note to send back about the bad one');
+  await p.getByTestId('bridge-lines').scrollIntoViewIfNeeded();
+  await shot(p, '47-claude-answer-phone');
+  await p.getByTestId('lojban-input').fill('mi nelci lo mlatu');
+  await p.getByRole('button', { name: 'Copy my line' }).click();
+  await p.getByText(/Your line is copied/).waitFor();
+
+  // Everything practised is in the progress page and the backup, and comes back on another device.
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
+  check((await p.getByTestId('own-lines').textContent()) === '2', 'progress counts lines of your own');
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
+  const [download] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export backup' }).click()]);
+  const saved = JSON.parse(readFileSync(await download.path(), 'utf8'));
+  check(saved.version === 2 && saved.practice.length === 4, `the backup holds the practice log (${saved.practice.length} entries)`);
+  const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p2 = await c2.newPage();
+  watch(p2);
+  await p2.goto(URL);
+  await p2.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
+  await p2.getByTestId('import-input').setInputFiles(await download.path());
+  await p2.getByText(/Practice: 4 new/).waitFor();
+  await p2.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
+  await p2.getByText('You’ve written your line for today.').waitFor();
+  check(true, 'the practice log comes back from a backup on another device');
+  await c2.close();
+  await c.close();
+});
+
 section('nano, and skipping a unit (phone)', async () => {
   const { c, p } = await seededPhone('skip', ['skills/editing/do-new', 'skills/wsl/'], scale);
+  // The page itself pastes the command the moment "ready" first shows: a program started at once must
+  // still know the screen's size.
+  await p.evaluate(() => {
+    const seen = new MutationObserver(() => {
+      const box = document.querySelector('.xterm-helper-textarea');
+      if (!box || document.querySelector('[data-testid=sandbox-status]')?.textContent !== 'Sandbox ready') return;
+      seen.disconnect();
+      const data = new DataTransfer();
+      data.setData('text/plain', 'nano shopping.txt\r');
+      box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    });
+    seen.observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
   await p.getByRole('button', { name: /Start today's session/ }).click();
   await p.getByText('Sandbox ready').waitFor({ timeout: 90_000 });
   const keys = p.getByRole('toolbar', { name: 'Terminal keys' });
   const ctrl = async (k) => { await keys.getByRole('button', { name: 'Ctrl', exact: true }).click(); await p.keyboard.type(k); };
   await p.getByTestId('terminal').click();
-  await p.keyboard.type('nano shopping.txt\n');
   await p.locator('.xterm-rows').getByText(/GNU nano/).waitFor({ timeout: 20_000 });
   await p.keyboard.type('milk\neggs');
   await ctrl('o');

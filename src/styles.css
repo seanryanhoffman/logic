@@ -317,9 +317,10 @@ pre.commands { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font
 .map-links { margin-top: 10px; display: grid; gap: 6px; }
 .map-links .chip { font-size: 13.5px; min-height: 2.1rem; background: var(--panel3); }
 @media (max-width: 27rem) { .hdr .seg button { padding: 4px 9px; font-size: 13px; } }
+@media (max-width: 23.4rem) { .hdr .seg button { padding: 4px 7px; } }
 
 /* Lojban tab */
-.lojban textarea { font: inherit; font-size: max(16px, 1.1rem); width: 100%; padding: 0.55rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); resize: vertical; }
+.logic-input textarea { font: inherit; font-size: max(16px, 1.1rem); width: 100%; padding: 0.55rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); resize: vertical; }
 .lojban p { overflow-wrap: anywhere; }
 .lojban h2 { margin-top: 18px; }
 .examples button { min-height: 2.2rem; padding: 0.2rem 0.8rem; font-size: 14px; }
@@ -375,3 +376,26 @@ button.spoken { display: inline; border: 0; background: none; padding: 0; margin
 .sandbox-keys button.held { background: var(--accent); color: var(--panel2); border-color: var(--accent); }
 .lesson p, .lesson li { overflow-wrap: anywhere; }
 .front + .place-slots { margin-top: 12px; }
+.scene { font-size: 2.6rem; line-height: 1.25; margin: 0.5rem 0; white-space: pre-line; letter-spacing: 0.05em; }
+.tap-line { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 0; }
+.tap-line button { border: 0; border-bottom: 1px dotted var(--muted2); border-radius: 0; background: none; min-height: 0; padding: 4px 0; margin: 0 8px 4px 0; font: inherit; font-size: 18px; color: var(--ink); }
+.tap-line button.on { border-bottom: 2px solid var(--accent); }
+.tap-line button:disabled { opacity: 1; }
+.reading .phrase { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+.reading .phrase > div { min-width: 0; flex: 1; }
+.reading .english { text-decoration: none; text-align: left; color: var(--ink2); font-size: 14.5px; }
+.question { margin: 0 0 20px; }
+.journal { list-style: none; margin: 0; padding: 0; }
+.journal li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line-soft); overflow-wrap: anywhere; }
+.missed { margin: 0; padding-left: 1.1rem; }
+.missed li { margin: 4px 0; }
+.topics button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.checked { border-left: 2px solid var(--green); padding: 2px 0 2px 12px; margin: 12px 0; }
+.checked.bad { border-left-color: var(--warm); }
+.checked p { margin: 0 0 4px; }
+.checked > .jbo { font-size: 17px; }
+a.button { text-decoration: none; }
+.back-row { margin: 0; }
+.actions + .panel { margin-top: 18px; }
+.panel details { margin-top: 14px; }

@@ -56,6 +56,7 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   listen: { review: 15, first: 30 },
   say: { review: 25, first: 45 },
   write: { review: 30, first: 60 },
+  think: { review: 25, first: 45 },
 };
 
 /** Median answer time of recent reviews, in seconds, or a default with no history. */

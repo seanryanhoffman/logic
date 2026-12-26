@@ -2,7 +2,7 @@ import { FitAddon } from '@xterm/addon-fit';
 import { Terminal } from '@xterm/xterm';
 import '@xterm/xterm/css/xterm.css';
 import { useEffect, useRef, useState } from 'react';
-import { resetMachine, useGeneration, useMachine } from './useMachine';
+import { resetMachine, setTerminalSize, typeKeys, useGeneration, useMachine } from './useMachine';
 
 // The sandbox's terminal. Phone keyboards have no Tab, Ctrl or arrow keys, so a row of them sits
 // under the terminal.
@@ -52,6 +52,7 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
       } catch {
         // not laid out yet
       }
+      void setTerminalSize(t.cols, t.rows);
     };
     resize();
     window.addEventListener('resize', resize);
@@ -70,12 +71,10 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
     const sub = t.onData((d) => {
       const key = held.current && /^[a-z]$/i.test(d) ? String.fromCharCode(d.toUpperCase().charCodeAt(0) - 64) : d;
       if (held.current) hold(false);
-      machine.type(key);
+      typeKeys(key);
     });
-    const sized = t.onResize(({ cols, rows }) => void machine.resize(cols, rows));
     return () => {
       sub.dispose();
-      sized.dispose();
       machine.attach(null);
     };
   }, [machine]);
@@ -85,11 +84,11 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
     const t = term.current;
     if (!machine || !t) return;
     t.reset();
-    void machine.resize(t.cols, t.rows).then(() => machine.type('\x0c'));
+    void setTerminalSize(t.cols, t.rows).then(() => machine.type('\x0c'));
   }, [machine, generation]);
 
   const press = (seq: string) => {
-    machine?.type(seq);
+    typeKeys(seq);
     term.current?.focus();
   };
 

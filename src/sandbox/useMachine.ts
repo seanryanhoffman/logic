@@ -34,6 +34,41 @@ const setStatus = (s: MachineStatus) => {
   listeners.forEach((l) => l(s));
 };
 
+// "Ready" has to mean ready: the terminal's size is set and any waiting reset is done. Otherwise a
+// program started at once (nano, say) draws for the wrong screen size.
+let live: Machine | null = null;
+let wanted: [cols: number, rows: number] | null = null;
+let resets = 0;
+let early = '';
+
+function ready(m: Machine): void {
+  if (resets > 0) return; // a reset is about to run; it says "ready" when it's done
+  setStatus({ phase: 'ready' });
+  const keys = early;
+  early = '';
+  if (keys) m.type(keys);
+}
+
+/** The terminal's size, which may be known before the machine is up. */
+export async function setTerminalSize(cols: number, rows: number): Promise<void> {
+  wanted = [cols, rows];
+  await live?.resize(cols, rows);
+}
+
+/** Keys from the terminal. Ones typed before the machine is ready wait for it. */
+export function typeKeys(text: string): void {
+  if (live && status.phase === 'ready') live.type(text);
+  else early += text;
+}
+
+/** The last step of starting up. */
+async function started(m: Machine): Promise<Machine> {
+  live = m;
+  if (wanted) await m.resize(...wanted);
+  ready(m);
+  return m;
+}
+
 async function fetchBuffer(path: string): Promise<ArrayBuffer> {
   const res = await fetch(`${BASE}${path}`);
   if (!res.ok) throw new Error(`Couldn't load ${path} (${res.status}).`);
@@ -53,8 +88,7 @@ async function start(): Promise<Machine> {
   if (saved) {
     clean = saved.state;
     const m = new Machine({ V86, wasm: wasmUrl, bios, vgaBios, kernel, state: saved.state });
-    setStatus({ phase: 'ready' });
-    return m;
+    return started(m);
   }
   setStatus({ phase: 'booting' });
   const m = new Machine({ V86, wasm: wasmUrl, bios, vgaBios, kernel });
@@ -62,8 +96,7 @@ async function start(): Promise<Machine> {
   await m.run('true'); // the checker is up too
   clean = await m.save();
   await db.states.put({ key, state: clean }).catch(() => undefined);
-  setStatus({ phase: 'ready' });
-  return m;
+  return started(m);
 }
 
 export function getMachine(): Promise<Machine> {
@@ -77,20 +110,27 @@ export function getMachine(): Promise<Machine> {
 
 /** Puts the sandbox back exactly as it was when it first booted, then runs a task's setup, if any. */
 export async function resetMachine(setup?: string): Promise<void> {
-  const m = await getMachine();
-  if (!clean) return;
-  setStatus({ phase: 'resetting' });
+  resets++;
+  early = '';
+  if (live) setStatus({ phase: 'resetting' });
+  let m: Machine | null = null;
+  let problem: string | null = null;
   try {
-    await m.restore(clean);
-    if (setup) await m.setup(setup);
-    await m.resizeAgain(); // before "ready", or a program started at once would draw for the wrong size
-    setStatus({ phase: 'ready' });
+    m = await getMachine();
+    if (clean) {
+      setStatus({ phase: 'resetting' });
+      await m.restore(clean);
+      if (setup) await m.setup(setup);
+      await m.resizeAgain(); // the restored machine doesn't know the terminal's size
+    }
   } catch (e) {
-    setStatus({ phase: 'error', message: e instanceof Error ? e.message : String(e) });
-  } finally {
-    generation++;
-    genListeners.forEach((l) => l(generation));
+    problem = e instanceof Error ? e.message : String(e);
   }
+  resets--;
+  if (problem !== null) setStatus({ phase: 'error', message: problem });
+  else if (m) ready(m);
+  generation++;
+  genListeners.forEach((l) => l(generation));
 }
 
 /** The number of resets so far, as React state. */

@@ -13,20 +13,19 @@ export function speakable(course: CourseDef, data: AppData): Phrase[] {
       if (!data.states.has(c.id)) continue;
       if (c.kind === 'say') add(c.text, c.en);
       else if (c.kind === 'word' && c.example) add(c.example.jbo, c.example.en);
-      else if (c.kind === 'write') add(c.answer, c.en);
+      else if (c.kind === 'write' || c.kind === 'think') add(c.answer, c.en);
       else if (c.kind === 'listen' && c.en) add(c.text, c.en);
     }
   }
   return [...seen.values()];
 }
 
-export function SpeakingPractice({ course, data, onBack }: { course: CourseDef; data: AppData; onBack: () => void }) {
+export function SpeakingPractice({ course, data }: { course: CourseDef; data: AppData }) {
   const list = useMemo(() => speakable(course, data).map((p) => ({ p, r: Math.random() })).sort((a, b) => a.r - b.r).map((x) => x.p), [course, data]);
   const [at, setAt] = useState(0);
   const p = list[at % Math.max(1, list.length)];
   return (
-    <main className="page">
-      <button className="link" onClick={onBack}>← {course.title}</button>
+    <>
       <h1>Speaking practice</h1>
       {!p ? (
         <p>Sentences show up here once you’ve studied them. Start with the first lessons.</p>
@@ -41,6 +40,6 @@ export function SpeakingPractice({ course, data, onBack }: { course: CourseDef; 
           <div className="actions"><button className="primary" onClick={() => setAt(at + 1)}>Next sentence</button></div>
         </>
       )}
-    </main>
+    </>
   );
 }

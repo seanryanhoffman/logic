@@ -1,3 +1,4 @@
+import type { JournalPrompt, Reading } from '../engine/practice';
 import type { CourseDef } from '../engine/types';
 import type { SoundTable } from './pack';
 
@@ -39,11 +40,23 @@ export function shownLojban(courses: readonly CourseDef[]): { where: string; tex
         else if (k.kind === 'places') bare(k.id, k.word);
         else if (k.kind === 'listen') bare(k.id, k.text, ...(k.hear ?? []));
         else if (k.kind === 'say') bare(k.id, k.text);
-        else if (k.kind === 'write') bare(k.id, k.answer, ...(k.also ?? []));
+        else if (k.kind === 'write' || k.kind === 'think') bare(k.id, k.kind === 'think' ? k.ask : undefined, k.answer, ...(k.also ?? []));
       }
     }
   }
   return out;
+}
+
+/** The Lojban in a course's readings and daily prompts, all of which can be played. */
+export function practiceLojban(readings: readonly Reading[], prompts: readonly JournalPrompt[]): { where: string; text: string }[] {
+  const quoted = (s: string) => [...s.matchAll(/«([^»]+)»/g)].map((m) => m[1]!);
+  return [
+    ...readings.flatMap((r) => [
+      ...r.lines.map((l) => ({ where: `reading ${r.id}`, text: l.jbo })),
+      ...[r.intro, r.credit, ...r.questions.flatMap((q) => [q.q, q.explain ?? '', ...q.choices])].flatMap(quoted).map((text) => ({ where: `reading ${r.id}`, text })),
+    ]),
+    ...prompts.map((p) => ({ where: 'daily prompts', text: p.jbo })),
+  ];
 }
 
 /** The IPA a pack's sound table gives for a spelling, without stress marks. */

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ListenCard, PlacesCard, SayCard, WordCard, WriteCard } from '../../engine/types';
+import type { ListenCard, PlacesCard, SayCard, WordCard, ThinkCard, WriteCard } from '../../engine/types';
 import { clipName } from '../../lang/audio';
 import { distance, gradeWriting, type WritingGrade } from '../../lang/lojban/grade';
 import { LojbanViewer } from '../../lang/lojban/view';
@@ -189,7 +189,8 @@ export function SayView({ card, outcome, onAnswer }: Props<SayCard>) {
   );
 }
 
-export function WriteView({ card, outcome, onAnswer }: Props<WriteCard>) {
+/** Write in Lojban, from English (`write`) or from a picture or a Lojban question (`think`). */
+export function WriteView({ card, outcome, onAnswer }: Props<WriteCard | ThinkCard>) {
   const [lang, setLang] = useState<Language | null>(null);
   const [failed, setFailed] = useState(false);
   const [value, setValue] = useState('');
@@ -216,8 +217,18 @@ export function WriteView({ card, outcome, onAnswer }: Props<WriteCard>) {
   });
   return (
     <>
-      <p className="muted small">Write it in Lojban.</p>
-      <p className="front" data-testid="card-front"><Rich text={card.en} /></p>
+      {card.kind === 'write' ? (
+        <>
+          <p className="muted small">Write it in Lojban.</p>
+          <p className="front" data-testid="card-front"><Rich text={card.en} /></p>
+        </>
+      ) : (
+        <div data-testid="card-front">
+          <p className="muted small">{card.ask ? 'Answer in Lojban. No English this time.' : 'Say what you see, in Lojban. The simplest true sentence will do.'}</p>
+          {card.show && <p className="scene" role="img" aria-label="Picture">{card.show}</p>}
+          {card.ask && <p className="front"><Jbo text={card.ask} /> <PlayButtons text={card.ask} /></p>}
+        </div>
+      )}
       <JboInput label="Your Lojban sentence" value={value} onChange={(v) => { setValue(v); if (!outcome) setGrade(null); }} onEnter={check} disabled={outcome !== null} />
       {failed && <p className="error">The Lojban parser couldn’t be loaded. It needs a connection the first time.</p>}
       {waiting && !failed && <p className="muted small">Loading the Lojban parser…</p>}
@@ -245,6 +256,7 @@ export function WriteView({ card, outcome, onAnswer }: Props<WriteCard>) {
         <div className={`feedback ${grade?.verdict === 'right' ? 'right' : grade?.verdict === 'different' ? 'close' : 'wrong'}`} role="status" data-testid="feedback">
           <p className="verdict-line">{grade?.verdict === 'right' ? 'Right.' : grade?.verdict === 'different' ? 'Grammatical, but not an answer I know.' : 'One way to say it:'}</p>
           <p><Jbo text={card.answer} /> <PlayButtons text={card.answer} auto /></p>
+          {card.kind === 'think' && <p className="muted"><Rich text={card.en} /></p>}
           {grade?.verdict === 'different' && (
             <>
               <p className="small">The parser checks grammar, not meaning, so compare for yourself. If yours says the same thing another way, rate it Good.</p>

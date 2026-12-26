@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { PracticeRecord } from '../src/engine/practice';
 import { makeBackup, mergeLogs, newRecords, parseBackup } from '../src/engine/backup';
 import { applyReview, getScheduler, previewDue, replay, SCHEDULER_ID } from '../src/engine/scheduler';
 import { pickNew, buildSession, newIntroducedToday } from '../src/engine/session';
@@ -61,10 +62,23 @@ describe('backup and merging', () => {
   it('newRecords returns only what is missing', () => {
     expect(newRecords(a, b).map((r) => r.id)).toEqual([b[0].id]);
   });
+  const practice: PracticeRecord[] = [{ id: 'p1', at: T0, kind: 'journal', course: 'lojban', ref: 'do mo', text: 'mi gleki', right: 1, asked: 1, durationMs: 4000, deviceId: 'a' }];
+  it('a version-1 file, from before the practice log, still imports whole', () => {
+    const v1 = { format: 'logic-backup', version: 1, exportedAt: 'x', deviceId: 'a', settings: { newCardsPerDay: 20, sessionMinutes: 60 }, reviews: a };
+    const back = parseBackup(JSON.stringify(v1));
+    expect(back.reviews).toEqual(a);
+    expect(back.practice).toEqual([]);
+  });
+  it('rejects a damaged or missing practice list', () => {
+    const v2 = { format: 'logic-backup', version: 2, reviews: a };
+    expect(() => parseBackup(JSON.stringify(v2))).toThrow(/no practice list/);
+    expect(() => parseBackup(JSON.stringify({ ...v2, practice: [{ ...practice[0], kind: 'other' }] }))).toThrow(/Practice entry number 1/);
+  });
   it('a backup survives a round trip through text', () => {
-    const backup = makeBackup(a, { deviceId: 'a', newCardsPerDay: 20, sessionMinutes: 60 }, new Date(T0));
+    const backup = makeBackup(a, practice, { deviceId: 'a', newCardsPerDay: 20, sessionMinutes: 60 }, new Date(T0));
     const back = parseBackup(JSON.stringify(backup));
     expect(back.reviews).toEqual(a);
+    expect(back.practice).toEqual(practice);
     expect(back.settings).toEqual({ newCardsPerDay: 20, sessionMinutes: 60 });
   });
   it('rejects files that are not backups, are too new, or are damaged', () => {

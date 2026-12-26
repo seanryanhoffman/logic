@@ -1,6 +1,8 @@
 import { buildSession } from '../engine/session';
+import { sameDay } from '../engine/practice';
 import type { CourseDef, PlacedCard } from '../engine/types';
 import type { AppData } from './App';
+import { practiceFor, type PracticeName } from './practice/Practice';
 import type { SessionKind } from './Session';
 
 interface Props {
@@ -9,9 +11,10 @@ interface Props {
   courses: CourseDef[];
   onStart: (kind: SessionKind) => void;
   onCourse: (id: string) => void;
+  onPractice: (id: string, practice: PracticeName) => void;
 }
 
-export function Home({ data, cards, courses, onStart, onCourse }: Props) {
+export function Home({ data, cards, courses, onStart, onCourse, onPractice }: Props) {
   const now = new Date();
   const plan = buildSession({
     cards,
@@ -23,6 +26,9 @@ export function Home({ data, cards, courses, onStart, onCourse }: Props) {
   });
   const nothing = plan.dueCount === 0 && plan.newAvailableToday === 0;
   const next = nothing ? nextDue(data, now) : null;
+  // Two short things to do outside the session, once a course that has them is under way.
+  const speaking = courses.find((c) => c.decks.some((d) => d.cards.some((k) => data.states.has(k.id))) && practiceFor(c, data).includes('line'));
+  const wroteToday = data.practice.some((p) => p.kind === 'journal' && sameDay(p.at, now));
 
   return (
     <main className="page">
@@ -50,6 +56,17 @@ export function Home({ data, cards, courses, onStart, onCourse }: Props) {
           </div>
         )}
       </section>
+
+      {speaking && (
+        <section className="panel" aria-label="Short practice">
+          <h2>Short practice</h2>
+          <p className="muted">{wroteToday ? 'You’ve written your line for today.' : `A line of ${speaking.title}, or a minute of speed. Neither changes your reviews.`}</p>
+          <div className="actions">
+            <button onClick={() => onPractice(speaking.id, 'line')}>{wroteToday ? 'Write another line' : 'Write today’s line'}</button>
+            <button onClick={() => onPractice(speaking.id, 'drill')}>One-minute drill</button>
+          </div>
+        </section>
+      )}
 
       <section className="panel" aria-label="Courses">
         <h2>Courses</h2>

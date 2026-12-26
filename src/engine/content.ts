@@ -255,7 +255,11 @@ function checkCard(card: CardDef): string[] {
         if (!text(card.en)) e.push('needs its English');
         break;
       case 'write':
-        if (!text(card.en)) e.push('needs the English to write');
+      case 'think':
+        if (card.kind === 'think' && card.show === undefined && card.ask === undefined) e.push('needs a picture or a question');
+        if (card.kind === 'think' && card.show !== undefined && (!text(card.show) || !/\p{Extended_Pictographic}/u.test(card.show) || /\p{L}/u.test(card.show))) e.push('show must be a picture in emoji, without words');
+        if (card.kind === 'think' && card.ask !== undefined) e.push(...bareLojban(card.ask, 'ask'));
+        if (!text(card.en)) e.push('needs its English');
         e.push(...bareLojban(card.answer, 'answer'));
         if (card.also !== undefined && (!Array.isArray(card.also) || !card.also.every((a) => !bareLojban(a, 'also').length))) e.push('also must be a list of plain Lojban');
         break;

@@ -4,11 +4,11 @@ Sync is built and tested, but it's switched off until it has a Supabase project 
 
 ## WHAT I RECOMMEND
 
-*Use the Supabase project you already have.* Your account has one free project ("seanhoff561's Project"), which another app of yours uses (it has `userdata` and `chat` tables). The logic app would add one new table, `logic_reviews`, with its own rules, and touch nothing else. One project instead of two also means it's used more often, so the free tier's pause after a quiet week happens less. The other choice is a second free project just for this app; the steps are the same, plus creating it.
+*Use the Supabase project you already have.* Your account has one free project ("seanhoff561's Project"), which another app of yours uses (it has `userdata` and `chat` tables). The logic app would add two new tables, `logic_reviews` and `logic_practice` (your written lines, drills and readings), with their own rules, and touch nothing else. One project instead of two also means it's used more often, so the free tier's pause after a quiet week happens less. The other choice is a second free project just for this app; the steps are the same, plus creating it.
 
 ## STEP 1: TELL CLAUDE "GO AHEAD WITH SYNC"
 
-Claude then adds the table from `supabase/migrations/0001_logic_reviews.sql` to the project, puts the project's address and its publishable key into `src/sync/config.ts` (both are meant to be public; the table's rules let each signed-in person reach only their own reviews), and publishes the app.
+Claude then adds the tables from the two files in `supabase/migrations/` to the project, puts the project's address and its publishable key into `src/sync/config.ts` (both are meant to be public; the tables' rules let each signed-in person reach only their own records), and publishes the app.
 
 ## STEP 2: TWO SETTINGS IN THE SUPABASE DASHBOARD
 

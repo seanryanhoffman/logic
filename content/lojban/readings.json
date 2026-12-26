@@ -1,0 +1,694 @@
+[
+  {
+    "id": "new-cat",
+    "title": "The new cat",
+    "after": 4,
+    "made": "written",
+    "intro": "Alice has a new cat. The dog has opinions.",
+    "credit": "Written for this app by Claude, an AI, and labelled so on purpose. Every line passes the parser and was checked against the dictionary, but no fluent speaker has read it.",
+    "lines": [
+      {
+        "jbo": "coi .i mi'e .alis.",
+        "en": "Hello. I'm Alice."
+      },
+      {
+        "jbo": "mi ponse lo gerku",
+        "en": "I have a dog."
+      },
+      {
+        "jbo": "lo gerku cu barda gi'e xunre",
+        "en": "The dog is big and red."
+      },
+      {
+        "jbo": "ri nelci lo nanba",
+        "en": "He likes bread."
+      },
+      {
+        "jbo": "lo pendo be mi cu dunda lo mlatu mi",
+        "en": "My friend gives me a cat."
+      },
+      {
+        "jbo": "lo mlatu cu cmalu gi'e melbi",
+        "en": "The cat is small and beautiful."
+      },
+      {
+        "jbo": "lo gerku cu catlu lo mlatu",
+        "en": "The dog looks at the cat."
+      },
+      {
+        "jbo": "lo mlatu na catlu lo gerku",
+        "en": "The cat doesn't look at the dog."
+      },
+      {
+        "jbo": "lo mlatu cu citka lo nanba pe lo gerku",
+        "en": "The cat eats the dog's bread."
+      },
+      {
+        "jbo": ".oi lo gerku na gleki",
+        "en": "Oh no, the dog isn't happy."
+      },
+      {
+        "jbo": "xu lo gerku cu terpa lo mlatu",
+        "en": "Is the dog afraid of the cat?"
+      },
+      {
+        "jbo": "go'i",
+        "en": "Yes, he is."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who gives Alice the cat?",
+        "choices": [
+          "her mother",
+          "a friend",
+          "nobody: it walked in"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What does the cat eat?",
+        "choices": [
+          "fish",
+          "the dog's bread",
+          "nothing"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "«ma terpa»",
+        "choices": [
+          "lo gerku",
+          "lo mlatu"
+        ],
+        "answer": 0,
+        "explain": "«lo gerku cu terpa lo mlatu»: the big one is afraid of the small one."
+      }
+    ]
+  },
+  {
+    "id": "daily-lines",
+    "title": "Things people say",
+    "after": 7,
+    "made": "quoted",
+    "intro": "Short sentences that real people wrote in Lojban, about ordinary things. Each one stands on its own.",
+    "credit": "Sentences by FB, menkei, arihato, keegi, User4473 and xekri from the Tatoeba project (tatoeba.org), under CC BY 2.0 FR. Picked and put in this order for the app; dots and small slips in spelling evened out.",
+    "lines": [
+      {
+        "jbo": "xu do nitcu lo jdini",
+        "en": "Do you need money?"
+      },
+      {
+        "jbo": "do klama ti fu ma",
+        "en": "How did you come here?"
+      },
+      {
+        "jbo": "lo do gerku cu mutce barda",
+        "en": "Your dog is very big."
+      },
+      {
+        "jbo": "lo mi gerku cu blabi",
+        "en": "My dog is white."
+      },
+      {
+        "jbo": "mi nelci lo do karce",
+        "en": "I like your car."
+      },
+      {
+        "jbo": "lo va zdani cu barda",
+        "en": "That house is big."
+      },
+      {
+        "jbo": "xu do bajra ca ro djedi",
+        "en": "Do you go running every day?"
+      },
+      {
+        "jbo": "ko na bajra .i ko masno cadzu",
+        "en": "Don't run. Walk slowly."
+      },
+      {
+        "jbo": "lo mi bruna cu sutra tavla",
+        "en": "My brother talks fast."
+      },
+      {
+        "jbo": "lo cipni cu vofli ga'u lo tricu",
+        "en": "Birds are flying above the trees."
+      },
+      {
+        "jbo": "mi na ponse lo jdini",
+        "en": "I don't have any money."
+      },
+      {
+        "jbo": "mi mutce nelci lo solri",
+        "en": "I like the sun a lot."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Which sentence asks how someone travelled?",
+        "choices": [
+          "«do klama ti fu ma»",
+          "«xu do bajra ca ro djedi»"
+        ],
+        "answer": 0,
+        "explain": "Place 5 of «klama» is the way of getting there, and «fu» marks it."
+      },
+      {
+        "q": "What does the brother do?",
+        "choices": [
+          "He walks slowly",
+          "He talks fast",
+          "He runs every day"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "mornings",
+    "title": "Good morning, John",
+    "after": 6,
+    "made": "written",
+    "intro": "John and his computer. It isn't a good day for either of them.",
+    "credit": "Written for this app by Claude, an AI, and labelled so on purpose. Every line passes the parser and was checked against the dictionary, but no fluent speaker has read it.",
+    "lines": [
+      {
+        "jbo": "ca lo cerni la .djan. cu djica lo nu sipna",
+        "en": "In the morning John wants to sleep."
+      },
+      {
+        "jbo": "ku'i la .djan. cu bilga lo nu gunka",
+        "en": "But he has to work."
+      },
+      {
+        "jbo": "la .djan. cu pinxe lo ckafi gi'e catlu lo skami",
+        "en": "John drinks coffee and looks at the computer."
+      },
+      {
+        "jbo": "lo skami cu cusku lu coi .djan. li'u",
+        "en": "The computer says \"Hello, John\"."
+      },
+      {
+        "jbo": "la .djan. na jimpe lo du'u lo skami cu djica ma kau",
+        "en": "John doesn't understand what the computer wants."
+      },
+      {
+        "jbo": "la .djan. cu cusku lu do djica lo nu mi mo li'u",
+        "en": "John says \"What do you want me to do?\""
+      },
+      {
+        "jbo": "lo skami cu cusku lu ko denpa li'u",
+        "en": "The computer says \"Wait\"."
+      },
+      {
+        "jbo": "la .djan. cu denpa .i ri tatpi",
+        "en": "John waits. He's tired."
+      },
+      {
+        "jbo": "lo skami cu cusku lu ko denpa li'u",
+        "en": "The computer says \"Wait\"."
+      },
+      {
+        "jbo": "la .djan. cu troci lo nu cusku lo xamgu",
+        "en": "John tries to say something nice."
+      },
+      {
+        "jbo": "ku'i la .djan. na kakne",
+        "en": "But he can't."
+      },
+      {
+        "jbo": "la .djan. cu sipna .i lo skami cu denpa",
+        "en": "John sleeps. The computer waits."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does John get up?",
+        "choices": [
+          "He's hungry",
+          "He has to work",
+          "The computer wakes him"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What does the computer say, twice?",
+        "choices": [
+          "«ko denpa»",
+          "«coi .djan.»",
+          "«ko sipna»"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Who is waiting at the end?",
+        "choices": [
+          "John",
+          "the computer"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "fox",
+    "title": "The fox and the fruit",
+    "after": 7,
+    "made": "written",
+    "intro": "An old fable by Aesop, told again in easy Lojban. New words: «lorxu», fox; «grute», fruit; «plipe», to jump. «.i mu'i bo» gives a reason; turned round with «se», «.i se mu'i bo» gives what follows from it: *that's why*.",
+    "credit": "Written for this app by Claude, an AI, and labelled so on purpose. Every line passes the parser and was checked against the dictionary, but no fluent speaker has read it.",
+    "lines": [
+      {
+        "jbo": "lo lorxu cu mutce lo ka xagji",
+        "en": "A fox is very hungry."
+      },
+      {
+        "jbo": "lo lorxu cu viska lo grute poi cpana lo bitmu",
+        "en": "The fox sees fruit that is on top of a wall."
+      },
+      {
+        "jbo": "lo grute cu simlu lo ka mutce xamgu",
+        "en": "The fruit looks very good."
+      },
+      {
+        "jbo": "lo lorxu cu djica lo nu citka lo grute",
+        "en": "The fox wants to eat the fruit."
+      },
+      {
+        "jbo": ".i se mu'i bo lo lorxu cu plipe",
+        "en": "That's why the fox jumps."
+      },
+      {
+        "jbo": "ku'i ri na snada",
+        "en": "But he doesn't succeed."
+      },
+      {
+        "jbo": "lo lorxu cu re roi plipe .i ba bo ci roi plipe",
+        "en": "The fox jumps twice, and then three times."
+      },
+      {
+        "jbo": "lo lorxu co'a tatpi",
+        "en": "The fox is getting tired."
+      },
+      {
+        "jbo": "ri co'u troci gi'e cliva",
+        "en": "He stops trying and leaves."
+      },
+      {
+        "jbo": "lo lorxu cu cusku lu lo grute cu xlali li'u",
+        "en": "The fox says \"The fruit is bad\"."
+      },
+      {
+        "jbo": "lu mi na djica lo nu citka lo xlali li'u",
+        "en": "\"I don't want to eat something bad.\""
+      },
+      {
+        "jbo": "pe'i lo lorxu na birti lo du'u lo grute cu xlali",
+        "en": "I think the fox isn't sure that the fruit is bad."
+      }
+    ],
+    "questions": [
+      {
+        "q": "Where is the fruit?",
+        "choices": [
+          "under a tree",
+          "on top of a wall",
+          "in a box"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "How does the story say he gave up?",
+        "choices": [
+          "«ri co'u troci»",
+          "«ri mo'u troci»",
+          "«ri co'a troci»"
+        ],
+        "answer": 0,
+        "explain": "He stopped without reaching the end, so «co'u» and not «mo'u»."
+      },
+      {
+        "q": "Which line is the narrator's opinion?",
+        "choices": [
+          "the last",
+          "the first"
+        ],
+        "answer": 0,
+        "explain": "It starts with «pe'i»."
+      }
+    ]
+  },
+  {
+    "id": "bar-1",
+    "title": "At the bar",
+    "after": 8,
+    "made": "adapted",
+    "intro": "The first scene of a running story from *Lojban for Beginners*. Susan is waiting for Zhang, who has gone off for a moment. New words: «kabri», cup; «birje», beer; «dotco», German; «botpi», bottle; «vanju», wine; «lebna», take away.",
+    "credit": "Adapted from the exercises in *Lojban for Beginners* by Robin Turner and Nick Nicholas (2002), under CC BY 2.5. Shortened, and put into today's style (two words, *lo nu*, for the older *lenu*).",
+    "lines": [
+      {
+        "jbo": "ba za lo nu la .jan. cu cliva kei la .suzyn. cu sanli ne'i lo barja",
+        "en": "A while after Zhang left, Susan is standing in the bar."
+      },
+      {
+        "jbo": "la .suzyn. cu denpa lo nu ba zi ku la .jan. cu viska la .suzyn.",
+        "en": "Susan is waiting for Zhang to see her, any moment now."
+      },
+      {
+        "jbo": "la .suzyn. cu viska re lo kabri",
+        "en": "Susan sees two cups."
+      },
+      {
+        "jbo": "pa lo re kabri pu culno .i pa lo re kabri ca culno",
+        "en": "One of the two was full. One of the two is full now."
+      },
+      {
+        "jbo": "lo pu zi culno cu ca kunti ba lo nu la .jan. cu pinxe lo birje",
+        "en": "The one that was full a moment ago is empty now, after Zhang drank the beer."
+      },
+      {
+        "jbo": "lo nu pinxe lo dotco birje na se nelci ro lo prenu",
+        "en": "Not everybody likes drinking German beer."
+      },
+      {
+        "jbo": "la .suzyn. cu ze'i tavla lo bevri",
+        "en": "Susan talks to the waiter for a moment."
+      },
+      {
+        "jbo": "lu ko lebna ta .i ko dunda lo cnino vanju botpi mi li'u",
+        "en": "\"Take that away. Give me a new bottle of wine.\""
+      },
+      {
+        "jbo": "lu .ei na dotco li'u",
+        "en": "\"It shouldn't be German.\""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Who drank the beer?",
+        "choices": [
+          "Susan",
+          "Zhang",
+          "the waiter"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "What does Susan order?",
+        "choices": [
+          "another beer",
+          "wine that isn't German",
+          "coffee"
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Who is «lo bevri»?",
+        "choices": [
+          "someone who carries things: the waiter",
+          "the owner of the beer"
+        ],
+        "answer": 0,
+        "explain": "«bevri»: x1 carries x2."
+      }
+    ]
+  },
+  {
+    "id": "bar-2",
+    "title": "At the bar, later on",
+    "after": 9,
+    "made": "adapted",
+    "intro": "Later that evening. Susan has a friend with her, Jyoti, and now Ranjeet turns up. He and Jyoti seem to know each other. New words: «burna», embarrassed; «cinba», kiss; «bebna», silly; «simsa», similar to; «dansydi'u», disco.",
+    "credit": "Adapted from the exercises in *Lojban for Beginners* by Robin Turner and Nick Nicholas (2002), under CC BY 2.5. Shortened, and put into today's style (two words, *lo nu*, for the older *lenu*).",
+    "lines": [
+      {
+        "jbo": "la .suzyn. cu burna",
+        "en": "Susan is embarrassed."
+      },
+      {
+        "jbo": "sy. catlu lo kabri pe la .ranjit.",
+        "en": "She looks at Ranjeet's cup."
+      },
+      {
+        "jbo": "lo nu zgana lo kabri cu simlu lo ka cinri la .suzyn.",
+        "en": "Watching the cup seems to be interesting to Susan."
+      },
+      {
+        "jbo": "la .djotis. joi la .ranjit. cu simxu cinba",
+        "en": "Jyoti and Ranjeet kiss each other."
+      },
+      {
+        "jbo": "la .suzyn. cu cusku lu pe'i re do pu zi simxu penmi li'u",
+        "en": "Susan says \"I believe the two of you met just recently\"."
+      },
+      {
+        "jbo": "lo vanju cu simlu lo ka mutce cinri",
+        "en": "The wine seems very interesting."
+      },
+      {
+        "jbo": "la .suzyn. cu sutra pinxe lo vanju",
+        "en": "Susan drinks the wine quickly."
+      },
+      {
+        "jbo": "la .ranjit. cu cusku lu .y. na go'i li'u",
+        "en": "Ranjeet says \"Um, no\"."
+      },
+      {
+        "jbo": "lu mi'a ze'u na simxu penmi li'u",
+        "en": "\"We haven't met for a long time.\""
+      },
+      {
+        "jbo": "ba zi ku la .djotis. cu cmila",
+        "en": "A moment later Jyoti laughs."
+      },
+      {
+        "jbo": "la .djotis. cu cusku lu .u'i re do bebna li'u",
+        "en": "Jyoti says \"Haha, you two are silly\"."
+      },
+      {
+        "jbo": "lu .e'u ma'a klama lo dansydi'u li'u",
+        "en": "\"Let's go to the disco.\""
+      }
+    ],
+    "questions": [
+      {
+        "q": "Why does Susan find the wine so interesting?",
+        "choices": [
+          "It's good wine",
+          "She doesn't know where to look"
+        ],
+        "answer": 1,
+        "explain": "She's embarrassed, so she looks at the cup, then the wine."
+      },
+      {
+        "q": "Who is «sy.»?",
+        "choices": [
+          "Susan",
+          "Ranjeet",
+          "Jyoti"
+        ],
+        "answer": 0,
+        "explain": "«sy.» is the letter s."
+      },
+      {
+        "q": "What does Jyoti want to do?",
+        "choices": [
+          "go home",
+          "go dancing",
+          "order food"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "long-lines",
+    "title": "In people’s own words",
+    "after": 9,
+    "made": "quoted",
+    "intro": "More real sentences by Lojban writers, longer this time. They write *ko'a* for a he or she whose name isn't given.",
+    "credit": "Sentences by FB, menkei, selpahi, baisong, tsani, zalaim, cntrational and onyxite from the Tatoeba project (tatoeba.org), under CC BY 2.0 FR. Picked and put in this order for the app; dots and small slips in spelling evened out.",
+    "lines": [
+      {
+        "jbo": "ko'a pu ze'i va stali",
+        "en": "She stayed there for a moment."
+      },
+      {
+        "jbo": "lo nu carvi ca lo bavlamdei cu cumki",
+        "en": "Perhaps it will rain tomorrow."
+      },
+      {
+        "jbo": "mi'o klama ca lo nu co'u carvi",
+        "en": "We'll go when it stops raining."
+      },
+      {
+        "jbo": "ko smaji ca lo nu ma'a citka",
+        "en": "Be quiet while we're eating."
+      },
+      {
+        "jbo": "mi pu na djuno lo du'u ko'a klama fi ma kau",
+        "en": "I didn't know where it came from."
+      },
+      {
+        "jbo": "ma'a pilno lo valsi lo nu cusku",
+        "en": "We use words in order to say things."
+      },
+      {
+        "jbo": "no gerku cu zmadu ti lo ka barda",
+        "en": "No dog is bigger than this one."
+      },
+      {
+        "jbo": "ko'a pu ca'o gunka je tatpi",
+        "en": "She was working, and she was tired."
+      },
+      {
+        "jbo": "mi na jimpe fi lo do preti",
+        "en": "I don't understand your question."
+      },
+      {
+        "jbo": "ko'a prami mi .i ku'i mi na prami ko'a",
+        "en": "He loves me, but I don't love him."
+      },
+      {
+        "jbo": "mi'a pu casnu so'i zo'e",
+        "en": "We talked about many things."
+      },
+      {
+        "jbo": "mi nelci lo nu cilre fi lo bangu",
+        "en": "I like learning languages."
+      },
+      {
+        "jbo": "tu'a ko'a cu na'e xlali",
+        "en": "What he did wasn't wrong."
+      }
+    ],
+    "questions": [
+      {
+        "q": "When do they plan to go?",
+        "choices": [
+          "when it stops raining",
+          "tomorrow morning",
+          "when it starts raining"
+        ],
+        "answer": 0,
+        "explain": "«co'u»: the raining stops."
+      },
+      {
+        "q": "What is «tu'a ko'a» in the last line?",
+        "choices": [
+          "something about him: here, what he did",
+          "his friend",
+          "his mistake"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Is «ko'a prami mi» returned?",
+        "choices": [
+          "Yes",
+          "No"
+        ],
+        "answer": 1
+      }
+    ]
+  },
+  {
+    "id": "night-walk",
+    "title": "A walk at night",
+    "after": 9,
+    "made": "written",
+    "intro": "The longest one so far. Nobody gets hurt.",
+    "credit": "Written for this app by Claude, an AI, and labelled so on purpose. Every line passes the parser and was checked against the dictionary, but no fluent speaker has read it.",
+    "lines": [
+      {
+        "jbo": "ca lo nicte la .alis. cu cadzu lo dargu",
+        "en": "At night Alice is walking along the road."
+      },
+      {
+        "jbo": "lo dargu cu manku .i no lo prenu cu zvati",
+        "en": "The road is dark. Nobody is there."
+      },
+      {
+        "jbo": ".i .abu tirna lo nu lo drata cu cadzu",
+        "en": "She hears someone else walking."
+      },
+      {
+        "jbo": ".i .abu co'u cadzu .i lo drata ji'a co'u cadzu",
+        "en": "She stops. The other one stops too."
+      },
+      {
+        "jbo": ".i .abu co'a bajra .i lo drata ji'a co'a bajra",
+        "en": "She starts to run. The other one starts to run too."
+      },
+      {
+        "jbo": "la .alis. cu terpa .i ku'i .abu kucli",
+        "en": "Alice is afraid. But she's curious."
+      },
+      {
+        "jbo": ".i .abu cusku lu ko cusku lo se du'u do mo kau li'u",
+        "en": "She says \"Say who you are!\""
+      },
+      {
+        "jbo": "no lo prenu cu spuda",
+        "en": "Nobody answers."
+      },
+      {
+        "jbo": ".i ba bo la .alis. cu viska lo cmalu kanla",
+        "en": "Then Alice sees small eyes."
+      },
+      {
+        "jbo": "lo kanla cu simlu lo ka pelxu gi'e se ponse lo cmalu gerku",
+        "en": "The eyes look yellow, and look like a small dog's."
+      },
+      {
+        "jbo": "lo gerku cu cilmo gi'e lenku gi'e xagji",
+        "en": "The dog is wet and cold and hungry."
+      },
+      {
+        "jbo": "la .alis. cu cusku lu .u'u mi pu terpa do li'u",
+        "en": "Alice says \"Sorry, I was afraid of you\"."
+      },
+      {
+        "jbo": "lu ko klama lo mi'o zdani li'u",
+        "en": "\"Come to our home.\""
+      },
+      {
+        "jbo": "ca lo cerni lo gerku cu citka gi'e gleki",
+        "en": "In the morning the dog is eating and is happy."
+      },
+      {
+        "jbo": "ja'o la .alis. co'a ponse lo gerku",
+        "en": "So it seems Alice now has a dog."
+      }
+    ],
+    "questions": [
+      {
+        "q": "What does Alice do when she hears steps?",
+        "choices": [
+          "she stops, and then runs",
+          "she shouts first",
+          "she goes back"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Why does she speak, although she's afraid?",
+        "choices": [
+          "She's angry",
+          "She's curious"
+        ],
+        "answer": 1,
+        "explain": "«ku'i .abu kucli»."
+      },
+      {
+        "q": "What is «lo drata»?",
+        "choices": [
+          "a small dog",
+          "another person",
+          "her own echo"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+]

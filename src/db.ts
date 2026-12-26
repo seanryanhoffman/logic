@@ -1,9 +1,11 @@
 import Dexie, { type Table } from 'dexie';
 import { newRecords } from './engine/backup';
+import type { LocalLog } from './sync/sync';
+import type { PracticeRecord } from './engine/practice';
 import { DEFAULT_SETTINGS, type ReviewRecord, type Settings } from './engine/types';
 
-// Local storage in the browser's database. The reviews table is append-only: this module has no
-// way to change or delete a review.
+// Local storage in the browser's database. The reviews and practice tables are append-only: this module
+// has no way to change or delete a record in them.
 
 interface SettingRow {
   key: 'settings';
@@ -15,12 +17,13 @@ interface PushedRow {
   id: string;
 }
 interface MetaRow {
-  key: 'syncCursor';
+  key: 'syncCursor' | 'practiceCursor';
   value: number;
 }
 
 class LogicDB extends Dexie {
   reviews!: Table<ReviewRecord, string>;
+  practice!: Table<PracticeRecord, string>;
   settings!: Table<SettingRow, string>;
   pushed!: Table<PushedRow, string>;
   meta!: Table<MetaRow, string>;
@@ -38,6 +41,14 @@ class LogicDB extends Dexie {
       pushed: '&id',
       meta: '&key',
     });
+    // Version 3 adds the practice log; everything else carries over unchanged.
+    this.version(3).stores({
+      reviews: '&id, cardId, reviewedAt',
+      settings: '&key',
+      pushed: '&id',
+      meta: '&key',
+      practice: '&id, at',
+    });
   }
 }
 
@@ -54,8 +65,31 @@ export function openStore(name = 'logic') {
     return fresh;
   }
 
+  const pushedIds = async (): Promise<Set<string>> => new Set((await db.pushed.toCollection().primaryKeys()) as string[]);
+  const markPushed = async (ids: readonly string[]): Promise<void> => {
+    await db.pushed.bulkPut(ids.map((id) => ({ id })));
+  };
+  /** What sync needs to know about one of the two logs. */
+  const syncLog = <T extends { id: string }>(table: Table<T, string>, key: MetaRow['key']): LocalLog<T> => ({
+    all: () => table.toArray(),
+    add: (records) => merge(table, records),
+    pushedIds,
+    markPushed,
+    getCursor: async () => (await db.meta.get(key))?.value ?? 0,
+    setCursor: async (seq) => void (await db.meta.put({ key, value: seq })),
+  });
+  /** Adds the records that aren't here yet. Returns how many were new. */
+  const merge = <T extends { id: string }>(table: Table<T, string>, incoming: readonly T[]): Promise<number> =>
+    db.transaction('rw', table, async () => {
+      const fresh = newRecords(await table.toArray(), incoming);
+      await table.bulkAdd(fresh);
+      return fresh.length;
+    });
+
   return {
     db,
+    reviewLog: syncLog(db.reviews, 'syncCursor'),
+    practiceLog: syncLog(db.practice, 'practiceCursor'),
     getSettings,
     async saveSettings(s: Settings): Promise<void> {
       await db.settings.put({ key: 'settings', value: s });
@@ -68,26 +102,15 @@ export function openStore(name = 'logic') {
       await db.reviews.add(r);
     },
     /** Merges reviews from a backup. Returns how many were new. */
-    async importReviews(incoming: readonly ReviewRecord[]): Promise<number> {
-      return db.transaction('rw', db.reviews, async () => {
-        const existing = await db.reviews.toArray();
-        const fresh = newRecords(existing, incoming);
-        await db.reviews.bulkAdd(fresh);
-        return fresh.length;
-      });
+    importReviews: (incoming: readonly ReviewRecord[]): Promise<number> => merge(db.reviews, incoming),
+    async allPractice(): Promise<PracticeRecord[]> {
+      return db.practice.orderBy('at').toArray();
     },
-    async pushedIds(): Promise<Set<string>> {
-      return new Set((await db.pushed.toCollection().primaryKeys()) as string[]);
+    /** Adds one practice record. Refuses to overwrite an existing id. */
+    async addPractice(r: PracticeRecord): Promise<void> {
+      await db.practice.add(r);
     },
-    async markPushed(ids: readonly string[]): Promise<void> {
-      await db.pushed.bulkPut(ids.map((id) => ({ id })));
-    },
-    async getCursor(): Promise<number> {
-      return (await db.meta.get('syncCursor'))?.value ?? 0;
-    },
-    async setCursor(seq: number): Promise<void> {
-      await db.meta.put({ key: 'syncCursor', value: seq });
-    },
+    importPractice: (incoming: readonly PracticeRecord[]): Promise<number> => merge(db.practice, incoming),
     /** Forgets what the server has (on sign-out), so another account starts clean. Reviews stay. */
     async resetSync(): Promise<void> {
       await db.transaction('rw', db.pushed, db.meta, async () => {

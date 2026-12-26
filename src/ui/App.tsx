@@ -3,12 +3,14 @@ import { COURSES } from '../content';
 import { openStore } from '../db';
 import { placeCards } from '../engine/content';
 import { applyReview, getScheduler, SCHEDULER_ID, type CardState, type Scheduler } from '../engine/scheduler';
+import type { PracticeRecord, Practised } from '../engine/practice';
 import type { ReviewRecord, Settings } from '../engine/types';
 import { isUnitId, skippedCards, unitRecord } from '../engine/units';
 import { CourseScreen } from './CourseScreen';
 import { Home } from './Home';
 import { LogicLab } from './LogicLab';
 import { MapScreen } from './map/MapScreen';
+import { PracticeScreen, type PracticeName } from './practice/Practice';
 import { ProgressScreen } from './ProgressScreen';
 import { Session, type SessionKind } from './Session';
 import { SettingsScreen } from './SettingsScreen';
@@ -22,10 +24,11 @@ export interface AppData {
   scheduler: Scheduler;
   settings: Settings;
   records: ReviewRecord[];
+  practice: PracticeRecord[];
   states: Map<string, CardState>;
 }
 
-type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'progress' } | { name: 'map' } | { name: 'course'; id: string } | { name: 'check'; id: string; unit: number };
+type Screen = { name: 'home' } | { name: 'session'; kind: SessionKind } | { name: 'settings' } | { name: 'lab' } | { name: 'progress' } | { name: 'map' } | { name: 'course'; id: string } | { name: 'practice'; id: string; practice: PracticeName } | { name: 'check'; id: string; unit: number };
 
 export function App() {
   const [data, setData] = useState<AppData | null>(null);
@@ -40,10 +43,10 @@ export function App() {
   }, [allCards, data]);
 
   const load = useCallback(async () => {
-    const [scheduler, settings, records] = await Promise.all([getScheduler(), store.getSettings(), store.allReviews()]);
+    const [scheduler, settings, records, practice] = await Promise.all([getScheduler(), store.getSettings(), store.allReviews(), store.allPractice()]);
     const states = new Map<string, CardState>();
     for (const r of records) if (!isUnitId(r.cardId)) states.set(r.cardId, applyReview(scheduler, states.get(r.cardId), r));
-    setData({ scheduler, settings, records, states });
+    setData({ scheduler, settings, records, practice, states });
   }, []);
 
   const reload = useCallback(() => { void load(); }, [load]);
@@ -67,6 +70,13 @@ export function App() {
     },
     [],
   );
+
+  const deviceId = data?.settings.deviceId ?? '';
+  const practised = useCallback(async (p: Practised) => {
+    const r: PracticeRecord = { ...p, id: crypto.randomUUID(), at: Date.now(), deviceId };
+    await store.addPractice(r);
+    setData((d) => d && { ...d, practice: [...d.practice, r] });
+  }, [deviceId]);
 
   const skipUnit = (courseId: string, unit: number, skip: boolean) => record(unitRecord(courseId, unit, skip, data!.settings.deviceId, SCHEDULER_ID));
 
@@ -104,7 +114,12 @@ export function App() {
     case 'course': {
       const course = COURSES.find((c) => c.id === screen.id);
       if (!course) return null;
-      return <>{bar('home')}<CourseScreen course={course} data={data} onBack={() => go('home')} onCheck={(unit) => setScreen({ name: 'check', id: course.id, unit })} onReopen={(unit) => void skipUnit(course.id, unit, false)} /></>;
+      return <>{bar('home')}<CourseScreen course={course} data={data} onBack={() => go('home')} onCheck={(unit) => setScreen({ name: 'check', id: course.id, unit })} onReopen={(unit) => void skipUnit(course.id, unit, false)} onPractised={practised} /></>;
+    }
+    case 'practice': {
+      const course = COURSES.find((c) => c.id === screen.id);
+      if (!course) return null;
+      return <>{bar('home')}<PracticeScreen name={screen.practice} course={course} data={data} onDone={practised} backTo="Today" onBack={() => { go('home'); void sync.syncNow(); }} /></>;
     }
     case 'check': {
       const course = COURSES.find((c) => c.id === screen.id);
@@ -128,6 +143,7 @@ export function App() {
           courses={COURSES}
           onStart={(kind) => setScreen({ name: 'session', kind })}
           onCourse={(id) => setScreen({ name: 'course', id })}
+          onPractice={(id, practice) => setScreen({ name: 'practice', id, practice })}
         />
         </>
       );

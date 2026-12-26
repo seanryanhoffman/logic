@@ -99,6 +99,7 @@ describe('content validator', () => {
       { kind: 'listen', text: 'mi klama' },
       { kind: 'say', text: 'mi prami do', en: 'I love you.', tip: 'Keep the *o* still.' },
       { kind: 'write', en: 'I love you.', answer: 'mi prami do', also: ['do se prami mi'], hint: 'x1 loves x2' },
+      { kind: 'think', show: '🐈 💤', ask: 'lo mlatu cu mo', answer: 'lo mlatu cu sipna', also: ['sipna'], en: 'The cat is asleep.' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
   });
@@ -139,6 +140,8 @@ describe('content validator', () => {
     expect(withCard({ kind: 'say', text: 'mi prami do' })).toMatch(/needs its English/);
     expect(withCard({ kind: 'write', en: 'I love you.', answer: '' })).toMatch(/answer is missing/);
     expect(withCard({ kind: 'write', en: 'I love you.', answer: 'mi prami do', also: 'x' })).toMatch(/also must be a list/);
+    expect(withCard({ kind: 'think', en: 'The cat is asleep.', answer: 'lo mlatu cu sipna' })).toMatch(/needs a picture or a question/);
+    expect(withCard({ kind: 'think', show: 'cat 🐈', en: 'The cat is asleep.', answer: 'lo mlatu cu sipna' })).toMatch(/without words/);
     expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ jbo: 'mi prami do', en: 'I love you.' }])).toBe('');
     expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ jbo: '«mi prami do»', en: 'I love you.' }])).toMatch(/plain jbo/);
   });

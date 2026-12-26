@@ -1,3 +1,4 @@
+import type { PracticeRecord } from './practice';
 import type { CardState } from './scheduler';
 import { SIDE_SHARE } from './session';
 import { studyDayStart } from './time';
@@ -36,11 +37,12 @@ export interface Progress {
   /** Proofs written that the checker accepted: distinct cards, and every accepted attempt. */
   proofsSolved: number;
   proofsWritten: number;
-  /** For language courses: words studied, sentences written that were accepted, and minutes on speaking cards. */
-  language: { words: number; written: number; minutesSpeaking: number };
-  /** Minutes spent answering, over the last 7 study days. */
+  /** For language courses: words studied, sentences written on cards that were accepted, minutes on
+   *  speaking cards, and lines of your own (the daily line and answers to Claude). */
+  language: { words: number; written: number; minutesSpeaking: number; lines: number };
+  /** Minutes spent answering and practising, over the last 7 study days. */
   minutesLast7: number;
-  /** Days with any review in the last 30 study days. */
+  /** Days with any review or practice in the last 30 study days. */
   daysStudiedLast30: number;
   /** New cards per day used for the projections, and whether it comes from your history. */
   pace: { perDay: number; measured: boolean };
@@ -50,18 +52,22 @@ export interface Progress {
 export interface ProgressInput {
   courses: readonly CourseDef[];
   records: readonly ReviewRecord[];
+  practice?: readonly PracticeRecord[];
   states: ReadonlyMap<string, CardState>;
   now: Date;
   /** The daily cap on new cards, used for the pace until there is a week of history. */
   newCardsPerDay: number;
 }
 
+/** A practice screen left open in the background isn't practice, so one go counts for this much at most. */
+const PRACTICE_CAP_MS = 10 * 60_000;
+
 export function isSolid(s: CardState): boolean {
   if (!s.lastReviewAt) return false;
   return (s.dueAt.getTime() - new Date(s.lastReviewAt).getTime()) / DAY >= SOLID_DAYS;
 }
 
-export function computeProgress({ courses, records, states, now, newCardsPerDay }: ProgressInput): Progress {
+export function computeProgress({ courses, records, practice = [], states, now, newCardsPerDay }: ProgressInput): Progress {
   const today = studyDayStart(now).getTime();
   const dayOf = (t: number) => Math.floor((t - today) / DAY); // 0 today, -1 yesterday, ...
   const cardOf = new Map<string, CardDef>();
@@ -89,13 +95,19 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
       if (r.rating > 1) recalled++;
     }
     if (card.kind === 'word') words.add(card.word);
-    if (card.kind === 'write' && r.rating > 1) written++;
+    if ((card.kind === 'write' || card.kind === 'think') && r.rating > 1) written++;
     if (card.kind === 'say') msSpeaking += r.durationMs;
     if (card.kind === 'proof' && r.rating > 1) {
       proofsSolved.add(r.cardId);
       proofsWritten++;
     }
     if (day > -7) msLast7 += r.durationMs;
+    if (day > -30) studyDays.add(day);
+  }
+
+  for (const p of practice) {
+    const day = dayOf(p.at);
+    if (day > -7) msLast7 += Math.min(p.durationMs, PRACTICE_CAP_MS);
     if (day > -30) studyDays.add(day);
   }
 
@@ -166,7 +178,7 @@ export function computeProgress({ courses, records, states, now, newCardsPerDay 
     }).length,
     proofsSolved: proofsSolved.size,
     proofsWritten,
-    language: { words: words.size, written, minutesSpeaking: Math.round(msSpeaking / 60_000) },
+    language: { words: words.size, written, minutesSpeaking: Math.round(msSpeaking / 60_000), lines: practice.filter((p) => p.kind === 'journal' || p.kind === 'chat').length },
     minutesLast7: Math.round(msLast7 / 60_000),
     daysStudiedLast30: studyDays.size,
     pace: { perDay, measured },

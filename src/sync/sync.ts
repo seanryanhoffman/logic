@@ -1,28 +1,26 @@
-import type { ReviewRecord } from '../engine/types';
-
-// Two-way sync of the append-only review log. Every device pushes the records the server doesn't
+// Two-way sync of an append-only log: the reviews, and the practice. Every device pushes the records the server doesn't
 // have yet and pulls the ones it doesn't have; both sides only ever add, so nothing can be lost.
 // This file holds the algorithm; `supabase.ts` is the real server and the tests use a fake.
 
 /** A record as the server stores it: plus a sequence number and when the server received it. */
-export interface ServerRecord {
-  record: ReviewRecord;
+export interface ServerRecord<T> {
+  record: T;
   seq: number;
   /** Server time it was inserted, in ms. */
   receivedAt: number;
 }
 
-export interface SyncBackend {
+export interface SyncBackend<T> {
   /** Adds records, silently skipping any the server already has. */
-  push(records: readonly ReviewRecord[]): Promise<void>;
+  push(records: readonly T[]): Promise<void>;
   /** Records with seq above `after`, in seq order, at most `limit`. */
-  pull(after: number, limit: number): Promise<ServerRecord[]>;
+  pull(after: number, limit: number): Promise<ServerRecord<T>[]>;
 }
 
-export interface LocalLog {
-  allReviews(): Promise<ReviewRecord[]>;
+export interface LocalLog<T> {
+  all(): Promise<T[]>;
   /** Merges records by id; returns how many were new. */
-  importReviews(records: readonly ReviewRecord[]): Promise<number>;
+  add(records: readonly T[]): Promise<number>;
   pushedIds(): Promise<Set<string>>;
   markPushed(ids: readonly string[]): Promise<void>;
   getCursor(): Promise<number>;
@@ -39,10 +37,10 @@ export interface SyncResult {
   received: number;
 }
 
-export async function syncOnce(backend: SyncBackend, local: LocalLog): Promise<SyncResult> {
+export async function syncOnce<T extends { id: string }>(backend: SyncBackend<T>, local: LocalLog<T>): Promise<SyncResult> {
   // Push what the server hasn't seen.
   const pushed = await local.pushedIds();
-  const pending = (await local.allReviews()).filter((r) => !pushed.has(r.id));
+  const pending = (await local.all()).filter((r) => !pushed.has(r.id));
   for (let i = 0; i < pending.length; i += PUSH_CHUNK) {
     const chunk = pending.slice(i, i + PUSH_CHUNK);
     await backend.push(chunk);
@@ -56,11 +54,11 @@ export async function syncOnce(backend: SyncBackend, local: LocalLog): Promise<S
   const start = await local.getCursor();
   let after = start;
   let received = 0;
-  const seen: ServerRecord[] = [];
+  const seen: ServerRecord<T>[] = [];
   for (;;) {
     const page = await backend.pull(after, PULL_PAGE);
     if (!page.length) break;
-    received += await local.importReviews(page.map((p) => p.record));
+    received += await local.add(page.map((p) => p.record));
     await local.markPushed(page.map((p) => p.record.id));
     seen.push(...page);
     after = page[page.length - 1].seq;

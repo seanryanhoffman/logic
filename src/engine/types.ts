@@ -24,7 +24,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -207,6 +207,20 @@ export interface WriteCard extends CardBase {
   hint?: string;
 }
 
+/** A picture or a Lojban question to answer in Lojban, with no English until it's answered. Graded like writing. */
+export interface ThinkCard extends CardBase {
+  kind: 'think';
+  /** Emoji, one line per row. */
+  show?: string;
+  /** A question in Lojban. */
+  ask?: string;
+  answer: string;
+  also?: string[];
+  /** What the answer means, shown afterwards. */
+  en: string;
+  hint?: string;
+}
+
 export type CardDef =
   | BasicCard
   | ChoiceCard
@@ -223,7 +237,8 @@ export type CardDef =
   | PlacesCard
   | ListenCard
   | SayCard
-  | WriteCard;
+  | WriteCard
+  | ThinkCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
