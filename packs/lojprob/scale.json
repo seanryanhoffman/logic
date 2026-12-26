@@ -1,0 +1,92 @@
+[
+ {
+  "form": "la'acai",
+  "gloss": "virtually certain",
+  "db": 20,
+  "about": true,
+  "odds": "100 : 1",
+  "percent": 99,
+  "min": 15.5,
+  "max": null
+ },
+ {
+  "form": "la'asai",
+  "gloss": "very likely",
+  "db": 10,
+  "about": true,
+  "odds": "10 : 1",
+  "percent": 91,
+  "min": 6.5,
+  "max": 15.5
+ },
+ {
+  "form": "la'aru'e",
+  "gloss": "likely",
+  "db": 3,
+  "about": true,
+  "odds": "2 : 1",
+  "percent": 67,
+  "min": 1.5,
+  "max": 6.5
+ },
+ {
+  "form": "la'acu'i",
+  "gloss": "even odds",
+  "db": 0,
+  "about": true,
+  "odds": "1 : 1",
+  "percent": 50,
+  "min": -1.5,
+  "max": 1.5
+ },
+ {
+  "form": "la'a",
+  "gloss": "probably",
+  "db": 0,
+  "about": false,
+  "odds": null,
+  "percent": null,
+  "min": 0,
+  "max": null
+ },
+ {
+  "form": "la'anai",
+  "gloss": "improbably",
+  "db": 0,
+  "about": false,
+  "odds": null,
+  "percent": null,
+  "min": null,
+  "max": 0
+ },
+ {
+  "form": "la'anairu'e",
+  "gloss": "unlikely",
+  "db": -3,
+  "about": true,
+  "odds": "1 : 2",
+  "percent": 33,
+  "min": -6.5,
+  "max": -1.5
+ },
+ {
+  "form": "la'anaisai",
+  "gloss": "very unlikely",
+  "db": -10,
+  "about": true,
+  "odds": "1 : 10",
+  "percent": 9,
+  "min": -15.5,
+  "max": -6.5
+ },
+ {
+  "form": "la'anaicai",
+  "gloss": "almost impossible",
+  "db": -20,
+  "about": true,
+  "odds": "1 : 100",
+  "percent": 1,
+  "min": null,
+  "max": -15.5
+ }
+]

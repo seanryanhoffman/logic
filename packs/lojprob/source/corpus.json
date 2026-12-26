@@ -1,0 +1,2106 @@
+{
+  "format": "lojprob-corpus",
+  "version": 1,
+  "updated": "2026-12-18",
+  "about": "Example sentences for learners and tools. good: correct Lojprob or Lojban; bad: does not parse; trap: parses, but not as a learner would expect. formal is what semantics/translate.py gives (empty when translator is false); expect_tree is the parse tree from tools/parse.js. Counts, numbers and arithmetic are checked by tests/corpus/corpus.test.js.",
+  "categories": {
+    "everyday": "Saying how sure you are about ordinary things.",
+    "reasoning": "Evidence, overlap, conditions, evidentials and counts.",
+    "updating": "Multi-sentence passages that start from a belief, weigh clues and conclude.",
+    "mistakes": "Bad sentences and traps, each with a note on what goes wrong."
+  },
+  "sentences": [
+    {
+      "id": "rain-very-likely",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la'asai ba carvi",
+      "gloss": "probably-strongly | will | rain",
+      "english": "It'll very probably rain.",
+      "uses": [
+        "laha-sai"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT carvi) ∈ (6.5, 15.5)"
+      ],
+      "translator": true,
+      "expect_tree": "([UI:la'a CAI:sai] [BRIDI: {SELBRI PU:ba G:carvi}])"
+    },
+    {
+      "id": "snow-likely",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la'aru'e ba snime",
+      "gloss": "probably-weakly | will | snow",
+      "english": "Snow is likely.",
+      "uses": [
+        "laha-ruhe"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT snime) ∈ (1.5, 6.5)"
+      ],
+      "translator": true,
+      "expect_tree": "([UI:la'a CAI:ru'e] [BRIDI: {SELBRI PU:ba G:snime}])"
+    },
+    {
+      "id": "rain-probably-not",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la'anai ba carvi",
+      "gloss": "improbably | will | rain",
+      "english": "It probably won't rain.",
+      "uses": [
+        "laha-nai"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT carvi) < 0"
+      ],
+      "translator": true,
+      "expect_tree": "([UI:la'a NAI:nai] [BRIDI: {SELBRI PU:ba G:carvi}])"
+    },
+    {
+      "id": "bob-comes-certain",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la'acai la .bob. ba klama",
+      "gloss": "probably-extremely | Bob | will come",
+      "english": "Bob is all but certain to come.",
+      "uses": [
+        "laha-cai"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(bob)) > 15.5"
+      ],
+      "translator": true,
+      "expect_tree": "([UI:la'a CAI:cai] [BRIDI: {SUMTI <LA:la C:bob>} {SELBRI PU:ba G:klama}])"
+    },
+    {
+      "id": "kim-wins-even",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la'acu'i la .kim. ba jinga",
+      "gloss": "probably-neutral | Kim | will win",
+      "english": "It's even odds whether Kim wins.",
+      "uses": [
+        "laha-cuhi"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT jinga(kim)) ∈ (-1.5, 1.5)"
+      ],
+      "translator": true,
+      "expect_tree": "([UI:la'a CAI:cu'i] [BRIDI: {SUMTI <LA:la C:kim>} {SELBRI PU:ba G:jinga}])"
+    },
+    {
+      "id": "alice-comes-probably",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la'a la .alis. ba klama",
+      "gloss": "probably | Alice | will come",
+      "english": "Alice will probably come.",
+      "uses": [
+        "laha"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(alis)) > 0"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:la'a [BRIDI: {SUMTI <LA:la C:alis>} {SELBRI PU:ba G:klama}])"
+    },
+    {
+      "id": "bob-late-very-unlikely",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la'anaisai lo nu la .bob. klama cu ba lerci",
+      "gloss": "improbably-strongly | Bob's coming | will be late",
+      "english": "Bob is very unlikely to be late.",
+      "note": "lerci's x1 is an event, so the coming is late, not Bob.",
+      "uses": [
+        "laha-nai-sai"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT lerci([klama(bob)])) ∈ (-15.5, -6.5)"
+      ],
+      "translator": true,
+      "expect_tree": "([UI:la'a {NAI:nai CAI:sai}] [BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SUMTI [LA:la C:bob]²) (²SELBRI: G:klama²)>}]¹)> CU:cu} {SELBRI PU:ba G:lerci}])"
+    },
+    {
+      "id": "rain-plus-three",
+      "kind": "good",
+      "category": "everyday",
+      "text": "ci la'a'o ba carvi .i ja'o mi ba bevri lo santa",
+      "gloss": "+3 dB | will | rain. | I-conclude | I | will carry | an umbrella",
+      "english": "I'd give rain 2 to 1, so I'll take an umbrella.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT carvi) = 3",
+        "ASSERT FUT bevri(speaker, lo santa)",
+        "EVID conclude: FUT bevri(speaker, lo santa)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:ci MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:carvi>} {<I:i UI:ja'o> <BRIDI: (¹SUMTI: KOhA:mi¹) (¹[SELBRI PU:ba G:bevri] [SUMTI: {LE:lo <SELBRI: G:santa>}]¹)>}])"
+    },
+    {
+      "id": "win-minus-seven",
+      "kind": "good",
+      "category": "everyday",
+      "text": "ni'u ze la'a'o mi ba jinga",
+      "gloss": "-7 dB | I | will win",
+      "english": "I'd put my winning at 1 to 5.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT jinga(speaker)) = -7"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u PA:ze} MAI:la'a'o] [BRIDI: {SUMTI: KOhA:mi} {SELBRI PU:ba G:jinga}])"
+    },
+    {
+      "id": "dog-hungry",
+      "kind": "good",
+      "category": "everyday",
+      "text": "mu la'a'o lo gerku cu xagji",
+      "gloss": "+5 dB | the dog | is hungry",
+      "english": "I'd say 3 to 1 the dog is hungry.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](xagji(lo gerku)) = 5"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:mu MAI:la'a'o] [BRIDI: {<SUMTI: (¹LE:lo [SELBRI: G:gerku]¹)> CU:cu} {SELBRI: G:xagji}])"
+    },
+    {
+      "id": "alice-asleep",
+      "kind": "good",
+      "category": "everyday",
+      "text": "pano la'a'o la .alis. cu sipna",
+      "gloss": "+10 dB | Alice | is asleep",
+      "english": "I'd give 10 to 1 that Alice is asleep.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](sipna(alis)) = 10"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:pa PA:no} MAI:la'a'o] [BRIDI: {<SUMTI: (¹LA:la C:alis¹)> CU:cu} {SELBRI: G:sipna}])"
+    },
+    {
+      "id": "kim-wins-zero",
+      "kind": "good",
+      "category": "everyday",
+      "text": "no la'a'o la .kim. ba jinga",
+      "gloss": "0 dB | Kim | will win",
+      "english": "Kim winning is a coin flip to me.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT jinga(kim)) = 0"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:no MAI:la'a'o] [BRIDI: {SUMTI <LA:la C:kim>} {SELBRI PU:ba G:jinga}])"
+    },
+    {
+      "id": "hot-at-least",
+      "kind": "good",
+      "category": "everyday",
+      "text": "su'o pano la'a'o ba glare",
+      "gloss": "at least +10 dB | will | be hot",
+      "english": "I'd give at least 10 to 1 that it'll be hot.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT glare) ≥ 10"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:su'o <PA:pa PA:no>} MAI:la'a'o] [BRIDI: {SELBRI PU:ba G:glare}])"
+    },
+    {
+      "id": "snow-at-most",
+      "kind": "good",
+      "category": "everyday",
+      "text": "su'e ni'u mu la'a'o ba snime",
+      "gloss": "at most -5 dB | will | snow",
+      "english": "I'd give snow 1 to 3 at best.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT snime) ≤ -5"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:su'e <PA:ni'u PA:mu>} MAI:la'a'o] [BRIDI: {SELBRI PU:ba G:snime}])"
+    },
+    {
+      "id": "bob-comes-about-twenty",
+      "kind": "good",
+      "category": "everyday",
+      "text": "ji'i reno la'a'o la .bob. ba klama",
+      "gloss": "about +20 dB | Bob | will come",
+      "english": "I'd give Bob coming roughly 100 to 1.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(bob)) ≈ 20"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ji'i <PA:re PA:no>} MAI:la'a'o] [BRIDI: {SUMTI <LA:la C:bob>} {SELBRI PU:ba G:klama}])"
+    },
+    {
+      "id": "bob-not-late",
+      "kind": "good",
+      "category": "everyday",
+      "text": "ci la'a'o lo nu la .bob. klama cu na ba lerci",
+      "gloss": "+3 dB | Bob's coming | won't be late",
+      "english": "I'd give 2 to 1 that Bob won't be late.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT ¬lerci([klama(bob)])) = 3"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:ci MAI:la'a'o] [BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SUMTI [LA:la C:bob]²) (²SELBRI: G:klama²)>}]¹)> CU:cu} {SELBRI: <NA:na (¹SELBRI PU:ba G:lerci¹)>}])"
+    },
+    {
+      "id": "bob-comes-range",
+      "kind": "good",
+      "category": "everyday",
+      "text": "su'o ci la'a'o su'e pano la'a'o la .bob. ba klama",
+      "gloss": "at least +3 dB | at most +10 dB | Bob | will come",
+      "english": "I'd give Bob coming between 2 to 1 and 10 to 1.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(bob)) ≥ 3",
+        "ATT dB[speaker](FUT klama(bob)) ≤ 10"
+      ],
+      "translator": true,
+      "expect_tree": "([{<PA:su'o PA:ci> MAI:la'a'o} {<PA:su'e (¹PA:pa PA:no¹)> MAI:la'a'o}] [BRIDI: {SUMTI <LA:la C:bob>} {SELBRI PU:ba G:klama}])"
+    },
+    {
+      "id": "me-who-goes",
+      "kind": "good",
+      "category": "everyday",
+      "text": "mi ci la'a'o ba klama lo zarci",
+      "gloss": "I (+3 dB) | will go to | the market",
+      "english": "It's probably me (2 to 1) who'll go to the market.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(speaker, lo zarci)) = 3 {focus: speaker}"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [SUMTI {KOhA:mi <PA:ci MAI:la'a'o>}] [{SELBRI PU:ba G:klama} {SUMTI: <LE:lo (¹SELBRI: G:zarci¹)>}])"
+    },
+    {
+      "id": "rain-claim-five",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba carvi cu mu cu'o'o",
+      "gloss": "rain later | is +5 dB",
+      "english": "Rain is 3 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT carvi) = 5"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [SELBRI: {PA:mu MOI:cu'o'o}])"
+    },
+    {
+      "id": "win-at-most-minus-ten",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu mi ba jinga cu su'e ni'u pano cu'o'o",
+      "gloss": "me winning | is at most -10 dB",
+      "english": "My winning is 1 to 10 at best.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT jinga(speaker)) ≤ -10"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SUMTI: KOhA:mi> <SELBRI PU:ba G:jinga>}]¹)>} CU:cu] [SELBRI: {<PA:su'e (¹PA:ni'u PA:pa PA:no¹)> MOI:cu'o'o}])"
+    },
+    {
+      "id": "snow-less-than-even",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba snime cu me'i no cu'o'o",
+      "gloss": "snow later | is less than 0 dB",
+      "english": "Snow is less likely than not.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT snime) < 0"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:snime>}]¹)>} CU:cu] [SELBRI: {<PA:me'i PA:no> MOI:cu'o'o}])"
+    },
+    {
+      "id": "rain-more-than-five",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba carvi cu za'u mu cu'o'o",
+      "gloss": "rain later | is more than +5 dB",
+      "english": "Rain is better than 3 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT carvi) > 5"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [SELBRI: {<PA:za'u PA:mu> MOI:cu'o'o}])"
+    },
+    {
+      "id": "bob-gives-snow",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba snime cu pano cu'o'o fi la .bob.",
+      "gloss": "snow later | is +10 dB | holder: Bob",
+      "english": "Bob gives snow 10 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[bob](FUT snime) = 10"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:snime>}]¹)>} CU:cu] [{SELBRI: <(¹PA:pa PA:no¹) MOI:cu'o'o>} {FA:fi <SUMTI: (¹LA:la C:bob¹)>}])"
+    },
+    {
+      "id": "ask-bob-comes",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu la .bob. ba klama cu xo cu'o'o",
+      "gloss": "Bob coming | is how-many dB",
+      "english": "How many decibans do you give Bob coming?",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASK dB[listener](FUT klama(bob)) = ?"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SUMTI (²LA:la C:bob²)> <SELBRI PU:ba G:klama>}]¹)>} CU:cu] [SELBRI: {PA:xo MOI:cu'o'o}])"
+    },
+    {
+      "id": "ask-bob-comes-indicator",
+      "kind": "good",
+      "category": "everyday",
+      "text": "xo la'a'o la .bob. ba klama",
+      "gloss": "how-many dB | Bob | will come",
+      "english": "How sure are you, in decibans, that Bob will come?",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ASK dB[listener](FUT klama(bob)) = ?"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:xo MAI:la'a'o] [BRIDI: {SUMTI <LA:la C:bob>} {SELBRI PU:ba G:klama}])"
+    },
+    {
+      "id": "ask-rain-at-least",
+      "kind": "good",
+      "category": "everyday",
+      "text": "xu lo nu ba carvi cu su'o ci cu'o'o",
+      "gloss": "is-it-true | rain later | is at least +3 dB",
+      "english": "Do you give rain at least 2 to 1?",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASK dB[listener](FUT carvi) ≥ 3"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:xu [BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:carvi²)>}]¹)> CU:cu} {SELBRI: <(¹PA:su'o PA:ci¹) MOI:cu'o'o>}])"
+    },
+    {
+      "id": "rain-earlier-belief",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba carvi cu pu pano cu'o'o",
+      "gloss": "rain later | was +10 dB (earlier)",
+      "english": "Earlier, rain was 10 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker@past](FUT carvi) = 10"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [SELBRI PU:pu {<PA:pa PA:no> MOI:cu'o'o}])"
+    },
+    {
+      "id": "rain-not-five",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba carvi cu na mu cu'o'o",
+      "gloss": "rain later | is-not +5 dB",
+      "english": "It's not true that rain is 3 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT ¬(dB[speaker](FUT carvi) = 5)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [SELBRI: {NA:na <SELBRI: (¹PA:mu MOI:cu'o'o¹)>}])"
+    },
+    {
+      "id": "late-given-rain",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu lo nu la .bob. klama cu lerci cu ze cu'o'o lo nu carvi",
+      "gloss": "Bob's coming being late | is +7 dB | given rain",
+      "english": "If it rains, it's 5 to 1 that Bob will be late.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](lerci([klama(bob)]) | carvi) = 7"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [SUMTI {LA:la C:bob}] [SELBRI: G:klama]³)>}]²) CU:cu> <SELBRI: G:lerci>}]¹)>} CU:cu] [{SELBRI: <PA:ze MOI:cu'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI: G:carvi>}]¹)>}])"
+    },
+    {
+      "id": "you-come-eighty",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu do ba klama cu pibi cu'o",
+      "gloss": "you coming | has probability .8",
+      "english": "There's an 80% chance you'll come.",
+      "note": "Plain Lojban cu'o; about +6 dB.",
+      "uses": [],
+      "formal": [
+        "ASSERT P[speaker](FUT klama(listener)) = 0.8"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SUMTI: KOhA:do> <SELBRI PU:ba G:klama>}]¹)>} CU:cu] [SELBRI: {<PA:pi PA:bi> MOI:cu'o}])"
+    },
+    {
+      "id": "rain-thirty",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba carvi cu pici cu'o",
+      "gloss": "rain later | has probability .3",
+      "english": "There's a 30% chance of rain.",
+      "note": "Plain Lojban cu'o; about -4 dB.",
+      "uses": [],
+      "formal": [
+        "ASSERT P[speaker](FUT carvi) = 0.3"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [SELBRI: {<PA:pi PA:ci> MOI:cu'o}])"
+    },
+    {
+      "id": "most-cats-sleep",
+      "kind": "good",
+      "category": "everyday",
+      "text": "so'e lo mlatu cu sipna",
+      "gloss": "most-of | the cats | sleep",
+      "english": "Most of the cats are asleep.",
+      "note": "A statistic, not a belief.",
+      "uses": [],
+      "formal": [
+        "ASSERT MOST x ∈ lo mlatu: sipna(x)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <PA:so'e (¹LE:lo [SELBRI: G:mlatu]¹)>} CU:cu] [SELBRI: G:sipna])"
+    },
+    {
+      "id": "two-of-five-dogs",
+      "kind": "good",
+      "category": "everyday",
+      "text": "re lo mu gerku cu xagji",
+      "gloss": "two-of | the five dogs | are hungry",
+      "english": "Two of the five dogs are hungry.",
+      "uses": [],
+      "formal": [
+        "ASSERT EXACTLY 2 x ∈ lo[5] gerku: xagji(x)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <PA:re (¹LE:lo [PA:mu {SELBRI: G:gerku}]¹)>} CU:cu] [SELBRI: G:xagji])"
+    },
+    {
+      "id": "all-cats-hungry",
+      "kind": "good",
+      "category": "everyday",
+      "text": "ro lo mlatu cu xagji",
+      "gloss": "all-of | the cats | are hungry",
+      "english": "All the cats are hungry.",
+      "uses": [],
+      "formal": [
+        "ASSERT ALL x ∈ lo mlatu: xagji(x)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <PA:ro (¹LE:lo [SELBRI: G:mlatu]¹)>} CU:cu] [SELBRI: G:xagji])"
+    },
+    {
+      "id": "bob-often-goes",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la .bob. so'iroi klama lo zarci",
+      "gloss": "Bob | many-times | goes to | the market",
+      "english": "Bob often goes to the market.",
+      "uses": [],
+      "formal": [
+        "ASSERT MANY TIMES: klama(bob, lo zarci)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [SUMTI {LA:la C:bob}] [{SELBRI: <PA:so'i ROI:roi> G:klama} {SUMTI: <LE:lo (¹SELBRI: G:zarci¹)>}])"
+    },
+    {
+      "id": "alice-once",
+      "kind": "good",
+      "category": "everyday",
+      "text": "la .alis. paroi klama lo zarci",
+      "gloss": "Alice | once | goes to | the market",
+      "english": "Alice goes to the market once.",
+      "uses": [],
+      "formal": [
+        "ASSERT EXACTLY 1 TIMES: klama(alis, lo zarci)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [SUMTI {LA:la C:alis}] [{SELBRI: <PA:pa ROI:roi> G:klama} {SUMTI: <LE:lo (¹SELBRI: G:zarci¹)>}])"
+    },
+    {
+      "id": "bob-certainly",
+      "kind": "good",
+      "category": "everyday",
+      "text": "ju'o la .bob. ba klama",
+      "gloss": "certainly | Bob | will come",
+      "english": "Bob will certainly come.",
+      "uses": [],
+      "formal": [
+        "ASSERT FUT klama(bob)",
+        "ATT dB[speaker](FUT klama(bob)) = ∞"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:ju'o [BRIDI: {SUMTI <LA:la C:bob>} {SELBRI PU:ba G:klama}])"
+    },
+    {
+      "id": "think-rain-five",
+      "kind": "good",
+      "category": "everyday",
+      "text": "mi jinvi lo du'u lo nu ba carvi cu mu cu'o'o",
+      "gloss": "I | think | that rain later is +5 dB",
+      "english": "I think rain is 3 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT jinvi(speaker, [dB[speaker](FUT carvi) = 5])"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [SUMTI: KOhA:mi] [{SELBRI: G:jinvi} {SUMTI: <LE:lo (¹SELBRI: [NU:du'u {BRIDI: <(²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [SELBRI PU:ba G:carvi]³)>}]²) CU:cu> <SELBRI: (²PA:mu MOI:cu'o'o²)>}]¹)>}])"
+    },
+    {
+      "id": "late-range",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu lo nu la .bob. klama cu lerci cu su'o no cu'o'o gi'e su'e mu cu'o'o",
+      "gloss": "Bob's coming being late | is at least 0 dB | and at most +5 dB",
+      "english": "Bob being late is between even odds and 3 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT (dB[speaker](lerci([klama(bob)])) ≥ 0) ∧ (dB[speaker](lerci([klama(bob)])) ≤ 5)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [SUMTI {LA:la C:bob}] [SELBRI: G:klama]³)>}]²) CU:cu> <SELBRI: G:lerci>}]¹)>} CU:cu] [{SELBRI: <(¹PA:su'o PA:no¹) MOI:cu'o'o>} {GIhA:gi'e <SELBRI: (¹[PA:su'e PA:mu] MOI:cu'o'o¹)>}])"
+    },
+    {
+      "id": "snow-then-stay",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba snime cu su'o ci cu'o'o .i ja'o mi ba stali lo zdani",
+      "gloss": "snow later | is at least +3 dB. | I-conclude | I | will stay at | home",
+      "english": "Snow is at least 2 to 1, so I'll stay home.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT snime) ≥ 3",
+        "ASSERT FUT stali(speaker, lo zdani)",
+        "EVID conclude: FUT stali(speaker, lo zdani)"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:snime²)>}]¹)> CU:cu} {SELBRI: <(¹PA:su'o PA:ci¹) MOI:cu'o'o>}] [{I:i UI:ja'o} {BRIDI: <SUMTI: KOhA:mi> <(¹SELBRI PU:ba G:stali¹) (¹SUMTI: [LE:lo {SELBRI: G:zdani}]¹)>}])"
+    },
+    {
+      "id": "bob-came-seven",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu la .bob. pu klama cu ze cu'o'o",
+      "gloss": "Bob having come | is +7 dB",
+      "english": "It's 5 to 1 that Bob came.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](PAST klama(bob)) = 7"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SUMTI (²LA:la C:bob²)> <SELBRI PU:pu G:klama>}]¹)>} CU:cu] [SELBRI: {PA:ze MOI:cu'o'o}])"
+    },
+    {
+      "id": "rain-and-snow",
+      "kind": "good",
+      "category": "everyday",
+      "text": "lo nu ba carvi cu ci cu'o'o .ije lo nu ba snime cu ni'u pano cu'o'o",
+      "gloss": "rain later | is +3 dB | and | snow later | is -10 dB",
+      "english": "Rain is 2 to 1 and snow is 1 to 10.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT carvi) = 3",
+        "ASSERT dB[speaker](FUT snime) = -10"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:carvi²)>}]¹)> CU:cu} {SELBRI: <PA:ci MOI:cu'o'o>}] [I:i JA:je {BRIDI: <(¹SUMTI: [LE:lo {SELBRI: <NU:nu (²BRIDI: [SELBRI PU:ba G:snime]²)>}]¹) CU:cu> <SELBRI: (¹[PA:ni'u {PA:pa PA:no}] MOI:cu'o'o¹)>}])"
+    },
+    {
+      "id": "grey-sky-evidence",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+      "gloss": "the sky being grey | is +3 dB evidence | for rain later",
+      "english": "A grey sky is 3 dB evidence for rain.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](grusi(lo tsani) ⇒ FUT carvi) = 3"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:tsani}]²) CU:cu> <SELBRI: G:grusi>}]¹)>} CU:cu] [{SELBRI: <PA:ci MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>}])"
+    },
+    {
+      "id": "tired-evidence",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu tatpi cu vo ja'o'o lo nu la .bob. cu bilma",
+      "gloss": "Bob being tired | is +4 dB evidence | for Bob being sick",
+      "english": "Bob being tired is 4 dB evidence that he's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](tatpi(bob) ⇒ bilma(bob)) = 4"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:tatpi>}]¹)>} CU:cu] [{SELBRI: <PA:vo MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>}])"
+    },
+    {
+      "id": "fever-evidence",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+      "gloss": "Bob being hot | is +6 dB evidence | for Bob being sick",
+      "english": "Bob's fever is 6 dB (about 4 to 1) evidence that he's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](glare(bob) ⇒ bilma(bob)) = 6"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:glare>}]¹)>} CU:cu] [{SELBRI: <PA:xa MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>}])"
+    },
+    {
+      "id": "cough-vs-tired",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma kei lo nu la .bob. cu tatpi",
+      "gloss": "Bob coughing | is +7 dB evidence | for Bob being sick | over Bob (just) being tired",
+      "english": "Bob's cough is 7 dB evidence that he's sick rather than just tired.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob) vs tatpi(bob)) = 7"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <PA:ze MOI:ja'o'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)> KEI:kei}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:tatpi²)>}]¹)>}])"
+    },
+    {
+      "id": "grey-given-hot",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu lo tsani cu grusi cu re ja'o'o lo nu ba carvi kei fo lo nu ba glare",
+      "gloss": "the sky being grey | is +2 dB evidence | for rain later | given that it'll be hot",
+      "english": "Given that it'll be hot, a grey sky is only 2 dB evidence for rain.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](grusi(lo tsani) ⇒ FUT carvi | FUT glare) = 2"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:tsani}]²) CU:cu> <SELBRI: G:grusi>}]¹)>} CU:cu] [{SELBRI: <PA:re MOI:ja'o'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:carvi²)> KEI:kei}]¹)> <FA:fo (¹SUMTI: [LE:lo {SELBRI: <NU:nu (²BRIDI: [SELBRI PU:ba G:glare]²)>}]¹)>}])"
+    },
+    {
+      "id": "talked-not-asleep",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu pu tavla mi cu ni'u pano ja'o'o lo nu la .bob. cu sipna",
+      "gloss": "Bob having talked to me | is -10 dB evidence | for Bob being asleep",
+      "english": "Bob having just talked to me is 10 dB of evidence against him being asleep.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](PAST tavla(bob, speaker) ⇒ sipna(bob)) = -10"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <(²SELBRI PU:pu G:tavla²) (²SUMTI: KOhA:mi²)>}]¹)>} CU:cu] [{SELBRI: <(¹PA:ni'u [PA:pa PA:no]¹) MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:sipna>}]¹)>}])"
+    },
+    {
+      "id": "ask-hungry-evidence",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu lo gerku cu xagji cu xo ja'o'o lo nu lo gerku cu bilma",
+      "gloss": "the dog being hungry | is how-many dB evidence | for the dog being sick",
+      "english": "How strong is the dog's hunger as evidence that it's sick?",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASK W[listener](xagji(lo gerku) ⇒ bilma(lo gerku)) = ?"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:gerku}]²) CU:cu> <SELBRI: G:xagji>}]¹)>} CU:cu] [{SELBRI: <PA:xo MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:gerku}]²) CU:cu> <SELBRI: G:bilma>}]¹)>}])"
+    },
+    {
+      "id": "cough-no-evidence-late",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu no ja'o'o lo nu lo nu la .bob. klama cu lerci",
+      "gloss": "Bob coughing | is 0 dB evidence | for Bob's coming being late",
+      "english": "Bob's cough tells us nothing about whether he'll be late.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](kafke(bob) ⇒ lerci([klama(bob)])) = 0"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <PA:no MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [SUMTI {LA:la C:bob}] [SELBRI: G:klama]³)>}]²) CU:cu> <SELBRI: G:lerci>}]¹)>}])"
+    },
+    {
+      "id": "cough-at-least-five",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu su'o mu ja'o'o lo nu la .bob. cu bilma",
+      "gloss": "Bob coughing | is at least +5 dB evidence | for Bob being sick",
+      "english": "Bob's cough is at least 5 dB evidence that he's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) ≥ 5"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <(¹PA:su'o PA:mu¹) MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>}])"
+    },
+    {
+      "id": "cough-about-seven",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu ji'i ze ja'o'o lo nu la .bob. cu bilma",
+      "gloss": "Bob coughing | is about +7 dB evidence | for Bob being sick",
+      "english": "Bob's cough is roughly 7 dB evidence that he's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) ≈ 7"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <(¹PA:ji'i PA:ze¹) MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>}])"
+    },
+    {
+      "id": "cough-not-seven",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu na ze ja'o'o lo nu la .bob. cu bilma",
+      "gloss": "Bob coughing | is-not +7 dB evidence | for Bob being sick",
+      "english": "It's not true that Bob's cough is 7 dB evidence that he's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT ¬(W[speaker](kafke(bob) ⇒ bilma(bob)) = 7)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <NA:na (¹SELBRI: [PA:ze MOI:ja'o'o]¹)>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>}])"
+    },
+    {
+      "id": "ask-cough-seven",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "xu lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+      "gloss": "is-it-true | Bob coughing | is +7 dB evidence | for Bob being sick",
+      "english": "Would you say Bob's cough is 7 dB evidence that he's sick?",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASK W[listener](kafke(bob) ⇒ bilma(bob)) = 7"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:xu [BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:kafke²)>}]¹)> CU:cu} {<SELBRI: (¹PA:ze MOI:ja'o'o¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)>}]¹)>}])"
+    },
+    {
+      "id": "cough-fever-overlap",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+      "gloss": "Bob coughing | overlaps by 2 dB | with Bob being hot | as evidence for Bob being sick",
+      "english": "Bob's cough and fever overlap by 2 dB as signs he's sick.",
+      "uses": [
+        "kuhaho"
+      ],
+      "formal": [
+        "ASSERT OV[speaker](kafke(bob), glare(bob) ⇒ bilma(bob)) = 2"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <PA:re MOI:ku'a'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:glare²)> KEI:kei}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)>}]¹)>}])"
+    },
+    {
+      "id": "fever-tired-independent",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu glare cu no ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma",
+      "gloss": "Bob being hot | overlaps by 0 dB | with Bob being tired | as evidence for Bob being sick",
+      "english": "Bob's fever and tiredness add in full as signs he's sick.",
+      "uses": [
+        "kuhaho"
+      ],
+      "formal": [
+        "ASSERT OV[speaker](glare(bob), tatpi(bob) ⇒ bilma(bob)) = 0"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:glare>}]¹)>} CU:cu] [{SELBRI: <PA:no MOI:ku'a'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:tatpi²)> KEI:kei}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)>}]¹)>}])"
+    },
+    {
+      "id": "grey-dark-overlap",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu lo tsani cu grusi cu vo ku'a'o lo nu lo tsani cu manku kei lo nu ba carvi",
+      "gloss": "the sky being grey | overlaps by 4 dB | with the sky being dark | as evidence for rain later",
+      "english": "A grey sky and a dark sky overlap by 4 dB as signs of rain.",
+      "uses": [
+        "kuhaho"
+      ],
+      "formal": [
+        "ASSERT OV[speaker](grusi(lo tsani), manku(lo tsani) ⇒ FUT carvi) = 4"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:tsani}]²) CU:cu> <SELBRI: G:grusi>}]¹)>} CU:cu] [{SELBRI: <PA:vo MOI:ku'a'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LE:lo <SELBRI: G:tsani>}] CU:cu²) (²SELBRI: G:manku²)> KEI:kei}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:carvi²)>}]¹)>}])"
+    },
+    {
+      "id": "cough-fever-rival",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu ni'u ci ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma kei lo nu la .bob. cu tatpi",
+      "gloss": "Bob coughing | overlaps by -3 dB | with Bob being hot | as evidence for sick | over tired",
+      "english": "As evidence that Bob is sick rather than tired, his cough and fever together are worth 3 dB more than their sum.",
+      "uses": [
+        "kuhaho"
+      ],
+      "formal": [
+        "ASSERT OV[speaker](kafke(bob), glare(bob) ⇒ bilma(bob) vs tatpi(bob)) = -3"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <(¹PA:ni'u PA:ci¹) MOI:ku'a'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:glare²)> KEI:kei}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)> KEI:kei}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:tatpi²)>}]¹)>}])"
+    },
+    {
+      "id": "ask-overlap",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu xo ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma",
+      "gloss": "Bob coughing | overlaps by how-many dB | with Bob being tired | as evidence for Bob being sick",
+      "english": "How much do Bob's cough and tiredness overlap as signs he's sick?",
+      "uses": [
+        "kuhaho"
+      ],
+      "formal": [
+        "ASK OV[listener](kafke(bob), tatpi(bob) ⇒ bilma(bob)) = ?"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <PA:xo MOI:ku'a'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:tatpi²)> KEI:kei}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)>}]¹)>}])"
+    },
+    {
+      "id": "bob-sick-prior-claim",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu bilma cu ni'u pano cu'o'o",
+      "gloss": "Bob being sick | is -10 dB",
+      "english": "Bob being sick is 1 to 10.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](bilma(bob)) = -10"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>} CU:cu] [SELBRI: {<PA:ni'u (¹PA:pa PA:no¹)> MOI:cu'o'o}])"
+    },
+    {
+      "id": "bob-sick-given-cough",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke",
+      "gloss": "Bob being sick | is -3 dB | given Bob coughing",
+      "english": "Given his cough, Bob being sick is 1 to 2.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](bilma(bob) | kafke(bob)) = -3"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>} CU:cu] [{SELBRI: <(¹PA:ni'u PA:ci¹) MOI:cu'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>}])"
+    },
+    {
+      "id": "alice-gives-given-cough",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke kei fi la .alis.",
+      "gloss": "Bob being sick | is -3 dB | given Bob coughing | holder: Alice",
+      "english": "Alice puts Bob being sick at 1 to 2, given his cough.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[alis](bilma(bob) | kafke(bob)) = -3"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:bilma>}]¹)>} CU:cu] [{SELBRI: <(¹PA:ni'u PA:ci¹) MOI:cu'o'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:kafke²)> KEI:kei}]¹)> <FA:fi (¹SUMTI: [LA:la C:alis]¹)>}])"
+    },
+    {
+      "id": "rain-given-grey",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi",
+      "gloss": "rain later | is +5 dB | given the sky being grey",
+      "english": "If the sky is grey, rain is 3 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT carvi | grusi(lo tsani)) = 5"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [{SELBRI: <PA:mu MOI:cu'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:tsani}]²) CU:cu> <SELBRI: G:grusi>}]¹)>}])"
+    },
+    {
+      "id": "robin-flies",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "so'a lo cipni cu vofli .i la .robin. cu cipni .i ja'o la'asai la .robin. cu vofli",
+      "gloss": "almost-all | birds | fly. | Robin | is a bird. | I-conclude | probably-strongly | Robin | flies",
+      "english": "Almost all birds fly. Robin is a bird. So Robin very probably flies.",
+      "note": "A statistic becomes a belief only through the speaker's own conclusion (ja'o).",
+      "uses": [
+        "laha-sai"
+      ],
+      "formal": [
+        "ASSERT ALMOST-ALL x ∈ lo cipni: vofli(x)",
+        "ASSERT cipni(robin)",
+        "ATT dB[speaker](vofli(robin)) ∈ (6.5, 15.5)",
+        "EVID conclude: vofli(robin)"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹PA:so'a [LE:lo {SELBRI: G:cipni}]¹)> CU:cu} {SELBRI: G:vofli}] [{I:i <BRIDI: (¹[SUMTI: {LA:la C:robin}] CU:cu¹) (¹SELBRI: G:cipni¹)>} {<I:i (¹UI:ja'o [UI:la'a CAI:sai]¹)> <BRIDI: (¹[SUMTI: {LA:la C:robin}] CU:cu¹) (¹SELBRI: G:vofli¹)>}])"
+    },
+    {
+      "id": "tom-sleeps",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "so'e lo mlatu cu sipna .i la .tom. cu mlatu .i ja'o la'a la .tom. cu sipna",
+      "gloss": "most-of | the cats | sleep. | Tom | is a cat. | I-conclude | probably | Tom | sleeps",
+      "english": "Most of the cats are asleep. Tom is a cat. So Tom is probably asleep.",
+      "uses": [
+        "laha"
+      ],
+      "formal": [
+        "ASSERT MOST x ∈ lo mlatu: sipna(x)",
+        "ASSERT mlatu(tom)",
+        "ATT dB[speaker](sipna(tom)) > 0",
+        "EVID conclude: sipna(tom)"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹PA:so'e [LE:lo {SELBRI: G:mlatu}]¹)> CU:cu} {SELBRI: G:sipna}] [{I:i <BRIDI: (¹[SUMTI: {LA:la C:tom}] CU:cu¹) (¹SELBRI: G:mlatu¹)>} {<I:i (¹UI:ja'o UI:la'a¹)> <BRIDI: (¹[SUMTI: {LA:la C:tom}] CU:cu¹) (¹SELBRI: G:sipna¹)>}])"
+    },
+    {
+      "id": "see-cough",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "za'a la .bob. cu kafke",
+      "gloss": "I-observe | Bob | coughs",
+      "english": "I see Bob coughing.",
+      "uses": [],
+      "formal": [
+        "ASSERT kafke(bob)",
+        "EVID observe: kafke(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:za'a [BRIDI: {<SUMTI: (¹LA:la C:bob¹)> CU:cu} {SELBRI: G:kafke}])"
+    },
+    {
+      "id": "see-grey-so-rain",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "za'a lo tsani cu grusi .i ja'o la'aru'e ba carvi",
+      "gloss": "I-observe | the sky | is grey. | I-conclude | probably-weakly | will | rain",
+      "english": "I see the sky is grey, so rain is likely.",
+      "note": "za'a opens the text, so it covers every sentence, the conclusion included; ja'o adds that the last one is concluded. Starting with .i keeps it on the first sentence only.",
+      "uses": [
+        "laha-ruhe"
+      ],
+      "formal": [
+        "ASSERT grusi(lo tsani)",
+        "EVID observe: grusi(lo tsani)",
+        "ATT dB[speaker](FUT carvi) ∈ (1.5, 6.5)",
+        "EVID observe: FUT carvi",
+        "EVID conclude: FUT carvi"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:za'a [{BRIDI: <(¹SUMTI: [LE:lo {SELBRI: G:tsani}]¹) CU:cu> <SELBRI: G:grusi>} {<I:i (¹UI:ja'o [UI:la'a CAI:ru'e]¹)> <BRIDI: (¹SELBRI PU:ba G:carvi¹)>}])"
+    },
+    {
+      "id": "see-grey-then-conclude",
+      "kind": "good",
+      "category": "reasoning",
+      "text": ".i za'a lo tsani cu grusi .i ja'o la'aru'e ba carvi",
+      "gloss": "(start) I-observe | the sky | is grey. | I-conclude | probably-weakly | will | rain",
+      "english": "I see the sky is grey; from that I conclude rain is likely.",
+      "note": "The leading .i keeps za'a on the first sentence, so only the grey sky is seen; the rain is concluded.",
+      "uses": [
+        "laha-ruhe"
+      ],
+      "formal": [
+        "ASSERT grusi(lo tsani)",
+        "EVID observe: grusi(lo tsani)",
+        "ATT dB[speaker](FUT carvi) ∈ (1.5, 6.5)",
+        "EVID conclude: FUT carvi"
+      ],
+      "translator": true,
+      "expect_tree": "([I:i UI:za'a] [{BRIDI: <(¹SUMTI: [LE:lo {SELBRI: G:tsani}]¹) CU:cu> <SELBRI: G:grusi>} {<I:i (¹UI:ja'o [UI:la'a CAI:ru'e]¹)> <BRIDI: (¹SELBRI PU:ba G:carvi¹)>}])"
+    },
+    {
+      "id": "opine-rain",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "pe'i lo nu ba carvi cu mu cu'o'o",
+      "gloss": "I-opine | rain later | is +5 dB",
+      "english": "In my opinion rain is 3 to 1.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT carvi) = 5",
+        "EVID opine: dB[speaker](FUT carvi) = 5"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:pe'i [BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:carvi²)>}]¹)> CU:cu} {SELBRI: <PA:mu MOI:cu'o'o>}])"
+    },
+    {
+      "id": "hear-sick",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "ti'e la .bob. cu bilma",
+      "gloss": "I-hear | Bob | is sick",
+      "english": "I hear Bob is sick.",
+      "uses": [],
+      "formal": [
+        "ASSERT bilma(bob)",
+        "EVID hearsay: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:ti'e [BRIDI: {<SUMTI: (¹LA:la C:bob¹)> CU:cu} {SELBRI: G:bilma}])"
+    },
+    {
+      "id": "hear-sick-not-come",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "ti'e la .bob. cu bilma .i ja'o ci la'a'o la .bob. na ba klama",
+      "gloss": "I-hear | Bob | is sick. | I-conclude | +3 dB | Bob | won't come",
+      "english": "I hear Bob is sick, so I'd give 2 to 1 that he won't come.",
+      "note": "ti'e opens the text, so it covers the whole text, the conclusion included.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ASSERT bilma(bob)",
+        "EVID hearsay: bilma(bob)",
+        "ATT dB[speaker](FUT ¬klama(bob)) = 3",
+        "EVID hearsay: FUT ¬klama(bob)",
+        "EVID conclude: FUT ¬klama(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "(UI:ti'e [{BRIDI: <(¹SUMTI: [LA:la C:bob]¹) CU:cu> <SELBRI: G:bilma>} {<I:i UI:ja'o> <PA:ci MAI:la'a'o> <BRIDI: (¹SUMTI [LA:la C:bob]¹) (¹SELBRI: [NA:na {SELBRI PU:ba G:klama}]¹)>}])"
+    },
+    {
+      "id": "disagree-rain",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu ba carvi cu ci cu'o'o fi do .i lo nu ba carvi cu ni'u ci cu'o'o fi mi",
+      "gloss": "rain later | is +3 dB | holder: you. | rain later | is -3 dB | holder: me",
+      "english": "You give rain 2 to 1; I give it 1 to 2.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[listener](FUT carvi) = 3",
+        "ASSERT dB[speaker](FUT carvi) = -3"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:carvi²)>}]¹)> CU:cu} {<SELBRI: (¹PA:ci MOI:cu'o'o¹)> <FA:fi (¹SUMTI: KOhA:do¹)>}] [I:i {BRIDI: <(¹SUMTI: [LE:lo {SELBRI: <NU:nu (²BRIDI: [SELBRI PU:ba G:carvi]²)>}]¹) CU:cu> <(¹SELBRI: [{PA:ni'u PA:ci} MOI:cu'o'o]¹) (¹FA:fi [SUMTI: KOhA:mi]¹)>}])"
+    },
+    {
+      "id": "cough-given-fever",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare",
+      "gloss": "Bob coughing | is +5 dB evidence | for Bob being sick | given Bob being hot",
+      "english": "Given his fever, Bob's cough is still 5 dB evidence that he's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob) | glare(bob)) = 5"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <PA:mu MOI:ja'o'o>} {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)> KEI:kei}]¹)> <FA:fo (¹SUMTI: [LE:lo {SELBRI: <NU:nu (²BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:glare]²)>}]¹)>}])"
+    },
+    {
+      "id": "overlap-from-background",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare .i ja'o lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+      "gloss": "cough | is +7 dB evidence for sick. | cough | is +5 dB evidence for sick | given fever. | I-conclude | cough | overlaps by 2 dB | with fever | for sick",
+      "english": "On its own Bob's cough is worth 7 dB; given his fever it's worth 5; so cough and fever overlap by 2 dB.",
+      "note": "The overlap is the drop in weight once the other clue is known: 7 - 5 = 2.",
+      "uses": [
+        "jahoho",
+        "kuhaho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) = 7",
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob) | glare(bob)) = 5",
+        "ASSERT OV[speaker](kafke(bob), glare(bob) ⇒ bilma(bob)) = 2",
+        "EVID conclude: OV[speaker](kafke(bob), glare(bob) ⇒ bilma(bob)) = 2"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:kafke²)>}]¹)> CU:cu} {<SELBRI: (¹PA:ze MOI:ja'o'o¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)>}]¹)>}] [{I:i <BRIDI: (¹[SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LA:la C:bob³)> CU:cu} {SELBRI: G:kafke}]²)>}] CU:cu¹) (¹[SELBRI: {PA:mu MOI:ja'o'o}] [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>} KEI:kei]²)>} {FA:fo <SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³SELBRI: G:glare³)>}]²)>}]¹)>} {<I:i UI:ja'o> <BRIDI: (¹[SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LA:la C:bob³)> CU:cu} {SELBRI: G:kafke}]²)>}] CU:cu¹) (¹[SELBRI: {PA:re MOI:ku'a'o}] [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:glare>} KEI:kei]²)>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)>}])"
+    },
+    {
+      "id": "comes-given-not-sick",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .bob. ba klama cu ze cu'o'o lo nu la .bob. cu na bilma",
+      "gloss": "Bob coming | is +7 dB | given Bob not being sick",
+      "english": "If Bob isn't sick, it's 5 to 1 he'll come.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT klama(bob) | ¬bilma(bob)) = 7"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SUMTI (²LA:la C:bob²)> <SELBRI PU:ba G:klama>}]¹)>} CU:cu] [{SELBRI: <PA:ze MOI:cu'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: (²NA:na [SELBRI: G:bilma]²)>}]¹)>}])"
+    },
+    {
+      "id": "bob-vs-me-win",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu la .alis. ba jinga cu pano cu'o'o fi la .bob. .i ku'i lo nu la .alis. ba jinga cu no cu'o'o",
+      "gloss": "Alice winning | is +10 dB | holder: Bob. | but | Alice winning | is 0 dB",
+      "english": "Bob gives Alice winning 10 to 1, but I think it's even odds.",
+      "uses": [
+        "cuhoho"
+      ],
+      "formal": [
+        "ASSERT dB[bob](FUT jinga(alis)) = 10",
+        "ASSERT dB[speaker](FUT jinga(alis)) = 0"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SUMTI [LA:la C:alis]²) (²SELBRI PU:ba G:jinga²)>}]¹)> CU:cu} {<SELBRI: (¹[PA:pa PA:no] MOI:cu'o'o¹)> <FA:fi (¹SUMTI: [LA:la C:bob]¹)>}] [{I:i UI:ku'i} {BRIDI: <(¹SUMTI: [LE:lo {SELBRI: <NU:nu (²BRIDI: [SUMTI {LA:la C:alis}] [SELBRI PU:ba G:jinga]²)>}]¹) CU:cu> <SELBRI: (¹PA:no MOI:cu'o'o¹)>}])"
+    },
+    {
+      "id": "think-cough-evidence",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "mi jinvi lo du'u lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+      "gloss": "I | think | that Bob coughing is +7 dB evidence for Bob being sick",
+      "english": "I think Bob's cough is 7 dB evidence that he's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT jinvi(speaker, [W[speaker](kafke(bob) ⇒ bilma(bob)) = 7])"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [SUMTI: KOhA:mi] [{SELBRI: G:jinvi} {SUMTI: <LE:lo (¹SELBRI: [NU:du'u {BRIDI: <(²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:kafke]³)>}]²) CU:cu> <(²SELBRI: [PA:ze MOI:ja'o'o]²) (²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:bilma]³)>}]²)>}]¹)>}])"
+    },
+    {
+      "id": "dog-not-eating",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma",
+      "gloss": "the dog not eating | is +6 dB evidence | for the dog being sick",
+      "english": "The dog not eating is 6 dB evidence that it's sick.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](¬citka(lo gerku) ⇒ bilma(lo gerku)) = 6"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:gerku}]²) CU:cu> <SELBRI: (²NA:na [SELBRI: G:citka]²)>}]¹)>} CU:cu] [{SELBRI: <PA:xa MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:gerku}]²) CU:cu> <SELBRI: G:bilma>}]¹)>}])"
+    },
+    {
+      "id": "dark-house-evidence",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani",
+      "gloss": "the house being dark | is -6 dB evidence | for Alice being at the house",
+      "english": "The house being dark is 6 dB of evidence against Alice being home.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](manku(lo zdani) ⇒ zvati(alis, lo zdani)) = -6"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LE:lo {SELBRI: G:zdani}]²) CU:cu> <SELBRI: G:manku>}]¹)>} CU:cu] [{SELBRI: <(¹PA:ni'u PA:xa¹) MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:alis]²) CU:cu> <(²SELBRI: G:zvati²) (²SUMTI: [LE:lo {SELBRI: G:zdani}]²)>}]¹)>}])"
+    },
+    {
+      "id": "rain-hurts-coming",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "lo nu ba carvi cu ni'u re ja'o'o lo nu la .bob. ba klama",
+      "gloss": "rain later | is -2 dB evidence | for Bob coming",
+      "english": "Rain is 2 dB of evidence against Bob coming.",
+      "uses": [
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT W[speaker](FUT carvi ⇒ FUT klama(bob)) = -2"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [{SELBRI: <(¹PA:ni'u PA:re¹) MOI:ja'o'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SUMTI (²LA:la C:bob²)> <SELBRI PU:ba G:klama>}]¹)>}])"
+    },
+    {
+      "id": "fever-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u pano la'a'o la .bob. cu bilma .i lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma .i ja'o ni'u vo la'a'o la .bob. cu bilma",
+      "gloss": "-10 dB | Bob is sick. | fever | is +6 dB evidence for sick. | I-conclude | -4 dB | Bob is sick",
+      "english": "I'd put Bob being sick at 1 to 10. His fever is worth +6, so now I'd say -4 dB (28%).",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](bilma(bob)) = -10",
+        "ASSERT W[speaker](glare(bob) ⇒ bilma(bob)) = 6",
+        "ATT dB[speaker](bilma(bob)) = -4",
+        "EVID conclude: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u <PA:pa PA:no>} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:bob]¹) CU:cu> <SELBRI: G:bilma>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:glare>}]²)>} CU:cu] [{SELBRI: <PA:xa MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹[PA:ni'u PA:vo] MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:bilma]¹)>}])"
+    },
+    {
+      "id": "grey-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "no la'a'o ba carvi .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi .i ja'o ci la'a'o ba carvi",
+      "gloss": "0 dB | will rain. | grey sky | is +3 dB evidence for rain. | I-conclude | +3 dB | will rain",
+      "english": "Rain was even odds; a grey sky adds 3, so now it's 2 to 1.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT carvi) = 0",
+        "ASSERT W[speaker](grusi(lo tsani) ⇒ FUT carvi) = 3",
+        "ATT dB[speaker](FUT carvi) = 3",
+        "EVID conclude: FUT carvi"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:no MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:carvi>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:tsani}]³) CU:cu> <SELBRI: G:grusi>}]²)>} CU:cu] [{SELBRI: <PA:ci MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:ci MAI:la'a'o¹) (¹BRIDI: [SELBRI PU:ba G:carvi]¹)>}])"
+    },
+    {
+      "id": "dark-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ci la'a'o ba carvi .i lo nu lo tsani cu manku cu vo ja'o'o lo nu ba carvi .i ja'o ze la'a'o ba carvi",
+      "gloss": "+3 dB | will rain. | dark sky | is +4 dB evidence for rain. | I-conclude | +7 dB | will rain",
+      "english": "Rain was 2 to 1; a dark sky adds 4, so now it's 5 to 1.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT carvi) = 3",
+        "ASSERT W[speaker](manku(lo tsani) ⇒ FUT carvi) = 4",
+        "ATT dB[speaker](FUT carvi) = 7",
+        "EVID conclude: FUT carvi"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:ci MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:carvi>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:tsani}]³) CU:cu> <SELBRI: G:manku>}]²)>} CU:cu] [{SELBRI: <PA:vo MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:ze MAI:la'a'o¹) (¹BRIDI: [SELBRI PU:ba G:carvi]¹)>}])"
+    },
+    {
+      "id": "sick-not-coming-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ze la'a'o la .bob. ba klama .i lo nu la .bob. cu bilma cu ni'u pano ja'o'o lo nu la .bob. ba klama .i ja'o ni'u ci la'a'o la .bob. ba klama",
+      "gloss": "+7 dB | Bob will come. | Bob being sick | is -10 dB evidence for coming. | I-conclude | -3 dB | Bob will come",
+      "english": "I'd given Bob coming 5 to 1, but him being sick counts 10 against, so now it's 1 to 2.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(bob)) = 7",
+        "ASSERT W[speaker](bilma(bob) ⇒ FUT klama(bob)) = -10",
+        "ATT dB[speaker](FUT klama(bob)) = -3",
+        "EVID conclude: FUT klama(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:ze MAI:la'a'o] [{BRIDI: <SUMTI (¹LA:la C:bob¹)> <SELBRI PU:ba G:klama>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u [PA:pa PA:no]²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SUMTI (³LA:la C:bob³)> <SELBRI PU:ba G:klama>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹[PA:ni'u PA:ci] MAI:la'a'o¹) (¹BRIDI: [SUMTI {LA:la C:bob}] [SELBRI PU:ba G:klama]¹)>}])"
+    },
+    {
+      "id": "two-clues-overlap-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u xa la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma .i ja'o mu la'a'o la .bob. cu bilma",
+      "gloss": "-6 dB | Bob is sick. | cough +7. | fever +6. | they overlap by 2. | I-conclude | +5 dB | Bob is sick",
+      "english": "From 1 to 4: cough +7, fever +6, overlap 2, so Bob being sick is now 3 to 1 (+5 dB).",
+      "uses": [
+        "lahaho",
+        "jahoho",
+        "kuhaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](bilma(bob)) = -6",
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) = 7",
+        "ASSERT W[speaker](glare(bob) ⇒ bilma(bob)) = 6",
+        "ASSERT OV[speaker](kafke(bob), glare(bob) ⇒ bilma(bob)) = 2",
+        "ATT dB[speaker](bilma(bob)) = 5",
+        "EVID conclude: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u PA:xa} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:bob]¹) CU:cu> <SELBRI: G:bilma>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:kafke>}]²)>} CU:cu] [{SELBRI: <PA:ze MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:glare>}]²)>} CU:cu] [{SELBRI: <PA:xa MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:kafke>}]²)>} CU:cu] [{SELBRI: <PA:re MOI:ku'a'o>} {<SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³SELBRI: G:glare³)> KEI:kei}]²)> <SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³SELBRI: G:bilma³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:mu MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:bilma]¹)>}])"
+    },
+    {
+      "id": "independent-clues-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "no la'a'o ba carvi .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi .i lo nu lo cipni cu na vofli cu re ja'o'o lo nu ba carvi .i lo nu lo tsani cu grusi cu no ku'a'o lo nu lo cipni cu na vofli kei lo nu ba carvi .i ja'o mu la'a'o ba carvi",
+      "gloss": "0 dB | will rain. | grey sky +3. | birds not flying +2. | no overlap. | I-conclude | +5 dB | will rain",
+      "english": "Even odds; grey sky +3, birds grounded +2, and they don't overlap, so rain is 3 to 1.",
+      "uses": [
+        "lahaho",
+        "jahoho",
+        "kuhaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT carvi) = 0",
+        "ASSERT W[speaker](grusi(lo tsani) ⇒ FUT carvi) = 3",
+        "ASSERT W[speaker](¬vofli(lo cipni) ⇒ FUT carvi) = 2",
+        "ASSERT OV[speaker](grusi(lo tsani), ¬vofli(lo cipni) ⇒ FUT carvi) = 0",
+        "ATT dB[speaker](FUT carvi) = 5",
+        "EVID conclude: FUT carvi"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:no MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:carvi>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:tsani}]³) CU:cu> <SELBRI: G:grusi>}]²)>} CU:cu] [{SELBRI: <PA:ci MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:cipni}]³) CU:cu> <SELBRI: (³NA:na [SELBRI: G:vofli]³)>}]²)>} CU:cu] [{SELBRI: <PA:re MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:tsani}]³) CU:cu> <SELBRI: G:grusi>}]²)>} CU:cu] [{SELBRI: <PA:no MOI:ku'a'o>} {<SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LE:lo <SELBRI: G:cipni>}] CU:cu³) (³SELBRI: [NA:na {SELBRI: G:vofli}]³)> KEI:kei}]²)> <SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³SELBRI PU:ba G:carvi³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:mu MAI:la'a'o¹) (¹BRIDI: [SELBRI PU:ba G:carvi]¹)>}])"
+    },
+    {
+      "id": "background-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u pano la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu vo ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu kafke .i ja'o pa la'a'o la .bob. cu bilma",
+      "gloss": "-10 dB | Bob is sick. | cough +7. | fever +4 given the cough. | I-conclude | +1 dB | Bob is sick",
+      "english": "From 1 to 10: cough +7, then the fever, weighed given the cough, +4, so now +1 dB (56%).",
+      "note": "Weighing each clue given the ones already counted (x4) needs no overlap.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](bilma(bob)) = -10",
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) = 7",
+        "ASSERT W[speaker](glare(bob) ⇒ bilma(bob) | kafke(bob)) = 4",
+        "ATT dB[speaker](bilma(bob)) = 1",
+        "EVID conclude: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u <PA:pa PA:no>} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:bob]¹) CU:cu> <SELBRI: G:bilma>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:kafke>}]²)>} CU:cu] [{SELBRI: <PA:ze MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:glare>}]²)>} CU:cu] [{SELBRI: <PA:vo MOI:ja'o'o>} {<SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³SELBRI: G:bilma³)> KEI:kei}]²)> <FA:fo (²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:kafke]³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:pa MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:bilma]¹)>}])"
+    },
+    {
+      "id": "dark-house-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "mu la'a'o la .alis. cu zvati lo zdani .i lo nu lo zdani cu manku cu ni'u ci ja'o'o lo nu la .alis. cu zvati lo zdani .i ja'o re la'a'o la .alis. cu zvati lo zdani",
+      "gloss": "+5 dB | Alice is at home. | dark house | is -3 dB evidence. | I-conclude | +2 dB | Alice is at home",
+      "english": "I'd given Alice being home 3 to 1; the dark house counts 3 against, so now +2 dB.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](zvati(alis, lo zdani)) = 5",
+        "ASSERT W[speaker](manku(lo zdani) ⇒ zvati(alis, lo zdani)) = -3",
+        "ATT dB[speaker](zvati(alis, lo zdani)) = 2",
+        "EVID conclude: zvati(alis, lo zdani)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:mu MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:alis]¹) CU:cu> <(¹SELBRI: G:zvati¹) (¹SUMTI: [LE:lo {SELBRI: G:zdani}]¹)>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:zdani}]³) CU:cu> <SELBRI: G:manku>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u PA:ci²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:alis]³) CU:cu> <(³SELBRI: G:zvati³) (³SUMTI: [LE:lo {SELBRI: G:zdani}]³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:re MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LA:la C:alis>} CU:cu] [{SELBRI: G:zvati} {SUMTI: <LE:lo (²SELBRI: G:zdani²)>}]¹)>}])"
+    },
+    {
+      "id": "three-clue-chain-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u pano la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu tatpi cu vo ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu kafke cu ci ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke gi'e tatpi kei lo nu la .bob. cu bilma .i ja'o re la'a'o la .bob. cu bilma",
+      "gloss": "-10 dB | sick. | cough +7. | tired +4. | overlap 3. | fever +6. | fever overlaps cough-and-tired by 2. | I-conclude | +2 dB | sick",
+      "english": "From 1 to 10: cough +7, tiredness +4, minus 3 overlap, fever +6, minus 2 overlap with the first two: +2 dB (61%).",
+      "uses": [
+        "lahaho",
+        "jahoho",
+        "kuhaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](bilma(bob)) = -10",
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) = 7",
+        "ASSERT W[speaker](tatpi(bob) ⇒ bilma(bob)) = 4",
+        "ASSERT OV[speaker](kafke(bob), tatpi(bob) ⇒ bilma(bob)) = 3",
+        "ASSERT W[speaker](glare(bob) ⇒ bilma(bob)) = 6",
+        "ASSERT OV[speaker](glare(bob), kafke(bob) ∧ tatpi(bob) ⇒ bilma(bob)) = 2",
+        "ATT dB[speaker](bilma(bob)) = 2",
+        "EVID conclude: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u <PA:pa PA:no>} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:bob]¹) CU:cu> <SELBRI: G:bilma>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:kafke>}]²)>} CU:cu] [{SELBRI: <PA:ze MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:tatpi>}]²)>} CU:cu] [{SELBRI: <PA:vo MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:kafke>}]²)>} CU:cu] [{SELBRI: <PA:ci MOI:ku'a'o>} {<SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³SELBRI: G:tatpi³)> KEI:kei}]²)> <SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³SELBRI: G:bilma³)>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:glare>}]²)>} CU:cu] [{SELBRI: <PA:xa MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:glare>}]²)>} CU:cu] [{SELBRI: <PA:re MOI:ku'a'o>} {<SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³[SELBRI: G:kafke] [GIhA:gi'e {SELBRI: G:tatpi}]³)> KEI:kei}]²)> <SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LA:la C:bob}] CU:cu³) (³SELBRI: G:bilma³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:re MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:bilma]¹)>}])"
+    },
+    {
+      "id": "snow-cold-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "pa la'a'o ba snime .i lo nu ba lenku cu re ja'o'o lo nu ba snime .i ja'o ci la'a'o ba snime",
+      "gloss": "+1 dB | will snow. | cold | is +2 dB evidence. | I-conclude | +3 dB | will snow",
+      "english": "Snow was slightly better than even; the cold adds 2, so now 2 to 1.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT snime) = 1",
+        "ASSERT W[speaker](FUT lenku ⇒ FUT snime) = 2",
+        "ATT dB[speaker](FUT snime) = 3",
+        "EVID conclude: FUT snime"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:pa MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:snime>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:lenku>}]²)>} CU:cu] [{SELBRI: <PA:re MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:snime>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:ci MAI:la'a'o¹) (¹BRIDI: [SELBRI PU:ba G:snime]¹)>}])"
+    },
+    {
+      "id": "kim-tired-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "no la'a'o la .kim. ba jinga .i lo nu la .kim. cu tatpi cu ni'u mu ja'o'o lo nu la .kim. ba jinga .i ja'o ni'u mu la'a'o la .kim. ba jinga",
+      "gloss": "0 dB | Kim will win. | Kim tired | is -5 dB evidence. | I-conclude | -5 dB | Kim will win",
+      "english": "Kim winning was even odds; she's tired, which counts 5 against, so now 1 to 3.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT jinga(kim)) = 0",
+        "ASSERT W[speaker](tatpi(kim) ⇒ FUT jinga(kim)) = -5",
+        "ATT dB[speaker](FUT jinga(kim)) = -5",
+        "EVID conclude: FUT jinga(kim)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:no MAI:la'a'o] [{BRIDI: <SUMTI (¹LA:la C:kim¹)> <SELBRI PU:ba G:jinga>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:kim]³) CU:cu> <SELBRI: G:tatpi>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u PA:mu²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SUMTI (³LA:la C:kim³)> <SELBRI PU:ba G:jinga>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹[PA:ni'u PA:mu] MAI:la'a'o¹) (¹BRIDI: [SUMTI {LA:la C:kim}] [SELBRI PU:ba G:jinga]¹)>}])"
+    },
+    {
+      "id": "cancel-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "pano la'a'o la .alis. ba klama .i lo nu la .alis. cu bilma cu ni'u pano ja'o'o lo nu la .alis. ba klama .i ja'o no la'a'o la .alis. ba klama",
+      "gloss": "+10 dB | Alice will come. | Alice sick | is -10 dB evidence. | I-conclude | 0 dB | Alice will come",
+      "english": "I'd given Alice coming 10 to 1; she's sick, worth 10 against, so now it's even odds.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(alis)) = 10",
+        "ASSERT W[speaker](bilma(alis) ⇒ FUT klama(alis)) = -10",
+        "ATT dB[speaker](FUT klama(alis)) = 0",
+        "EVID conclude: FUT klama(alis)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:pa PA:no} MAI:la'a'o] [{BRIDI: <SUMTI (¹LA:la C:alis¹)> <SELBRI PU:ba G:klama>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:alis]³) CU:cu> <SELBRI: G:bilma>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u [PA:pa PA:no]²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SUMTI (³LA:la C:alis³)> <SELBRI PU:ba G:klama>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:no MAI:la'a'o¹) (¹BRIDI: [SUMTI {LA:la C:alis}] [SELBRI PU:ba G:klama]¹)>}])"
+    },
+    {
+      "id": "claim-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "lo nu ba carvi cu ci cu'o'o .i lo nu lo tsani cu manku cu ze ja'o'o lo nu ba carvi .i ja'o lo nu ba carvi cu pano cu'o'o",
+      "gloss": "rain | is +3 dB. | dark sky | is +7 dB evidence. | I-conclude | rain | is +10 dB",
+      "english": "Rain is 2 to 1; a dark sky is worth 7, so rain is now 10 to 1.",
+      "note": "The same update said with claims (cu'o'o) instead of indicators.",
+      "uses": [
+        "cuhoho",
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](FUT carvi) = 3",
+        "ASSERT W[speaker](manku(lo tsani) ⇒ FUT carvi) = 7",
+        "ASSERT dB[speaker](FUT carvi) = 10",
+        "EVID conclude: dB[speaker](FUT carvi) = 10"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²SELBRI PU:ba G:carvi²)>}]¹)> CU:cu} {SELBRI: <PA:ci MOI:cu'o'o>}] [{I:i <BRIDI: (¹[SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LE:lo [SELBRI: G:tsani]³)> CU:cu} {SELBRI: G:manku}]²)>}] CU:cu¹) (¹[SELBRI: {PA:ze MOI:ja'o'o}] [SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {SELBRI PU:ba G:carvi}]²)>}]¹)>} {<I:i UI:ja'o> <BRIDI: (¹[SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {SELBRI PU:ba G:carvi}]²)>}] CU:cu¹) (¹SELBRI: [{PA:pa PA:no} MOI:cu'o'o]¹)>}])"
+    },
+    {
+      "id": "late-rain-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u re la'a'o lo nu la .bob. klama cu ba lerci .i lo nu ba carvi cu mu ja'o'o lo nu lo nu la .bob. klama cu ba lerci .i ja'o ci la'a'o lo nu la .bob. klama cu ba lerci",
+      "gloss": "-2 dB | Bob's coming will be late. | rain | is +5 dB evidence for lateness. | I-conclude | +3 dB | Bob's coming will be late",
+      "english": "Bob being late was slightly unlikely; rain adds 5, so now it's 2 to 1.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT lerci([klama(bob)])) = -2",
+        "ASSERT W[speaker](FUT carvi ⇒ FUT lerci([klama(bob)])) = 5",
+        "ATT dB[speaker](FUT lerci([klama(bob)])) = 3",
+        "EVID conclude: FUT lerci([klama(bob)])"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u PA:re} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LE:lo {SELBRI: <NU:nu (²BRIDI: [SUMTI {LA:la C:bob}] [SELBRI: G:klama]²)>}]¹) CU:cu> <SELBRI PU:ba G:lerci>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]²)>} CU:cu] [{SELBRI: <PA:mu MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: <NU:nu (⁴BRIDI: [SUMTI {LA:la C:bob}] [SELBRI: G:klama]⁴)>}]³) CU:cu> <SELBRI PU:ba G:lerci>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:ci MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SUMTI (³LA:la C:bob³)> <SELBRI: G:klama>}]²)>} CU:cu] [SELBRI PU:ba G:lerci]¹)>}])"
+    },
+    {
+      "id": "see-dark-house-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ci la'a'o la .alis. cu zvati lo zdani .i za'a lo zdani cu manku .i lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani .i ja'o ni'u ci la'a'o la .alis. cu zvati lo zdani",
+      "gloss": "+3 dB | Alice is home. | I-see | the house is dark. | dark house | is -6 dB evidence. | I-conclude | -3 dB | Alice is home",
+      "english": "I'd given Alice being home 2 to 1. I see the house is dark, which counts 6 against, so now 1 to 2.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](zvati(alis, lo zdani)) = 3",
+        "ASSERT manku(lo zdani)",
+        "EVID observe: manku(lo zdani)",
+        "ASSERT W[speaker](manku(lo zdani) ⇒ zvati(alis, lo zdani)) = -6",
+        "ATT dB[speaker](zvati(alis, lo zdani)) = -3",
+        "EVID conclude: zvati(alis, lo zdani)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:ci MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:alis]¹) CU:cu> <(¹SELBRI: G:zvati¹) (¹SUMTI: [LE:lo {SELBRI: G:zdani}]¹)>} {<(¹I:i UI:za'a¹) (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: G:zdani²)>} CU:cu] [SELBRI: G:manku]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:zdani}]³) CU:cu> <SELBRI: G:manku>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u PA:xa²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:alis]³) CU:cu> <(³SELBRI: G:zvati³) (³SUMTI: [LE:lo {SELBRI: G:zdani}]³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹[PA:ni'u PA:ci] MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LA:la C:alis>} CU:cu] [{SELBRI: G:zvati} {SUMTI: <LE:lo (²SELBRI: G:zdani²)>}]¹)>}])"
+    },
+    {
+      "id": "dog-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u mu la'a'o lo gerku cu bilma .i za'a lo gerku cu na citka .i lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma .i ja'o pa la'a'o lo gerku cu bilma",
+      "gloss": "-5 dB | the dog is sick. | I-see | the dog isn't eating. | not eating | is +6 dB evidence. | I-conclude | +1 dB | the dog is sick",
+      "english": "I'd put the dog being sick at 1 to 3. I see it isn't eating, worth +6, so now slightly better than even.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](bilma(lo gerku)) = -5",
+        "ASSERT ¬citka(lo gerku)",
+        "EVID observe: ¬citka(lo gerku)",
+        "ASSERT W[speaker](¬citka(lo gerku) ⇒ bilma(lo gerku)) = 6",
+        "ATT dB[speaker](bilma(lo gerku)) = 1",
+        "EVID conclude: bilma(lo gerku)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u PA:mu} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LE:lo {SELBRI: G:gerku}]¹) CU:cu> <SELBRI: G:bilma>} {<(¹I:i UI:za'a¹) (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: G:gerku²)>} CU:cu] [SELBRI: {NA:na <SELBRI: G:citka>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:gerku}]³) CU:cu> <SELBRI: (³NA:na [SELBRI: G:citka]³)>}]²)>} CU:cu] [{SELBRI: <PA:xa MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:gerku}]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:pa MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: G:gerku²)>} CU:cu] [SELBRI: G:bilma]¹)>}])"
+    },
+    {
+      "id": "dog-overlap-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "pa la'a'o lo gerku cu bilma .i za'a lo gerku cu tatpi .i lo nu lo gerku cu tatpi cu ci ja'o'o lo nu lo gerku cu bilma .i lo nu lo gerku cu tatpi cu re ku'a'o lo nu lo gerku cu na citka kei lo nu lo gerku cu bilma .i ja'o re la'a'o lo gerku cu bilma",
+      "gloss": "+1 dB | the dog is sick. | I-see | the dog is tired. | tired | is +3 dB evidence. | tired overlaps not-eating by 2. | I-conclude | +2 dB | the dog is sick",
+      "english": "Then I see it's tired, worth 3, but that overlaps its not eating by 2, so +2 dB.",
+      "uses": [
+        "lahaho",
+        "jahoho",
+        "kuhaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](bilma(lo gerku)) = 1",
+        "ASSERT tatpi(lo gerku)",
+        "EVID observe: tatpi(lo gerku)",
+        "ASSERT W[speaker](tatpi(lo gerku) ⇒ bilma(lo gerku)) = 3",
+        "ASSERT OV[speaker](tatpi(lo gerku), ¬citka(lo gerku) ⇒ bilma(lo gerku)) = 2",
+        "ATT dB[speaker](bilma(lo gerku)) = 2",
+        "EVID conclude: bilma(lo gerku)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:pa MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LE:lo {SELBRI: G:gerku}]¹) CU:cu> <SELBRI: G:bilma>} {<(¹I:i UI:za'a¹) (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: G:gerku²)>} CU:cu] [SELBRI: G:tatpi]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:gerku}]³) CU:cu> <SELBRI: G:tatpi>}]²)>} CU:cu] [{SELBRI: <PA:ci MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:gerku}]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:gerku}]³) CU:cu> <SELBRI: G:tatpi>}]²)>} CU:cu] [{SELBRI: <PA:re MOI:ku'a'o>} {<SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LE:lo <SELBRI: G:gerku>}] CU:cu³) (³SELBRI: [NA:na {SELBRI: G:citka}]³)> KEI:kei}]²)> <SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LE:lo <SELBRI: G:gerku>}] CU:cu³) (³SELBRI: G:bilma³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:re MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: G:gerku²)>} CU:cu] [SELBRI: G:bilma]¹)>}])"
+    },
+    {
+      "id": "kim-hungry-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "pa la'a'o la .kim. ba jinga .i lo nu la .kim. cu xagji cu ni'u re ja'o'o lo nu la .kim. ba jinga .i ja'o ni'u pa la'a'o la .kim. ba jinga",
+      "gloss": "+1 dB | Kim will win. | Kim hungry | is -2 dB evidence. | I-conclude | -1 dB | Kim will win",
+      "english": "Kim was a slight favourite; she's hungry, worth 2 against, so now a slight underdog.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT jinga(kim)) = 1",
+        "ASSERT W[speaker](xagji(kim) ⇒ FUT jinga(kim)) = -2",
+        "ATT dB[speaker](FUT jinga(kim)) = -1",
+        "EVID conclude: FUT jinga(kim)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:pa MAI:la'a'o] [{BRIDI: <SUMTI (¹LA:la C:kim¹)> <SELBRI PU:ba G:jinga>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:kim]³) CU:cu> <SELBRI: G:xagji>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u PA:re²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SUMTI (³LA:la C:kim³)> <SELBRI PU:ba G:jinga>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹[PA:ni'u PA:pa] MAI:la'a'o¹) (¹BRIDI: [SUMTI {LA:la C:kim}] [SELBRI PU:ba G:jinga]¹)>}])"
+    },
+    {
+      "id": "snow-two-clues-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u ci la'a'o ba snime .i lo nu ba lenku cu mu ja'o'o lo nu ba snime .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba snime .i lo nu ba lenku cu pa ku'a'o lo nu lo tsani cu grusi kei lo nu ba snime .i ja'o vo la'a'o ba snime",
+      "gloss": "-3 dB | will snow. | cold +5. | grey sky +3. | overlap 1. | I-conclude | +4 dB | will snow",
+      "english": "Snow was 1 to 2; cold +5, grey sky +3, overlap 1, so now +4 dB (72%).",
+      "uses": [
+        "lahaho",
+        "jahoho",
+        "kuhaho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT snime) = -3",
+        "ASSERT W[speaker](FUT lenku ⇒ FUT snime) = 5",
+        "ASSERT W[speaker](grusi(lo tsani) ⇒ FUT snime) = 3",
+        "ASSERT OV[speaker](FUT lenku, grusi(lo tsani) ⇒ FUT snime) = 1",
+        "ATT dB[speaker](FUT snime) = 4",
+        "EVID conclude: FUT snime"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u PA:ci} MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:snime>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:lenku>}]²)>} CU:cu] [{SELBRI: <PA:mu MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:snime>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:tsani}]³) CU:cu> <SELBRI: G:grusi>}]²)>} CU:cu] [{SELBRI: <PA:ci MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:snime>}]²)>}]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:lenku>}]²)>} CU:cu] [{SELBRI: <PA:pa MOI:ku'a'o>} {<SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³[SUMTI: {LE:lo <SELBRI: G:tsani>}] CU:cu³) (³SELBRI: G:grusi³)> KEI:kei}]²)> <SUMTI: (²LE:lo [SELBRI: {NU:nu <BRIDI: (³SELBRI PU:ba G:snime³)>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:vo MAI:la'a'o¹) (¹BRIDI: [SELBRI PU:ba G:snime]¹)>}])"
+    },
+    {
+      "id": "bob-rain-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "mu la'a'o la .bob. ba klama .i lo nu ba carvi cu ni'u re ja'o'o lo nu la .bob. ba klama .i ja'o ci la'a'o la .bob. ba klama",
+      "gloss": "+5 dB | Bob will come. | rain | is -2 dB evidence. | I-conclude | +3 dB | Bob will come",
+      "english": "Bob coming was 3 to 1; rain counts 2 against, so now 2 to 1.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT klama(bob)) = 5",
+        "ASSERT W[speaker](FUT carvi ⇒ FUT klama(bob)) = -2",
+        "ATT dB[speaker](FUT klama(bob)) = 3",
+        "EVID conclude: FUT klama(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:mu MAI:la'a'o] [{BRIDI: <SUMTI (¹LA:la C:bob¹)> <SELBRI PU:ba G:klama>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u PA:re²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SUMTI (³LA:la C:bob³)> <SELBRI PU:ba G:klama>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹PA:ci MAI:la'a'o¹) (¹BRIDI: [SUMTI {LA:la C:bob}] [SELBRI PU:ba G:klama]¹)>}])"
+    },
+    {
+      "id": "rough-result-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ci la'a'o ba carvi .i lo nu lo tsani cu manku cu ze ja'o'o lo nu ba carvi .i ja'o la'asai ba carvi",
+      "gloss": "+3 dB | will rain. | dark sky | is +7 dB evidence. | I-conclude | probably-strongly | will rain",
+      "english": "Rain was 2 to 1; a dark sky adds 7, so rain is now very likely.",
+      "note": "+3 + 7 = +10, inside la'asai's band.",
+      "uses": [
+        "lahaho",
+        "jahoho",
+        "laha-sai"
+      ],
+      "formal": [
+        "ATT dB[speaker](FUT carvi) = 3",
+        "ASSERT W[speaker](manku(lo tsani) ⇒ FUT carvi) = 7",
+        "ATT dB[speaker](FUT carvi) ∈ (6.5, 15.5)",
+        "EVID conclude: FUT carvi"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:ci MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:carvi>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LE:lo {SELBRI: G:tsani}]³) CU:cu> <SELBRI: G:manku>}]²)>} CU:cu] [{SELBRI: <PA:ze MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]²)>}]¹)> <(¹I:i [UI:ja'o {UI:la'a CAI:sai}]¹) (¹BRIDI: [SELBRI PU:ba G:carvi]¹)>}])"
+    },
+    {
+      "id": "talking-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "pano la'a'o la .alis. cu sipna .i za'a la .alis. cu tavla .i lo nu la .alis. cu tavla cu ni'u reno ja'o'o lo nu la .alis. cu sipna .i ja'o la'anaisai la .alis. cu sipna",
+      "gloss": "+10 dB | Alice is asleep. | I-observe | Alice talks. | talking | is -20 dB evidence. | I-conclude | improbably-strongly | Alice is asleep",
+      "english": "I'd have said 10 to 1 Alice was asleep, but I hear her talking, worth 20 against, so now it's very unlikely.",
+      "note": "+10 - 20 = -10, inside la'anaisai's band.",
+      "uses": [
+        "lahaho",
+        "jahoho",
+        "laha-nai-sai"
+      ],
+      "formal": [
+        "ATT dB[speaker](sipna(alis)) = 10",
+        "ASSERT tavla(alis)",
+        "EVID observe: tavla(alis)",
+        "ASSERT W[speaker](tavla(alis) ⇒ sipna(alis)) = -20",
+        "ATT dB[speaker](sipna(alis)) ∈ (-15.5, -6.5)",
+        "EVID conclude: sipna(alis)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:pa PA:no} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:alis]¹) CU:cu> <SELBRI: G:sipna>} {<(¹I:i UI:za'a¹) (¹BRIDI: [{SUMTI: <LA:la C:alis>} CU:cu] [SELBRI: G:tavla]¹)> <I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:alis]³) CU:cu> <SELBRI: G:tavla>}]²)>} CU:cu] [{SELBRI: <(²PA:ni'u [PA:re PA:no]²) MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:alis]³) CU:cu> <SELBRI: G:sipna>}]²)>}]¹)> <(¹I:i [UI:ja'o {UI:la'a <NAI:nai CAI:sai>}]¹) (¹BRIDI: [{SUMTI: <LA:la C:alis>} CU:cu] [SELBRI: G:sipna]¹)>}])"
+    },
+    {
+      "id": "count-to-belief",
+      "kind": "good",
+      "category": "updating",
+      "text": "ci lo pano prenu cu bilma .i la .bob. cu prenu .i ja'o ji'i ni'u vo la'a'o la .bob. cu bilma",
+      "gloss": "three-of | the ten people | are sick. | Bob | is a person. | I-conclude | about -4 dB | Bob is sick",
+      "english": "Three of the ten people are sick. Bob is one of them. So I'd put Bob being sick at roughly -4 dB.",
+      "note": "3 in 10 is 30%, which is -3.7 dB; ji'i makes -4 a rough number. A count becomes a belief only through ja'o.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ASSERT EXACTLY 3 x ∈ lo[10] prenu: bilma(x)",
+        "ASSERT prenu(bob)",
+        "ATT dB[speaker](bilma(bob)) ≈ -4",
+        "EVID conclude: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹PA:ci [LE:lo {<PA:pa PA:no> <SELBRI: G:prenu>}]¹)> CU:cu} {SELBRI: G:bilma}] [{I:i <BRIDI: (¹[SUMTI: {LA:la C:bob}] CU:cu¹) (¹SELBRI: G:prenu¹)>} {<I:i UI:ja'o> <(¹PA:ji'i [PA:ni'u PA:vo]¹) MAI:la'a'o> <BRIDI: (¹[SUMTI: {LA:la C:bob}] CU:cu¹) (¹SELBRI: G:bilma¹)>}])"
+    },
+    {
+      "id": "count-to-belief-dog",
+      "kind": "good",
+      "category": "updating",
+      "text": "re lo pano gerku cu bilma .i la .reks. cu gerku .i ja'o ni'u xa la'a'o la .reks. cu bilma",
+      "gloss": "two-of | the ten dogs | are sick. | Rex | is a dog. | I-conclude | -6 dB | Rex is sick",
+      "english": "Two of the ten dogs are sick. Rex is a dog. So I'd put Rex being sick at 1 to 4.",
+      "note": "20% is -6.0 dB.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ASSERT EXACTLY 2 x ∈ lo[10] gerku: bilma(x)",
+        "ASSERT gerku(reks)",
+        "ATT dB[speaker](bilma(reks)) = -6",
+        "EVID conclude: bilma(reks)"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹PA:re [LE:lo {<PA:pa PA:no> <SELBRI: G:gerku>}]¹)> CU:cu} {SELBRI: G:bilma}] [{I:i <BRIDI: (¹[SUMTI: {LA:la C:reks}] CU:cu¹) (¹SELBRI: G:gerku¹)>} {<I:i UI:ja'o> <(¹PA:ni'u PA:xa¹) MAI:la'a'o> <BRIDI: (¹[SUMTI: {LA:la C:reks}] CU:cu¹) (¹SELBRI: G:bilma¹)>}])"
+    },
+    {
+      "id": "prior-posterior-claims",
+      "kind": "good",
+      "category": "updating",
+      "text": "lo nu la .bob. cu bilma cu ni'u pano cu'o'o .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i ja'o lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke",
+      "gloss": "Bob sick | is -10 dB. | cough | is +7 dB evidence. | I-conclude | Bob sick | is -3 dB | given cough",
+      "english": "Bob being sick is 1 to 10; his cough is worth 7; so given the cough it's 1 to 2.",
+      "note": "The posterior is a conditional claim (x2), which is exactly what the update means.",
+      "uses": [
+        "cuhoho",
+        "jahoho"
+      ],
+      "formal": [
+        "ASSERT dB[speaker](bilma(bob)) = -10",
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) = 7",
+        "ASSERT dB[speaker](bilma(bob) | kafke(bob)) = -3",
+        "EVID conclude: dB[speaker](bilma(bob) | kafke(bob)) = -3"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)>}]¹)> CU:cu} {SELBRI: <(¹PA:ni'u [PA:pa PA:no]¹) MOI:cu'o'o>}] [{I:i <BRIDI: (¹[SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LA:la C:bob³)> CU:cu} {SELBRI: G:kafke}]²)>}] CU:cu¹) (¹[SELBRI: {PA:ze MOI:ja'o'o}] [SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LA:la C:bob³)> CU:cu} {SELBRI: G:bilma}]²)>}]¹)>} {<I:i UI:ja'o> <BRIDI: (¹[SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LA:la C:bob³)> CU:cu} {SELBRI: G:bilma}]²)>}] CU:cu¹) (¹[SELBRI: {<PA:ni'u PA:ci> MOI:cu'o'o}] [SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LA:la C:bob³)> CU:cu} {SELBRI: G:kafke}]²)>}]¹)>}])"
+    },
+    {
+      "id": "question-then-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "xo la'a'o ba carvi .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+      "gloss": "how-many dB | will rain? | grey sky | is +3 dB evidence for rain",
+      "english": "How sure are you of rain, in decibans? A grey sky is worth +3.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ASK dB[listener](FUT carvi) = ?",
+        "ASSERT W[speaker](grusi(lo tsani) ⇒ FUT carvi) = 3"
+      ],
+      "translator": true,
+      "expect_tree": "([PA:xo MAI:la'a'o] [{BRIDI: <SELBRI PU:ba G:carvi>} {I:i <BRIDI: (¹[SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LE:lo [SELBRI: G:tsani]³)> CU:cu} {SELBRI: G:grusi}]²)>}] CU:cu¹) (¹[SELBRI: {PA:ci MOI:ja'o'o}] [SUMTI: {LE:lo <SELBRI: (²NU:nu [BRIDI: {SELBRI PU:ba G:carvi}]²)>}]¹)>}])"
+    },
+    {
+      "id": "bad-number-after",
+      "kind": "bad",
+      "category": "mistakes",
+      "text": "lo nu ba carvi cu cu'o'o ci",
+      "note": "The number goes before cu'o'o.",
+      "uses": [
+        "cuhoho"
+      ]
+    },
+    {
+      "id": "bad-lahaho-nai",
+      "kind": "bad",
+      "category": "mistakes",
+      "text": "ci la'a'o nai la .bob. ba klama",
+      "note": "la'a'o takes no nai; use a negative number.",
+      "uses": [
+        "lahaho"
+      ]
+    },
+    {
+      "id": "bad-jahoho-number-after",
+      "kind": "bad",
+      "category": "mistakes",
+      "text": "lo nu la .bob. cu kafke cu ja'o'o ze lo nu la .bob. cu bilma",
+      "note": "The number goes before ja'o'o.",
+      "uses": [
+        "jahoho"
+      ]
+    },
+    {
+      "id": "bad-kuhaho-indicator",
+      "kind": "bad",
+      "category": "mistakes",
+      "text": "ci ku'a'o ba carvi",
+      "note": "ku'a'o is a predicate word, not an indicator.",
+      "uses": [
+        "kuhaho"
+      ]
+    },
+    {
+      "id": "bad-lahaho-first",
+      "kind": "bad",
+      "category": "mistakes",
+      "text": "la'a'o ci ba carvi",
+      "note": "The number comes before la'a'o.",
+      "uses": [
+        "lahaho"
+      ]
+    },
+    {
+      "id": "bad-moi-alone",
+      "kind": "bad",
+      "category": "mistakes",
+      "text": "cu'o'o ba carvi",
+      "note": "cu'o'o needs a number in front.",
+      "uses": [
+        "cuhoho"
+      ]
+    },
+    {
+      "id": "trap-end-indicator",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "la .bob. ba klama ci la'a'o",
+      "english": "(Probably not meant) At the end, la'a'o covers only klama: 'Bob will come (rather than do something else), 2 to 1'.",
+      "note": "Put la'a'o at the start to cover the sentence.",
+      "uses": [
+        "lahaho"
+      ],
+      "expect_tree": "(BRIDI: [SUMTI {LA:la C:bob}] [SELBRI PU:ba {G:klama <PA:ci MAI:la'a'o>}])"
+    },
+    {
+      "id": "trap-overlap-no-kei",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare lo nu la .bob. cu bilma",
+      "english": "(Wrong) Without kei, the hypothesis becomes glare's x2 ('hot by the standard of being sick').",
+      "note": "Close the second clue with kei.",
+      "uses": [
+        "kuhaho"
+      ],
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:kafke>}]¹)>} CU:cu] [{SELBRI: <PA:re MOI:ku'a'o>} {SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <(²SELBRI: G:glare²) (²SUMTI: [LE:lo {SELBRI: <NU:nu (³BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:bilma]³)>}]²)>}]¹)>}])"
+    },
+    {
+      "id": "trap-dropped-o-bob",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "ci la'a la .bob. ba klama",
+      "english": "(Wrong) Without its 'o, 'ci la'a' is a quantifier: 'three of the Bobs', with la'a on ci.",
+      "note": "Say ci la'a'o.",
+      "uses": [
+        "laha"
+      ],
+      "expect_tree": "(BRIDI: [SUMTI {<PA:ci UI:la'a> <LA:la C:bob>}] [SELBRI PU:ba G:klama])"
+    },
+    {
+      "id": "trap-rough-mismatch",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "la'aru'e pano la'a'o ba carvi",
+      "english": "(Slip) 'Likely' but 10 to 1: +10 is outside la'aru'e's band (+2 to +6).",
+      "note": "Use la'asai with pano la'a'o.",
+      "uses": [
+        "lahaho",
+        "laha-ruhe"
+      ],
+      "expect_tree": "([{UI:la'a CAI:ru'e} {<PA:pa PA:no> MAI:la'a'o}] [BRIDI: {SELBRI PU:ba G:carvi}])"
+    },
+    {
+      "id": "trap-cuho-for-cuhoho",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "lo nu ba carvi cu pibi cu'o'o",
+      "english": "(Probably not meant) 0.8 dB is 55%, not 80%: pibi belongs with cu'o.",
+      "note": "Say pibi cu'o for 80%, or xa cu'o'o for about +6 dB.",
+      "uses": [
+        "cuhoho"
+      ],
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <SELBRI PU:ba G:carvi>}]¹)>} CU:cu] [SELBRI: {<PA:pi PA:bi> MOI:cu'o'o}])"
+    },
+    {
+      "id": "trap-two-numbers-bob",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "re la'a'o ci la'a'o la .bob. ba klama",
+      "english": "(Contradiction) Two exact numbers on one claim.",
+      "note": "Give one number, or a range with su'o and su'e.",
+      "uses": [
+        "lahaho"
+      ],
+      "expect_tree": "([{PA:re MAI:la'a'o} {PA:ci MAI:la'a'o}] [BRIDI: {SUMTI <LA:la C:bob>} {SELBRI PU:ba G:klama}])"
+    },
+    {
+      "id": "trap-chain-with-e",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke kei .e lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma",
+      "english": "(Wrong) .e splits it into two overlap claims, one with the cough and one with the tiredness.",
+      "note": "Put the counted clues in one nu: lo nu la .bob. cu kafke gi'e tatpi kei.",
+      "uses": [
+        "kuhaho"
+      ],
+      "expect_tree": "(BRIDI: [{SUMTI: <LE:lo (¹SELBRI: [NU:nu {BRIDI: <(²SUMTI: [LA:la C:bob]²) CU:cu> <SELBRI: G:glare>}]¹)>} CU:cu] [{SELBRI: <PA:re MOI:ku'a'o>} {<SUMTI: (¹[LE:lo {SELBRI: <NU:nu (²BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:kafke]²) KEI:kei>}] [A:e {LE:lo <SELBRI: (²NU:nu [BRIDI: {<SUMTI: (³LA:la C:bob³)> CU:cu} {SELBRI: G:tatpi}] KEI:kei²)>}]¹)> <SUMTI: (¹LE:lo [SELBRI: {NU:nu <BRIDI: (²[SUMTI: {LA:la C:bob}] CU:cu²) (²SELBRI: G:bilma²)>}]¹)>}])"
+    },
+    {
+      "id": "ten-of-hundred-sick",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "pano lo panono prenu cu bilma",
+      "gloss": "ten-of | the hundred people | are sick",
+      "english": "Ten of the hundred people are sick.",
+      "uses": [],
+      "formal": [
+        "ASSERT EXACTLY 10 x ∈ lo[100] prenu: bilma(x)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <(¹PA:pa PA:no¹) (¹LE:lo [{PA:pa <PA:no PA:no>} {SELBRI: G:prenu}]¹)>} CU:cu] [SELBRI: G:bilma])"
+    },
+    {
+      "id": "eight-of-ten-sick-cough",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "bi lo pano bilma cu kafke",
+      "gloss": "eight-of | the ten sick-ones | cough",
+      "english": "Eight of the ten sick ones cough.",
+      "uses": [],
+      "formal": [
+        "ASSERT EXACTLY 8 x ∈ lo[10] bilma: kafke(x)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <PA:bi (¹LE:lo [{PA:pa PA:no} {SELBRI: G:bilma}]¹)>} CU:cu] [SELBRI: G:kafke])"
+    },
+    {
+      "id": "eighteen-of-ninety-well-cough",
+      "kind": "good",
+      "category": "reasoning",
+      "text": "pabi lo sono kanro cu kafke",
+      "gloss": "eighteen-of | the ninety healthy-ones | cough",
+      "english": "Eighteen of the ninety healthy ones cough.",
+      "uses": [],
+      "formal": [
+        "ASSERT EXACTLY 18 x ∈ lo[90] kanro: kafke(x)"
+      ],
+      "translator": true,
+      "expect_tree": "(BRIDI: [{SUMTI: <(¹PA:pa PA:bi¹) (¹LE:lo [{PA:so PA:no} {SELBRI: G:kanro}]¹)>} CU:cu] [SELBRI: G:kafke])"
+    },
+    {
+      "id": "cough-counts-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "pano lo panono prenu cu bilma .i bi lo pano bilma cu kafke .i pabi lo sono kanro cu kafke .i la .bob. cu prenu gi'e kafke .i ja'o ni'u ci pi mu la'a'o la .bob. cu bilma",
+      "gloss": "ten-of | the hundred people | are sick. | eight-of | the ten sick-ones | cough. | eighteen-of | the ninety healthy-ones | cough. | Bob | is a person and coughs. | I-conclude | -3.5 dB | Bob | is sick",
+      "english": "Ten in a hundred people are sick; eight of those ten cough, and eighteen of the ninety healthy ones cough. Bob coughs. So Bob being sick is 8 to 18, about -3.5 dB (31%).",
+      "note": "The coughers are 8 sick and 18 healthy, so the odds are 8 to 18. Same answer as cough-decibans-update, reached by counting.",
+      "uses": [
+        "lahaho"
+      ],
+      "formal": [
+        "ASSERT EXACTLY 10 x ∈ lo[100] prenu: bilma(x)",
+        "ASSERT EXACTLY 8 x ∈ lo[10] bilma: kafke(x)",
+        "ASSERT EXACTLY 18 x ∈ lo[90] kanro: kafke(x)",
+        "ASSERT prenu(bob) ∧ kafke(bob)",
+        "ATT dB[speaker](bilma(bob)) = -3.5",
+        "EVID conclude: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([BRIDI: {<SUMTI: (¹[PA:pa PA:no] [LE:lo {<PA:pa (²PA:no PA:no²)> <SELBRI: G:prenu>}]¹)> CU:cu} {SELBRI: G:bilma}] [{I:i <BRIDI: (¹[SUMTI: {PA:bi <LE:lo (²[PA:pa PA:no] [SELBRI: G:bilma]²)>}] CU:cu¹) (¹SELBRI: G:kafke¹)>} {I:i <BRIDI: (¹[SUMTI: {<PA:pa PA:bi> <LE:lo (²[PA:so PA:no] [SELBRI: G:kanro]²)>}] CU:cu¹) (¹SELBRI: G:kafke¹)>} {I:i <BRIDI: (¹[SUMTI: {LA:la C:bob}] CU:cu¹) (¹[SELBRI: G:prenu] [GIhA:gi'e {SELBRI: G:kafke}]¹)>} {<I:i UI:ja'o> <(¹PA:ni'u [PA:ci PA:pi PA:mu]¹) MAI:la'a'o> <BRIDI: (¹[SUMTI: {LA:la C:bob}] CU:cu¹) (¹SELBRI: G:bilma¹)>}])"
+    },
+    {
+      "id": "cough-decibans-update",
+      "kind": "good",
+      "category": "updating",
+      "text": "ni'u so pi mu la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu xa ja'o'o lo nu la .bob. cu bilma .i ja'o ni'u ci pi mu la'a'o la .bob. cu bilma",
+      "gloss": "-9.5 dB | Bob | is sick. | Bob coughing | is +6 dB evidence for | Bob being sick. | I-conclude | -3.5 dB | Bob | is sick",
+      "english": "Bob being sick starts at 10 to 90 (-9.5 dB). A cough is 80% vs 20%, four times likelier if sick: +6 dB. So now -3.5 dB (31%).",
+      "note": "The decibans version of cough-counts-update: 10 to 90 is -9.5 dB, 80% / 20% = 4 is +6 dB.",
+      "uses": [
+        "lahaho",
+        "jahoho"
+      ],
+      "formal": [
+        "ATT dB[speaker](bilma(bob)) = -9.5",
+        "ASSERT W[speaker](kafke(bob) ⇒ bilma(bob)) = 6",
+        "ATT dB[speaker](bilma(bob)) = -3.5",
+        "EVID conclude: bilma(bob)"
+      ],
+      "translator": true,
+      "expect_tree": "([{PA:ni'u <PA:so PA:pi PA:mu>} MAI:la'a'o] [{BRIDI: <(¹SUMTI: [LA:la C:bob]¹) CU:cu> <SELBRI: G:bilma>} {<I:i (¹BRIDI: [{SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:kafke>}]²)>} CU:cu] [{SELBRI: <PA:xa MOI:ja'o'o>} {SUMTI: <LE:lo (²SELBRI: [NU:nu {BRIDI: <(³SUMTI: [LA:la C:bob]³) CU:cu> <SELBRI: G:bilma>}]²)>}]¹)> <(¹I:i UI:ja'o¹) (¹[PA:ni'u {PA:ci PA:pi PA:mu}] MAI:la'a'o¹) (¹BRIDI: [{SUMTI: <LA:la C:bob>} CU:cu] [SELBRI: G:bilma]¹)>}])"
+    },
+    {
+      "id": "trap-zo-for-zero",
+      "kind": "trap",
+      "category": "mistakes",
+      "text": "pabi lo sozo kanro cu kafke",
+      "english": "Meant: eighteen of the ninety healthy ones cough.",
+      "note": "zo is not zero (that is no): zo quotes the next word. The parser hears 'eighteen of the nine \"kanro\"', with kanro as a quoted word. Ninety is sono.",
+      "uses": [],
+      "expect_tree": "(BRIDI: [{SUMTI: <(¹PA:pa PA:bi¹) (¹LE:lo [PA:so {SUMTI: <ZO:zo G:kanro>}]¹)>} CU:cu] [SELBRI: G:kafke])"
+    }
+  ]
+}

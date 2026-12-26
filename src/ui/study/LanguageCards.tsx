@@ -3,10 +3,12 @@ import type { ListenCard, PlacesCard, SayCard, WordCard, ThinkCard, WriteCard } 
 import { clipName } from '../../lang/audio';
 import { distance, gradeWriting, type WritingGrade } from '../../lang/lojban/grade';
 import { LojbanViewer } from '../../lang/lojban/view';
+import { loadLojprob, type Lojprob } from '../../lang/lojprob/load';
 import type { Language } from '../../lang/pack';
 import { loadLanguage } from '../../lang/packs';
 import { PlayButtons, SpeakPanel } from '../audio/Speak';
 import { ItemView } from '../lojban/ItemView';
+import { ReadingView } from '../lojprob/Reading';
 import { RIGHT, SELF, Verdict, WRONG, type Outcome } from './CardView';
 import { Rich } from './Rich';
 
@@ -198,13 +200,20 @@ export function WriteView({ card, outcome, onAnswer }: Props<WriteCard | ThinkCa
   const [slips, setSlips] = useState(0);
   const [hint, setHint] = useState(false);
   const [waiting, setWaiting] = useState(false);
-  useEffect(() => { loadLanguage('lojban').then(setLang, () => setFailed(true)); }, []);
+  const lojprob = card.kind === 'write' && card.lang === 'lojprob';
+  const [lp, setLp] = useState<Lojprob | null>(null);
+  useEffect(() => {
+    if (lojprob) loadLojprob().then((l) => { setLp(l); setLang(l.lang); }, () => setFailed(true));
+    else loadLanguage('lojban').then(setLang, () => setFailed(true));
+  }, [lojprob]);
   const viewer = useMemo(() => (lang ? new LojbanViewer(lang) : null), [lang]);
 
   const check = () => {
     if (outcome || !value.trim()) return;
     if (!lang || !viewer) return setWaiting(true); // checked as soon as the parser is here
-    const g = gradeWriting(value, [card.answer, ...(card.also ?? [])], lang, viewer);
+    const answers = [card.answer, ...(card.also ?? [])];
+    // In Lojprob, two sentences that make the same claims are the same answer, however they're built.
+    const g: WritingGrade = lp && answers.some((a) => lp.same(value, a)) ? { verdict: 'right' } : gradeWriting(value, answers, lang, viewer);
     setGrade(g);
     if (g.verdict === 'right') onAnswer(slips ? { allowed: [1, 2, 3] } : RIGHT);
     else if (g.verdict === 'different') onAnswer({ allowed: [1, 2, 3] });
@@ -219,7 +228,7 @@ export function WriteView({ card, outcome, onAnswer }: Props<WriteCard | ThinkCa
     <>
       {card.kind === 'write' ? (
         <>
-          <p className="muted small">Write it in Lojban.</p>
+          <p className="muted small">Write it in {lojprob ? 'Lojprob' : 'Lojban'}.</p>
           <p className="front" data-testid="card-front"><Rich text={card.en} /></p>
         </>
       ) : (
@@ -260,6 +269,7 @@ export function WriteView({ card, outcome, onAnswer }: Props<WriteCard | ThinkCa
           {grade?.verdict === 'different' && (
             <>
               <p className="small">The parser checks grammar, not meaning, so compare for yourself. If yours says the same thing another way, rate it Good.</p>
+              {lp && <ReadingView reading={lp.read(value)} />}
               <details><summary>What yours says</summary>{grade.view.items.map((it, i) => <ItemView key={i} item={it} />)}</details>
             </>
           )}

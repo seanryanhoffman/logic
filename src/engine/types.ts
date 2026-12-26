@@ -26,7 +26,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'number', 'chances', 'network', 'independent', 'model'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'number', 'chances', 'network', 'independent', 'model'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -206,6 +206,21 @@ export interface WriteCard extends CardBase {
   answer: string;
   /** Other sentences that are just as right. */
   also?: string[];
+  hint?: string;
+  /** Set for Lojprob: its parser reads the answer, its trap checker looks at it, and what it claims is compared. */
+  lang?: 'lojprob';
+}
+
+/** Say a whole change of mind in Lojprob: a starting belief, the clues, their overlaps, and where it
+ *  ends. The app reads the passage, looks for traps and follows the sum. */
+export interface UpdateCard extends CardBase {
+  kind: 'update';
+  /** The story to tell, in English. */
+  prompt: string;
+  /** One way to say it: its sentences in order, without «.i». */
+  solution: string[];
+  /** The learner's own story: it has to add up and use at least this many clues, whatever it's about. */
+  own?: number;
   hint?: string;
 }
 
@@ -443,6 +458,7 @@ export type CardDef =
   | SayCard
   | WriteCard
   | ThinkCard
+  | UpdateCard
   | ProgramCard
   | QueryCard
   | PredictCard

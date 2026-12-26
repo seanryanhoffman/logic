@@ -1,0 +1,534 @@
+{
+ "format": "lojprob-lexicon",
+ "version": 2,
+ "updated": "2026-12-18",
+ "notation": "P[h,t](A | C) is the probability holder h gives A, given C, at time t. dB[h,t](A | C) = 10·log10( P[h,t](A | C) / P[h,t](not A | C) ) is that belief as log-odds in decibans: 0 is even odds, +10 is 10 to 1, -10 is 1 to 10. s is the speaker. With a comparison prefix on the number, = becomes ≥ (su'o), ≤ (su'e), > (za'u), < (me'i) or ≈ (ji'i); xo asks for the number. Following Halpern's first-order probability logic, beliefs are probabilities over possible worlds; counts and shares stay with Lojban's quantifiers.",
+ "sentence_sources": [
+  "tests/grammar/cases.json",
+  "corpus/corpus.json"
+ ],
+ "entries": [
+  {
+   "id": "lahaho",
+   "kind": "word",
+   "form": "la'a'o",
+   "selmaho": "MAI",
+   "usage": "NUMBER la'a'o",
+   "gloss": "I give it n decibans",
+   "base": {
+    "form": "la'a",
+    "meaning": "probably"
+   },
+   "placeholder": "lei'a",
+   "definition": "I give this n decibans: the speaker's own degree of belief that what it marks is true, said as log-odds in decibans. Like la'a, it states an attitude and makes no claim: the marked sentence is offered at those odds, not asserted. At the start of a sentence it covers the whole sentence; after a word it covers only that word.",
+   "places": [],
+   "formal": "An attitude, not asserted content: dB[s,t](φ) = n, where t is the moment of speaking and φ is what the indicator covers. In a question (xo la'a'o) the holder is the listener instead of s.",
+   "examples": [
+    "lahaho-sentence",
+    "lahaho-negative",
+    "lahaho-zero",
+    "lahaho-at-least",
+    "lahaho-question",
+    "lahaho-after-sumti",
+    "update-chain",
+    "lahaho-range",
+    "lahaho-first-sentence",
+    "fever-update",
+    "count-to-belief"
+   ],
+   "pitfalls": [
+    "trap-lahaho-at-end",
+    "trap-dropped-o-lahao",
+    "lahaho-nai",
+    "lahaho-no-number",
+    "lahaho-as-predicate",
+    "trap-lahaho-two-numbers",
+    "trap-laha-mismatch"
+   ],
+   "notes": [
+    "Scope follows Lojban's indicator rules (CLL 13.9): at the start of a sentence, or right after .i, it covers that sentence; after any other word it covers that word only, so at the end of a sentence it covers just the last word. At the start of a text it covers the first sentence only, like the start of any other sentence (decided M3; the CLL's general rule for emotions is that a text-initial indicator colours everything after it).",
+    "Several la'a'o on one scope all hold at once, so su'o and su'e make a range; two different exact numbers contradict. With la'a + scale on the same scope, the exact number is the meaning (decided M3).",
+    "It takes no nai: odds against are a negative number (ni'u ci la'a'o).",
+    "xo la'a'o asks the listener's number, like pei (approved M2).",
+    "Whole numbers are the default; decimals are allowed. Certainty is infinitely many decibans and can't be said this way: use ju'o.",
+    "Dropping the final 'o leaves valid Lojban with another meaning (ci la'a ba carvi): say the 'o clearly."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "cuhoho",
+   "kind": "word",
+   "form": "cu'o'o",
+   "selmaho": "MOI",
+   "usage": "NUMBER cu'o'o, as a selbri",
+   "gloss": "has log-odds n decibans",
+   "base": {
+    "form": "cu'o",
+    "meaning": "has probability n"
+   },
+   "placeholder": "cu'o'e",
+   "definition": "x1 has log-odds n decibans under conditions x2, by the judgment of x3. Unlike la'a'o it is a real claim: it can be denied with na, asked with xu, and put inside other sentences.",
+   "places": [
+    {
+     "place": "x1",
+     "role": "claim",
+     "description": "the event, state or claim being judged",
+     "if_empty": null
+    },
+    {
+     "place": "x2",
+     "role": "conditions",
+     "description": "the conditions it is judged under",
+     "if_empty": "nothing beyond what the holder already knows"
+    },
+    {
+     "place": "x3",
+     "role": "holder",
+     "description": "whose belief it is",
+     "if_empty": "in a statement, the speaker; in a question, the listener (approved M2)"
+    }
+   ],
+   "formal": "dB[x3,t](x1 | x2) = n, where t is the time the bridi's tense points to (now if it has none). As a linear inequality in the Fagin–Halpern–Megiddo logic, su'o n cu'o'o is P[x3,t](x1 and x2) − 10^(n/10)·P[x3,t](not x1 and x2) ≥ 0.",
+   "examples": [
+    "cuhoho-basic",
+    "cuhoho-condition",
+    "cuhoho-holder",
+    "cuhoho-question",
+    "cuhoho-at-most",
+    "cuhoho-range",
+    "cuhoho-negated",
+    "cuhoho-tense",
+    "cuhoho-yes-no",
+    "cuhoho-nested",
+    "cuhoho-inner-negation",
+    "cuhoho-inner-tense",
+    "cuhoho-holder-named",
+    "cuhoho-duhu",
+    "sei-cuhoho",
+    "bob-gives-snow",
+    "prior-posterior-claims"
+   ],
+   "pitfalls": [
+    "trap-cuhoho-holder-no-kei",
+    "trap-dropped-o-cuhoo",
+    "cuhoho-as-indicator",
+    "cuhoho-no-number",
+    "trap-sei-no-sehu"
+   ],
+   "notes": [
+    "Tense moves the time of the belief: pu ci cu'o'o means it was 2 to 1 earlier.",
+    "Close an abstraction in x2 with kei before fi, or fi lands inside it (trap).",
+    "A range is two claims joined with gi'e: su'o ci cu'o'o gi'e su'e pano cu'o'o.",
+    "Dropping the final 'o gives cu'o, probability n; a number above 1 there is impossible, which signals the slip.",
+    "Sound-alike outside its class: su'o'o, a rare experimental number word."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "jahoho",
+   "kind": "word",
+   "form": "ja'o'o",
+   "selmaho": "MOI",
+   "usage": "NUMBER ja'o'o, as a selbri",
+   "gloss": "is n decibans of evidence for",
+   "base": {
+    "form": "ja'o",
+    "meaning": "I conclude"
+   },
+   "placeholder": "jei'e",
+   "definition": "x1 is n decibans of evidence for x2 over x3, given x4. In practice: when you learn x1, add n to your decibans for x2 over x3.",
+   "places": [
+    {
+     "place": "x1",
+     "role": "evidence",
+     "description": "the clue: an event or fact",
+     "if_empty": null
+    },
+    {
+     "place": "x2",
+     "role": "hypothesis",
+     "description": "what the clue is evidence for",
+     "if_empty": null
+    },
+    {
+     "place": "x3",
+     "role": "rival",
+     "description": "what x2 is weighed against",
+     "if_empty": "x2 is false"
+    },
+    {
+     "place": "x4",
+     "role": "background",
+     "description": "what is already taken into account, such as clues counted before",
+     "if_empty": "nothing: the clue on its own"
+    }
+   ],
+   "formal": "10·log10( P[h,t](x1 | x2 and x4) / P[h,t](x1 | x3 and x4) ) = n, where h and t are as for an empty x3 of cu'o'o. Bayes' rule in odds form then gives: log-odds of x2 over x3, given x4 and x1 = the same given x4 alone + n.",
+   "examples": [
+    "jahoho-rival",
+    "jahoho-background",
+    "jahoho-question",
+    "jahoho-fever",
+    "talked-not-asleep",
+    "cough-given-fever",
+    "update-chain"
+   ],
+   "pitfalls": [
+    "trap-jahoho-rival-no-kei",
+    "trap-jahoho-background-no-kei",
+    "jahoho-as-indicator",
+    "jahoho-no-number"
+   ],
+   "notes": [
+    "Whose probabilities: the same holder rule as cu'o'o's empty x3, so the word needs no holder place (approved M2).",
+    "Weights of several clues simply add only when each is weighed given the clues already counted (x4); otherwise subtract their overlap, said with ku'a'o.",
+    "With a rival named in x3, n moves the odds of x2 against x3, not the odds of x2 against everything else.",
+    "Close each abstraction with kei before the next place, or the rival or fo lands inside it (traps)."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "kuhaho",
+   "kind": "word",
+   "form": "ku'a'o",
+   "selmaho": "MOI",
+   "usage": "NUMBER ku'a'o, as a selbri",
+   "gloss": "overlaps by n decibans with",
+   "base": {
+    "form": "ku'a",
+    "meaning": "set intersection"
+   },
+   "placeholder": "nu'ei",
+   "definition": "x1 and x2 overlap by n decibans as evidence for x3 over x4. Together the two clues are worth their two weights added, minus n: with 0 they add in full, a positive n means they partly repeat each other, and a negative n means together they are stronger than their sum.",
+   "places": [
+    {
+     "place": "x1",
+     "role": "evidence",
+     "description": "one clue; when chaining, the new clue",
+     "if_empty": null
+    },
+    {
+     "place": "x2",
+     "role": "other evidence",
+     "description": "the other clue; when chaining, all clues already counted, said as one event",
+     "if_empty": null
+    },
+    {
+     "place": "x3",
+     "role": "hypothesis",
+     "description": "what the clues are evidence for",
+     "if_empty": null
+    },
+    {
+     "place": "x4",
+     "role": "rival",
+     "description": "what x3 is weighed against",
+     "if_empty": "x3 is false"
+    }
+   ],
+   "formal": "W(x1) + W(x2) − W(x1 and x2) = n, where W(E) = 10·log10( P[h,t](E | x3) / P[h,t](E | x4) ) and h and t are as for ja'o'o. Equivalently n = W(x2) − W(x2 given x1): how much x2's weight drops once x1 is known.",
+   "examples": [
+    "kuhaho-basic",
+    "kuhaho-zero",
+    "kuhaho-negative",
+    "kuhaho-rival",
+    "kuhaho-chain",
+    "update-chain",
+    "update-chain-three",
+    "three-clue-chain-update",
+    "overlap-from-background"
+   ],
+   "pitfalls": [
+    "trap-kuhaho-chain-e",
+    "kuhaho-no-number"
+   ],
+   "notes": [
+    "The order of x1 and x2 doesn't matter.",
+    "0 is what you get when the clues are independent both when x3 is true and when it is false. It states the arithmetic result, not independence itself.",
+    "Three or more clues: chain them (approved M2). Each new clue's overlap is measured against all clues already counted, said as one event in x2: lo nu la .alis. cu kafke gi'e tatpi kei. The total is exact in any order, though the separate overlap numbers depend on the order.",
+    "Don't join the counted clues with .e: that splits the sentence into two separate overlap claims (trap).",
+    "Close the abstraction in x2 with kei before x3, or x3 lands inside it."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-cai",
+   "kind": "convention",
+   "form": "la'acai",
+   "scale": "la'a",
+   "gloss": "virtually certain",
+   "definition": "Probably, with extreme strength: about +20 dB (100 to 1, 99%).",
+   "anchor": {
+    "comparison": "about",
+    "db": 20,
+    "equivalent": "ji'i reno la'a'o",
+    "odds": "100 : 1",
+    "probability_percent": 99,
+    "ipcc": "virtually certain (99% or more)",
+    "band": {
+     "min": 15.5,
+     "max": null
+    }
+   },
+   "formal": "dB[s,t](φ) ≈ 20; counted true when dB[s,t](φ) is in its band (above 15.5 dB).",
+   "examples": [
+    "laha-cai-rain"
+   ],
+   "pitfalls": [],
+   "notes": [
+    "Soft anchor: a usage guide for Lojprob speakers, not a new meaning. la'a keeps its Lojban meaning, and a Lojban-only listener reads it vaguely."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-sai",
+   "kind": "convention",
+   "form": "la'asai",
+   "scale": "la'a",
+   "gloss": "very likely",
+   "definition": "Probably, with strong intensity: about +10 dB (10 to 1, 91%).",
+   "anchor": {
+    "comparison": "about",
+    "db": 10,
+    "equivalent": "ji'i pano la'a'o",
+    "odds": "10 : 1",
+    "probability_percent": 91,
+    "ipcc": "very likely (90% or more)",
+    "band": {
+     "min": 6.5,
+     "max": 15.5
+    }
+   },
+   "formal": "dB[s,t](φ) ≈ 10; counted true when dB[s,t](φ) is in its band (6.5 to 15.5 dB).",
+   "examples": [
+    "laha-sai-rain",
+    "lahaho-with-laha"
+   ],
+   "pitfalls": [
+    "trap-laha-mismatch"
+   ],
+   "notes": [
+    "Soft anchor: a usage guide for Lojprob speakers, not a new meaning."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-ruhe",
+   "kind": "convention",
+   "form": "la'aru'e",
+   "scale": "la'a",
+   "gloss": "likely",
+   "definition": "Probably, with weak intensity: about +3 dB (2 to 1, 67%).",
+   "anchor": {
+    "comparison": "about",
+    "db": 3,
+    "equivalent": "ji'i ci la'a'o",
+    "odds": "2 : 1",
+    "probability_percent": 67,
+    "ipcc": "likely (66% or more)",
+    "band": {
+     "min": 1.5,
+     "max": 6.5
+    }
+   },
+   "formal": "dB[s,t](φ) ≈ 3; counted true when dB[s,t](φ) is in its band (1.5 to 6.5 dB).",
+   "examples": [
+    "laha-ruhe-rain"
+   ],
+   "pitfalls": [],
+   "notes": [
+    "Soft anchor: a usage guide for Lojprob speakers, not a new meaning."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-cuhi",
+   "kind": "convention",
+   "form": "la'acu'i",
+   "scale": "la'a",
+   "gloss": "even odds",
+   "definition": "Neither probable nor improbable: about 0 dB (1 to 1, 50%).",
+   "anchor": {
+    "comparison": "about",
+    "db": 0,
+    "equivalent": "ji'i no la'a'o",
+    "odds": "1 : 1",
+    "probability_percent": 50,
+    "ipcc": "about as likely as not (33% to 66%)",
+    "band": {
+     "min": -1.5,
+     "max": 1.5
+    }
+   },
+   "formal": "dB[s,t](φ) ≈ 0; counted true when dB[s,t](φ) is in its band (-1.5 to 1.5 dB).",
+   "examples": [
+    "laha-cuhi-coin"
+   ],
+   "pitfalls": [],
+   "notes": [
+    "Soft anchor: a usage guide for Lojprob speakers, not a new meaning. The CLL lists no cu'i meaning for la'a; this follows its general rule that cu'i is the neutral point of a scale."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha",
+   "kind": "convention",
+   "form": "la'a",
+   "scale": "la'a",
+   "gloss": "probably",
+   "definition": "Probably, strength not said: above 0 dB.",
+   "anchor": {
+    "comparison": "above",
+    "db": 0,
+    "equivalent": null,
+    "odds": null,
+    "probability_percent": null,
+    "ipcc": null,
+    "band": {
+     "min": 0,
+     "max": null
+    }
+   },
+   "formal": "dB[s,t](φ) > 0.",
+   "examples": [
+    "laha-rain"
+   ],
+   "pitfalls": [
+    "trap-dropped-o-lahao"
+   ],
+   "notes": [
+    "The CLL says a bare attitudinal just leaves its strength open, and it is the form people use most, so it gets no number (approved M2)."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-nai",
+   "kind": "convention",
+   "form": "la'anai",
+   "scale": "la'a",
+   "gloss": "improbably",
+   "definition": "Improbably, strength not said: below 0 dB.",
+   "anchor": {
+    "comparison": "below",
+    "db": 0,
+    "equivalent": null,
+    "odds": null,
+    "probability_percent": null,
+    "ipcc": null,
+    "band": {
+     "min": null,
+     "max": 0
+    }
+   },
+   "formal": "dB[s,t](φ) < 0.",
+   "examples": [
+    "laha-nai-rain"
+   ],
+   "pitfalls": [],
+   "notes": [
+    "Mirrors bare la'a (approved M2)."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-nai-ruhe",
+   "kind": "convention",
+   "form": "la'anairu'e",
+   "scale": "la'a",
+   "gloss": "unlikely",
+   "definition": "Improbably, with weak intensity: about -3 dB (1 to 2, 33%).",
+   "anchor": {
+    "comparison": "about",
+    "db": -3,
+    "equivalent": "ji'i ni'u ci la'a'o",
+    "odds": "1 : 2",
+    "probability_percent": 33,
+    "ipcc": "unlikely (33% or less)",
+    "band": {
+     "min": -6.5,
+     "max": -1.5
+    }
+   },
+   "formal": "dB[s,t](φ) ≈ -3; counted true when dB[s,t](φ) is in its band (-6.5 to -1.5 dB).",
+   "examples": [
+    "laha-nai-ruhe-rain"
+   ],
+   "pitfalls": [],
+   "notes": [
+    "Spelled as in the CLL scale chart: nai, then the strength word."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-nai-sai",
+   "kind": "convention",
+   "form": "la'anaisai",
+   "scale": "la'a",
+   "gloss": "very unlikely",
+   "definition": "Improbably, with strong intensity: about -10 dB (1 to 10, 9%).",
+   "anchor": {
+    "comparison": "about",
+    "db": -10,
+    "equivalent": "ji'i ni'u pano la'a'o",
+    "odds": "1 : 10",
+    "probability_percent": 9,
+    "ipcc": "very unlikely (10% or less)",
+    "band": {
+     "min": -15.5,
+     "max": -6.5
+    }
+   },
+   "formal": "dB[s,t](φ) ≈ -10; counted true when dB[s,t](φ) is in its band (-15.5 to -6.5 dB).",
+   "examples": [
+    "laha-nai-sai-rain"
+   ],
+   "pitfalls": [],
+   "notes": [
+    "Soft anchor: a usage guide for Lojprob speakers, not a new meaning."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  },
+  {
+   "id": "laha-nai-cai",
+   "kind": "convention",
+   "form": "la'anaicai",
+   "scale": "la'a",
+   "gloss": "almost impossible",
+   "definition": "Improbably, with extreme strength: about -20 dB (1 to 100, 1%).",
+   "anchor": {
+    "comparison": "about",
+    "db": -20,
+    "equivalent": "ji'i ni'u reno la'a'o",
+    "odds": "1 : 100",
+    "probability_percent": 1,
+    "ipcc": "exceptionally unlikely (1% or less)",
+    "band": {
+     "min": null,
+     "max": -15.5
+    }
+   },
+   "formal": "dB[s,t](φ) ≈ -20; counted true when dB[s,t](φ) is in its band (below -15.5 dB).",
+   "examples": [
+    "laha-nai-cai-rain"
+   ],
+   "pitfalls": [],
+   "notes": [
+    "Soft anchor: a usage guide for Lojprob speakers, not a new meaning."
+   ],
+   "status": "approved",
+   "approved_on": "2026-12-18"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+# Sentences that must not parse, from Lojprob's grammar tests and its corpus (commit 007da8f), by id.
+la'a'o ba carvi  # lahaho-no-number
+lo nu ba carvi cu cu'o'o  # cuhoho-no-number
+lo nu la .alis. cu kafke cu ja'o'o lo nu la .alis. cu bilma  # jahoho-no-number
+lo nu la .alis. cu kafke cu ku'a'o lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma  # kuhaho-no-number
+lo nu ba carvi cu ci la'a'o  # lahaho-as-predicate
+ci cu'o'o ba carvi  # cuhoho-as-indicator
+ci ja'o'o ba carvi  # jahoho-as-indicator
+ci la'a'o nai ba carvi  # lahaho-nai
+lo nu ba carvi cu ci cu'o'o ja'o'o ku'a'o  # stacked-moi
+lo nu ba carvi cu ci cu'o'u  # misspelt-cuhou
+ci la'a'u ba carvi  # misspelt-lahau
+ci lei'a ba carvi  # placeholder-leiha
+lo nu ba carvi cu ci cu'o'e  # placeholder-cuhohe
+lo nu la .alis. cu kafke cu ze jei'e lo nu la .alis. cu bilma  # placeholder-jeihe
+lo nu la .alis. cu kafke cu ci nu'ei lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma  # placeholder-nuhei
+lo nu ba carvi cu cu'o'o ci  # bad-number-after
+ci la'a'o nai la .bob. ba klama  # bad-lahaho-nai
+lo nu la .bob. cu kafke cu ja'o'o ze lo nu la .bob. cu bilma  # bad-jahoho-number-after
+ci ku'a'o ba carvi  # bad-kuhaho-indicator
+la'a'o ci ba carvi  # bad-lahaho-first
+cu'o'o ba carvi  # bad-moi-alone

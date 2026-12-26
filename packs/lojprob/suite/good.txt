@@ -1,0 +1,188 @@
+# Lojprob's own sentences, from its grammar tests and its corpus (commit 007da8f), by id.
+# The ones marked "trap" parse too, but don't mean what the writer wanted.
+ci la'a'o ba carvi  # lahaho-sentence
+ni'u ci la'a'o do na klama  # lahaho-negative
+no la'a'o lo sicni cu sedja'o  # lahaho-zero
+ci pi mu la'a'o ba carvi  # lahaho-decimal
+ji'i pano la'a'o ba carvi  # lahaho-approx
+su'o mu la'a'o ba carvi  # lahaho-at-least
+xo la'a'o ba carvi  # lahaho-question
+mi ci la'a'o klama lo zarci  # lahaho-after-sumti
+mi klama ci la'a'o lo zarci  # lahaho-after-selbri
+za'a ci la'a'o la .alis. cu kafke  # lahaho-with-evidential
+la'asai pano la'a'o ba carvi  # lahaho-with-laha
+lo nu ba carvi cu ci cu'o'o  # cuhoho-basic
+lo nu ba carvi cu ci cu'o'o lo nu lo tsani cu grusi  # cuhoho-condition
+lo nu ba carvi cu ci cu'o'o fi do  # cuhoho-holder
+lo nu do klama cu ci cu'o'o lo nu carvi kei fi do  # cuhoho-condition-holder
+lo nu ba carvi cu su'e pano cu'o'o  # cuhoho-at-most
+lo nu ba carvi cu za'u ci cu'o'o  # cuhoho-more-than
+lo nu ba carvi cu me'i ni'u ci cu'o'o  # cuhoho-less-than
+lo nu ba carvi cu ji'i ze cu'o'o  # cuhoho-about
+lo nu ba carvi cu su'o ci cu'o'o gi'e su'e pano cu'o'o  # cuhoho-range
+lo nu ba carvi cu na ci cu'o'o  # cuhoho-negated
+lo nu ba carvi cu pu ci cu'o'o  # cuhoho-tense
+xu lo nu ba carvi cu ci cu'o'o  # cuhoho-yes-no
+mi jinvi lo du'u lo nu ba carvi cu ci cu'o'o  # cuhoho-nested
+lo ci cu'o'o cu nu carvi  # cuhoho-description
+lo nu carvi cu ci cu'o'o ije lo nu snime cu ni'u pano cu'o'o  # cuhoho-connected
+lo nu ba carvi cu ci cu'o'o .i ja'o mi ba bevri lo santa  # cuhoho-then-act
+lo nu la .alis. cu kafke cu ze ja'o'o lo nu la .alis. cu bilma kei lo nu la .alis. cu na bilma  # jahoho-rival
+lo nu la .alis. cu kafke cu ze ja'o'o lo nu la .alis. cu bilma kei fo lo nu la .alis. cu tatpi  # jahoho-background
+lo nu la .alis. cu kafke cu xo ja'o'o lo nu la .alis. cu bilma  # jahoho-question
+lo nu la .alis. cu kafke cu no ku'a'o lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma  # kuhaho-zero
+lo nu la .alis. cu kafke cu ni'u re ku'a'o lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma  # kuhaho-negative
+lo nu la .alis. cu kafke cu ci ku'a'o lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma kei lo nu la .alis. cu na bilma  # kuhaho-rival
+ni'u pano la'a'o la .alis. cu bilma .i lo nu la .alis. cu kafke cu ze ja'o'o lo nu la .alis. cu bilma .i lo nu la .alis. cu tatpi cu vo ja'o'o lo nu la .alis. cu bilma .i lo nu la .alis. cu kafke cu ci ku'a'o lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma .i ja'o ni'u re la'a'o la .alis. cu bilma  # update-chain
+la'acai ba carvi  # laha-cai-rain
+la'asai ba carvi  # laha-sai-rain
+la'aru'e ba carvi  # laha-ruhe-rain
+la'acu'i lo sicni cu sedja'o  # laha-cuhi-coin
+la'a ba carvi  # laha-rain
+la'anai ba carvi  # laha-nai-rain
+la'anairu'e ba carvi  # laha-nai-ruhe-rain
+la'anaisai ba carvi  # laha-nai-sai-rain
+la'anaicai ba carvi  # laha-nai-cai-rain
+lo nu ba carvi cu xo cu'o'o  # cuhoho-question
+lo nu la .alis. cu glare cu xa ja'o'o lo nu la .alis. cu bilma  # jahoho-fever
+lo nu la .alis. cu glare cu re ku'a'o lo nu la .alis. cu kafke gi'e tatpi kei lo nu la .alis. cu bilma  # kuhaho-chain
+.i ni'u re la'a'o la .alis. cu bilma .i lo nu la .alis. cu glare cu xa ja'o'o lo nu la .alis. cu bilma .i lo nu la .alis. cu glare cu re ku'a'o lo nu la .alis. cu kafke gi'e tatpi kei lo nu la .alis. cu bilma .i ja'o re la'a'o la .alis. cu bilma  # update-chain-three
+su'o ci la'a'o su'e pano la'a'o ba carvi  # lahaho-range
+ci la'a'o la .alis. cu bilma .i la .bob. cu bilma  # lahaho-first-sentence
+sei ci cu'o'o se'u carvi  # sei-cuhoho
+lo nu do na klama cu ci cu'o'o  # cuhoho-inner-negation
+lo nu do pu klama cu ci cu'o'o  # cuhoho-inner-tense
+lo nu ba carvi cu ci cu'o'o fi la .alis.  # cuhoho-holder-named
+lo du'u la .alis. cu bilma cu ci cu'o'o  # cuhoho-duhu
+lo nu ba carvi cu pimu cu'o  # cuho-percent
+lo nu la .alis. cu kafke cu ci ku'a'o lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma  # kuhaho-basic
+so'e lo cipni cu vofli  # quant-most
+lo nu la .alis. cu kafke cu ze ja'o'o lo nu la .alis. cu bilma lo nu la .alis. cu na bilma  # trap-jahoho-rival-no-kei (trap)
+lo nu la .alis. cu kafke cu ze ja'o'o lo nu la .alis. cu bilma fo lo nu la .alis. cu tatpi  # trap-jahoho-background-no-kei (trap)
+lo nu do klama cu ci cu'o'o lo nu carvi fi do  # trap-cuhoho-holder-no-kei (trap)
+mi klama lo zarci ci la'a'o  # trap-lahaho-at-end (trap)
+ci la'a ba carvi  # trap-dropped-o-lahao (trap)
+lo nu ba carvi cu ci cu'o  # trap-dropped-o-cuhoo (trap)
+lo nu la .alis. cu glare cu re ku'a'o lo nu la .alis. cu kafke kei .e lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma  # trap-kuhaho-chain-e (trap)
+pa la'a'o re la'a'o ba carvi  # trap-lahaho-two-numbers (trap)
+sei ci cu'o'o carvi  # trap-sei-no-sehu (trap)
+la'asai ci la'a'o ba carvi  # trap-laha-mismatch (trap)
+la'asai ba carvi  # rain-very-likely
+la'aru'e ba snime  # snow-likely
+la'anai ba carvi  # rain-probably-not
+la'acai la .bob. ba klama  # bob-comes-certain
+la'acu'i la .kim. ba jinga  # kim-wins-even
+la'a la .alis. ba klama  # alice-comes-probably
+la'anaisai lo nu la .bob. klama cu ba lerci  # bob-late-very-unlikely
+ci la'a'o ba carvi .i ja'o mi ba bevri lo santa  # rain-plus-three
+ni'u ze la'a'o mi ba jinga  # win-minus-seven
+mu la'a'o lo gerku cu xagji  # dog-hungry
+pano la'a'o la .alis. cu sipna  # alice-asleep
+no la'a'o la .kim. ba jinga  # kim-wins-zero
+su'o pano la'a'o ba glare  # hot-at-least
+su'e ni'u mu la'a'o ba snime  # snow-at-most
+ji'i reno la'a'o la .bob. ba klama  # bob-comes-about-twenty
+ci la'a'o lo nu la .bob. klama cu na ba lerci  # bob-not-late
+su'o ci la'a'o su'e pano la'a'o la .bob. ba klama  # bob-comes-range
+mi ci la'a'o ba klama lo zarci  # me-who-goes
+lo nu ba carvi cu mu cu'o'o  # rain-claim-five
+lo nu mi ba jinga cu su'e ni'u pano cu'o'o  # win-at-most-minus-ten
+lo nu ba snime cu me'i no cu'o'o  # snow-less-than-even
+lo nu ba carvi cu za'u mu cu'o'o  # rain-more-than-five
+lo nu ba snime cu pano cu'o'o fi la .bob.  # bob-gives-snow
+lo nu la .bob. ba klama cu xo cu'o'o  # ask-bob-comes
+xo la'a'o la .bob. ba klama  # ask-bob-comes-indicator
+xu lo nu ba carvi cu su'o ci cu'o'o  # ask-rain-at-least
+lo nu ba carvi cu pu pano cu'o'o  # rain-earlier-belief
+lo nu ba carvi cu na mu cu'o'o  # rain-not-five
+lo nu lo nu la .bob. klama cu lerci cu ze cu'o'o lo nu carvi  # late-given-rain
+lo nu do ba klama cu pibi cu'o  # you-come-eighty
+lo nu ba carvi cu pici cu'o  # rain-thirty
+so'e lo mlatu cu sipna  # most-cats-sleep
+re lo mu gerku cu xagji  # two-of-five-dogs
+ro lo mlatu cu xagji  # all-cats-hungry
+la .bob. so'iroi klama lo zarci  # bob-often-goes
+la .alis. paroi klama lo zarci  # alice-once
+ju'o la .bob. ba klama  # bob-certainly
+mi jinvi lo du'u lo nu ba carvi cu mu cu'o'o  # think-rain-five
+lo nu lo nu la .bob. klama cu lerci cu su'o no cu'o'o gi'e su'e mu cu'o'o  # late-range
+lo nu ba snime cu su'o ci cu'o'o .i ja'o mi ba stali lo zdani  # snow-then-stay
+lo nu la .bob. pu klama cu ze cu'o'o  # bob-came-seven
+lo nu ba carvi cu ci cu'o'o .ije lo nu ba snime cu ni'u pano cu'o'o  # rain-and-snow
+lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi  # grey-sky-evidence
+lo nu la .bob. cu tatpi cu vo ja'o'o lo nu la .bob. cu bilma  # tired-evidence
+lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma  # fever-evidence
+lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma kei lo nu la .bob. cu tatpi  # cough-vs-tired
+lo nu lo tsani cu grusi cu re ja'o'o lo nu ba carvi kei fo lo nu ba glare  # grey-given-hot
+lo nu la .bob. cu pu tavla mi cu ni'u pano ja'o'o lo nu la .bob. cu sipna  # talked-not-asleep
+lo nu lo gerku cu xagji cu xo ja'o'o lo nu lo gerku cu bilma  # ask-hungry-evidence
+lo nu la .bob. cu kafke cu no ja'o'o lo nu lo nu la .bob. klama cu lerci  # cough-no-evidence-late
+lo nu la .bob. cu kafke cu su'o mu ja'o'o lo nu la .bob. cu bilma  # cough-at-least-five
+lo nu la .bob. cu kafke cu ji'i ze ja'o'o lo nu la .bob. cu bilma  # cough-about-seven
+lo nu la .bob. cu kafke cu na ze ja'o'o lo nu la .bob. cu bilma  # cough-not-seven
+xu lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma  # ask-cough-seven
+lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma  # cough-fever-overlap
+lo nu la .bob. cu glare cu no ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma  # fever-tired-independent
+lo nu lo tsani cu grusi cu vo ku'a'o lo nu lo tsani cu manku kei lo nu ba carvi  # grey-dark-overlap
+lo nu la .bob. cu kafke cu ni'u ci ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma kei lo nu la .bob. cu tatpi  # cough-fever-rival
+lo nu la .bob. cu kafke cu xo ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma  # ask-overlap
+lo nu la .bob. cu bilma cu ni'u pano cu'o'o  # bob-sick-prior-claim
+lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke  # bob-sick-given-cough
+lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke kei fi la .alis.  # alice-gives-given-cough
+lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi  # rain-given-grey
+so'a lo cipni cu vofli .i la .robin. cu cipni .i ja'o la'asai la .robin. cu vofli  # robin-flies
+so'e lo mlatu cu sipna .i la .tom. cu mlatu .i ja'o la'a la .tom. cu sipna  # tom-sleeps
+za'a la .bob. cu kafke  # see-cough
+za'a lo tsani cu grusi .i ja'o la'aru'e ba carvi  # see-grey-so-rain
+.i za'a lo tsani cu grusi .i ja'o la'aru'e ba carvi  # see-grey-then-conclude
+pe'i lo nu ba carvi cu mu cu'o'o  # opine-rain
+ti'e la .bob. cu bilma  # hear-sick
+ti'e la .bob. cu bilma .i ja'o ci la'a'o la .bob. na ba klama  # hear-sick-not-come
+lo nu ba carvi cu ci cu'o'o fi do .i lo nu ba carvi cu ni'u ci cu'o'o fi mi  # disagree-rain
+lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare  # cough-given-fever
+lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare .i ja'o lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma  # overlap-from-background
+lo nu la .bob. ba klama cu ze cu'o'o lo nu la .bob. cu na bilma  # comes-given-not-sick
+lo nu la .alis. ba jinga cu pano cu'o'o fi la .bob. .i ku'i lo nu la .alis. ba jinga cu no cu'o'o  # bob-vs-me-win
+mi jinvi lo du'u lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma  # think-cough-evidence
+lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma  # dog-not-eating
+lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani  # dark-house-evidence
+lo nu ba carvi cu ni'u re ja'o'o lo nu la .bob. ba klama  # rain-hurts-coming
+ni'u pano la'a'o la .bob. cu bilma .i lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma .i ja'o ni'u vo la'a'o la .bob. cu bilma  # fever-update
+no la'a'o ba carvi .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi .i ja'o ci la'a'o ba carvi  # grey-update
+ci la'a'o ba carvi .i lo nu lo tsani cu manku cu vo ja'o'o lo nu ba carvi .i ja'o ze la'a'o ba carvi  # dark-update
+ze la'a'o la .bob. ba klama .i lo nu la .bob. cu bilma cu ni'u pano ja'o'o lo nu la .bob. ba klama .i ja'o ni'u ci la'a'o la .bob. ba klama  # sick-not-coming-update
+ni'u xa la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma .i ja'o mu la'a'o la .bob. cu bilma  # two-clues-overlap-update
+no la'a'o ba carvi .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi .i lo nu lo cipni cu na vofli cu re ja'o'o lo nu ba carvi .i lo nu lo tsani cu grusi cu no ku'a'o lo nu lo cipni cu na vofli kei lo nu ba carvi .i ja'o mu la'a'o ba carvi  # independent-clues-update
+ni'u pano la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu vo ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu kafke .i ja'o pa la'a'o la .bob. cu bilma  # background-update
+mu la'a'o la .alis. cu zvati lo zdani .i lo nu lo zdani cu manku cu ni'u ci ja'o'o lo nu la .alis. cu zvati lo zdani .i ja'o re la'a'o la .alis. cu zvati lo zdani  # dark-house-update
+ni'u pano la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu tatpi cu vo ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu kafke cu ci ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma .i lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke gi'e tatpi kei lo nu la .bob. cu bilma .i ja'o re la'a'o la .bob. cu bilma  # three-clue-chain-update
+pa la'a'o ba snime .i lo nu ba lenku cu re ja'o'o lo nu ba snime .i ja'o ci la'a'o ba snime  # snow-cold-update
+no la'a'o la .kim. ba jinga .i lo nu la .kim. cu tatpi cu ni'u mu ja'o'o lo nu la .kim. ba jinga .i ja'o ni'u mu la'a'o la .kim. ba jinga  # kim-tired-update
+pano la'a'o la .alis. ba klama .i lo nu la .alis. cu bilma cu ni'u pano ja'o'o lo nu la .alis. ba klama .i ja'o no la'a'o la .alis. ba klama  # cancel-update
+lo nu ba carvi cu ci cu'o'o .i lo nu lo tsani cu manku cu ze ja'o'o lo nu ba carvi .i ja'o lo nu ba carvi cu pano cu'o'o  # claim-update
+ni'u re la'a'o lo nu la .bob. klama cu ba lerci .i lo nu ba carvi cu mu ja'o'o lo nu lo nu la .bob. klama cu ba lerci .i ja'o ci la'a'o lo nu la .bob. klama cu ba lerci  # late-rain-update
+ci la'a'o la .alis. cu zvati lo zdani .i za'a lo zdani cu manku .i lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani .i ja'o ni'u ci la'a'o la .alis. cu zvati lo zdani  # see-dark-house-update
+ni'u mu la'a'o lo gerku cu bilma .i za'a lo gerku cu na citka .i lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma .i ja'o pa la'a'o lo gerku cu bilma  # dog-update
+pa la'a'o lo gerku cu bilma .i za'a lo gerku cu tatpi .i lo nu lo gerku cu tatpi cu ci ja'o'o lo nu lo gerku cu bilma .i lo nu lo gerku cu tatpi cu re ku'a'o lo nu lo gerku cu na citka kei lo nu lo gerku cu bilma .i ja'o re la'a'o lo gerku cu bilma  # dog-overlap-update
+pa la'a'o la .kim. ba jinga .i lo nu la .kim. cu xagji cu ni'u re ja'o'o lo nu la .kim. ba jinga .i ja'o ni'u pa la'a'o la .kim. ba jinga  # kim-hungry-update
+ni'u ci la'a'o ba snime .i lo nu ba lenku cu mu ja'o'o lo nu ba snime .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba snime .i lo nu ba lenku cu pa ku'a'o lo nu lo tsani cu grusi kei lo nu ba snime .i ja'o vo la'a'o ba snime  # snow-two-clues-update
+mu la'a'o la .bob. ba klama .i lo nu ba carvi cu ni'u re ja'o'o lo nu la .bob. ba klama .i ja'o ci la'a'o la .bob. ba klama  # bob-rain-update
+ci la'a'o ba carvi .i lo nu lo tsani cu manku cu ze ja'o'o lo nu ba carvi .i ja'o la'asai ba carvi  # rough-result-update
+pano la'a'o la .alis. cu sipna .i za'a la .alis. cu tavla .i lo nu la .alis. cu tavla cu ni'u reno ja'o'o lo nu la .alis. cu sipna .i ja'o la'anaisai la .alis. cu sipna  # talking-update
+ci lo pano prenu cu bilma .i la .bob. cu prenu .i ja'o ji'i ni'u vo la'a'o la .bob. cu bilma  # count-to-belief
+re lo pano gerku cu bilma .i la .reks. cu gerku .i ja'o ni'u xa la'a'o la .reks. cu bilma  # count-to-belief-dog
+lo nu la .bob. cu bilma cu ni'u pano cu'o'o .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i ja'o lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke  # prior-posterior-claims
+xo la'a'o ba carvi .i lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi  # question-then-update
+la .bob. ba klama ci la'a'o  # trap-end-indicator (trap)
+lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare lo nu la .bob. cu bilma  # trap-overlap-no-kei (trap)
+ci la'a la .bob. ba klama  # trap-dropped-o-bob (trap)
+la'aru'e pano la'a'o ba carvi  # trap-rough-mismatch (trap)
+lo nu ba carvi cu pibi cu'o'o  # trap-cuho-for-cuhoho (trap)
+re la'a'o ci la'a'o la .bob. ba klama  # trap-two-numbers-bob (trap)
+lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke kei .e lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma  # trap-chain-with-e (trap)
+pano lo panono prenu cu bilma  # ten-of-hundred-sick
+bi lo pano bilma cu kafke  # eight-of-ten-sick-cough
+pabi lo sono kanro cu kafke  # eighteen-of-ninety-well-cough
+pano lo panono prenu cu bilma .i bi lo pano bilma cu kafke .i pabi lo sono kanro cu kafke .i la .bob. cu prenu gi'e kafke .i ja'o ni'u ci pi mu la'a'o la .bob. cu bilma  # cough-counts-update
+ni'u so pi mu la'a'o la .bob. cu bilma .i lo nu la .bob. cu kafke cu xa ja'o'o lo nu la .bob. cu bilma .i ja'o ni'u ci pi mu la'a'o la .bob. cu bilma  # cough-decibans-update
+pabi lo sozo kanro cu kafke  # trap-zo-for-zero (trap)

@@ -1,0 +1,185 @@
+[
+  {
+    "id": "lojprob/decibans",
+    "title": "Decibans",
+    "summary": "Odds on a scale where multiplying turns into adding.",
+    "decks": [
+      "decibans"
+    ],
+    "needs": [
+      "probability/odds",
+      "probability/strength"
+    ]
+  },
+  {
+    "id": "lojprob/rough-words",
+    "title": "Rough words for belief",
+    "summary": "The Lojban word for “probably” with a strength, each with a number to aim at.",
+    "decks": [
+      "rough-words"
+    ],
+    "needs": [
+      "lojprob/decibans",
+      "lojban/feeling-scales",
+      "lojban/evidentials"
+    ]
+  },
+  {
+    "id": "lojprob/exact",
+    "title": "Your belief as a number",
+    "summary": "One little word shows how many decibans you give a claim.",
+    "decks": [
+      "exact"
+    ],
+    "needs": [
+      "lojprob/decibans",
+      "lojban/numbers",
+      "lojban/evidentials"
+    ]
+  },
+  {
+    "id": "lojprob/ranges",
+    "title": "Loose numbers and ranges",
+    "summary": "At least, at most, about, between; and asking for the number.",
+    "decks": [
+      "ranges"
+    ],
+    "needs": [
+      "lojprob/exact",
+      "lojban/questions"
+    ]
+  },
+  {
+    "id": "lojprob/claims",
+    "title": "Belief as a claim",
+    "summary": "A predicate with places for the condition and for whose belief it is.",
+    "decks": [
+      "claims",
+      "holders",
+      "reporting"
+    ],
+    "needs": [
+      "lojprob/exact",
+      "lojban/events",
+      "probability/given"
+    ],
+    "same": [
+      "probability/given"
+    ]
+  },
+  {
+    "id": "lojprob/weight",
+    "title": "The weight of a clue",
+    "summary": "How much likelier the clue is if the claim is true, in decibans.",
+    "decks": [
+      "evidence"
+    ],
+    "needs": [
+      "lojprob/claims",
+      "probability/strength"
+    ],
+    "same": [
+      "probability/strength"
+    ]
+  },
+  {
+    "id": "lojprob/updating",
+    "title": "Updating by adding",
+    "summary": "New belief = old belief + the weight of the clue.",
+    "decks": [
+      "updating"
+    ],
+    "needs": [
+      "lojprob/weight",
+      "probability/turning"
+    ],
+    "same": [
+      "probability/turning"
+    ]
+  },
+  {
+    "id": "lojprob/overlap",
+    "title": "Overlapping clues",
+    "summary": "What two clues share is counted once.",
+    "decks": [
+      "overlap",
+      "two-clues"
+    ],
+    "needs": [
+      "lojprob/updating",
+      "probability/clues",
+      "probability/independence"
+    ],
+    "same": [
+      "probability/clues"
+    ]
+  },
+  {
+    "id": "lojprob/background",
+    "title": "Weighed after the others",
+    "summary": "A clue’s weight given what has been counted already.",
+    "decks": [
+      "counted-already"
+    ],
+    "needs": [
+      "lojprob/overlap",
+      "probability/given"
+    ]
+  },
+  {
+    "id": "lojprob/chains",
+    "title": "Three clues and more",
+    "summary": "One overlap question for each new clue, against everything before it.",
+    "decks": [
+      "three-clues"
+    ],
+    "needs": [
+      "lojprob/background",
+      "lojban/connectives"
+    ]
+  },
+  {
+    "id": "lojprob/counts",
+    "title": "Counts and beliefs",
+    "summary": "A crowd has counts; a person has beliefs; the step between is yours.",
+    "decks": [
+      "counts",
+      "crowd"
+    ],
+    "needs": [
+      "lojprob/updating",
+      "lojban/quantity",
+      "probability/base-rates"
+    ],
+    "same": [
+      "probability/base-rates"
+    ]
+  },
+  {
+    "id": "lojprob/traps",
+    "title": "Grammatical and wrong",
+    "summary": "Sentences the parser takes that say something else.",
+    "decks": [
+      "traps-numbers",
+      "traps-places"
+    ],
+    "needs": [
+      "lojprob/chains",
+      "lojprob/counts",
+      "lojban/linked-places"
+    ]
+  },
+  {
+    "id": "lojprob/aloud",
+    "title": "Changing your mind aloud",
+    "summary": "Clues, overlaps and a conclusion, said to someone.",
+    "decks": [
+      "talking",
+      "capstone"
+    ],
+    "needs": [
+      "lojprob/traps",
+      "lojban/thinking"
+    ]
+  }
+]

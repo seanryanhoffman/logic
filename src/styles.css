@@ -521,3 +521,21 @@ table.truth.grid tbody th { text-align: left; }
 .chart-key svg { width: 28px; height: 8px; flex: none; }
 .chart-key line { stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .logic-input + .logic-input, .logic-input + .slider { margin-top: 16px; }
+
+/* Lojprob: what a text claims, the running total, and the deciban table */
+.lojprob-claims ul { list-style: none; margin: 6px 0 14px; padding: 0; }
+.lojprob-claims li { padding: 6px 0; border-top: 1px solid var(--line-soft); overflow-wrap: anywhere; }
+.lojprob-claims .role { display: block; }
+.lojprob-sum h3 { font-size: 15px; font-weight: 500; margin: 14px 0 6px; }
+.lojprob-sum table, .converter table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.lojprob-sum th, .lojprob-sum td, .converter th, .converter td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line-soft); text-align: left; font-size: 14px; }
+.lojprob-sum th, .converter th { font-weight: 500; color: var(--muted); }
+.lojprob-sum .n, .converter .n { text-align: right; white-space: nowrap; }
+.lojprob-sum tr.off td { color: var(--warm); }
+.lojprob-sum td code { overflow-wrap: anywhere; }
+.converter { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+.converter table { max-width: 22rem; }
+.converter input[type='range'] { width: 100%; accent-color: var(--accent); min-height: 2.4rem; }
+.solution-line { margin: 6px 0; }
+.notice .plain { font-weight: 500; }
+textarea[data-testid='update-input'] { field-sizing: content; max-height: 60vh; }

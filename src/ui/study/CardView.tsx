@@ -24,6 +24,8 @@ const ListenView = lazy(() => lang().then((m) => ({ default: m.ListenView })));
 const SayView = lazy(() => lang().then((m) => ({ default: m.SayView })));
 const WriteView = lazy(() => lang().then((m) => ({ default: m.WriteView })));
 
+const UpdateView = lazy(() => import('./UpdateCard').then((m) => ({ default: m.UpdateView })));
+
 const prolog = () => import('./PrologCards');
 const ProgramView = lazy(() => prolog().then((m) => ({ default: m.ProgramView })));
 const QueryView = lazy(() => prolog().then((m) => ({ default: m.QueryView })));
@@ -126,6 +128,8 @@ function Body(props: Props) {
       return <Suspense fallback={null}><ListenView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
     case 'say':
       return <Suspense fallback={null}><SayView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
+    case 'update':
+      return <Suspense fallback={null}><UpdateView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;
     case 'program':
       return <Suspense fallback={null}><ProgramView {...props} card={card} /></Suspense>;
     case 'query':

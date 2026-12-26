@@ -7,7 +7,11 @@ import type { CourseDef } from '../src/engine/types';
 import { loadLanguage } from './packs';
 
 const lojban = await loadLanguage('packs/lojban');
-const parseLojban = (text: string) => lojban.parse(text);
+const lojprob = await loadLanguage('packs/lojprob');
+/** Lojban as camxes reads it. Only a text with one of Lojprob's four words is read by Lojprob's own parser. */
+const LOJPROB = /(^|\s)(la'a'o|cu'o'o|ja'o'o|ku'a'o)(?=\s|$)/;
+const langOf = (text: string) => (LOJPROB.test(text) ? lojprob : lojban);
+const parseLojban = (text: string) => langOf(text).parse(text);
 
 const root = join(__dirname, '..', 'content');
 const courses = readdirSync(root, { withFileTypes: true })
@@ -41,7 +45,7 @@ describe('bundled content', () => {
   it('shows only Lojban words the dictionary has', () => {
     for (const s of shownLojban(courses)) {
       const r = parseLojban(s.text);
-      if (r.ok) for (const w of lojban.words(r.tree)) if (!['cmevla', 'foreign'].includes(w.cls)) expect(lojban.gloss(w.text), `${w.text} (${s.where})`).toBeTruthy();
+      if (r.ok) for (const w of langOf(s.text).words(r.tree)) if (!['cmevla', 'foreign'].includes(w.cls)) expect(langOf(s.text).gloss(w.text), `${w.text} (${s.where})`).toBeTruthy();
     }
   });
   it('finds Lojban spans anywhere in a course, and camxes rejects broken ones', () => {
@@ -100,6 +104,8 @@ describe('content validator', () => {
       { kind: 'listen', text: 'mi klama' },
       { kind: 'say', text: 'mi prami do', en: 'I love you.', tip: 'Keep the *o* still.' },
       { kind: 'write', en: 'I love you.', answer: 'mi prami do', also: ['do se prami mi'], hint: 'x1 loves x2' },
+      { kind: 'write', en: 'I give rain +3 dB.', answer: "ci la'a'o ba carvi", lang: 'lojprob' },
+      { kind: 'update', prompt: 'Rain is at 0, a grey sky is worth +3.', solution: ["no la'a'o ba carvi", "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi", "ja'o ci la'a'o ba carvi"] },
       { kind: 'program', prompt: 'Say that Tom is a cat.', tests: [{ ask: 'cat(X)', gives: ['X = tom'] }], solution: ['cat(tom).'] },
       { kind: 'query', prompt: 'Who is a cat? Call it `X`.', program: ['cat(tom).'], answer: 'cat(X)', about: ['X'] },
       { kind: 'predict', program: ['cat(tom).'], ask: 'cat(rex)', choices: ['true', 'false'], answer: 1 },
@@ -155,6 +161,11 @@ describe('content validator', () => {
     expect(withCard({ kind: 'listen', text: '.ui', hear: ['.ui', 'ui'] })).toMatch(/sound the same/);
     expect(withCard({ kind: 'say', text: 'mi prami do' })).toMatch(/needs its English/);
     expect(withCard({ kind: 'write', en: 'I love you.', answer: '' })).toMatch(/answer is missing/);
+    expect(withCard({ kind: 'write', en: 'I love you.', answer: 'mi prami do', lang: 'loglan' })).toMatch(/lang can only be/);
+    expect(withCard({ kind: 'update', solution: ['a', 'b', 'c'] })).toMatch(/needs a prompt/);
+    expect(withCard({ kind: 'update', prompt: 'x', solution: ["no la'a'o ba carvi", "ja'o ci la'a'o ba carvi"] })).toMatch(/at least three sentences/);
+    expect(withCard({ kind: 'update', prompt: 'x', solution: ["no la'a'o ba carvi", '.i ba carvi', "ja'o ci la'a'o ba carvi"] })).toMatch(/without «.i»/);
+    expect(withCard({ kind: 'update', prompt: 'x', solution: ['ba carvi', 'ba carvi', 'ba carvi'], own: 0 })).toMatch(/own is how many clues/);
     expect(withCard({ kind: 'program', prompt: 'x', tests: [], solution: ['a.'] })).toMatch(/needs tests/);
     expect(withCard({ kind: 'program', prompt: 'x', tests: [{ ask: 'a' }], solution: ['a.'] })).toMatch(/test 1 needs ask, and gives/);
     expect(withCard({ kind: 'program', prompt: 'x', tests: [{ ask: 'a', gives: [], first: true }], solution: ['a.'] })).toMatch(/first needs/);

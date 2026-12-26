@@ -1,0 +1,3225 @@
+{
+  "id": "lojprob",
+  "title": "Lojprob",
+  "order": 5.5,
+  "units": [
+    {
+      "n": 1,
+      "title": "Measuring belief"
+    },
+    {
+      "n": 2,
+      "title": "Saying how sure you are"
+    },
+    {
+      "n": 3,
+      "title": "Adding evidence"
+    },
+    {
+      "n": 4,
+      "title": "The overlap habit"
+    },
+    {
+      "n": 5,
+      "title": "Counts"
+    },
+    {
+      "n": 6,
+      "title": "Traps"
+    },
+    {
+      "n": 7,
+      "title": "Out loud"
+    }
+  ],
+  "source": "The lessons, their 25 drills and most of the sentences come from the course and corpus of Lojprob v1 (github.com/seanryanhoffman/lojprob), split into shorter lessons and written out for this app with an AI's help. Lojprob is an addition to Lojban, not part of the official language. No fluent speaker has read its sentences yet. Every one passes Lojprob's parser and its trap checker, and every sum is worked out again by the app's tests.",
+  "decks": [
+    {
+      "id": "decibans",
+      "title": "Belief you can add up",
+      "unit": 1,
+      "lesson": [
+        "Lojprob is Lojban with four more words. They say how sure you are, how strong a clue is, and how far two clues overlap. Every Lojban sentence still means what it meant.",
+        "One idea is behind all of it: measure belief in *decibans*, dB for short. They're the odds, on a scale where multiplying turns into adding.",
+        {
+          "grid": [
+            [
+              "dB",
+              "Odds",
+              "Chance"
+            ],
+            [
+              "0",
+              "1 to 1",
+              "50%"
+            ],
+            [
+              "+1",
+              "5 to 4",
+              "56%"
+            ],
+            [
+              "+3",
+              "2 to 1",
+              "67%"
+            ],
+            [
+              "+4",
+              "5 to 2",
+              "71%"
+            ],
+            [
+              "+5",
+              "3 to 1",
+              "76%"
+            ],
+            [
+              "+6",
+              "4 to 1",
+              "80%"
+            ],
+            [
+              "+7",
+              "5 to 1",
+              "83%"
+            ],
+            [
+              "+10",
+              "10 to 1",
+              "91%"
+            ],
+            [
+              "+13",
+              "20 to 1",
+              "95%"
+            ],
+            [
+              "+20",
+              "100 to 1",
+              "99%"
+            ]
+          ]
+        },
+        "Two rows carry most of the table:",
+        {
+          "list": [
+            "*+3 doubles the odds.* So +6 is 4 to 1: doubled twice.",
+            "*+10 multiplies them by ten.* So +13 is 20 to 1: ten times two."
+          ]
+        },
+        "Going down undoes it: taking 3 off halves the odds, and taking 10 off divides them by ten. So +7, which is 10 − 3, is 10 to 1 halved: 5 to 1.",
+        "One more is worth knowing: +5, halfway to ten, is about 3 to 1.",
+        "A minus sign turns the odds around: −3 is 1 to 2, −5 is 1 to 3, and −10 is 1 to 10. To get a chance from odds, count all the parts: 1 to 10 is 1 out of 11, about 9%.",
+        "For odds in between, find the rows on either side. 3 to 7 is better than 1 to 3 (−5) and worse than 1 to 2 (−3), so it's about −4.",
+        {
+          "h": "Why this scale"
+        },
+        "In the probability course, new evidence multiplied the odds. On this scale it adds. So changing your mind becomes adding small whole numbers, which you can do in your head, out loud, while you talk. Alan Turing and his colleagues made up the scale during the Second World War, to weigh evidence about the Enigma machine's settings.",
+        "For the exact number: decibans are 10 times the base-10 logarithm of the odds. You won't need that here. The table is close enough for talking."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/decibans/zero",
+          "kind": "basic",
+          "front": "What are 0 decibans?",
+          "back": "Even odds: 1 to 1, 50%."
+        },
+        {
+          "id": "lojprob/decibans/three",
+          "kind": "basic",
+          "front": "What does adding 3 decibans do to the odds?",
+          "back": "It doubles them (very nearly)."
+        },
+        {
+          "id": "lojprob/decibans/ten",
+          "kind": "basic",
+          "front": "What does adding 10 decibans do to the odds?",
+          "back": "It multiplies them by ten."
+        },
+        {
+          "id": "lojprob/decibans/anchors-three-odds",
+          "kind": "choice",
+          "prompt": "About what odds is +3 dB?",
+          "choices": [
+            "1 to 2",
+            "2 to 1",
+            "3 to 1",
+            "10 to 1"
+          ],
+          "answer": 1,
+          "explain": "+3 doubles the odds."
+        },
+        {
+          "id": "lojprob/decibans/six",
+          "kind": "choice",
+          "prompt": "About what odds is +6 dB?",
+          "choices": [
+            "6 to 1",
+            "8 to 1",
+            "4 to 1",
+            "3 to 1"
+          ],
+          "answer": 2,
+          "explain": "3 + 3: doubled twice."
+        },
+        {
+          "id": "lojprob/decibans/five",
+          "kind": "choice",
+          "prompt": "About what odds is +5 dB?",
+          "choices": [
+            "5 to 1",
+            "4 to 1",
+            "2 to 1",
+            "3 to 1"
+          ],
+          "answer": 3,
+          "explain": "It's halfway to 10 to 1, counted in decibans."
+        },
+        {
+          "id": "lojprob/decibans/between",
+          "kind": "number",
+          "prompt": "3 to 7 lies between 1 to 3 and 1 to 2. About how many decibans is it?",
+          "answer": "-4",
+          "as": "number",
+          "within": 0.8,
+          "explain": "Between −5 and −3. (Exactly: −3.7.)"
+        },
+        {
+          "id": "lojprob/decibans/thirteen",
+          "kind": "number",
+          "prompt": "+13 dB is about how many to 1?",
+          "answer": "20",
+          "as": "number",
+          "within": 1,
+          "explain": "10 + 3: ten times two."
+        },
+        {
+          "id": "lojprob/decibans/four-to-one",
+          "kind": "number",
+          "prompt": "You'd give something 4 to 1. About how many decibans is that?",
+          "answer": "6",
+          "as": "number",
+          "within": 0.5,
+          "explain": "Doubled twice: 3 + 3."
+        },
+        {
+          "id": "lojprob/decibans/anchors-minus-ten-percent",
+          "kind": "number",
+          "prompt": "About what percent is −10 dB?",
+          "answer": "9.1",
+          "as": "number",
+          "within": 0.5,
+          "explain": "Odds of 1 to 10 make 1 chance in 11, about 9%."
+        },
+        {
+          "id": "lojprob/decibans/minus-three",
+          "kind": "choice",
+          "prompt": "About what odds is −3 dB?",
+          "choices": [
+            "1 to 2",
+            "2 to 1",
+            "1 to 3",
+            "1 to 13"
+          ],
+          "answer": 0,
+          "explain": "The minus turns 2 to 1 around."
+        },
+        {
+          "id": "lojprob/decibans/seven",
+          "kind": "choice",
+          "prompt": "Why is +7 dB about 5 to 1?",
+          "choices": [
+            "It's 3 + 4, and 3 plus 4 is about 5",
+            "It's 70%, which is 5 to 1",
+            "It's 7 to 1, rounded down",
+            "It's 10 − 3: ten times the odds, then halved"
+          ],
+          "answer": 3
+        },
+        {
+          "id": "lojprob/decibans/twenty",
+          "kind": "number",
+          "prompt": "What chance is +20 dB, in percent?",
+          "answer": "100 * 100/101",
+          "as": "number",
+          "within": 0.6,
+          "explain": "100 to 1: about 99%."
+        },
+        {
+          "id": "lojprob/decibans/why",
+          "kind": "basic",
+          "front": "Why measure belief in decibans when there are percentages?",
+          "back": "Because evidence then adds. With decibans, changing your mind is adding small whole numbers."
+        }
+      ]
+    },
+    {
+      "id": "rough-words",
+      "title": "Rough words with a number to aim at",
+      "unit": 1,
+      "lesson": [
+        "Lojban already has «la'a», “probably”, and small words that say how strongly you mean an attitude: «cai» intensely, «sai» strongly, «ru'e» weakly, «cu'i» neither way, and «nai» the opposite. You can stick them on: «la'asai» is «la'a» and «sai» written together.",
+        "Lojprob adds nothing here but a habit: each of these has a number to aim at.",
+        {
+          "grid": [
+            [
+              "Word",
+              "About",
+              "Odds",
+              "Covers"
+            ],
+            [
+              "«la'acai»",
+              "+20",
+              "100 to 1",
+              "above +15.5"
+            ],
+            [
+              "«la'asai»",
+              "+10",
+              "10 to 1",
+              "+6.5 to +15.5"
+            ],
+            [
+              "«la'aru'e»",
+              "+3",
+              "2 to 1",
+              "+1.5 to +6.5"
+            ],
+            [
+              "«la'acu'i»",
+              "0",
+              "1 to 1",
+              "−1.5 to +1.5"
+            ],
+            [
+              "«la'anairu'e»",
+              "−3",
+              "1 to 2",
+              "−6.5 to −1.5"
+            ],
+            [
+              "«la'anaisai»",
+              "−10",
+              "1 to 10",
+              "−15.5 to −6.5"
+            ],
+            [
+              "«la'anaicai»",
+              "−20",
+              "1 to 100",
+              "below −15.5"
+            ]
+          ]
+        },
+        "Without a strength, «la'a» only says above 0, more likely than not, and «la'anai» says below 0.",
+        "Two words are new: «jinga» is to win, and «lerci» says that an event is late.",
+        "The word goes where any attitude goes. At the start of a sentence it covers the whole claim:",
+        {
+          "jbo": "la'asai ba carvi",
+          "en": "It'll very probably rain. (about +10)"
+        },
+        {
+          "jbo": "la'aru'e lo gerku cu xagji",
+          "en": "The dog is likely hungry. (about +3)"
+        },
+        {
+          "jbo": "la'acu'i la .kim. ba jinga",
+          "en": "It's even odds whether Kim wins."
+        },
+        {
+          "jbo": "la'anaisai lo nu la .bob. klama cu ba lerci",
+          "en": "Bob is very unlikely to come late. (about −10)"
+        },
+        "Someone who only knows Lojban understands these sentences too. They just don't know which number you had in mind."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/rough-words/jinga",
+          "kind": "word",
+          "word": "jinga",
+          "meaning": "x1 wins x2 (a prize) from x3",
+          "ask": "meaning",
+          "example": {
+            "jbo": "la .kim. pu jinga",
+            "en": "Kim won."
+          }
+        },
+        {
+          "id": "lojprob/rough-words/lerci",
+          "kind": "word",
+          "word": "lerci",
+          "meaning": "x1 (a happening) is late",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo nu do klama cu lerci",
+            "en": "You're coming late."
+          }
+        },
+        {
+          "id": "lojprob/rough-words/cai",
+          "kind": "basic",
+          "front": "«la'acai»: which decibans does it aim at, and what are the odds and the chance?",
+          "back": "+20 dB: 100 to 1, 99%."
+        },
+        {
+          "id": "lojprob/rough-words/sai",
+          "kind": "basic",
+          "front": "«la'asai»: which decibans does it aim at, and what are the odds and the chance?",
+          "back": "+10 dB: 10 to 1, 91%."
+        },
+        {
+          "id": "lojprob/rough-words/ruhe",
+          "kind": "basic",
+          "front": "«la'aru'e»: which decibans does it aim at, and what are the odds and the chance?",
+          "back": "+3 dB: 2 to 1, 67%."
+        },
+        {
+          "id": "lojprob/rough-words/cuhi",
+          "kind": "basic",
+          "front": "«la'acu'i»: which decibans does it aim at, and what are the odds and the chance?",
+          "back": "0 dB: even odds, 50%."
+        },
+        {
+          "id": "lojprob/rough-words/nairuhe",
+          "kind": "basic",
+          "front": "«la'anairu'e»: which decibans does it aim at, and what are the odds and the chance?",
+          "back": "−3 dB: 1 to 2, 33%."
+        },
+        {
+          "id": "lojprob/rough-words/naisai",
+          "kind": "basic",
+          "front": "«la'anaisai»: which decibans does it aim at, and what are the odds and the chance?",
+          "back": "−10 dB: 1 to 10, 9%."
+        },
+        {
+          "id": "lojprob/rough-words/naicai",
+          "kind": "basic",
+          "front": "«la'anaicai»: which decibans does it aim at, and what are the odds and the chance?",
+          "back": "−20 dB: 1 to 100, 1%."
+        },
+        {
+          "id": "lojprob/rough-words/anchors-sai-db",
+          "kind": "number",
+          "prompt": "«la'asai», “very probably”: what number does it aim at, in decibans?",
+          "answer": "10",
+          "as": "number",
+          "within": 0.05,
+          "explain": "+10 dB, that is 10 to 1 or 91%."
+        },
+        {
+          "id": "lojprob/rough-words/anchors-four-word",
+          "kind": "choice",
+          "prompt": "You'd put something at +4 dB. Which rough word covers it?",
+          "choices": [
+            "«la'acai»",
+            "«la'asai»",
+            "«la'aru'e»",
+            "«la'acu'i»"
+          ],
+          "answer": 2,
+          "explain": "«la'aru'e» covers +1.5 to +6.5."
+        },
+        {
+          "id": "lojprob/rough-words/anchors-ten-against-word",
+          "kind": "choice",
+          "prompt": "You'd give 10 to 1 against. Which rough word fits?",
+          "choices": [
+            "«la'anairu'e»",
+            "«la'anaisai»",
+            "«la'anaicai»",
+            "«la'acu'i»"
+          ],
+          "answer": 1,
+          "explain": "«la'anaisai» is about −10."
+        },
+        {
+          "id": "lojprob/rough-words/bare",
+          "kind": "choice",
+          "prompt": "What does «la'a ba carvi» say, with no strength on it?",
+          "choices": [
+            "Rain is at +3 dB",
+            "Rain is more likely than not",
+            "Rain is certain",
+            "Rain is possible"
+          ],
+          "answer": 1,
+          "explain": "Without a strength word it gives no number: just above 0."
+        },
+        {
+          "id": "lojprob/rough-words/read-bob",
+          "kind": "basic",
+          "front": "«la'anaisai lo nu la .bob. klama cu ba lerci»",
+          "back": "Bob is very unlikely to come late: about −10 dB, 1 to 10 (9%)."
+        },
+        {
+          "id": "lojprob/rough-words/hear-sai",
+          "kind": "listen",
+          "text": "la'asai ba carvi",
+          "hear": [
+            "la'asai ba carvi",
+            "la'anaisai ba carvi",
+            "la'aru'e ba carvi"
+          ],
+          "en": "It'll very probably rain."
+        },
+        {
+          "id": "lojprob/rough-words/say-kim",
+          "kind": "say",
+          "text": "la'acu'i la .kim. ba jinga",
+          "en": "It's even odds whether Kim wins."
+        },
+        {
+          "id": "lojprob/rough-words/write-cai",
+          "kind": "write",
+          "en": "With a rough word: it's all but certain that Bob will come. (about +20)",
+          "answer": "la'acai la .bob. ba klama",
+          "hint": "The strongest of the strength words is «cai».",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/rough-words/write-sai",
+          "kind": "write",
+          "en": "With a rough word: it'll very probably rain. (about +10)",
+          "answer": "la'asai ba carvi",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/rough-words/write-naisai",
+          "kind": "write",
+          "en": "With a rough word: Kim will win, but that's very unlikely. (about −10)",
+          "answer": "la'anaisai la .kim. ba jinga",
+          "hint": "«nai» comes before the strength.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/rough-words/jinga-word",
+          "kind": "word",
+          "word": "jinga",
+          "meaning": "x1 wins x2 (a prize) from x3",
+          "ask": "word",
+          "example": {
+            "jbo": "la .kim. pu jinga",
+            "en": "Kim won."
+          }
+        },
+        {
+          "id": "lojprob/rough-words/lerci-word",
+          "kind": "word",
+          "word": "lerci",
+          "meaning": "x1 (a happening) is late",
+          "ask": "word",
+          "example": {
+            "jbo": "lo nu do klama cu lerci",
+            "en": "You're coming late."
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact",
+      "title": "Saying the number itself",
+      "unit": 2,
+      "lesson": [
+        "When you want the number itself, put it in front of «la'a'o»: *I give this so many decibans.* It works like an attitude. At the start of a sentence, it gives your belief in the whole claim.",
+        {
+          "jbo": "ci la'a'o ba carvi",
+          "en": "I'd give rain +3 dB: 2 to 1."
+        },
+        {
+          "jbo": "mu la'a'o lo gerku cu xagji",
+          "en": "I'd give the dog being hungry +5 dB: 3 to 1."
+        },
+        {
+          "jbo": "pano la'a'o la .alis. cu sipna",
+          "en": "I'd give Alice being asleep +10 dB: 10 to 1."
+        },
+        "«ni'u» is the minus sign:",
+        {
+          "jbo": "ni'u ze la'a'o mi ba jinga",
+          "en": "I'd put my winning at −7 dB: 1 to 5."
+        },
+        {
+          "jbo": "ni'u ci la'a'o do na klama",
+          "en": "I'd put you not coming at −3 dB: 1 to 2."
+        },
+        "Like «la'a», it claims nothing by itself. The sentence is offered at those odds, not asserted. If it doesn't rain, you haven't lied.",
+        "Say the last `'o` clearly. «la'a'o» and «la'a» are different words, and dropping the end is an easy slip.",
+        {
+          "h": "Then act on it"
+        },
+        "With «ja'o», “so”, a belief can lead somewhere. «santa» is an umbrella, and «bevri» is to carry:",
+        {
+          "jbo": "ci la'a'o ba carvi",
+          "en": "I'd give rain +3 dB."
+        },
+        {
+          "jbo": "ja'o mi ba bevri lo santa",
+          "en": "So I'll take an umbrella."
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojprob/exact/lahaho",
+          "kind": "word",
+          "word": "la'a'o",
+          "meaning": "I give this so many decibans (a number goes before it)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ci la'a'o ba carvi",
+            "en": "I'd give rain +3 dB: 2 to 1."
+          }
+        },
+        {
+          "id": "lojprob/exact/nihu",
+          "kind": "word",
+          "word": "ni'u",
+          "meaning": "minus (before a number)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ni'u ze la'a'o mi ba jinga",
+            "en": "I'd put my winning at −7 dB."
+          }
+        },
+        {
+          "id": "lojprob/exact/santa",
+          "kind": "word",
+          "word": "santa",
+          "meaning": "x1 is an umbrella",
+          "ask": "meaning",
+          "example": {
+            "jbo": "mi nitcu lo santa",
+            "en": "I need an umbrella."
+          }
+        },
+        {
+          "id": "lojprob/exact/exact-minus-seven-odds",
+          "kind": "choice",
+          "prompt": "What odds does «ni'u ze la'a'o» give?",
+          "choices": [
+            "1 to 5",
+            "5 to 1",
+            "1 to 7",
+            "1 to 3"
+          ],
+          "answer": 0,
+          "explain": "−7 is −10 + 3: a tenth of the odds, then doubled."
+        },
+        {
+          "id": "lojprob/exact/read-asleep",
+          "kind": "basic",
+          "front": "«pano la'a'o la .alis. cu sipna»",
+          "back": "I'd give Alice being asleep +10 dB: 10 to 1 (91%)."
+        },
+        {
+          "id": "lojprob/exact/read-zero",
+          "kind": "basic",
+          "front": "«no la'a'o la .kim. ba jinga»",
+          "back": "Kim winning is a coin flip to me: 0 dB, even odds (50%)."
+        },
+        {
+          "id": "lojprob/exact/read-negative",
+          "kind": "basic",
+          "front": "«ni'u ci la'a'o do na klama»",
+          "back": "I'd put you not coming at −3 dB: 1 to 2 (33%)."
+        },
+        {
+          "id": "lojprob/exact/claims",
+          "kind": "choice",
+          "prompt": "What does «pano la'a'o la .alis. cu sipna» claim?",
+          "choices": [
+            "That ten people think Alice is asleep",
+            "Nothing outright: it offers “Alice is asleep” at 10 to 1",
+            "That the chance is exactly ten percent",
+            "That Alice is asleep"
+          ],
+          "answer": 1,
+          "explain": "Like «la'a», «la'a'o» shows an attitude to the claim."
+        },
+        {
+          "id": "lojprob/exact/hear-five",
+          "kind": "listen",
+          "text": "mu la'a'o lo gerku cu xagji",
+          "hear": [
+            "mu la'a'o lo gerku cu xagji",
+            "ni'u mu la'a'o lo gerku cu xagji",
+            "mu la'a'o lo gerku cu tatpi"
+          ],
+          "en": "I'd give the dog being hungry +5 dB."
+        },
+        {
+          "id": "lojprob/exact/hear-minus",
+          "kind": "listen",
+          "text": "ni'u ze la'a'o mi ba jinga",
+          "en": "I'd put my winning at −7 dB."
+        },
+        {
+          "id": "lojprob/exact/say-rain",
+          "kind": "say",
+          "text": "ci la'a'o ba carvi",
+          "en": "I'd give rain +3 dB.",
+          "tip": "Say all of «la'a'o»: la, ha, ho."
+        },
+        {
+          "id": "lojprob/exact/write-hungry",
+          "kind": "write",
+          "en": "With «la'a'o»: the dog is hungry, +5 dB.",
+          "answer": "mu la'a'o lo gerku cu xagji",
+          "hint": "«xagji» is hungry. The number and «la'a'o» go first.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/exact/write-bob",
+          "kind": "write",
+          "en": "With «la'a'o»: Bob will come, +10 dB.",
+          "answer": "pano la'a'o la .bob. ba klama",
+          "hint": "10 is said digit by digit: «pano».",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/exact/write-win",
+          "kind": "write",
+          "en": "With «la'a'o»: I'll win, −7 dB.",
+          "answer": "ni'u ze la'a'o mi ba jinga",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/exact/lahaho-word",
+          "kind": "word",
+          "word": "la'a'o",
+          "meaning": "I give this so many decibans (a number goes before it)",
+          "ask": "word",
+          "example": {
+            "jbo": "ci la'a'o ba carvi",
+            "en": "I'd give rain +3 dB: 2 to 1."
+          }
+        },
+        {
+          "id": "lojprob/exact/nihu-word",
+          "kind": "word",
+          "word": "ni'u",
+          "meaning": "minus (before a number)",
+          "ask": "word",
+          "example": {
+            "jbo": "ni'u ze la'a'o mi ba jinga",
+            "en": "I'd put my winning at −7 dB."
+          }
+        },
+        {
+          "id": "lojprob/exact/santa-word",
+          "kind": "word",
+          "word": "santa",
+          "meaning": "x1 is an umbrella",
+          "ask": "word",
+          "example": {
+            "jbo": "mi nitcu lo santa",
+            "en": "I need an umbrella."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ranges",
+      "title": "At least, about, between",
+      "unit": 2,
+      "lesson": [
+        "The number in front of «la'a'o» can be a loose one. Lojban's own words for that go before it:",
+        {
+          "list": [
+            "«su'o» at least",
+            "«su'e» at most",
+            "«za'u» more than",
+            "«me'i» less than",
+            "«ji'i» about"
+          ]
+        },
+        {
+          "jbo": "su'o pano la'a'o ba glare",
+          "en": "It'll be hot: at least +10 dB."
+        },
+        {
+          "jbo": "ji'i reno la'a'o la .bob. ba klama",
+          "en": "Bob will come: about +20 dB."
+        },
+        "Only «su'e» is new. It's the mirror of «su'o»: at most.",
+        "Put two on the same claim for a range:",
+        {
+          "jbo": "su'o ci la'a'o su'e pano la'a'o la .bob. ba klama",
+          "en": "Bob will come: between +3 and +10 dB."
+        },
+        "«pi» is the decimal point, for when whole numbers are too coarse:",
+        {
+          "jbo": "ci pi mu la'a'o ba carvi",
+          "en": "I'd give rain +3.5 dB."
+        },
+        {
+          "h": "Asking"
+        },
+        "«xo» stands in for a number you want filled in. So this asks the listener how sure they are:",
+        {
+          "jbo": "xo la'a'o la .bob. ba klama",
+          "en": "How sure are you that Bob will come, in decibans?"
+        },
+        "The answer can be just the number, with «la'a'o»."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/ranges/suhe",
+          "kind": "word",
+          "word": "su'e",
+          "meaning": "at most (before a number)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "su'e mu lo prenu ba klama",
+            "en": "At most five people will come."
+          }
+        },
+        {
+          "id": "lojprob/ranges/exact-at-most",
+          "kind": "choice",
+          "prompt": "Which one says “at most +10”?",
+          "choices": [
+            "«su'o pano la'a'o»",
+            "«su'e pano la'a'o»"
+          ],
+          "answer": 1,
+          "explain": "«su'o» is at least, «su'e» is at most."
+        },
+        {
+          "id": "lojprob/ranges/exact-ask",
+          "kind": "choice",
+          "prompt": "How do you ask someone for their number, as an indicator?",
+          "choices": [
+            "`xo la'a'o`",
+            "`xu la'a'o`",
+            "`ma la'a'o`"
+          ],
+          "answer": 0,
+          "explain": "«xo» asks for a number."
+        },
+        {
+          "id": "lojprob/ranges/read-hot",
+          "kind": "basic",
+          "front": "«su'o pano la'a'o ba glare»",
+          "back": "It'll be hot: at least +10 dB, 10 to 1 or better."
+        },
+        {
+          "id": "lojprob/ranges/read-twenty",
+          "kind": "basic",
+          "front": "«ji'i reno la'a'o la .bob. ba klama»",
+          "back": "Bob will come: about +20 dB, 100 to 1 (99%)."
+        },
+        {
+          "id": "lojprob/ranges/read-range",
+          "kind": "basic",
+          "front": "«su'o ci la'a'o su'e pano la'a'o la .bob. ba klama»",
+          "back": "Bob will come: between +3 and +10 dB, somewhere from 2 to 1 to 10 to 1."
+        },
+        {
+          "id": "lojprob/ranges/more-than",
+          "kind": "choice",
+          "prompt": "Which one says “worse than −3 dB”?",
+          "choices": [
+            "«za'u ni'u ci la'a'o»",
+            "«me'i ni'u ci la'a'o»",
+            "«su'o ni'u ci la'a'o»",
+            "«ji'i ni'u ci la'a'o»"
+          ],
+          "answer": 1,
+          "explain": "«me'i» is less than, and further down is less likely."
+        },
+        {
+          "id": "lojprob/ranges/stack",
+          "kind": "choice",
+          "prompt": "You say «su'o ci la'a'o su'e pano la'a'o ba carvi». Which belief fits?",
+          "choices": [
+            "+7 dB",
+            "−7 dB",
+            "+13 dB",
+            "0 dB"
+          ],
+          "answer": 0,
+          "explain": "At least +3 and at most +10."
+        },
+        {
+          "id": "lojprob/ranges/hear-ask",
+          "kind": "listen",
+          "text": "xo la'a'o la .bob. ba klama",
+          "en": "How sure are you that Bob will come, in decibans?"
+        },
+        {
+          "id": "lojprob/ranges/say-range",
+          "kind": "say",
+          "text": "su'o ci la'a'o su'e pano la'a'o la .bob. ba klama",
+          "en": "Bob will come: between +3 and +10 dB."
+        },
+        {
+          "id": "lojprob/ranges/write-hot",
+          "kind": "write",
+          "en": "With «la'a'o»: it'll be hot, at least +10 dB.",
+          "answer": "su'o pano la'a'o ba glare",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/ranges/write-about",
+          "kind": "write",
+          "en": "With «la'a'o»: it'll rain, about +10 dB.",
+          "answer": "ji'i pano la'a'o ba carvi",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/ranges/write-most",
+          "kind": "write",
+          "en": "With «la'a'o»: Kim will win, at most −5 dB.",
+          "answer": "su'e ni'u mu la'a'o la .kim. ba jinga",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/ranges/write-range",
+          "kind": "write",
+          "en": "With «la'a'o»: it'll rain, between +3 and +10 dB.",
+          "answer": "su'o ci la'a'o su'e pano la'a'o ba carvi",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/ranges/write-ask",
+          "kind": "write",
+          "en": "With «la'a'o», ask: how sure are you, in decibans, that it'll rain?",
+          "answer": "xo la'a'o ba carvi",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/ranges/suhe-word",
+          "kind": "word",
+          "word": "su'e",
+          "meaning": "at most (before a number)",
+          "ask": "word",
+          "example": {
+            "jbo": "su'e mu lo prenu ba klama",
+            "en": "At most five people will come."
+          }
+        }
+      ]
+    },
+    {
+      "id": "claims",
+      "title": "A belief as a claim",
+      "unit": 2,
+      "lesson": [
+        "«la'a'o» shows a belief. To *talk about* one, use the predicate «cu'o'o», with the number in front again. Its first two places:",
+        {
+          "list": [
+            "x1: what's judged, usually `lo nu …`",
+            "x2: the condition it's judged under"
+          ]
+        },
+        "Two new words for the examples: «tsani» is the sky, and «grusi» is grey.",
+        {
+          "jbo": "lo nu ba carvi cu mu cu'o'o",
+          "en": "Rain is at +5 dB: 3 to 1."
+        },
+        {
+          "jbo": "lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi",
+          "en": "If the sky is grey, rain is at +5 dB."
+        },
+        "Leave x2 out and it means: going by what's known already.",
+        {
+          "h": "Why have both?"
+        },
+        "A claim can be denied with «na», asked about with «xu», and put inside other sentences:",
+        {
+          "jbo": "lo nu ba carvi cu na ci cu'o'o",
+          "en": "It's not so that rain is at +3 dB."
+        },
+        {
+          "jbo": "xu lo nu ba carvi cu ci cu'o'o",
+          "en": "Is rain at +3 dB?"
+        },
+        {
+          "jbo": "mi jinvi lo du'u lo nu ba carvi cu mu cu'o'o",
+          "en": "I think that rain is at +5 dB."
+        },
+        "With a shown attitude you can only ask for the number, with «xo». That works here too:",
+        {
+          "jbo": "lo nu la .bob. ba klama cu xo cu'o'o",
+          "en": "How many decibans do you give Bob coming?"
+        }
+      ],
+      "cards": [
+        {
+          "id": "lojprob/claims/cuhoho",
+          "kind": "word",
+          "word": "cu'o'o",
+          "meaning": "x1 (a happening) has these decibans, given x2, for x3 (a number goes before it)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo nu ba carvi cu mu cu'o'o",
+            "en": "Rain is at +5 dB: 3 to 1."
+          }
+        },
+        {
+          "id": "lojprob/claims/tsani",
+          "kind": "word",
+          "word": "tsani",
+          "meaning": "x1 is the sky at x2",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo tsani cu blanu",
+            "en": "The sky is blue."
+          }
+        },
+        {
+          "id": "lojprob/claims/grusi",
+          "kind": "word",
+          "word": "grusi",
+          "meaning": "x1 is grey",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo mlatu cu grusi",
+            "en": "The cat is grey."
+          }
+        },
+        {
+          "id": "lojprob/claims/read-grey",
+          "kind": "basic",
+          "front": "«lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi»",
+          "back": "If the sky is grey, rain is at +5 dB: 3 to 1 (76%)."
+        },
+        {
+          "id": "lojprob/claims/read-negated",
+          "kind": "basic",
+          "front": "«lo nu ba carvi cu na ci cu'o'o»",
+          "back": "It's not so that rain is at +3 dB. (It may be higher or lower.)"
+        },
+        {
+          "id": "lojprob/claims/which",
+          "kind": "choice",
+          "prompt": "You want to say: “It's not so that rain is at +3 dB.” Which word lets you?",
+          "choices": [
+            "«cu'o'o»",
+            "Both do",
+            "Neither does",
+            "«la'a'o»"
+          ],
+          "answer": 0,
+          "explain": "«cu'o'o» makes a claim, and «na» can deny a claim. «la'a'o» only shows a belief."
+        },
+        {
+          "id": "lojprob/claims/empty-condition",
+          "kind": "choice",
+          "prompt": "«lo nu ba carvi cu mu cu'o'o» Nothing stands in x2. Under what condition is rain judged?",
+          "choices": [
+            "If the sky is grey",
+            "Under no condition: it's always so",
+            "If it rains",
+            "Going by what's known already"
+          ],
+          "answer": 3
+        },
+        {
+          "id": "lojprob/claims/hear-grey",
+          "kind": "listen",
+          "text": "lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi",
+          "en": "If the sky is grey, rain is at +5 dB."
+        },
+        {
+          "id": "lojprob/claims/say-five",
+          "kind": "say",
+          "text": "lo nu ba carvi cu mu cu'o'o",
+          "en": "Rain is at +5 dB."
+        },
+        {
+          "id": "lojprob/claims/write-claim",
+          "kind": "write",
+          "en": "With «cu'o'o»: “it'll rain” is at +5 dB.",
+          "answer": "lo nu ba carvi cu mu cu'o'o",
+          "hint": "Start with `lo nu ba carvi cu`.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/claims/write-given",
+          "kind": "write",
+          "en": "With «cu'o'o»: if the sky is grey, “it'll rain” is at +5 dB.",
+          "answer": "lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/claims/write-ask",
+          "kind": "write",
+          "en": "With «cu'o'o», ask: how many decibans do you give “Bob will come”?",
+          "answer": "lo nu la .bob. ba klama cu xo cu'o'o",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/claims/write-think",
+          "kind": "write",
+          "en": "With «cu'o'o»: I think that “it'll rain” is at +5 dB.",
+          "answer": "mi jinvi lo du'u lo nu ba carvi cu mu cu'o'o",
+          "hint": "`mi jinvi lo du'u …`, and then the whole claim.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/claims/cuhoho-word",
+          "kind": "word",
+          "word": "cu'o'o",
+          "meaning": "x1 (a happening) has these decibans, given x2, for x3 (a number goes before it)",
+          "ask": "word",
+          "example": {
+            "jbo": "lo nu ba carvi cu mu cu'o'o",
+            "en": "Rain is at +5 dB: 3 to 1."
+          }
+        },
+        {
+          "id": "lojprob/claims/tsani-word",
+          "kind": "word",
+          "word": "tsani",
+          "meaning": "x1 is the sky at x2",
+          "ask": "word",
+          "example": {
+            "jbo": "lo tsani cu blanu",
+            "en": "The sky is blue."
+          }
+        },
+        {
+          "id": "lojprob/claims/grusi-word",
+          "kind": "word",
+          "word": "grusi",
+          "meaning": "x1 is grey",
+          "ask": "word",
+          "example": {
+            "jbo": "lo mlatu cu grusi",
+            "en": "The cat is grey."
+          }
+        }
+      ]
+    },
+    {
+      "id": "holders",
+      "title": "Whose belief?",
+      "unit": 2,
+      "lesson": [
+        "The third place of «cu'o'o» is the person whose belief it is. «fi» jumps straight to it:",
+        {
+          "jbo": "lo nu ba carvi cu pano cu'o'o fi la .bob.",
+          "en": "Bob gives rain +10 dB."
+        },
+        "Leave it out and the belief is your own, or the listener's when it's a question.",
+        "To fill x2 and x3 both, close the condition with «kei», so that the person doesn't land inside it. «kafke» is to cough:",
+        {
+          "jbo": "lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke kei fi la .alis.",
+          "en": "Alice puts Bob being ill at −3 dB, given that he's coughing."
+        },
+        {
+          "h": "Two people, two beliefs"
+        },
+        {
+          "jbo": "lo nu ba carvi cu ci cu'o'o fi do",
+          "en": "You give rain +3 dB."
+        },
+        {
+          "jbo": "lo nu ba carvi cu ni'u ci cu'o'o fi mi",
+          "en": "I give it −3 dB."
+        },
+        "There's no contradiction here. Each claim names its own holder."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/holders/kafke",
+          "kind": "word",
+          "word": "kafke",
+          "meaning": "x1 coughs x2 up",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo verba cu kafke",
+            "en": "The child is coughing."
+          }
+        },
+        {
+          "id": "lojprob/holders/places",
+          "kind": "places",
+          "word": "cu'o'o",
+          "places": [
+            "what's judged",
+            "the condition",
+            "whose belief it is"
+          ]
+        },
+        {
+          "id": "lojprob/holders/exact-holder",
+          "kind": "choice",
+          "prompt": "«lo nu ba snime cu pano cu'o'o fi la .bob.» («snime» is snow.) Whose belief is +10?",
+          "choices": [
+            "the speaker's",
+            "the listener's",
+            "Bob's"
+          ],
+          "answer": 2,
+          "explain": "«fi» fills x3, the holder."
+        },
+        {
+          "id": "lojprob/holders/read-you",
+          "kind": "basic",
+          "front": "«lo nu ba carvi cu ci cu'o'o fi do»",
+          "back": "You give rain +3 dB: 2 to 1 (67%)."
+        },
+        {
+          "id": "lojprob/holders/read-disagree",
+          "kind": "basic",
+          "front": "«lo nu la .alis. ba jinga cu pano cu'o'o fi la .bob. .i ku'i lo nu la .alis. ba jinga cu no cu'o'o»",
+          "back": "Bob gives Alice winning +10 dB, but I give it 0 dB, even odds."
+        },
+        {
+          "id": "lojprob/holders/empty-holder",
+          "kind": "choice",
+          "prompt": "«lo nu la .bob. ba klama cu xo cu'o'o» Nobody is named in x3. Whose belief is asked for?",
+          "choices": [
+            "The speaker's",
+            "The listener's",
+            "Everyone's",
+            "Bob's"
+          ],
+          "answer": 1,
+          "explain": "In a statement an empty x3 is the speaker. In a question it's the listener."
+        },
+        {
+          "id": "lojprob/holders/contradiction",
+          "kind": "choice",
+          "prompt": "You give rain +3 dB, and I give it −3 dB. Who's wrong?",
+          "choices": [
+            "The one who's further from 50%",
+            "Both of us, because it's 0 dB",
+            "Nobody has to be: they're two people's beliefs",
+            "One of us: rain has only one number"
+          ],
+          "answer": 2,
+          "explain": "The number says how sure someone is, not how the sky is."
+        },
+        {
+          "id": "lojprob/holders/write-alice",
+          "kind": "write",
+          "en": "With «cu'o'o»: Alice gives “it'll rain” +3 dB.",
+          "answer": "lo nu ba carvi cu ci cu'o'o fi la .alis.",
+          "hint": "«fi» goes straight to place 3.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/holders/write-bob",
+          "kind": "write",
+          "en": "With «cu'o'o»: Bob gives “I'll win” +10 dB.",
+          "answer": "lo nu mi ba jinga cu pano cu'o'o fi la .bob.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/holders/say-disagree",
+          "kind": "say",
+          "text": "lo nu ba carvi cu ci cu'o'o fi do",
+          "en": "You give rain +3 dB."
+        },
+        {
+          "id": "lojprob/holders/hear-bob",
+          "kind": "listen",
+          "text": "lo nu ba carvi cu pano cu'o'o fi la .bob.",
+          "en": "Bob gives rain +10 dB."
+        },
+        {
+          "id": "lojprob/holders/kafke-word",
+          "kind": "word",
+          "word": "kafke",
+          "meaning": "x1 coughs x2 up",
+          "ask": "word",
+          "example": {
+            "jbo": "lo verba cu kafke",
+            "en": "The child is coughing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "title": "Earlier, and in percent",
+      "unit": 2,
+      "lesson": [
+        "Since «cu'o'o» with its number is an ordinary predicate, everything you know about Lojban predicates works on it.",
+        {
+          "h": "When"
+        },
+        "A time word on the predicate dates the *belief*. A time word inside `lo nu` dates the *event*:",
+        {
+          "jbo": "lo nu ba carvi cu pu pano cu'o'o",
+          "en": "Earlier, rain was at +10 dB."
+        },
+        {
+          "jbo": "lo nu la .bob. pu klama cu ze cu'o'o",
+          "en": "I give it +7 dB that Bob came."
+        },
+        {
+          "h": "Percent"
+        },
+        "Standard Lojban already has «cu'o» for probabilities from 0 to 1. It still works:",
+        {
+          "jbo": "lo nu do ba klama cu pibi cu'o",
+          "en": "There's an 80% chance that you'll come."
+        },
+        "To move between the two, go through the odds. 80% is 4 to 1, so +6 dB. Don't mix them up: «pibi cu'o» is 80%, but “0.8 cu'o'o” would be 0.8 dB, which is 55%."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/reporting/cuho",
+          "kind": "word",
+          "word": "cu'o",
+          "meaning": "x1 (a happening) has this probability, from 0 to 1 (a number goes before it)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo nu ba carvi cu pici cu'o",
+            "en": "There's a 30% chance of rain."
+          }
+        },
+        {
+          "id": "lojprob/reporting/read-earlier",
+          "kind": "basic",
+          "front": "«lo nu ba carvi cu pu pano cu'o'o»",
+          "back": "Earlier, rain was at +10 dB: 10 to 1."
+        },
+        {
+          "id": "lojprob/reporting/read-came",
+          "kind": "basic",
+          "front": "«lo nu la .bob. pu klama cu ze cu'o'o»",
+          "back": "I give it +7 dB that Bob came: 5 to 1."
+        },
+        {
+          "id": "lojprob/reporting/time",
+          "kind": "choice",
+          "prompt": "«lo nu do pu klama cu ci cu'o'o» What's in the past?",
+          "choices": [
+            "Neither: it's a question",
+            "My belief",
+            "Your coming",
+            "Both"
+          ],
+          "answer": 2,
+          "explain": "«pu» stands inside `lo nu`, with the event. The belief is held now."
+        },
+        {
+          "id": "lojprob/reporting/eighty-percent",
+          "kind": "number",
+          "prompt": "80% as decibans, about?",
+          "answer": "6",
+          "as": "number",
+          "within": 0.5,
+          "explain": "4 to 1: doubled twice."
+        },
+        {
+          "id": "lojprob/reporting/ninety-one",
+          "kind": "choice",
+          "prompt": "Which says nearly the same as «lo nu ba carvi cu pano cu'o'o»?",
+          "choices": [
+            "«lo nu ba carvi cu pa cu'o»",
+            "«lo nu ba carvi cu pimu cu'o»",
+            "«lo nu ba carvi cu pipano cu'o»",
+            "«lo nu ba carvi cu piso cu'o»"
+          ],
+          "answer": 3,
+          "explain": "+10 dB is 10 to 1, 91%: about 0.9."
+        },
+        {
+          "id": "lojprob/reporting/read-thirty",
+          "kind": "basic",
+          "front": "«lo nu ba carvi cu pici cu'o»",
+          "back": "There's a 30% chance of rain."
+        },
+        {
+          "id": "lojprob/reporting/write-earlier",
+          "kind": "write",
+          "en": "With «cu'o'o»: earlier, “it'll rain” was at +10 dB.",
+          "answer": "lo nu ba carvi cu pu pano cu'o'o",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/reporting/write-eighty",
+          "kind": "write",
+          "en": "With «cu'o»: there's an 80% chance that you'll come.",
+          "answer": "lo nu do ba klama cu pibi cu'o",
+          "also": [
+            "lo nu do ba klama cu pi bi cu'o"
+          ],
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/reporting/hear-came",
+          "kind": "listen",
+          "text": "lo nu la .bob. pu klama cu ze cu'o'o",
+          "en": "I give it +7 dB that Bob came."
+        },
+        {
+          "id": "lojprob/reporting/say-earlier",
+          "kind": "say",
+          "text": "lo nu ba carvi cu pu pano cu'o'o",
+          "en": "Earlier, rain was at +10 dB."
+        },
+        {
+          "id": "lojprob/reporting/cuho-word",
+          "kind": "word",
+          "word": "cu'o",
+          "meaning": "x1 (a happening) has this probability, from 0 to 1 (a number goes before it)",
+          "ask": "word",
+          "example": {
+            "jbo": "lo nu ba carvi cu pici cu'o",
+            "en": "There's a 30% chance of rain."
+          }
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "How strong is a clue?",
+      "unit": 3,
+      "lesson": [
+        "Evidence is measured on the same scale. Ask: how many times likelier would I be to see this if the claim were true than if it were false? That's the likelihood ratio from the probability course. In decibans, it's the clue's *weight*.",
+        {
+          "list": [
+            "Four times likelier if it's true: +6 dB.",
+            "Ten times likelier if it's *false*: −10 dB.",
+            "Just as likely either way: 0 dB. It's no evidence at all."
+          ]
+        },
+        "The weight is said with the predicate «ja'o'o»:",
+        {
+          "list": [
+            "x1: the clue",
+            "x2: what it's evidence for",
+            "x3: what that's weighed against",
+            "x4: what has been counted already"
+          ]
+        },
+        "The last two are usually left out. Then x3 means that x2 is false, and x4 means nothing yet: the clue on its own.",
+        {
+          "jbo": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+          "en": "A grey sky is +3 dB of evidence for rain."
+        },
+        {
+          "jbo": "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+          "en": "Bob being hot is +6 dB of evidence that he's ill."
+        },
+        {
+          "jbo": "lo nu la .bob. cu pu tavla mi cu ni'u pano ja'o'o lo nu la .bob. cu sipna",
+          "en": "Bob having talked to me is −10 dB of evidence that he's asleep."
+        },
+        "A minus means that the clue speaks *against* the claim.",
+        "To weigh the claim against one particular rival instead, fill x3. Close x2 with «kei» first:",
+        {
+          "jbo": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma kei lo nu la .bob. cu tatpi",
+          "en": "Bob's cough is +7 dB of evidence that he's ill rather than tired."
+        },
+        "That number moves the odds of ill against tired. It isn't the weight for ill against not ill, so don't add it to your belief that he's ill."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/evidence/jahoho",
+          "kind": "word",
+          "word": "ja'o'o",
+          "meaning": "x1 (a clue) is this many decibans of evidence for x2 over x3, given x4 (a number goes before it)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+            "en": "A grey sky is +3 dB of evidence for rain."
+          }
+        },
+        {
+          "id": "lojprob/evidence/places",
+          "kind": "places",
+          "word": "ja'o'o",
+          "places": [
+            "the clue",
+            "what it's evidence for",
+            "what that's weighed against",
+            "what's counted already"
+          ]
+        },
+        {
+          "id": "lojprob/evidence/four-times",
+          "kind": "number",
+          "prompt": "A clue is 4 times likelier if the claim is true than if it's false. What's its weight, in dB?",
+          "answer": "6",
+          "as": "number",
+          "within": 0.5,
+          "explain": "4 to 1."
+        },
+        {
+          "id": "lojprob/evidence/ten-against",
+          "kind": "number",
+          "prompt": "A clue is 10 times likelier if the claim is *false*. What's its weight, in dB?",
+          "answer": "-10",
+          "as": "number",
+          "within": 0.05,
+          "explain": "It speaks against the claim, so there's a minus."
+        },
+        {
+          "id": "lojprob/evidence/eighty-twenty",
+          "kind": "number",
+          "prompt": "A cough has a chance of 80% if you're ill and 20% if you aren't. What's its weight for being ill, in dB?",
+          "answer": "6",
+          "as": "number",
+          "within": 0.5,
+          "explain": "80 against 20: four times likelier."
+        },
+        {
+          "id": "lojprob/evidence/none",
+          "kind": "choice",
+          "prompt": "A clue is exactly as likely whether or not the claim is true. What's its weight?",
+          "choices": [
+            "+10 dB",
+            "−10 dB",
+            "0 dB",
+            "It depends on where you started"
+          ],
+          "answer": 2,
+          "explain": "It can't move you either way."
+        },
+        {
+          "id": "lojprob/evidence/read-talked",
+          "kind": "basic",
+          "front": "«lo nu la .bob. cu pu tavla mi cu ni'u pano ja'o'o lo nu la .bob. cu sipna»",
+          "back": "Bob having talked to me is −10 dB of evidence that he's asleep: it speaks strongly against it."
+        },
+        {
+          "id": "lojprob/evidence/read-nothing",
+          "kind": "basic",
+          "front": "«lo nu la .bob. cu kafke cu no ja'o'o lo nu la .kim. ba jinga»",
+          "back": "Bob's cough is 0 dB of evidence that Kim will win: it says nothing about it."
+        },
+        {
+          "id": "lojprob/evidence/rival",
+          "kind": "choice",
+          "prompt": "A cough is +7 dB of evidence that Bob is ill *rather than tired*. Can you add 7 to your belief that he's ill?",
+          "choices": [
+            "No: it was weighed against being tired, not against not being ill",
+            "Yes, but halved",
+            "Yes: every weight can be added",
+            "No: a cough is never evidence"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojprob/evidence/read-ask",
+          "kind": "basic",
+          "front": "«lo nu lo gerku cu xagji cu xo ja'o'o lo nu lo gerku cu bilma»",
+          "back": "How strong is the dog's hunger as evidence that it's ill?"
+        },
+        {
+          "id": "lojprob/evidence/read-dog",
+          "kind": "basic",
+          "front": "«lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma»",
+          "back": "The dog not eating is +6 dB of evidence that it's ill."
+        },
+        {
+          "id": "lojprob/evidence/hear-grey",
+          "kind": "listen",
+          "text": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+          "en": "A grey sky is +3 dB of evidence for rain."
+        },
+        {
+          "id": "lojprob/evidence/say-grey",
+          "kind": "say",
+          "text": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+          "en": "A grey sky is +3 dB of evidence for rain."
+        },
+        {
+          "id": "lojprob/evidence/write-fever",
+          "kind": "write",
+          "en": "Bob being hot is +6 dB of evidence that he's ill.",
+          "answer": "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+          "hint": "`lo nu la .bob. cu glare cu`, the number, «ja'o'o», and then the claim as `lo nu …`.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/evidence/write-house",
+          "kind": "write",
+          "en": "The house being dark is −6 dB of evidence that Alice is at the house.",
+          "answer": "lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/evidence/write-rain",
+          "kind": "write",
+          "en": "“It'll rain” is −2 dB of evidence that Bob will come.",
+          "answer": "lo nu ba carvi cu ni'u re ja'o'o lo nu la .bob. ba klama",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/evidence/jahoho-word",
+          "kind": "word",
+          "word": "ja'o'o",
+          "meaning": "x1 (a clue) is this many decibans of evidence for x2 over x3, given x4 (a number goes before it)",
+          "ask": "word",
+          "example": {
+            "jbo": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+            "en": "A grey sky is +3 dB of evidence for rain."
+          }
+        }
+      ]
+    },
+    {
+      "id": "updating",
+      "title": "Changing your mind out loud",
+      "unit": 3,
+      "lesson": [
+        "Now the reward. To take in a clue, add its weight to where you were. That's Bayes' rule, exactly: multiplying the odds has become adding.",
+        "Say where you start, say the clue, and then conclude with «ja'o». In Lojban «.i» goes between the sentences:",
+        {
+          "jbo": "no la'a'o ba carvi",
+          "en": "I start with rain at 0 dB."
+        },
+        {
+          "jbo": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+          "en": "A grey sky is +3 dB of evidence for rain."
+        },
+        {
+          "jbo": "ja'o ci la'a'o ba carvi",
+          "en": "So I give rain +3 dB."
+        },
+        "0 + 3 = 3. Another, with a start below zero:",
+        {
+          "jbo": "ni'u pano la'a'o la .bob. cu bilma",
+          "en": "I put Bob being ill at −10 dB."
+        },
+        {
+          "jbo": "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+          "en": "His being hot is +6 dB of evidence that he's ill."
+        },
+        {
+          "jbo": "ja'o ni'u vo la'a'o la .bob. cu bilma",
+          "en": "So I put it at −4 dB."
+        },
+        "Notice where that ends: the clue was strong, and he still probably isn't ill. Few people are, on a given day. The starting point is part of the sum.",
+        "The end can be a rough word, here and on the cards, as long as it covers the total:",
+        {
+          "jbo": "ci la'a'o ba carvi",
+          "en": "I give rain +3 dB."
+        },
+        {
+          "jbo": "lo nu lo tsani cu manku cu ze ja'o'o lo nu ba carvi",
+          "en": "A dark sky is +7 dB of evidence for rain."
+        },
+        {
+          "jbo": "ja'o la'asai ba carvi",
+          "en": "So it'll very probably rain."
+        },
+        "In the Lab, the Lojban tab has a Lojprob side. It follows sums like these, and says when one doesn't come out."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/updating/evidence-grey",
+          "kind": "number",
+          "prompt": "Rain starts at 0 dB. A grey sky is worth +3. Where is rain now, in dB?",
+          "answer": "3",
+          "as": "number",
+          "within": 0.05,
+          "explain": "0 + 3 = +3 (2 to 1)."
+        },
+        {
+          "id": "lojprob/updating/evidence-fever",
+          "kind": "number",
+          "prompt": "Bob being ill starts at −10 dB. His being hot is worth +6. Where is it now, in dB?",
+          "answer": "-4",
+          "as": "number",
+          "within": 0.05,
+          "explain": "−10 + 6 = −4 (about 28%)."
+        },
+        {
+          "id": "lojprob/updating/evidence-sick",
+          "kind": "number",
+          "prompt": "You gave Bob coming +7 dB. He's ill, which counts −10 dB. Where is it now, in dB?",
+          "answer": "-3",
+          "as": "number",
+          "within": 0.05,
+          "explain": "7 − 10 = −3 (1 to 2)."
+        },
+        {
+          "id": "lojprob/updating/evidence-rough-result",
+          "kind": "choice",
+          "prompt": "Rain starts at +3 dB, and a dark sky adds +7. Which rough word fits the result?",
+          "choices": [
+            "«la'aru'e»",
+            "«la'asai»",
+            "«la'acai»"
+          ],
+          "answer": 1,
+          "explain": "+10 is what «la'asai» aims at."
+        },
+        {
+          "id": "lojprob/updating/rule",
+          "kind": "basic",
+          "front": "How do you take in one clue, in decibans?",
+          "back": "Add its weight to where you were. New belief = old belief + weight."
+        },
+        {
+          "id": "lojprob/updating/still-unlikely",
+          "kind": "choice",
+          "prompt": "Bob being ill starts at −10 dB, and a clue is worth +6. Why is he still probably not ill?",
+          "choices": [
+            "Because +6 dB is weak evidence",
+            "Because the clue should have been subtracted",
+            "−4 dB is below even odds: a strong clue wasn't enough for such a low start",
+            "Because −4 dB is above even odds"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "lojprob/updating/read-cancel",
+          "kind": "basic",
+          "front": "«pano la'a'o la .alis. ba klama .i lo nu la .alis. cu bilma cu ni'u pano ja'o'o lo nu la .alis. ba klama .i ja'o no la'a'o la .alis. ba klama»",
+          "back": "I give Alice coming +10 dB. Her being ill is −10 dB of evidence for it. So I give it 0 dB: even odds."
+        },
+        {
+          "id": "lojprob/updating/read-prior",
+          "kind": "basic",
+          "front": "«lo nu la .bob. cu bilma cu ni'u pano cu'o'o .i lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma .i ja'o lo nu la .bob. cu bilma cu ni'u ci cu'o'o lo nu la .bob. cu kafke»",
+          "back": "Bob being ill is at −10 dB. His cough is +7 dB of evidence for it. So given the cough, it's at −3 dB."
+        },
+        {
+          "id": "lojprob/updating/kei-end",
+          "kind": "choice",
+          "prompt": "The start is «ci la'a'o ba carvi», and the clue is worth +4. How does it end?",
+          "choices": [
+            "«ja'o ni'u pa la'a'o ba carvi»",
+            "«ja'o pare la'a'o ba carvi»",
+            "«ja'o vo la'a'o ba carvi»",
+            "«ja'o ze la'a'o ba carvi»"
+          ],
+          "answer": 3,
+          "explain": "3 + 4 = 7."
+        },
+        {
+          "id": "lojprob/updating/dark",
+          "kind": "update",
+          "prompt": "You give “it'll rain” +3 dB. A dark sky is +4 dB of evidence for it. Say where you start, the clue, and where you end.",
+          "solution": [
+            "ci la'a'o ba carvi",
+            "lo nu lo tsani cu manku cu vo ja'o'o lo nu ba carvi",
+            "ja'o ze la'a'o ba carvi"
+          ],
+          "hint": "Three sentences: «ci la'a'o ba carvi», the clue with «ja'o'o», and `ja'o …`."
+        },
+        {
+          "id": "lojprob/updating/house",
+          "kind": "update",
+          "prompt": "You'd give Alice being at the house +5 dB. But the house is dark, which is −3 dB of evidence that she's there. Say it all, and conclude.",
+          "solution": [
+            "mu la'a'o la .alis. cu zvati lo zdani",
+            "lo nu lo zdani cu manku cu ni'u ci ja'o'o lo nu la .alis. cu zvati lo zdani",
+            "ja'o re la'a'o la .alis. cu zvati lo zdani"
+          ],
+          "hint": "«la .alis. cu zvati lo zdani» is Alice being at the house. «lo zdani cu manku» is the house being dark."
+        },
+        {
+          "id": "lojprob/updating/say-conclude",
+          "kind": "say",
+          "text": "ja'o ni'u vo la'a'o la .bob. cu bilma",
+          "en": "So I put Bob being ill at −4 dB."
+        }
+      ]
+    },
+    {
+      "id": "overlap",
+      "title": "Do these overlap?",
+      "unit": 4,
+      "lesson": [
+        "Adding works for one clue. For two, there's a catch. A cough and being hot can come together for a reason that has nothing to do with illness: someone who has just been running is hot, and may cough too. So once you've counted the cough, being hot tells you less. Counting both in full would count that shared part twice.",
+        "So before every sum, ask: *do these overlap?*",
+        "The overlap is said with «ku'a'o»:",
+        {
+          "list": [
+            "x1 and x2: the two clues",
+            "x3: what they're evidence for",
+            "x4: what that's weighed against, usually left out"
+          ]
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+          "en": "Bob's cough and his being hot overlap by 2 dB as evidence that he's ill."
+        },
+        "The word «kei» closes the second clue. Without it, the claim would land inside that clue instead of in x3.",
+        "Take the overlap off the sum. Zero means that the clues add up in full:",
+        {
+          "jbo": "lo nu la .bob. cu glare cu no ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma",
+          "en": "Bob's being hot and being tired don't overlap as evidence that he's ill."
+        },
+        "When is it zero? When, once you know whether the claim is true, one clue tells you nothing more about the other. That's the independence from the probability course, once with the claim true and once with it false.",
+        "A minus is possible too: then two clues *for* a claim are worth more together than apart.",
+        {
+          "h": "Two clues against"
+        },
+        "When both clues speak *against* the claim, the signs turn around. Say each is −6 dB, and together they're worth only −8, not −12. Then the overlap is −4, because −6 − 6 − (−4) = −8. So for two clues against, what they share has a minus.",
+        "If the signs confuse you, ask what the two are worth together. The overlap is the two weights added up, less that."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/overlap/kuhaho",
+          "kind": "word",
+          "word": "ku'a'o",
+          "meaning": "x1 and x2 (clues) overlap by this many decibans as evidence for x3 over x4 (a number goes before it)",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+            "en": "Bob's cough and his being hot overlap by 2 dB as evidence that he's ill."
+          }
+        },
+        {
+          "id": "lojprob/overlap/places",
+          "kind": "places",
+          "word": "ku'a'o",
+          "places": [
+            "one clue",
+            "the other clue",
+            "what they're evidence for",
+            "what that's weighed against"
+          ]
+        },
+        {
+          "id": "lojprob/overlap/which-pair",
+          "kind": "choice",
+          "prompt": "Which pair of clues for rain overlaps the most?",
+          "choices": [
+            "A dark sky and birds that aren't flying",
+            "A grey sky and a forecast of rain",
+            "A grey sky and a dark sky"
+          ],
+          "answer": 2,
+          "explain": "The first two come from the same thick cloud."
+        },
+        {
+          "id": "lojprob/overlap/against",
+          "kind": "number",
+          "prompt": "Two clues are worth −6 dB each. Together they're worth −8 dB. What's their overlap, in dB?",
+          "answer": "-6 - 6 - (-8)",
+          "as": "number",
+          "within": 0.05,
+          "explain": "The two weights added up, less what they're worth together: −12 + 8 = −4."
+        },
+        {
+          "id": "lojprob/overlap/overlap-ask",
+          "kind": "choice",
+          "prompt": "A grey sky and a dark sky, as clues for rain: do they overlap?",
+          "choices": [
+            "Yes",
+            "No"
+          ],
+          "answer": 0,
+          "explain": "Both come from the same thick cloud, so seeing one makes the other likelier whether or not it rains."
+        },
+        {
+          "id": "lojprob/overlap/question",
+          "kind": "basic",
+          "front": "What do you ask before adding up two clues?",
+          "back": "Do they overlap? Once you know whether the claim is true, does one clue still tell you something about the other?"
+        },
+        {
+          "id": "lojprob/overlap/zero",
+          "kind": "choice",
+          "prompt": "What does an overlap of 0 dB mean?",
+          "choices": [
+            "The clues are worthless",
+            "The two weights add in full",
+            "The clues are the same clue",
+            "One of them cancels the other"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "lojprob/overlap/same-paper",
+          "kind": "choice",
+          "prompt": "Two friends each tell you that a shop is closed. Both read it on the same poster. How do their reports overlap?",
+          "choices": [
+            "The second counts double",
+            "Almost entirely: the second adds next to nothing",
+            "Not at all: they're two different people",
+            "They cancel out"
+          ],
+          "answer": 1,
+          "explain": "One poster stands behind both. If it's wrong, both are wrong."
+        },
+        {
+          "id": "lojprob/overlap/kei",
+          "kind": "choice",
+          "prompt": "In «lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma», what does «kei» do?",
+          "choices": [
+            "It joins the two clues",
+            "It marks the end of the sentence",
+            "It makes the overlap negative",
+            "It closes the second clue, so that the illness goes to x3"
+          ],
+          "answer": 3
+        },
+        {
+          "id": "lojprob/overlap/read-grey-dark",
+          "kind": "basic",
+          "front": "«lo nu lo tsani cu grusi cu ci ku'a'o lo nu lo tsani cu manku kei lo nu ba carvi»",
+          "back": "A grey sky and a dark sky overlap by 3 dB as evidence for rain."
+        },
+        {
+          "id": "lojprob/overlap/read-independent",
+          "kind": "basic",
+          "front": "«lo nu la .bob. cu glare cu no ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma»",
+          "back": "Bob's being hot and being tired overlap by 0 dB as evidence that he's ill: they add in full."
+        },
+        {
+          "id": "lojprob/overlap/read-ask",
+          "kind": "basic",
+          "front": "«lo nu la .bob. cu kafke cu xo ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma»",
+          "back": "How much do Bob's cough and tiredness overlap as evidence that he's ill?"
+        },
+        {
+          "id": "lojprob/overlap/hear-overlap",
+          "kind": "listen",
+          "text": "lo nu lo tsani cu grusi cu ci ku'a'o lo nu lo tsani cu manku kei lo nu ba carvi",
+          "en": "A grey sky and a dark sky overlap by 3 dB as evidence for rain."
+        },
+        {
+          "id": "lojprob/overlap/say-overlap",
+          "kind": "say",
+          "text": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+          "en": "Bob's cough and his being hot overlap by 2 dB as evidence that he's ill.",
+          "tip": "Take a small breath after «kei»."
+        },
+        {
+          "id": "lojprob/overlap/write-overlap",
+          "kind": "write",
+          "en": "Bob's cough and his being hot overlap by 2 dB as evidence that he's ill.",
+          "answer": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+          "hint": "The first clue, `cu re ku'a'o`, the second clue, «kei», and then the claim.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/overlap/write-grey",
+          "kind": "write",
+          "en": "A grey sky and a dark sky overlap by 3 dB as evidence that it'll rain.",
+          "answer": "lo nu lo tsani cu grusi cu ci ku'a'o lo nu lo tsani cu manku kei lo nu ba carvi",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/overlap/kuhaho-word",
+          "kind": "word",
+          "word": "ku'a'o",
+          "meaning": "x1 and x2 (clues) overlap by this many decibans as evidence for x3 over x4 (a number goes before it)",
+          "ask": "word",
+          "example": {
+            "jbo": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+            "en": "Bob's cough and his being hot overlap by 2 dB as evidence that he's ill."
+          }
+        }
+      ]
+    },
+    {
+      "id": "two-clues",
+      "title": "Two clues, one sum",
+      "unit": 4,
+      "lesson": [
+        "A whole change of mind with two clues has five sentences: the start, the first clue, the second clue, their overlap, and the conclusion.",
+        {
+          "jbo": "ni'u xa la'a'o la .bob. cu bilma",
+          "en": "I put Bob being ill at −6 dB."
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+          "en": "His cough is +7 dB of evidence for it."
+        },
+        {
+          "jbo": "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+          "en": "His being hot is +6 dB of evidence for it."
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+          "en": "The two overlap by 2 dB."
+        },
+        {
+          "jbo": "ja'o mu la'a'o la .bob. cu bilma",
+          "en": "So I give it +5 dB."
+        },
+        "−6 + 7 + 6 − 2 = 5. That's 3 to 1.",
+        "Say the overlap even when it's zero. It shows that you asked:",
+        {
+          "jbo": "no la'a'o ba carvi",
+          "en": "I give rain 0 dB."
+        },
+        {
+          "jbo": "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+          "en": "A grey sky is +3 dB of evidence for rain."
+        },
+        {
+          "jbo": "lo nu lo cipni cu na vofli cu re ja'o'o lo nu ba carvi",
+          "en": "The birds not flying is +2 dB of evidence for rain."
+        },
+        {
+          "jbo": "lo nu lo tsani cu grusi cu no ku'a'o lo nu lo cipni cu na vofli kei lo nu ba carvi",
+          "en": "The two overlap by 0 dB."
+        },
+        {
+          "jbo": "ja'o mu la'a'o ba carvi",
+          "en": "So I give rain +5 dB."
+        },
+        "The order of the two clues makes no difference to the total. (One new word for the cards: «snime» is snow.)"
+      ],
+      "cards": [
+        {
+          "id": "lojprob/two-clues/snime",
+          "kind": "word",
+          "word": "snime",
+          "meaning": "x1 is snow",
+          "ask": "meaning",
+          "example": {
+            "jbo": "ti snime",
+            "en": "This is snow."
+          }
+        },
+        {
+          "id": "lojprob/two-clues/overlap-two-clues",
+          "kind": "number",
+          "prompt": "Start at −6. Clues worth +7 and +6 overlap by 2. Where do you end, in dB?",
+          "answer": "5",
+          "as": "number",
+          "within": 0.05,
+          "explain": "−6 + 7 + 6 − 2 = +5."
+        },
+        {
+          "id": "lojprob/two-clues/sum-1",
+          "kind": "number",
+          "prompt": "Start at 0 dB. Two clues worth +6 and +5 overlap by 3. Where do you end, in dB?",
+          "answer": "0 + 6 + 5 - 3",
+          "as": "number",
+          "within": 0.05,
+          "explain": "0 + 6 + 5 − 3 = +8."
+        },
+        {
+          "id": "lojprob/two-clues/sum-2",
+          "kind": "number",
+          "prompt": "Start at −10 dB. Two clues worth +7 and +7 don't overlap. Where do you end, in dB?",
+          "answer": "-10 + 7 + 7",
+          "as": "number",
+          "within": 0.05,
+          "explain": "−10 + 7 + 7 = +4 (72%)."
+        },
+        {
+          "id": "lojprob/two-clues/sum-3",
+          "kind": "number",
+          "prompt": "Start at +5 dB. One clue is worth +4 and another −6, with no overlap. Where do you end, in dB?",
+          "answer": "5 + 4 - 6",
+          "as": "number",
+          "within": 0.05,
+          "explain": "5 + 4 − 6 = +3."
+        },
+        {
+          "id": "lojprob/two-clues/missing",
+          "kind": "number",
+          "prompt": "Someone starts at 0 dB, counts clues worth +7 and +6, and ends at +9. How much overlap did they take off, in dB?",
+          "answer": "0 + 7 + 6 - 9",
+          "as": "number",
+          "within": 0.05,
+          "explain": "7 + 6 = 13, and 13 − 9 = 4."
+        },
+        {
+          "id": "lojprob/two-clues/double",
+          "kind": "choice",
+          "prompt": "Two clues overlap by 5 dB, and you add them both in full. What happens?",
+          "choices": [
+            "You end up 5 dB too low",
+            "Nothing, if both clues are true",
+            "The sum can't be done",
+            "You end up 5 dB too high"
+          ],
+          "answer": 3,
+          "explain": "The shared part was counted twice."
+        },
+        {
+          "id": "lojprob/two-clues/read-overlap-line",
+          "kind": "basic",
+          "front": "«ja'o mu la'a'o la .bob. cu bilma»",
+          "back": "So I give Bob being ill +5 dB: 3 to 1 (76%)."
+        },
+        {
+          "id": "lojprob/two-clues/snow",
+          "kind": "update",
+          "prompt": "You give “there'll be snow” −3 dB. That it'll be cold is +5 dB of evidence for it. A grey sky is +3 dB of evidence for it. The two overlap by 1. Say it all, and conclude.",
+          "solution": [
+            "ni'u ci la'a'o ba snime",
+            "lo nu ba lenku cu mu ja'o'o lo nu ba snime",
+            "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba snime",
+            "lo nu ba lenku cu pa ku'a'o lo nu lo tsani cu grusi kei lo nu ba snime",
+            "ja'o vo la'a'o ba snime"
+          ],
+          "hint": "«ba snime» is there being snow later, and «ba lenku» is that it'll be cold."
+        },
+        {
+          "id": "lojprob/two-clues/bob",
+          "kind": "update",
+          "prompt": "You put Bob being ill at −6 dB. He's coughing: +7. He's hot: +6. The two overlap by 2. Say it all, and conclude.",
+          "solution": [
+            "ni'u xa la'a'o la .bob. cu bilma",
+            "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+            "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+            "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+            "ja'o mu la'a'o la .bob. cu bilma"
+          ],
+          "hint": "Five sentences. The overlap is the longest: clue, `cu re ku'a'o`, clue, «kei», claim."
+        },
+        {
+          "id": "lojprob/two-clues/say-clue",
+          "kind": "say",
+          "text": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+          "en": "Bob's cough is +7 dB of evidence that he's ill."
+        },
+        {
+          "id": "lojprob/two-clues/snime-word",
+          "kind": "word",
+          "word": "snime",
+          "meaning": "x1 is snow",
+          "ask": "word",
+          "example": {
+            "jbo": "ti snime",
+            "en": "This is snow."
+          }
+        }
+      ]
+    },
+    {
+      "id": "counted-already",
+      "title": "Weighed after the others",
+      "unit": 4,
+      "lesson": [
+        "Where does an overlap number come from? Weigh one clue twice: once alone, and once when you've already counted the other. The drop is the overlap.",
+        "“When you've already counted” is place 4 of «ja'o'o», and «fo» goes straight to it:",
+        {
+          "jbo": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+          "en": "Bob's cough is +7 dB of evidence that he's ill."
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare",
+          "en": "Given that he's hot, his cough is +5 dB of evidence that he's ill."
+        },
+        {
+          "jbo": "ja'o lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+          "en": "So the cough and being hot overlap by 2 dB."
+        },
+        "7 − 5 = 2.",
+        "This gives a second way to change your mind. Weigh each new clue *given the ones already counted*, and then only add. There's no overlap left to take off:",
+        {
+          "jbo": "ni'u pano la'a'o la .bob. cu bilma",
+          "en": "I put Bob being ill at −10 dB."
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+          "en": "His cough is +7 dB of evidence for it."
+        },
+        {
+          "jbo": "lo nu la .bob. cu glare cu vo ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu kafke",
+          "en": "Given the cough, his being hot is +4 dB of evidence for it."
+        },
+        {
+          "jbo": "ja'o pa la'a'o la .bob. cu bilma",
+          "en": "So I give it +1 dB."
+        },
+        "Both ways are exact, and they come to the same total. Use the one whose numbers you can judge better."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/counted-already/overlap-from-weights",
+          "kind": "number",
+          "prompt": "A cough alone is worth +7 dB. Given that someone is hot, it's worth +5. How much do the cough and being hot overlap, in dB?",
+          "answer": "2",
+          "as": "number",
+          "within": 0.05,
+          "explain": "The drop from 7 to 5 is the overlap."
+        },
+        {
+          "id": "lojprob/counted-already/second-way",
+          "kind": "number",
+          "prompt": "Start at −10 dB. A cough is worth +7, and being hot is worth +4 *given the cough*. Where do you end, in dB?",
+          "answer": "-10 + 7 + 4",
+          "as": "number",
+          "within": 0.05,
+          "explain": "−10 + 7 + 4 = +1. Nothing is taken off: the second weight already allows for the first."
+        },
+        {
+          "id": "lojprob/counted-already/turn-around",
+          "kind": "number",
+          "prompt": "Being hot is worth +6 dB alone. It overlaps with the cough by 2. What's it worth given the cough, in dB?",
+          "answer": "6 - 2",
+          "as": "number",
+          "within": 0.05,
+          "explain": "The overlap is the drop: 6 − 2 = 4."
+        },
+        {
+          "id": "lojprob/counted-already/subtract-twice",
+          "kind": "choice",
+          "prompt": "You weigh being hot given the cough, and then you also take off their overlap. What's wrong?",
+          "choices": [
+            "The cough has to come second",
+            "Nothing: that's how it's done",
+            "The overlap has been taken off twice",
+            "The overlap should be added"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "lojprob/counted-already/read-given",
+          "kind": "basic",
+          "front": "«lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare»",
+          "back": "Given that he's hot, Bob's cough is +5 dB of evidence that he's ill."
+        },
+        {
+          "id": "lojprob/counted-already/read-grey-hot",
+          "kind": "basic",
+          "front": "«lo nu lo tsani cu grusi cu re ja'o'o lo nu ba carvi kei fo lo nu ba glare»",
+          "back": "Given that it'll be hot, a grey sky is +2 dB of evidence for rain."
+        },
+        {
+          "id": "lojprob/counted-already/fo",
+          "kind": "choice",
+          "prompt": "Which word goes straight to “given what's counted already” in a «ja'o'o» sentence?",
+          "choices": [
+            "«fo»",
+            "«fu»",
+            "«fe»",
+            "«fi»"
+          ],
+          "answer": 0,
+          "explain": "It's place 4."
+        },
+        {
+          "id": "lojprob/counted-already/write-given",
+          "kind": "write",
+          "en": "Given that Bob is hot, his cough is +5 dB of evidence that he's ill.",
+          "answer": "lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare",
+          "hint": "After the claim comes `kei fo lo nu …`.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/counted-already/background",
+          "kind": "update",
+          "prompt": "You put Bob being ill at −10 dB. His cough is worth +7. Given the cough, his being hot is worth +4. Say it all, and conclude.",
+          "solution": [
+            "ni'u pano la'a'o la .bob. cu bilma",
+            "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+            "lo nu la .bob. cu glare cu vo ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu kafke",
+            "ja'o pa la'a'o la .bob. cu bilma"
+          ],
+          "hint": "The third sentence ends with `kei fo lo nu la .bob. cu kafke`."
+        },
+        {
+          "id": "lojprob/counted-already/say-given",
+          "kind": "say",
+          "text": "lo nu la .bob. cu kafke cu mu ja'o'o lo nu la .bob. cu bilma kei fo lo nu la .bob. cu glare",
+          "en": "Given that he's hot, Bob's cough is +5 dB of evidence that he's ill."
+        }
+      ]
+    },
+    {
+      "id": "three-clues",
+      "title": "A third clue",
+      "unit": 4,
+      "lesson": [
+        "A third clue can overlap with the first, with the second, or with both. You don't need all of those numbers. Ask one question for each new clue: *how far does it overlap with everything counted so far?*",
+        "Join what's been counted into one event with «gi'e»: «lo nu la .bob. cu kafke gi'e tatpi», Bob coughing and being tired. That works when the counted clues are about the same person or thing. So take those first, and a clue about something else last.",
+        {
+          "jbo": "ni'u pano la'a'o la .bob. cu bilma",
+          "en": "I put Bob being ill at −10 dB."
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+          "en": "His cough is worth +7."
+        },
+        {
+          "jbo": "lo nu la .bob. cu tatpi cu vo ja'o'o lo nu la .bob. cu bilma",
+          "en": "His being tired is worth +4."
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu ci ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma",
+          "en": "The cough and the tiredness overlap by 3."
+        },
+        {
+          "jbo": "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+          "en": "His being hot is worth +6."
+        },
+        {
+          "jbo": "lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke gi'e tatpi kei lo nu la .bob. cu bilma",
+          "en": "Being hot overlaps by 2 with the cough and the tiredness together."
+        },
+        {
+          "jbo": "ja'o re la'a'o la .bob. cu bilma",
+          "en": "So I give it +2 dB."
+        },
+        "−10 + 7 + 4 − 3 + 6 − 2 = 2.",
+        "Each new clue costs one more line for its overlap, however many came before. And the total is the same in whatever order you take them."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/three-clues/overlap-three-clues",
+          "kind": "number",
+          "prompt": "Start at −10 dB. Cough +7. Tiredness +4, overlapping with the cough by 3. Being hot +6, overlapping with the first two by 2. Where do you end, in dB?",
+          "answer": "2",
+          "as": "number",
+          "within": 0.05,
+          "explain": "−10 + 7 + 4 − 3 + 6 − 2 = +2 (61%)."
+        },
+        {
+          "id": "lojprob/three-clues/chain",
+          "kind": "number",
+          "prompt": "Start at 0 dB. A clue of +5. A second of +4, overlapping by 1. A third of +6, overlapping with the first two by 3. Where do you end, in dB?",
+          "answer": "0 + 5 + 4 - 1 + 6 - 3",
+          "as": "number",
+          "within": 0.05,
+          "explain": "0 + 5 + 4 − 1 + 6 − 3 = +11."
+        },
+        {
+          "id": "lojprob/three-clues/question",
+          "kind": "basic",
+          "front": "You've counted two clues, and now there's a third. Which overlap do you need?",
+          "back": "Its overlap with the first two taken together, joined into one event with «gi'e»."
+        },
+        {
+          "id": "lojprob/three-clues/join",
+          "kind": "choice",
+          "prompt": "Bob's cough and tiredness are counted. How do you say both as one event?",
+          "choices": [
+            "«lo nu la .bob. cu kafke .i la .bob. cu tatpi»",
+            "«lo nu la .bob. cu kafke gi'e tatpi»",
+            "«lo nu la .bob. cu kafke kei .e lo nu la .bob. cu tatpi»"
+          ],
+          "answer": 1,
+          "explain": "«.e» would make two claims, one for each clue."
+        },
+        {
+          "id": "lojprob/three-clues/how-many",
+          "kind": "number",
+          "prompt": "With four clues taken one after another, each weighed alone, how many overlap lines are there?",
+          "answer": "3",
+          "as": "number",
+          "within": 0.05,
+          "explain": "One for each clue after the first."
+        },
+        {
+          "id": "lojprob/three-clues/read-chain",
+          "kind": "basic",
+          "front": "«lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke gi'e tatpi kei lo nu la .bob. cu bilma»",
+          "back": "Bob's being hot overlaps by 2 dB with his cough and tiredness together, as evidence that he's ill."
+        },
+        {
+          "id": "lojprob/three-clues/write-chain",
+          "kind": "write",
+          "en": "Bob's being hot overlaps by 2 dB with his cough and tiredness together, as evidence that he's ill.",
+          "answer": "lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke gi'e tatpi kei lo nu la .bob. cu bilma",
+          "hint": "The second clue is «lo nu la .bob. cu kafke gi'e tatpi kei».",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/three-clues/three",
+          "kind": "update",
+          "prompt": "You put Bob being ill at −10 dB. He coughs: +7. He's tired: +4, overlapping with the cough by 3. He's hot: +6, overlapping with the cough and tiredness together by 2. Say it all, and conclude.",
+          "solution": [
+            "ni'u pano la'a'o la .bob. cu bilma",
+            "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma",
+            "lo nu la .bob. cu tatpi cu vo ja'o'o lo nu la .bob. cu bilma",
+            "lo nu la .bob. cu kafke cu ci ku'a'o lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma",
+            "lo nu la .bob. cu glare cu xa ja'o'o lo nu la .bob. cu bilma",
+            "lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke gi'e tatpi kei lo nu la .bob. cu bilma",
+            "ja'o re la'a'o la .bob. cu bilma"
+          ],
+          "hint": "Seven sentences. After each new clue comes its overlap with everything before it."
+        }
+      ]
+    },
+    {
+      "id": "counts",
+      "title": "Counting isn’t believing",
+      "unit": 5,
+      "lesson": [
+        "Lojban's number words already say how many. Lojprob leaves counting to them:",
+        {
+          "jbo": "re lo mu gerku cu xagji",
+          "en": "Two of the five dogs are hungry."
+        },
+        {
+          "jbo": "so'e lo mlatu cu sipna",
+          "en": "Most of the cats are asleep."
+        },
+        "One more number word: «so'a», “almost all”, is more than «so'e», “most”.",
+        {
+          "jbo": "so'a lo cipni cu vofli",
+          "en": "Almost all birds fly."
+        },
+        "A count is a fact about a crowd. A belief is about how sure someone is. Neither turns into the other by itself: *you* take the step, and «ja'o» shows that you did. Say Rex is one of ten dogs:",
+        {
+          "jbo": "re lo pano gerku cu bilma",
+          "en": "Two of the ten dogs are ill."
+        },
+        {
+          "jbo": "la .reks. cu gerku",
+          "en": "Rex is a dog."
+        },
+        {
+          "jbo": "ja'o ni'u xa la'a'o la .reks. cu bilma",
+          "en": "So I put Rex being ill at −6 dB."
+        },
+        "Two are ill and eight aren't: 2 to 8 is 1 to 4, so −6 dB. For odds, compare the ill ones with the healthy ones (2 to 8), not with all the dogs (2 to 10).",
+        "If you know something more about Rex, that step may be a bad one. Perhaps he's the one that isn't eating."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/counts/soha",
+          "kind": "word",
+          "word": "so'a",
+          "meaning": "almost all",
+          "ask": "meaning",
+          "example": {
+            "jbo": "so'a lo cipni cu vofli",
+            "en": "Almost all birds fly."
+          }
+        },
+        {
+          "id": "lojprob/counts/counts-dogs",
+          "kind": "number",
+          "prompt": "Two of ten dogs are ill. You know nothing else about one of them. How sure are you that it's ill, in dB?",
+          "answer": "-6",
+          "as": "number",
+          "within": 0.6,
+          "explain": "Odds of 2 to 8, which is 1 to 4."
+        },
+        {
+          "id": "lojprob/counts/counts-three-in-ten",
+          "kind": "number",
+          "prompt": "Three of ten people are ill. You know nothing else about one of them. How sure are you that they're ill, in dB? A whole number will do.",
+          "answer": "-3.7",
+          "as": "number",
+          "within": 0.75,
+          "explain": "3 to 7, so a bit less than 1 to 2: −3.7 dB, or about −4."
+        },
+        {
+          "id": "lojprob/counts/two-in-ten",
+          "kind": "choice",
+          "prompt": "Two of ten dogs are ill. You pick one at random. What are the odds that it's ill?",
+          "choices": [
+            "2 to 8",
+            "10 to 2",
+            "2 to 10",
+            "8 to 2"
+          ],
+          "answer": 0,
+          "explain": "The ill ones against the healthy ones."
+        },
+        {
+          "id": "lojprob/counts/which-kind",
+          "kind": "choice",
+          "prompt": "Which of these is a count, and not a belief?",
+          "choices": [
+            "«so'e lo mlatu cu sipna»",
+            "«ja'o la'a lo mlatu cu sipna»",
+            "«la'a lo mlatu cu sipna»",
+            "«mu la'a'o lo mlatu cu sipna»"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojprob/counts/read-dogs",
+          "kind": "basic",
+          "front": "«re lo mu gerku cu xagji»",
+          "back": "Two of the five dogs are hungry."
+        },
+        {
+          "id": "lojprob/counts/read-robin",
+          "kind": "basic",
+          "front": "«so'a lo cipni cu vofli .i la .robin. cu cipni .i ja'o la'asai la .robin. cu vofli»",
+          "back": "Almost all birds fly. Robin is a bird. So Robin very probably flies: about +10 dB."
+        },
+        {
+          "id": "lojprob/counts/read-tom",
+          "kind": "basic",
+          "front": "«so'e lo mlatu cu sipna .i la .tom. cu mlatu .i ja'o la'a la .tom. cu sipna»",
+          "back": "Most of the cats are asleep. Tom is a cat. So Tom is probably asleep."
+        },
+        {
+          "id": "lojprob/counts/step",
+          "kind": "basic",
+          "front": "Which word shows that you went from a count to a belief of your own?",
+          "back": "«ja'o», “so I conclude”."
+        },
+        {
+          "id": "lojprob/counts/write-dogs",
+          "kind": "write",
+          "en": "Two of the five dogs are hungry.",
+          "answer": "re lo mu gerku cu xagji",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/counts/write-robin",
+          "kind": "write",
+          "en": "So Robin very probably flies. (with a rough word)",
+          "answer": "ja'o la'asai la .robin. cu vofli",
+          "also": [
+            "la'asai ja'o la .robin. cu vofli"
+          ],
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/counts/hear-birds",
+          "kind": "listen",
+          "text": "so'a lo cipni cu vofli",
+          "hear": [
+            "so'a lo cipni cu vofli",
+            "so'e lo cipni cu vofli",
+            "so'u lo cipni cu vofli"
+          ],
+          "en": "Almost all birds fly."
+        },
+        {
+          "id": "lojprob/counts/say-rex",
+          "kind": "say",
+          "text": "ja'o ni'u xa la'a'o la .reks. cu bilma",
+          "en": "So I put Rex being ill at −6 dB."
+        },
+        {
+          "id": "lojprob/counts/soha-word",
+          "kind": "word",
+          "word": "so'a",
+          "meaning": "almost all",
+          "ask": "word",
+          "example": {
+            "jbo": "so'a lo cipni cu vofli",
+            "en": "Almost all birds fly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "crowd",
+      "title": "Picture a crowd",
+      "unit": 5,
+      "lesson": [
+        "Counts are also the easiest way to get a hard change of mind right. Asked about a medical test in percentages, most people get it wrong. Told the same facts as counts, many more get it right. You saw this in the probability course. Here it is in Lojban.",
+        "Bob coughs. Is he ill? Picture a hundred people. («kanro» is healthy.)",
+        {
+          "jbo": "pano lo panono prenu cu bilma",
+          "en": "Ten of the hundred people are ill."
+        },
+        {
+          "jbo": "bi lo pano bilma cu kafke",
+          "en": "Eight of the ten ill ones cough."
+        },
+        {
+          "jbo": "pabi lo sono kanro cu kafke",
+          "en": "Eighteen of the ninety healthy ones cough."
+        },
+        {
+          "jbo": "la .bob. cu prenu gi'e kafke",
+          "en": "Bob is a person, and coughs."
+        },
+        {
+          "jbo": "ja'o ni'u ci pi mu la'a'o la .bob. cu bilma",
+          "en": "So I put Bob being ill at −3.5 dB."
+        },
+        "Look only at the ones who cough. 8 are ill and 18 are healthy. 8 to 18 is a little worse than 1 to 2: −3.5 dB, or 31%.",
+        "Now the same in decibans. Ten to ninety is 1 to 9, a little better than 1 to 10: −9.5. A cough has a chance of 80% in the ill and 20% in the healthy, so four times as much: +6.",
+        {
+          "jbo": "ni'u so pi mu la'a'o la .bob. cu bilma",
+          "en": "I put Bob being ill at −9.5 dB."
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu xa ja'o'o lo nu la .bob. cu bilma",
+          "en": "His cough is +6 dB of evidence for it."
+        },
+        {
+          "jbo": "ja'o ni'u ci pi mu la'a'o la .bob. cu bilma",
+          "en": "So I put it at −3.5 dB."
+        },
+        "Both roads come to the same place. Use the one you can see."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/crowd/kanro",
+          "kind": "word",
+          "word": "kanro",
+          "meaning": "x1 is healthy",
+          "ask": "meaning",
+          "example": {
+            "jbo": "lo verba cu kanro",
+            "en": "The child is healthy."
+          }
+        },
+        {
+          "id": "lojprob/crowd/counts-ten-in-hundred",
+          "kind": "number",
+          "prompt": "Ten of a hundred people are ill. You know nothing else about one of them. How sure are you that they're ill, in dB?",
+          "answer": "-9.5",
+          "as": "number",
+          "within": 0.6,
+          "explain": "10 to 90 is 1 to 9: a little better than −10."
+        },
+        {
+          "id": "lojprob/crowd/counts-coughers",
+          "kind": "number",
+          "prompt": "Of the people who cough, 8 are ill and 18 are healthy. Someone coughs. How sure are you that they're ill, in dB?",
+          "answer": "-3.5",
+          "as": "number",
+          "within": 0.6,
+          "explain": "8 to 18 is a little worse than 1 to 2, about 31%."
+        },
+        {
+          "id": "lojprob/crowd/who-counts",
+          "kind": "choice",
+          "prompt": "Bob coughs. Which people in the crowd matter now?",
+          "choices": [
+            "The ones who cough, ill or healthy",
+            "Everyone in the crowd",
+            "The ill ones only",
+            "The healthy ones who don't cough"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "lojprob/crowd/crowd-1",
+          "kind": "number",
+          "prompt": "Of 100 people, 20 are ill. 15 of those cough, and so do 5 of the 80 healthy ones. Someone coughs. How many to 1 are the odds that they're ill?",
+          "answer": "15/5",
+          "as": "number",
+          "within": 0.05,
+          "explain": "15 ill coughers against 5 healthy ones: 3 to 1, about +5 dB."
+        },
+        {
+          "id": "lojprob/crowd/crowd-2",
+          "kind": "number",
+          "prompt": "A clue shows up in 60% of the ill and 6% of the healthy. What's its weight, in dB?",
+          "answer": "10",
+          "as": "number",
+          "within": 0.05,
+          "explain": "60 against 6: ten times likelier."
+        },
+        {
+          "id": "lojprob/crowd/read-ten",
+          "kind": "basic",
+          "front": "«pano lo panono prenu cu bilma»",
+          "back": "Ten of the hundred people are ill."
+        },
+        {
+          "id": "lojprob/crowd/read-eighteen",
+          "kind": "basic",
+          "front": "«pabi lo sono kanro cu kafke»",
+          "back": "Eighteen of the ninety healthy ones cough."
+        },
+        {
+          "id": "lojprob/crowd/hear-eight",
+          "kind": "listen",
+          "text": "bi lo pano bilma cu kafke",
+          "en": "Eight of the ten ill ones cough."
+        },
+        {
+          "id": "lojprob/crowd/write-ten",
+          "kind": "write",
+          "en": "Ten of the hundred people are ill.",
+          "answer": "pano lo panono prenu cu bilma",
+          "hint": "Both numbers are said digit by digit. One stands before «lo», the other after it.",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/crowd/write-eight",
+          "kind": "write",
+          "en": "Eight of the ten ill ones cough.",
+          "answer": "bi lo pano bilma cu kafke",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/crowd/bob",
+          "kind": "update",
+          "prompt": "You put Bob being ill at −9.5 dB. His cough is worth +6. Say it, and conclude.",
+          "solution": [
+            "ni'u so pi mu la'a'o la .bob. cu bilma",
+            "lo nu la .bob. cu kafke cu xa ja'o'o lo nu la .bob. cu bilma",
+            "ja'o ni'u ci pi mu la'a'o la .bob. cu bilma"
+          ],
+          "hint": "«pi» is the decimal point: 9.5 is «so pi mu»."
+        },
+        {
+          "id": "lojprob/crowd/kanro-word",
+          "kind": "word",
+          "word": "kanro",
+          "meaning": "x1 is healthy",
+          "ask": "word",
+          "example": {
+            "jbo": "lo verba cu kanro",
+            "en": "The child is healthy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "traps-numbers",
+      "title": "Traps: the wrong number",
+      "unit": 6,
+      "lesson": [
+        "These sentences are all grammatical. That's what makes them traps: the parser takes them and they mean something else.",
+        {
+          "h": "The `'o` that got away"
+        },
+        {
+          "jbo": "ci la'a la .bob. ba klama",
+          "en": "Three, probably, of the people called Bob will come. Not +3 dB."
+        },
+        "Without its end, «la'a'o» becomes «la'a», and the number becomes a count.",
+        {
+          "h": "A percentage in the wrong word"
+        },
+        {
+          "jbo": "lo nu ba carvi cu pibi cu'o'o",
+          "en": "Rain is at 0.8 dB, which is 55%. Not 80%."
+        },
+        "Percent goes with «cu'o». With «cu'o'o», 80% is +6.",
+        {
+          "h": "«zo» for zero"
+        },
+        {
+          "jbo": "pabi lo sozo kanro cu kafke",
+          "en": "Eighteen of the nine “kanro” cough."
+        },
+        "Zero is «no». «zo» quotes the next word. Ninety is «sono».",
+        {
+          "h": "A rough word that disagrees"
+        },
+        {
+          "jbo": "la'aru'e pano la'a'o ba carvi",
+          "en": "It'll likely rain, +10 dB."
+        },
+        "«la'aru'e» covers +1.5 to +6.5, so it can't go with +10. Nor can two exact numbers go on one claim:",
+        {
+          "jbo": "re la'a'o ci la'a'o la .bob. ba klama",
+          "en": "I give Bob coming +2 dB, I give Bob coming +3 dB."
+        },
+        "The Lab's Lojprob side looks for all of these."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/traps-numbers/traps-eighty",
+          "kind": "number",
+          "prompt": "You want to say “80% chance of rain” with «cu'o'o». Which number do you use, in dB?",
+          "answer": "6",
+          "as": "number",
+          "within": 0.5,
+          "explain": "80% is odds of 4 to 1, which is +6 dB."
+        },
+        {
+          "id": "lojprob/traps-numbers/traps-zo",
+          "kind": "choice",
+          "prompt": "Someone writes ninety as «sozo». What does the parser hear?",
+          "choices": [
+            "Nine tenths",
+            "A grammar mistake",
+            "«so», nine, and then «zo», which quotes the next word",
+            "Ninety: it knows what you meant"
+          ],
+          "answer": 2,
+          "explain": "Ninety is «sono»."
+        },
+        {
+          "id": "lojprob/traps-numbers/dropped",
+          "kind": "choice",
+          "prompt": "«ci la'a la .bob. ba klama» What went wrong?",
+          "choices": [
+            "Nothing: it gives Bob coming +3 dB",
+            "«ba» has to come first",
+            "The number should come after «la'a»",
+            "«la'a'o» lost its end, so this counts three of the Bobs"
+          ],
+          "answer": 3,
+          "explain": "It should be «ci la'a'o la .bob. ba klama»."
+        },
+        {
+          "id": "lojprob/traps-numbers/mismatch",
+          "kind": "choice",
+          "prompt": "«la'aru'e pano la'a'o ba carvi» What's wrong with it?",
+          "choices": [
+            "«ba carvi» needs `lo nu`",
+            "A rough word can never stand beside a number",
+            "The rough word says about +3, and the number says +10",
+            "The number should come first"
+          ],
+          "answer": 2,
+          "explain": "«la'asai pano la'a'o ba carvi» would agree: the rough word then only adds emphasis."
+        },
+        {
+          "id": "lojprob/traps-numbers/fraction",
+          "kind": "choice",
+          "prompt": "«lo nu ba carvi cu pibi cu'o'o» How likely does this make rain?",
+          "choices": [
+            "8%",
+            "About 55%",
+            "80%",
+            "About 86%"
+          ],
+          "answer": 1,
+          "explain": "0.8 dB is hardly more than even odds."
+        },
+        {
+          "id": "lojprob/traps-numbers/cuho-three",
+          "kind": "choice",
+          "prompt": "«lo nu ba carvi cu ci cu'o» can't be meant as written. Why?",
+          "choices": [
+            "Rain can't have a probability",
+            "It gives rain a probability of 3, and 1 is the most there is",
+            "«cu'o» takes no number",
+            "It has no holder"
+          ],
+          "answer": 1,
+          "explain": "The `'o` is missing: «ci cu'o'o»."
+        },
+        {
+          "id": "lojprob/traps-numbers/twice",
+          "kind": "choice",
+          "prompt": "«re la'a'o ci la'a'o la .bob. ba klama» Why is this a contradiction?",
+          "choices": [
+            "+2 and +3 have to be added up",
+            "Two different exact numbers can't both be your belief",
+            "Bob is named only once",
+            "Two «la'a'o» can never go on one claim"
+          ],
+          "answer": 1,
+          "explain": "A range is fine: «su'o re la'a'o su'e ci la'a'o»."
+        },
+        {
+          "id": "lojprob/traps-numbers/write-fixed",
+          "kind": "write",
+          "en": "Repair it. You meant your own belief, shown at +3 dB, that Bob will come: “ci la'a la .bob. ba klama”.",
+          "answer": "ci la'a'o la .bob. ba klama",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/traps-numbers/write-eighty",
+          "kind": "write",
+          "en": "Repair it. You meant an 80% chance of rain: “lo nu ba carvi cu pibi cu'o'o”. Keep the number.",
+          "answer": "lo nu ba carvi cu pibi cu'o",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/traps-numbers/hear-end",
+          "kind": "listen",
+          "text": "ci la'a'o la .bob. ba klama",
+          "hear": [
+            "ci la'a'o la .bob. ba klama",
+            "ci la'a la .bob. ba klama"
+          ],
+          "en": "I'd give Bob coming +3 dB."
+        },
+        {
+          "id": "lojprob/traps-numbers/say-ninety",
+          "kind": "say",
+          "text": "pabi lo sono kanro cu kafke",
+          "en": "Eighteen of the ninety healthy ones cough."
+        }
+      ]
+    },
+    {
+      "id": "traps-places",
+      "title": "Traps: the wrong place",
+      "unit": 6,
+      "lesson": [
+        "The other traps are about where a word ends up.",
+        {
+          "h": "«la'a'o» at the end"
+        },
+        {
+          "jbo": "la .bob. ba klama ci la'a'o",
+          "en": "Bob will *come*. (The +3 dB covers only “come”: that this is what he'll do.)"
+        },
+        "After a word, an attitude covers that word only. For the whole claim it belongs at the front.",
+        {
+          "h": "A forgotten «kei»"
+        },
+        {
+          "jbo": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare lo nu la .bob. cu bilma",
+          "en": "Bob's cough overlaps with his being hot by the standard of being ill."
+        },
+        "With no «kei», the illness becomes place 2 of «glare», hot by some standard, and nothing is left for x3. The same happens with «ja'o'o» and «cu'o'o» whenever something follows a `lo nu`.",
+        {
+          "h": "«.e» between counted clues"
+        },
+        {
+          "jbo": "lo nu la .bob. cu glare cu re ku'a'o lo nu la .bob. cu kafke kei .e lo nu la .bob. cu tatpi kei lo nu la .bob. cu bilma",
+          "en": "Being hot overlaps by 2 with the cough, and by 2 with being tired."
+        },
+        "That's two overlaps, not one overlap with both. Join the counted clues inside one `lo nu`, with «gi'e».",
+        {
+          "h": "A person inside the condition"
+        },
+        {
+          "jbo": "lo nu do klama cu ci cu'o'o lo nu carvi fi do",
+          "en": "You coming is at +3 dB if it rains from you."
+        },
+        "The same slip with a holder: without «kei», «fi do» goes into «carvi», as the place the rain comes from."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/traps-places/traps-end",
+          "kind": "choice",
+          "prompt": "«la .bob. ba klama ci la'a'o» What's wrong with ending a sentence with «ci la'a'o»?",
+          "choices": [
+            "The number has to come after «la'a'o»",
+            "It attaches to the last word only, not to the claim",
+            "It makes the sentence a question",
+            "Nothing: it can go anywhere"
+          ],
+          "answer": 1,
+          "explain": "Put it at the front: «ci la'a'o la .bob. ba klama»."
+        },
+        {
+          "id": "lojprob/traps-places/traps-kei",
+          "kind": "choice",
+          "prompt": "In a «ku'a'o» sentence, what the clues are evidence for ended up inside the second clue. What did you forget?",
+          "choices": [
+            "«fi» before the first clue",
+            "«cu» before the number",
+            "«.i» at the end",
+            "«kei» after the second clue"
+          ],
+          "answer": 3,
+          "explain": "«kei» closes the second clue's `lo nu`, so that the claim lands in x3."
+        },
+        {
+          "id": "lojprob/traps-places/and",
+          "kind": "choice",
+          "prompt": "Two clues are counted, and you say a third one's overlap with `lo nu … kei .e lo nu …`. What have you claimed?",
+          "choices": [
+            "Two separate overlaps, one with each clue",
+            "No overlap at all",
+            "One overlap with both together",
+            "That all three are the same clue"
+          ],
+          "answer": 0,
+          "explain": "One overlap with both takes «gi'e» inside a single `lo nu`."
+        },
+        {
+          "id": "lojprob/traps-places/scope",
+          "kind": "choice",
+          "prompt": "«mi ci la'a'o klama lo zarci» What is at +3 dB here?",
+          "choices": [
+            "That I go somewhere",
+            "That it's a market",
+            "That it's *me* who goes",
+            "Everything in the sentence"
+          ],
+          "answer": 2,
+          "explain": "After a word, «la'a'o» covers that word."
+        },
+        {
+          "id": "lojprob/traps-places/condition",
+          "kind": "choice",
+          "prompt": "«lo nu do klama cu ci cu'o'o lo nu carvi fi do» You wanted it to be the listener's belief. What went wrong?",
+          "choices": [
+            "The condition has to come first",
+            "«fi» should be «fe»",
+            "«do» can't hold a belief",
+            "«fi do» went into «carvi», as the place the rain comes from"
+          ],
+          "answer": 3,
+          "explain": "Close the condition: «lo nu do klama cu ci cu'o'o lo nu carvi kei fi do»."
+        },
+        {
+          "id": "lojprob/traps-places/write-front",
+          "kind": "write",
+          "en": "Repair it. You meant +3 dB for the whole claim: “la .bob. ba klama ci la'a'o”.",
+          "answer": "ci la'a'o la .bob. ba klama",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/traps-places/write-kei",
+          "kind": "write",
+          "en": "Repair it with one word: “lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare lo nu la .bob. cu bilma”.",
+          "answer": "lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei lo nu la .bob. cu bilma",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/traps-places/write-rival",
+          "kind": "write",
+          "en": "Bob's cough is +7 dB of evidence that he's ill rather than tired.",
+          "answer": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma kei lo nu la .bob. cu tatpi",
+          "hint": "The rival is place 3, so close place 2 with «kei».",
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/traps-places/hear-kei",
+          "kind": "listen",
+          "text": "lo nu la .bob. cu kafke cu ze ja'o'o lo nu la .bob. cu bilma kei lo nu la .bob. cu tatpi",
+          "en": "Bob's cough is +7 dB of evidence that he's ill rather than tired."
+        }
+      ]
+    },
+    {
+      "id": "talking",
+      "title": "Talking it over",
+      "unit": 7,
+      "lesson": [
+        "In a conversation, the pieces mix. How you know («za'a» I see it, «ti'e» I hear it) stands beside how sure you are, and each does its own job.",
+        {
+          "jbo": "ci la'a'o la .alis. cu zvati lo zdani",
+          "en": "I give Alice being at the house +3 dB."
+        },
+        {
+          "jbo": "za'a lo zdani cu manku",
+          "en": "I see that the house is dark."
+        },
+        {
+          "jbo": "lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani",
+          "en": "The house being dark is −6 dB of evidence that she's there."
+        },
+        {
+          "jbo": "ja'o ni'u ci la'a'o la .alis. cu zvati lo zdani",
+          "en": "So I put it at −3 dB."
+        },
+        "The clue itself is simply claimed, with «za'a»: there's no doubt about what you saw. Its *weight* is a separate sentence.",
+        {
+          "jbo": "ti'e la .bob. cu bilma",
+          "en": "I hear that Bob is ill."
+        },
+        {
+          "jbo": "ja'o ci la'a'o la .bob. na ba klama",
+          "en": "So I'd give +3 dB that he won't come."
+        },
+        "That's the short way: it gives the clue and the conclusion, and leaves the sum out.",
+        "Hearsay is weaker than seeing. That belongs in the weight: a clue from someone who's often wrong is worth less.",
+        "A belief that you've just worked out is the next one's start. So a sum can go on for days:",
+        {
+          "jbo": "ni'u mu la'a'o lo gerku cu bilma",
+          "en": "I put the dog being ill at −5 dB."
+        },
+        {
+          "jbo": "za'a lo gerku cu na citka",
+          "en": "I see that the dog isn't eating."
+        },
+        {
+          "jbo": "lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma",
+          "en": "The dog not eating is +6 dB of evidence that it's ill."
+        },
+        {
+          "jbo": "ja'o pa la'a'o lo gerku cu bilma",
+          "en": "So I give it +1 dB."
+        },
+        "The next day, you go on from there:",
+        {
+          "jbo": "pa la'a'o lo gerku cu bilma",
+          "en": "I give the dog being ill +1 dB."
+        },
+        {
+          "jbo": "za'a lo gerku cu tatpi",
+          "en": "I see that the dog is tired."
+        },
+        {
+          "jbo": "lo nu lo gerku cu tatpi cu ci ja'o'o lo nu lo gerku cu bilma",
+          "en": "The dog being tired is +3 dB of evidence that it's ill."
+        },
+        {
+          "jbo": "lo nu lo gerku cu tatpi cu re ku'a'o lo nu lo gerku cu na citka kei lo nu lo gerku cu bilma",
+          "en": "Being tired overlaps with not eating by 2 dB."
+        },
+        {
+          "jbo": "ja'o re la'a'o lo gerku cu bilma",
+          "en": "So I give it +2 dB."
+        },
+        "The clue from the day before is already in the total, but it can still overlap with today's. So it still has to be mentioned."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/talking/read-house",
+          "kind": "basic",
+          "front": "«lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani»",
+          "back": "The house being dark is −6 dB of evidence that Alice is there."
+        },
+        {
+          "id": "lojprob/talking/read-grey",
+          "kind": "basic",
+          "front": "«za'a lo tsani cu grusi .i ja'o la'aru'e ba carvi»",
+          "back": "I see that the sky is grey, so rain is likely: about +3 dB."
+        },
+        {
+          "id": "lojprob/talking/read-hear",
+          "kind": "basic",
+          "front": "«ti'e la .bob. cu bilma .i ja'o ci la'a'o la .bob. na ba klama»",
+          "back": "I hear that Bob is ill. So I'd give +3 dB, 2 to 1, that he won't come."
+        },
+        {
+          "id": "lojprob/talking/read-talking",
+          "kind": "basic",
+          "front": "«pano la'a'o la .alis. cu sipna .i za'a la .alis. cu tavla .i lo nu la .alis. cu tavla cu ni'u reno ja'o'o lo nu la .alis. cu sipna .i ja'o la'anaisai la .alis. cu sipna»",
+          "back": "I'd give Alice being asleep +10 dB. I see that she's talking. Her talking is −20 dB of evidence that she's asleep. So she's very unlikely to be asleep."
+        },
+        {
+          "id": "lojprob/talking/two-jobs",
+          "kind": "choice",
+          "prompt": "«za'a lo zdani cu manku» What does «za'a» add?",
+          "choices": [
+            "How you know it: you see it yourself",
+            "That it's evidence for something",
+            "That it's only probable",
+            "How sure you are, in decibans"
+          ],
+          "answer": 0,
+          "explain": "«za'a» gives your source. A number would give your certainty."
+        },
+        {
+          "id": "lojprob/talking/talk-sum",
+          "kind": "choice",
+          "prompt": "Alice being asleep is at +10 dB for you. Then you see her talking, worth −20. Which rough word fits now?",
+          "choices": [
+            "«la'acu'i»",
+            "«la'anaisai»",
+            "«la'aru'e»",
+            "«la'anairu'e»"
+          ],
+          "answer": 1,
+          "explain": "10 − 20 = −10."
+        },
+        {
+          "id": "lojprob/talking/yesterday",
+          "kind": "choice",
+          "prompt": "Yesterday you counted that the dog wasn't eating. Today you see that it's tired. What do you ask before adding?",
+          "choices": [
+            "Whether yesterday's number was positive",
+            "Nothing: yesterday's clue is already used up",
+            "Which clue is older",
+            "How far being tired overlaps with not eating"
+          ],
+          "answer": 3
+        },
+        {
+          "id": "lojprob/talking/hear-dark",
+          "kind": "listen",
+          "text": "za'a lo zdani cu manku",
+          "en": "The house is dark, I see."
+        },
+        {
+          "id": "lojprob/talking/write-see",
+          "kind": "write",
+          "en": "I see that the sky is grey. So it's likely to rain later. (with a rough word, about +3)",
+          "answer": "za'a lo tsani cu grusi .i ja'o la'aru'e ba carvi",
+          "also": [
+            "za'a lo tsani cu grusi .i la'aru'e ja'o ba carvi"
+          ],
+          "lang": "lojprob"
+        },
+        {
+          "id": "lojprob/talking/house",
+          "kind": "update",
+          "prompt": "You'd give Alice being at the house +3 dB. You see that the house is dark. That's −6 dB of evidence that she's there. Say it all, and conclude.",
+          "solution": [
+            "ci la'a'o la .alis. cu zvati lo zdani",
+            "za'a lo zdani cu manku",
+            "lo nu lo zdani cu manku cu ni'u xa ja'o'o lo nu la .alis. cu zvati lo zdani",
+            "ja'o ni'u ci la'a'o la .alis. cu zvati lo zdani"
+          ],
+          "hint": "You can put «za'a lo zdani cu manku» in as a sentence of its own. It isn't part of the sum."
+        },
+        {
+          "id": "lojprob/talking/dog",
+          "kind": "update",
+          "prompt": "You put the dog being ill at −5 dB. You see that it isn't eating, which is +6 dB of evidence that it's ill. Say it all, and conclude.",
+          "solution": [
+            "ni'u mu la'a'o lo gerku cu bilma",
+            "za'a lo gerku cu na citka",
+            "lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma",
+            "ja'o pa la'a'o lo gerku cu bilma"
+          ],
+          "hint": "«lo gerku cu na citka» is the dog not eating."
+        },
+        {
+          "id": "lojprob/talking/say-hear",
+          "kind": "say",
+          "text": "ja'o ci la'a'o la .bob. na ba klama",
+          "en": "So I'd give +3 dB that Bob won't come."
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "title": "Capstone: change your mind, aloud",
+      "unit": 7,
+      "lesson": [
+        "Everything together: a belief that starts somewhere, meets three clues, and ends somewhere else, said the way you'd say it to someone.",
+        "The first cards give you the story. The last one doesn't. Tell one of your own, with at least three clues. The app checks what a program can check: that every sentence is grammatical, that it falls into none of the traps, and that the sum is right. Whether your weights are sensible is up to you.",
+        {
+          "h": "A way to go about it"
+        },
+        {
+          "list": [
+            "Choose one claim, and keep its words the same all the way through.",
+            "Say where you start: «la'a'o».",
+            "For each clue, say its weight: «ja'o'o».",
+            "After every clue but the first, ask whether it overlaps with the ones before, and say how far: «ku'a'o». Or weigh it given the ones before, with `kei fo`, and there's no overlap to say.",
+            "Conclude: «ja'o», and «la'a'o» or a rough word."
+          ]
+        },
+        "The checker follows the claim by its words. If you start with Alice being ill and end with Alice staying at home, that's two claims, and the sum stops.",
+        "When a passage passes, read it aloud. That's what all of this is for.",
+        "One honest warning. Lojprob is young, and its sentences were made with an AI's help and checked by programs, not by fluent speakers. Expect Lojbanists to know Lojban, and to need a minute for the decibans."
+      ],
+      "cards": [
+        {
+          "id": "lojprob/capstone/alice",
+          "kind": "update",
+          "prompt": "You put Alice being ill at −10 dB. She coughs: +7. She's tired: +4, overlapping with the cough by 3. She's hot: +6, overlapping with the cough and tiredness together by 2. Say it all, and conclude.",
+          "solution": [
+            "ni'u pano la'a'o la .alis. cu bilma",
+            "lo nu la .alis. cu kafke cu ze ja'o'o lo nu la .alis. cu bilma",
+            "lo nu la .alis. cu tatpi cu vo ja'o'o lo nu la .alis. cu bilma",
+            "lo nu la .alis. cu kafke cu ci ku'a'o lo nu la .alis. cu tatpi kei lo nu la .alis. cu bilma",
+            "lo nu la .alis. cu glare cu xa ja'o'o lo nu la .alis. cu bilma",
+            "lo nu la .alis. cu glare cu re ku'a'o lo nu la .alis. cu kafke gi'e tatpi kei lo nu la .alis. cu bilma",
+            "ja'o re la'a'o la .alis. cu bilma"
+          ],
+          "hint": "The same shape as with Bob in unit 4: seven sentences."
+        },
+        {
+          "id": "lojprob/capstone/rain",
+          "kind": "update",
+          "prompt": "You give “it'll rain” 0 dB. A grey sky is worth +3. A dark sky is worth +7, overlapping with the grey by 3. The birds not flying is worth +2. It overlaps by 0 with the sky being grey and dark. Say it all, and conclude.",
+          "solution": [
+            "no la'a'o ba carvi",
+            "lo nu lo tsani cu grusi cu ci ja'o'o lo nu ba carvi",
+            "lo nu lo tsani cu manku cu ze ja'o'o lo nu ba carvi",
+            "lo nu lo tsani cu manku cu ci ku'a'o lo nu lo tsani cu grusi kei lo nu ba carvi",
+            "lo nu lo cipni cu na vofli cu re ja'o'o lo nu ba carvi",
+            "lo nu lo cipni cu na vofli cu no ku'a'o lo nu lo tsani cu grusi gi'e manku kei lo nu ba carvi",
+            "ja'o so la'a'o ba carvi"
+          ],
+          "hint": "0 + 3 + 7 − 3 + 2 − 0. The two clues counted already become «lo nu lo tsani cu grusi gi'e manku»."
+        },
+        {
+          "id": "lojprob/capstone/own",
+          "kind": "update",
+          "prompt": "Your own: a belief of yours that changes through three or more clues.",
+          "solution": [
+            "ni'u re la'a'o lo gerku cu bilma",
+            "lo nu lo gerku cu na citka cu xa ja'o'o lo nu lo gerku cu bilma",
+            "lo nu lo gerku cu tatpi cu ci ja'o'o lo nu lo gerku cu bilma",
+            "lo nu lo gerku cu tatpi cu re ku'a'o lo nu lo gerku cu na citka kei lo nu lo gerku cu bilma",
+            "lo nu lo gerku cu bajra cu ni'u bi ja'o'o lo nu lo gerku cu bilma",
+            "lo nu lo gerku cu bajra cu pa ku'a'o lo nu lo gerku cu na citka gi'e tatpi kei lo nu lo gerku cu bilma",
+            "ja'o ni'u vo la'a'o lo gerku cu bilma"
+          ],
+          "hint": "Keep each clue short: `lo nu`, a thing, «cu», a predicate. Make every clue but the last about the same person or thing, so that «gi'e» can join them.",
+          "own": 3
+        },
+        {
+          "id": "lojprob/capstone/say-start",
+          "kind": "say",
+          "text": "ni'u pano la'a'o la .alis. cu bilma",
+          "en": "I put Alice being ill at −10 dB."
+        },
+        {
+          "id": "lojprob/capstone/say-end",
+          "kind": "say",
+          "text": "ja'o re la'a'o la .alis. cu bilma",
+          "en": "So I give Alice being ill +2 dB."
+        },
+        {
+          "id": "lojprob/capstone/steps",
+          "kind": "basic",
+          "front": "What are the sentences of a change of mind in Lojprob, in order?",
+          "back": "Where you start («la'a'o»). Each clue's weight («ja'o'o»), and after every clue but the first, its overlap with the ones before («ku'a'o»). Where you end (`ja'o … la'a'o`)."
+        }
+      ]
+    }
+  ]
+}

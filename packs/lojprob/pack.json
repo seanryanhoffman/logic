@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "lojprob",
+  "name": "Lojprob",
+  "version": "1.0.0",
+  "about": "Lojban with four more words, for saying how sure you are, how strong a clue is and how far two clues overlap.",
+  "source": "Lojprob v1: grammar, lexicon and sentences copied from github.com/seanryanhoffman/lojprob, commit 007da8f, by scripts/import-lojprob.mjs. Its grammar is camxes (ilmentufa, MIT) with two lines changed. Its sentences were written with an AI's help and checked by its parser; no fluent speaker has read them yet.",
+  "extends": "lojban",
+  "start": "text",
+  "view": { "kind": "lojban" },
+  "courses": ["lojprob"]
+}

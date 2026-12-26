@@ -1,0 +1,47 @@
+{
+ "source": {
+  "name": "Lojprob",
+  "url": "https://github.com/seanryanhoffman/lojprob",
+  "license": "by the author of Lojprob, who also owns this app",
+  "retrieved": "2026-12-18",
+  "commit": "007da8fa0e18c4c08e7b462dee948bbacd90b2e4"
+ },
+ "words": [
+  {
+   "word": "la'a'o",
+   "type": "cmavo (Lojprob)",
+   "selmaho": "MAI",
+   "definition": "I give this n decibans: the speaker's own degree of belief that what it marks is true, said as log-odds in decibans. Like la'a, it states an attitude and makes no claim: the marked sentence is offered at those odds, not asserted. At the start of a sentence it covers the whole sentence; after a word it covers only that word.",
+   "gloss": [
+    "I give it n decibans"
+   ]
+  },
+  {
+   "word": "cu'o'o",
+   "type": "cmavo (Lojprob)",
+   "selmaho": "MOI",
+   "definition": "x1 has log-odds n decibans under conditions x2, by the judgment of x3. Unlike la'a'o it is a real claim: it can be denied with na, asked with xu, and put inside other sentences.",
+   "gloss": [
+    "has log-odds n decibans"
+   ]
+  },
+  {
+   "word": "ja'o'o",
+   "type": "cmavo (Lojprob)",
+   "selmaho": "MOI",
+   "definition": "x1 is n decibans of evidence for x2 over x3, given x4. In practice: when you learn x1, add n to your decibans for x2 over x3.",
+   "gloss": [
+    "is n decibans of evidence for"
+   ]
+  },
+  {
+   "word": "ku'a'o",
+   "type": "cmavo (Lojprob)",
+   "selmaho": "MOI",
+   "definition": "x1 and x2 overlap by n decibans as evidence for x3 over x4. Together the two clues are worth their two weights added, minus n: with 0 they add in full, a positive n means they partly repeat each other, and a negative n means together they are stronger than their sum.",
+   "gloss": [
+    "overlaps by n decibans with"
+   ]
+  }
+ ]
+}

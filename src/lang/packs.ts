@@ -12,12 +12,13 @@ const dictionaries = import.meta.glob('../../packs/*/dictionary.json', { import:
 const glosses = import.meta.glob('../../packs/*/glosses.json', { import: 'default' }) as Loader<Record<string, string>>;
 const sounds = import.meta.glob('../../packs/*/sounds.json', { import: 'default' }) as Loader<SoundTable>;
 
-async function readPack(id: string): Promise<PackFiles> {
+/** `whole` is false for a pack that another one extends with a grammar of its own: its parser is then never used. */
+async function readPack(id: string, whole = true): Promise<PackFiles> {
   const at = (f: string) => `../../packs/${id}/${f}`;
   const manifest = await manifests[at('pack.json')]?.();
   if (!manifest) throw new Error(`There is no language pack called ${id}.`);
   const [spec, parser, dictionary, gloss, sound] = await Promise.all([
-    specs[at('spec.md')]?.(), parsers[at('parser.js')]?.(), dictionaries[at('dictionary.json')]?.(), glosses[at('glosses.json')]?.(), sounds[at('sounds.json')]?.(),
+    specs[at('spec.md')]?.(), whole ? parsers[at('parser.js')]?.() : undefined, dictionaries[at('dictionary.json')]?.(), glosses[at('glosses.json')]?.(), sounds[at('sounds.json')]?.(),
   ]);
   return { manifest, spec: spec ?? '', parser, dictionary, glosses: gloss, sounds: sound };
 }
@@ -27,7 +28,7 @@ const loaded = new Map<string, Promise<Language>>();
 export function loadLanguage(id: string): Promise<Language> {
   let p = loaded.get(id);
   if (!p) {
-    p = readPack(id).then(async (files) => makeLanguage(files, files.manifest.extends ? await readPack(files.manifest.extends) : undefined));
+    p = readPack(id).then(async (files) => makeLanguage(files, files.manifest.extends ? await readPack(files.manifest.extends, !files.parser) : undefined));
     // A failed download (offline before the first visit finished) can be tried again.
     p.catch(() => loaded.delete(id));
     loaded.set(id, p);

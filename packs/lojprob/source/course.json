@@ -1,0 +1,485 @@
+{
+  "format": "lojprob-course",
+  "version": 1,
+  "updated": "2026-12-18",
+  "title": "Lojprob for Lojban speakers",
+  "about": "Six short lessons for someone who knows basic Lojban. The prose is course/intro.md (one section per lesson, headed by the lesson's heading); this file gives the same lessons with ids. teaches names lexicon ids, sentences names ids in the lexicon's sentence_sources, drills are checked by tests/course/course.test.js. Drill types: number (answer within tolerance), choose (answer is one of choices), fix (a trap sentence and what is wrong with it). A drill's check, where present, recomputes its answer: update (start + add - subtract), db_of_odds, percent_of_db, odds_of_db (\"a to b\"), band_of_db (the rough word whose band holds the number), anchor_of (a lexicon anchor's dB).",
+  "requires": "Basic Lojban: bridi and places, lo nu, attitudinals, numbers.",
+  "lessons": [
+    {
+      "id": "lesson-anchors",
+      "title": "The anchor table",
+      "heading": "Lesson 1: The anchor table",
+      "teaches": [
+        "laha-cai",
+        "laha-sai",
+        "laha-ruhe",
+        "laha-cuhi",
+        "laha",
+        "laha-nai",
+        "laha-nai-ruhe",
+        "laha-nai-sai",
+        "laha-nai-cai"
+      ],
+      "sentences": [
+        "rain-very-likely",
+        "snow-likely",
+        "kim-wins-even",
+        "bob-late-very-unlikely"
+      ],
+      "drills": [
+        {
+          "id": "anchors-sai-db",
+          "type": "number",
+          "prompt": "What does la'asai aim at, in decibans?",
+          "answer": 10,
+          "tolerance": 0,
+          "check": {
+            "anchor_of": "laha-sai"
+          },
+          "explain": "+10 dB, that is 10 to 1 or 91%."
+        },
+        {
+          "id": "anchors-three-odds",
+          "type": "choose",
+          "prompt": "About what odds is +3 dB?",
+          "choices": [
+            "1 to 2",
+            "2 to 1",
+            "3 to 1",
+            "10 to 1"
+          ],
+          "answer": "2 to 1",
+          "explain": "+3 doubles the odds.",
+          "check": {
+            "odds_of_db": 3
+          }
+        },
+        {
+          "id": "anchors-minus-ten-percent",
+          "type": "number",
+          "prompt": "About what percent is −10 dB?",
+          "answer": 9.1,
+          "tolerance": 0.1,
+          "check": {
+            "percent_of_db": -10
+          },
+          "explain": "Odds of 1 to 10 make 1 chance in 11."
+        },
+        {
+          "id": "anchors-four-word",
+          "type": "choose",
+          "prompt": "You'd put something at +4 dB. Which rough word covers it?",
+          "choices": [
+            "la'acai",
+            "la'asai",
+            "la'aru'e",
+            "la'acu'i"
+          ],
+          "answer": "la'aru'e",
+          "explain": "la'aru'e covers +1.5 to +6.5.",
+          "check": {
+            "band_of_db": 4
+          }
+        },
+        {
+          "id": "anchors-ten-against-word",
+          "type": "choose",
+          "prompt": "You'd give 10 to 1 against. Which rough word fits?",
+          "choices": [
+            "la'anairu'e",
+            "la'anaisai",
+            "la'anaicai",
+            "la'acu'i"
+          ],
+          "answer": "la'anaisai",
+          "explain": "la'anaisai is about −10.",
+          "check": {
+            "band_of_db": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson-exact",
+      "title": "Saying the exact number",
+      "heading": "Lesson 2: Saying the exact number",
+      "teaches": [
+        "lahaho",
+        "cuhoho"
+      ],
+      "sentences": [
+        "rain-plus-three",
+        "win-minus-seven",
+        "hot-at-least",
+        "bob-comes-about-twenty",
+        "bob-comes-range",
+        "ask-bob-comes-indicator",
+        "rain-claim-five",
+        "rain-given-grey",
+        "bob-gives-snow",
+        "you-come-eighty"
+      ],
+      "drills": [
+        {
+          "id": "exact-minus-seven-odds",
+          "type": "choose",
+          "prompt": "What odds does ni'u ze la'a'o give?",
+          "choices": [
+            "1 to 5",
+            "5 to 1",
+            "1 to 7",
+            "1 to 3"
+          ],
+          "answer": "1 to 5",
+          "explain": "−7 is −10 + 3: a tenth of the odds, then doubled.",
+          "check": {
+            "odds_of_db": -7
+          }
+        },
+        {
+          "id": "exact-at-most",
+          "type": "choose",
+          "prompt": "Which fragment says \"at most +10\"?",
+          "choices": [
+            "su'o pano la'a'o",
+            "su'e pano la'a'o"
+          ],
+          "answer": "su'e pano la'a'o",
+          "explain": "su'o is at least; su'e is at most."
+        },
+        {
+          "id": "exact-holder",
+          "type": "choose",
+          "prompt": "In this sentence, whose belief is +10?",
+          "choices": [
+            "the speaker's",
+            "the listener's",
+            "Bob's"
+          ],
+          "answer": "Bob's",
+          "explain": "fi fills x3, the holder.",
+          "sentence": "bob-gives-snow"
+        },
+        {
+          "id": "exact-ask",
+          "type": "choose",
+          "prompt": "How do you ask someone for their number, as an indicator?",
+          "choices": [
+            "xo la'a'o",
+            "xu la'a'o",
+            "ma la'a'o"
+          ],
+          "answer": "xo la'a'o",
+          "explain": "xo asks for a number."
+        }
+      ]
+    },
+    {
+      "id": "lesson-evidence",
+      "title": "Adding evidence",
+      "heading": "Lesson 3: Adding evidence",
+      "teaches": [
+        "jahoho"
+      ],
+      "sentences": [
+        "grey-sky-evidence",
+        "talked-not-asleep",
+        "grey-update",
+        "fever-update",
+        "rough-result-update"
+      ],
+      "drills": [
+        {
+          "id": "evidence-grey",
+          "type": "number",
+          "prompt": "Rain starts at 0 dB. A grey sky is worth +3. Where is rain now, in dB?",
+          "answer": 3,
+          "tolerance": 0,
+          "check": {
+            "update": {
+              "start": 0,
+              "add": [
+                3
+              ],
+              "subtract": []
+            }
+          },
+          "explain": "0 + 3 = +3 (2 to 1)."
+        },
+        {
+          "id": "evidence-fever",
+          "type": "number",
+          "prompt": "Bob being sick starts at −10. His fever is worth +6. Where is it now, in dB?",
+          "answer": -4,
+          "tolerance": 0,
+          "check": {
+            "update": {
+              "start": -10,
+              "add": [
+                6
+              ],
+              "subtract": []
+            }
+          },
+          "explain": "−10 + 6 = −4 (about 28%)."
+        },
+        {
+          "id": "evidence-sick",
+          "type": "number",
+          "prompt": "You gave Bob coming +7. He's sick, which counts −10. Where is it now, in dB?",
+          "answer": -3,
+          "tolerance": 0,
+          "check": {
+            "update": {
+              "start": 7,
+              "add": [
+                -10
+              ],
+              "subtract": []
+            }
+          },
+          "explain": "7 − 10 = −3 (1 to 2)."
+        },
+        {
+          "id": "evidence-rough-result",
+          "type": "choose",
+          "prompt": "Rain starts at +3; a dark sky adds +7. Which rough word fits the result?",
+          "choices": [
+            "la'aru'e",
+            "la'asai",
+            "la'acai"
+          ],
+          "answer": "la'asai",
+          "explain": "+10 is la'asai's anchor.",
+          "check": {
+            "band_of_db": 10
+          }
+        }
+      ]
+    },
+    {
+      "id": "lesson-overlap",
+      "title": "The overlap habit",
+      "heading": "Lesson 4: The overlap habit",
+      "teaches": [
+        "kuhaho",
+        "jahoho"
+      ],
+      "sentences": [
+        "cough-fever-overlap",
+        "fever-tired-independent",
+        "two-clues-overlap-update",
+        "overlap-from-background",
+        "background-update",
+        "three-clue-chain-update"
+      ],
+      "drills": [
+        {
+          "id": "overlap-two-clues",
+          "type": "number",
+          "prompt": "Start at −6. Clues worth +7 and +6 overlap by 2. Where do you end, in dB?",
+          "answer": 5,
+          "tolerance": 0,
+          "check": {
+            "update": {
+              "start": -6,
+              "add": [
+                7,
+                6
+              ],
+              "subtract": [
+                2
+              ]
+            }
+          },
+          "explain": "−6 + 7 + 6 − 2 = +5."
+        },
+        {
+          "id": "overlap-from-weights",
+          "type": "number",
+          "prompt": "A cough alone is worth +7. Given a fever it's worth +5. How much do they overlap, in dB?",
+          "answer": 2,
+          "tolerance": 0,
+          "check": {
+            "update": {
+              "start": 7,
+              "add": [],
+              "subtract": [
+                5
+              ]
+            }
+          },
+          "explain": "The drop from 7 to 5 is the overlap."
+        },
+        {
+          "id": "overlap-three-clues",
+          "type": "number",
+          "prompt": "Start at −10. Cough +7, tiredness +4 (overlap 3), then fever +6, which overlaps the first two by 2. Where do you end, in dB?",
+          "answer": 2,
+          "tolerance": 0,
+          "check": {
+            "update": {
+              "start": -10,
+              "add": [
+                7,
+                4,
+                6
+              ],
+              "subtract": [
+                3,
+                2
+              ]
+            }
+          },
+          "explain": "−10 + 7 + 4 − 3 + 6 − 2 = +2 (61%)."
+        },
+        {
+          "id": "overlap-ask",
+          "type": "choose",
+          "prompt": "A grey sky and a dark sky, as clues for rain: should you ask about overlap?",
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "answer": "yes",
+          "explain": "Both come from the same thick cloud, so seeing one makes the other likelier whether or not it rains."
+        }
+      ]
+    },
+    {
+      "id": "lesson-counts",
+      "title": "Counts as natural frequencies",
+      "heading": "Lesson 5: Counts as natural frequencies",
+      "teaches": [
+        "lahaho"
+      ],
+      "sentences": [
+        "two-of-five-dogs",
+        "most-cats-sleep",
+        "count-to-belief-dog",
+        "ten-of-hundred-sick",
+        "eight-of-ten-sick-cough",
+        "eighteen-of-ninety-well-cough",
+        "cough-counts-update",
+        "cough-decibans-update"
+      ],
+      "drills": [
+        {
+          "id": "counts-ten-in-hundred",
+          "type": "number",
+          "prompt": "Ten of a hundred people are sick. What is one person's chance of being sick, in decibans?",
+          "answer": -9.5,
+          "tolerance": 0.05,
+          "check": {
+            "db_of_odds": [
+              10,
+              90
+            ]
+          },
+          "explain": "Odds of 10 to 90."
+        },
+        {
+          "id": "counts-coughers",
+          "type": "number",
+          "prompt": "Among the coughers there are 8 sick and 18 healthy. In decibans?",
+          "answer": -3.5,
+          "tolerance": 0.05,
+          "check": {
+            "db_of_odds": [
+              8,
+              18
+            ]
+          },
+          "explain": "Odds of 8 to 18, about 31%."
+        },
+        {
+          "id": "counts-dogs",
+          "type": "number",
+          "prompt": "Two of ten dogs are sick. In decibans?",
+          "answer": -6,
+          "tolerance": 0.05,
+          "check": {
+            "db_of_odds": [
+              2,
+              8
+            ]
+          },
+          "explain": "Odds of 2 to 8, which is 1 to 4."
+        },
+        {
+          "id": "counts-three-in-ten",
+          "type": "number",
+          "prompt": "Three of ten people are sick. In decibans, to one decimal?",
+          "answer": -3.7,
+          "tolerance": 0.05,
+          "check": {
+            "db_of_odds": [
+              3,
+              7
+            ]
+          },
+          "explain": "Odds of 3 to 7."
+        }
+      ]
+    },
+    {
+      "id": "lesson-traps",
+      "title": "Traps",
+      "heading": "Lesson 6: Traps",
+      "teaches": [
+        "lahaho",
+        "cuhoho",
+        "kuhaho"
+      ],
+      "sentences": [
+        "trap-end-indicator",
+        "trap-dropped-o-bob",
+        "trap-cuho-for-cuhoho",
+        "trap-overlap-no-kei",
+        "trap-zo-for-zero",
+        "trap-rough-mismatch"
+      ],
+      "drills": [
+        {
+          "id": "traps-end",
+          "type": "fix",
+          "prompt": "What's wrong with ending a sentence with ci la'a'o?",
+          "sentence": "trap-end-indicator",
+          "answer": "It attaches to the last word only, not the claim.",
+          "explain": "Put la'a'o at the front of the sentence."
+        },
+        {
+          "id": "traps-zo",
+          "type": "fix",
+          "prompt": "Someone writes ninety as sozo. What does the parser hear?",
+          "sentence": "trap-zo-for-zero",
+          "answer": "so (nine) followed by zo, which quotes the next word.",
+          "explain": "Ninety is sono."
+        },
+        {
+          "id": "traps-eighty",
+          "type": "number",
+          "prompt": "You want to say \"80% chance of rain\" with cu'o'o. What number do you use, in dB?",
+          "answer": 6,
+          "tolerance": 0.05,
+          "check": {
+            "db_of_odds": [
+              80,
+              20
+            ]
+          },
+          "explain": "80% is odds of 4 to 1, which is +6 dB."
+        },
+        {
+          "id": "traps-kei",
+          "type": "fix",
+          "prompt": "Your ku'a'o claim's hypothesis ended up inside the second clue. What did you forget?",
+          "sentence": "trap-overlap-no-kei",
+          "answer": "kei after the second clue.",
+          "explain": "kei closes the second clue's lo nu, so the claim lands in x3."
+        }
+      ]
+    }
+  ]
+}

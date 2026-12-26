@@ -4,7 +4,7 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 ## NOT BUILT YET
 
-*The other courses.* Five courses are complete, first-order logic, Lojban, Prolog, Python and probability, plus the whole computer-skills lane. The design has 21 more, counting Lojprob, and each is its own milestone: Lojprob comes next (`PLAN.md`).
+*The other courses.* Six courses are complete, first-order logic, Lojban, Prolog, Python, probability and Lojprob, plus the whole computer-skills lane. The design has 20 more, and each is its own milestone: algorithms and data structures come next (`PLAN.md`).
 
 *Sync.* The code is finished and tested against a stand-in server, but it's switched off, because switching it on means adding two tables to your Supabase project. Until then each device has its own history. Move it by hand with Settings, Export backup on one device and Import backup on the other.
 
@@ -38,7 +38,7 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 ## SMALL THINGS
 
-The app downloads about 21 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. Prolog (4 MB), Python (14 MB) and the practice Linux computer (9 MB) are fetched the first time you use them, and work offline after that. ProbLog uses Python too; WebPPL is under 1 MB. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
+The app downloads about 26 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. Prolog (4 MB), Python (14 MB) and the practice Linux computer (9 MB) are fetched the first time you use them, and work offline after that. ProbLog uses Python too; WebPPL is under 1 MB. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
 
 ## WHAT I'D DO FOR VERSION 2
 

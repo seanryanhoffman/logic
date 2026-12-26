@@ -835,6 +835,7 @@ export class LojbanViewer {
     if (cls === 'SOI') return [bit('and the other way round', clean(textOf(n)), 'the claim also holds with these swapped', k.filter((c) => is(c, 'sumti')).map((c) => this.sumtiBit(c, 'swapped')))];
     if (cls === 'XI') return [];
     const mai = k.find((c) => is(c, 'MAI_clause'));
+    if (mai && this.bare(mai)[0]?.text === "la'a'o") return [bit('how sure', clean(textOf(n)), `I give this ${this.number(k.filter((c) => c !== mai))} decibans`)];
     if (mai) return [bit('numbering', clean(textOf(n)), `point number ${this.number(k.filter((c) => c !== mai))}`)];
     return [bit('note', clean(textOf(n)), this.say(words))];
   }
@@ -927,6 +928,10 @@ const MOI: Record<string, string> = {
   "si'e": 'x1 is N as a portion of the whole x2',
   "cu'o": 'the event x1 has probability N under conditions x2',
   "va'e": 'x1 is at position N on scale x2',
+  // Lojprob's (packs/lojprob).
+  "cu'o'o": 'the event x1 has odds of N decibans under conditions x2, by the judgment of x3',
+  "ja'o'o": 'x1 is N decibans of evidence for x2 over x3, given x4',
+  "ku'a'o": 'x1 and x2 overlap by N decibans as evidence for x3 over x4',
 };
 
 const GOhA: Record<string, string> = {

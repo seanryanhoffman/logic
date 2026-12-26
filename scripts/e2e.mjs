@@ -1027,6 +1027,87 @@ section('Probability (phone)', async () => {
   await c.close();
 });
 
+section('Lojprob (phone)', async () => {
+  const { c, p } = await seededPhone('lojprob', ['claims/write-given', 'two-clues/bob', 'capstone/own'].map((x) => `lojprob/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const checkIt = () => p.getByRole('button', { name: 'Check', exact: true }).click();
+  const next = async (n) => { await p.getByRole('button', { name: /Good/ }).first().click(); await p.getByText(new RegExp(`^${n} done`)).waitFor(); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+
+  // One sentence: a mistake, which doesn't count yet, then right.
+  await p.getByTestId('jbo-input').fill("ba carvi mu cu'o'o lo nu lo tsani");
+  await checkIt();
+  await p.getByTestId('write-problem').waitFor({ timeout: 30_000 });
+  check(!(await feedback.count()), 'a Lojprob sentence that isn’t grammatical can be mended');
+  await p.getByTestId('jbo-input').fill("lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi");
+  await checkIt();
+  await feedback.getByText('Right.').waitFor();
+  await shot(p, '72-lojprob-write-phone');
+  await next(1);
+
+  // A change of mind: a sum that's off, a story that's off, then right.
+  const input = p.getByTestId('update-input');
+  const ILL = 'lo nu la .bob. cu bilma';
+  const story = (cough, end) => ["ni'u xa la'a'o la .bob. cu bilma", `lo nu la .bob. cu kafke cu ${cough} ja'o'o ${ILL}`, `lo nu la .bob. cu glare cu xa ja'o'o ${ILL}`, `lo nu la .bob. cu kafke cu re ku'a'o lo nu la .bob. cu glare kei ${ILL}`, `ja'o ${end} la'a'o la .bob. cu bilma`].join('\n');
+  await input.fill(story('ze', 'ze'));
+  await checkIt();
+  await p.getByTestId('update-problem').getByText(/it’s \+5/).waitFor({ timeout: 30_000 });
+  check(true, 'a change of mind that forgets the overlap is caught, with the running total');
+  await fits('the sum');
+  await shot(p, '73-lojprob-sum-phone');
+  await input.fill(story('ze', 'mu'));
+  await checkIt();
+  await feedback.getByText('Right.').waitFor();
+  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'the right passage is right, after a slip');
+  await next(2);
+
+  // The capstone: your own story, which needs three clues.
+  const dog = 'lo gerku cu bilma';
+  const two = ["ni'u re la'a'o " + dog, `lo nu lo gerku cu na citka cu xa ja'o'o lo nu ${dog}`, `lo nu lo gerku cu tatpi cu ci ja'o'o lo nu ${dog}`, `lo nu lo gerku cu tatpi cu re ku'a'o lo nu lo gerku cu na citka kei lo nu ${dog}`];
+  await input.fill([...two, `ja'o mu la'a'o ${dog}`].join('\n.i '));
+  await checkIt();
+  await p.getByTestId('update-problem').getByText('Use at least 3 clues. This has 2.').waitFor();
+  await input.fill([...two, `lo nu lo gerku cu bajra cu ni'u bi ja'o'o lo nu ${dog}`, `lo nu lo gerku cu bajra cu pa ku'a'o lo nu lo gerku cu na citka gi'e tatpi kei lo nu ${dog}`, `ja'o ni'u vo la'a'o ${dog}`].join('\n.i '));
+  await checkIt();
+  await feedback.getByText('It parses, it has no traps, and it adds up.').waitFor();
+  check(true, 'the capstone takes any story with three clues that adds up');
+  await shot(p, '74-lojprob-capstone-phone');
+  await p.getByRole('button', { name: /Good/ }).first().click();
+  await p.getByRole('button', { name: 'Back to Today' }).first().click();
+
+  // The Lab: Lojban mode offers Lojprob, which finds a trap.
+  const lab = async () => {
+    await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+    await p.getByRole('tab', { name: 'Lojban' }).click();
+  };
+  await lab();
+  await p.getByTestId('lojban-input').fill("ci la'a'o ba carvi");
+  await p.getByRole('button', { name: /Lojprob/ }).last().click();
+  await p.getByTestId('lojprob-claims').getByText(/\+3 dB, 2 to 1 \(67%\)/).waitFor({ timeout: 30_000 });
+  await p.getByTestId('lojban-input').fill("la .bob. ba klama ci la'a'o");
+  await p.getByTestId('lojprob-trap').waitFor();
+  check(/covers only the word before it/.test(await p.getByTestId('lojprob-trap').textContent()), 'the Lab reads Lojprob’s claims and finds a trap');
+  await fits('the Lojprob side of the Lab');
+  await shot(p, '75-lojprob-lab-phone');
+
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
+  await p.getByRole('button', { name: /^Lojprob/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: Two clues, one sum', exact: true }).click();
+  await p.getByTestId('lesson').waitFor();
+  await shot(p, '76-lojprob-lesson-phone');
+
+  await c.setOffline(true);
+  await p.reload();
+  await lab();
+  await p.getByTestId('lojban-input').fill("lo nu ba carvi cu mu cu'o'o");
+  await p.getByTestId('lojprob-claims').getByText(/\+5 dB/).waitFor({ timeout: 30_000 });
+  check(true, 'Lojprob is read with the network off, and the Lab remembers the choice');
+  await c.close();
+});
+
 section('How sure are you? (phone)', async () => {
   const basics = JSON.parse(readFileSync('content/probability/course.json', 'utf8')).decks.flatMap((d) => d.cards).filter((k) => k.kind === 'basic').slice(0, 2).map((k) => k.id);
   const { c, p } = await seededPhone('sure', [], scale, basics);

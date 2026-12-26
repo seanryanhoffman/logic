@@ -8,7 +8,7 @@ import { Rich } from '../study/Rich';
 import { ItemView } from './ItemView';
 
 const TYPES: Record<string, string> = {
-  gismu: 'root word', lujvo: 'compound word', "fu'ivla": 'borrowed word', cmevla: 'name', cmavo: 'little word', 'cmavo-compound': 'little words together',
+  gismu: 'root word', lujvo: 'compound word', "fu'ivla": 'borrowed word', cmevla: 'name', cmavo: 'little word', 'cmavo (Lojprob)': 'little word that Lojprob adds', 'cmavo-compound': 'little words together',
 };
 
 export type Checked =
@@ -21,17 +21,18 @@ export function check(lang: Language, viewer: LojbanViewer, raw: string): Checke
   return { ok: true, text: r.text, view: viewer.view(r.tree), words: lang.words(r.tree), cu: missingCu(r.tree, r.text, lang) };
 }
 
-/** The Lojban parser and dictionary, fetched when first needed. */
-export function useLojban(): { lang: Language | null; viewer: LojbanViewer | null; failed: boolean; retry: () => void } {
+/** The parser and dictionary of Lojban (or of a branch of it), fetched when first needed. */
+export function useLojban(pack = 'lojban'): { lang: Language | null; viewer: LojbanViewer | null; failed: boolean; retry: () => void } {
   const [lang, setLang] = useState<Language | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
     setFailed(false);
-    loadLanguage('lojban').then((l) => live && setLang(l), () => live && setFailed(true));
+    setLang(null);
+    loadLanguage(pack).then((l) => live && setLang(l), () => live && setFailed(true));
     return () => { live = false; };
-  }, [attempt]);
+  }, [attempt, pack]);
   const viewer = useMemo(() => (lang ? new LojbanViewer(lang) : null), [lang]);
   return { lang, viewer, failed, retry: () => setAttempt((n) => n + 1) };
 }
@@ -49,9 +50,15 @@ export function LoadNote({ failed, retry, lang }: { failed: boolean; retry: () =
 }
 
 /** A box for Lojban, checked as you type: whether it's grammatical, and what each piece is doing. */
-export function LojbanField({ value, onChange, label = 'Lojban text', placeholder = 'e.g. mi klama lo zarci', children }: { value: string; onChange: (v: string) => void; label?: string; placeholder?: string; children?: React.ReactNode }) {
+export function LojbanField({ value, onChange, label = 'Lojban text', placeholder = 'e.g. mi klama lo zarci', pack = 'lojban', extra, children }: {
+  value: string; onChange: (v: string) => void; label?: string; placeholder?: string; children?: React.ReactNode;
+  /** Which language pack reads it. */
+  pack?: string;
+  /** Shown under the verdict, for text whose checking has settled. */
+  extra?: (text: string) => React.ReactNode;
+}) {
   const [settled, setSettled] = useState(value);
-  const { lang, viewer, failed, retry } = useLojban();
+  const { lang, viewer, failed, retry } = useLojban(pack);
   // Check once typing pauses, not on every key.
   useEffect(() => {
     const t = setTimeout(() => setSettled(value), 250);
@@ -63,25 +70,27 @@ export function LojbanField({ value, onChange, label = 'Lojban text', placeholde
       <label className="logic-input">
         <span>{label}</span>
         <textarea
-          data-testid="lojban-input" lang="jbo" rows={2} value={value} placeholder={placeholder}
+          data-testid="lojban-input" lang="jbo" rows={pack === 'lojprob' ? 4 : 2} value={value} placeholder={placeholder}
           autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
           onChange={(e) => onChange(e.target.value)}
         />
       </label>
       {children}
       <LoadNote failed={failed} retry={retry} lang={lang} />
-      {lang && result?.ok && <Good lang={lang} result={result} onUse={onChange} />}
-      {lang && result && !result.ok && <Bad key={result.text} lang={lang} result={result} onUse={onChange} />}
+      {lang && result?.ok && <Good lang={lang} result={result} onUse={onChange} extra={extra?.(settled)} />}
+      {lang && result && !result.ok && <Bad key={result.text} lang={lang} result={result} onUse={onChange} extra={extra?.(settled)} />}
       <p className="muted small lojban-note">This checks grammar, not meaning. A sentence can be perfectly grammatical and still not say what you wanted, so read what it says below the words.</p>
     </>
   );
 }
 
-function Good({ lang, result, onUse }: { lang: Language; result: Extract<Checked, { ok: true }>; onUse: (t: string) => void }) {
+function Good({ lang, result, onUse, extra }: { lang: Language; result: Extract<Checked, { ok: true }>; onUse: (t: string) => void; extra?: React.ReactNode }) {
   const { view, words, cu } = result;
   return (
     <>
       <p className="verdict-line good" role="status" data-testid="lojban-verdict">Grammatical.</p>
+      {extra}
+      {extra && <h2>Word by word</h2>}
       <WordStrip key={result.text} lang={lang} words={words} />
       {view.remarks.map((r) => <p key={r} className="notice"><Rich text={r} /></p>)}
       {cu && <Fix fix={cu} lead="Did you mean a whole sentence?" onUse={onUse} />}
@@ -104,7 +113,7 @@ function Good({ lang, result, onUse }: { lang: Language; result: Extract<Checked
   );
 }
 
-function Bad({ lang, result, onUse }: { lang: Language; result: Extract<Checked, { ok: false }>; onUse: (t: string) => void }) {
+function Bad({ lang, result, onUse, extra }: { lang: Language; result: Extract<Checked, { ok: false }>; onUse: (t: string) => void; extra?: React.ReactNode }) {
   const { diagnosis: d, text, at } = result;
   const [fixes, setFixes] = useState<Repair[] | null>(null);
   // Trying out changes takes many parses, so the verdict shows first.
@@ -115,6 +124,7 @@ function Bad({ lang, result, onUse }: { lang: Language; result: Extract<Checked,
   return (
     <>
       <p className="verdict-line bad" role="status" data-testid="lojban-verdict">Not grammatical yet.</p>
+      {extra}
       <p className="jbo stuck-line">{d.before}<mark>{d.stuck}</mark>{d.after}</p>
       <p data-testid="lojban-problem"><Rich text={d.message} /></p>
       {d.spelling.map((s) => <p key={s} className="small"><Rich text={s} /></p>)}

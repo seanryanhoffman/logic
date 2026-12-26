@@ -140,6 +140,16 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M13 DETAILS
+
+*The pack.* `packs/lojprob/` extends the Lojban pack. `scripts/import-lojprob.mjs` copies the grammar, lexicon, corpus, test cases and course file from commit 007da8f of the Lojprob repository. Its parser reads every plain Lojban sentence exactly as camxes does, and gives the recorded tree for all 207 sentences of the repository.
+
+*Reading claims.* `src/lang/lojprob/` turns a text into claims in decibans, finds the traps and follows the sum of a change of mind. It's a port of the repository's Python tools, and `tests/lojprob.test.ts` holds it to the repository's records. One rule was corrected on the way: a probability written digit by digit (`pi bi cu'o`) was flagged as a mistake.
+
+*New card kind.* `update`: write a whole change of mind. The Lab's Lojban tab has a Lojprob side with the same checks and a table of decibans.
+
+*The course.* `content/lojprob/course.json`: 19 lessons and 249 cards in seven units. `tests/lojprob-course.test.ts` works out all 25 drills again, checks that every change of mind adds up, that no example falls into a trap outside the lessons about traps, and that words are taught before they're used.
+
 ## M12 DETAILS
 
 *The engines.* Chances are exact fractions (`src/prob/num.ts`) with one checker for tables of worlds (`worlds.ts`) and one for Bayesian networks (`network.ts`, by adding up every world). ProbLog 2.3.0 (Apache 2.0) runs on the same Python as Course 4, from a 120 KB bundle; `driver.py` works out the answers itself, because the solver ProbLog can use in a browser gives wrong chances when a clause has several alternatives. WebPPL 0.9.15 (MIT) runs in its own worker. The three check each other: `tests/probability-course.test.ts` compares every network in the course in all of them.

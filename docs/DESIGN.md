@@ -218,6 +218,16 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *The capstone question.* Sean chooses the question inside the app, on the Lab's network tool, instead of being asked now. The lessons give a worked example to copy from.
 
+## COURSE 5L SYLLABUS: LOJPROB
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It keeps the plan in "Adding languages later": the Lojprob repository's six lessons and all 25 drills.
+
+*Lessons.* The six long lessons are split into 19 short ones, so that each brings one new thing. Unit 1, measuring belief: decibans, the rough words. Unit 2, saying how sure you are: the number itself, ranges and questions, a belief as a claim, whose belief it is, other times and percent. Unit 3, adding evidence: the weight of a clue, changing your mind out loud. Unit 4, the overlap habit: overlaps, two clues, clues weighed after others, a third clue. Unit 5, counts: from a count to a belief, picturing a crowd. Unit 6, traps: wrong numbers, wrong places. Unit 7, out loud: talking it over, and the capstone.
+
+*Writing a change of mind.* A new card type tells a story in English and asks for the whole passage in Lojprob. The app reads it, looks for traps, follows the total and shows where the sum goes wrong. The capstone uses it without a story: a belief of your own, moved by three or more clues.
+
+*Reading Lojprob in the app.* The Lab's Lojban tab gets a Lojprob side, which shows what a text claims in decibans, odds and percent, points out traps, and adds up a change of mind. The rules for claims and traps are carried over from the repository's Python tools and held to its own records.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

@@ -41,6 +41,7 @@ export function shownLojban(courses: readonly CourseDef[]): { where: string; tex
         else if (k.kind === 'listen') bare(k.id, k.text, ...(k.hear ?? []));
         else if (k.kind === 'say') bare(k.id, k.text);
         else if (k.kind === 'write' || k.kind === 'think') bare(k.id, k.kind === 'think' ? k.ask : undefined, k.answer, ...(k.also ?? []));
+        else if (k.kind === 'update') bare(k.id, ...k.solution);
       }
     }
   }

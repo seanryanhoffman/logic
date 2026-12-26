@@ -417,6 +417,12 @@ function checkCard(card: CardDef): string[] {
         if (!text(card.en)) e.push('needs its English');
         e.push(...bareLojban(card.answer, 'answer'));
         if (card.also !== undefined && (!Array.isArray(card.also) || !card.also.every((a) => !bareLojban(a, 'also').length))) e.push('also must be a list of plain Lojban');
+        if (card.kind === 'write' && card.lang !== undefined && card.lang !== 'lojprob') e.push('lang can only be "lojprob"');
+        break;
+      case 'update':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!Array.isArray(card.solution) || card.solution.length < 3 || card.solution.some((s) => bareLojban(s, 'solution').length || /^\.?i(\s|$)/.test(s))) e.push('the solution needs at least three sentences of plain Lojprob, without «.i»');
+        if (card.own !== undefined && !(Number.isInteger(card.own) && card.own > 0)) e.push('own is how many clues the learner has to use');
         break;
     }
   } catch (err) {
