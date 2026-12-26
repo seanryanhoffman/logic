@@ -757,3 +757,44 @@ pre.commands.sql { white-space: pre-wrap; overflow-wrap: anywhere; }
 .form-now .next { color: var(--gold); border-bottom: 2px solid var(--gold); }
 .split { font: 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
 .split b { color: var(--gold); border: 1px solid var(--gold); border-radius: 4px; padding: 0 4px; margin: 0 3px; }
+
+/* Metalogic: sets, formulas about numbers, resolution, structures, proofs in words */
+.set-line { margin: 8px 0 12px; }
+.set-line .logic-input, .set-field .logic-input { display: block; }
+.set-said { margin: 4px 0 0; padding-left: 10px; border-left: 3px solid var(--line); overflow-wrap: anywhere; }
+.set-said.yes { border-left-color: var(--green); }
+.set-said.no { border-left-color: var(--warm); }
+.set-said.slip { color: var(--muted); font-size: 14px; }
+.set-field { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; margin: 8px 0; }
+.set-field > .logic-input:only-child { grid-column: 1 / -1; }
+.asked { margin: 8px 0; padding-left: 1.2rem; }
+.number-strip { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.number-strip span { min-width: 1.9rem; padding: 3px 4px; text-align: center; border: 1px solid var(--line-soft); border-radius: 6px; color: var(--muted); }
+.number-strip .on { color: var(--ink); border-color: var(--gold); background: rgba(212, 168, 75, 0.16); font-weight: 600; }
+.code-strip { display: flex; flex-wrap: wrap; gap: 3px; margin: 10px 0 6px; }
+.code-strip span { display: grid; justify-items: center; min-width: 1.6rem; padding: 2px 3px; border: 1px solid var(--line-soft); border-radius: 6px; background: var(--panel2); }
+.code-strip b { font-weight: 500; font-size: 17px; }
+.code-strip i { font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+.math.long { overflow-wrap: anywhere; }
+.wide-input { width: 100%; }
+.refutation { list-style: none; margin: 10px 0; padding: 0; }
+.refutation li { display: grid; grid-template-columns: 1.6rem auto 1fr; gap: 4px 12px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line-soft); }
+.refutation li > .small { justify-self: end; text-align: right; }
+.refutation .num, .lines.prose .num { color: var(--muted); font-size: 13px; }
+.refutation .done .math { color: var(--green); }
+.refutation.pick li { display: block; padding: 3px 0; border: 0; }
+.refutation.pick button { display: grid; grid-template-columns: 1.6rem auto 1fr; gap: 4px 12px; align-items: baseline; width: 100%; text-align: left; border-radius: 10px; }
+.refutation.pick button > .small { justify-self: end; text-align: right; }
+.refutation.pick button.on { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.machine-svg.structure .mark { font-size: 12px; fill: var(--gold); }
+.asks-in { list-style: none; margin: 8px 0; padding: 0; }
+.asks-in li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line-soft); }
+.asks-in .yes, .tag.yes { color: var(--green); }
+.asks-in .no, .tag.no { color: var(--warm); }
+.tag { font: 13px var(--sans, system-ui); margin-left: 8px; }
+.lines.prose button { font: inherit; white-space: normal; display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.lines.prose.pool button { grid-template-columns: 1fr; }
+.proof-steps { padding-left: 1.4rem; }
+.proof-steps li { margin: 6px 0; }
+.clausing { margin: 10px 0; padding-left: 10px; border-left: 3px solid var(--line); }
+.clausing p, .clausing ul { margin: 4px 0; }

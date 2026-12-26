@@ -1,0 +1,988 @@
+[
+ {
+  "id": "metalogic/members",
+  "title": "Sets and members",
+  "summary": "A set is settled by its members alone: order and repeats don’t matter, and a set can be a member of another.",
+  "decks": [
+   "members"
+  ],
+  "needs": [
+   "fol/soundness-completeness",
+   "automata/more-impossible"
+  ],
+  "same": [
+   "python/sets"
+  ]
+ },
+ {
+  "id": "metalogic/parts",
+  "title": "Subsets and the power set",
+  "summary": "A ⊆ B when everything in A is in B; the power set 𝒫(A) has all parts of A as its members.",
+  "decks": [
+   "parts"
+  ],
+  "needs": [
+   "metalogic/members",
+   "fol/quantifier"
+  ]
+ },
+ {
+  "id": "metalogic/combining",
+  "title": "Union, intersection, difference",
+  "summary": "∪ goes with or, ∩ with and, \\ with and-not; laws about sets are laws of logic.",
+  "decks": [
+   "combining"
+  ],
+  "needs": [
+   "metalogic/parts",
+   "fol/and-not",
+   "fol/or"
+  ],
+  "same": [
+   "fol/tautology"
+  ]
+ },
+ {
+  "id": "metalogic/pairs",
+  "title": "Pairs and relations as sets",
+  "summary": "An ordered pair ⟨a, b⟩ keeps its order, and a relation is nothing but a set of pairs.",
+  "decks": [
+   "pairs"
+  ],
+  "needs": [
+   "metalogic/combining",
+   "fol/model"
+  ],
+  "same": [
+   "fol/relations",
+   "sql/keys"
+  ]
+ },
+ {
+  "id": "metalogic/kinds-of-relation",
+  "title": "Orders and equivalence relations",
+  "summary": "Reflexive, symmetric and transitive together make an equivalence, which cuts a set into groups.",
+  "decks": [
+   "kinds-of-relation"
+  ],
+  "needs": [
+   "metalogic/pairs",
+   "fol/relations"
+  ]
+ },
+ {
+  "id": "metalogic/functions",
+  "title": "Functions as sets of pairs",
+  "summary": "A function gives every member of A exactly one value in B; one-to-one never uses a value twice, onto uses them all.",
+  "decks": [
+   "functions"
+  ],
+  "needs": [
+   "metalogic/pairs"
+  ],
+  "same": [
+   "python/calling"
+  ]
+ },
+ {
+  "id": "metalogic/russell",
+  "title": "Russell’s paradox",
+  "summary": "“The set of all sets that aren’t in themselves” can’t exist, so not every condition makes a set.",
+  "decks": [
+   "russell"
+  ],
+  "needs": [
+   "metalogic/members",
+   "metalogic/parts",
+   "fol/contradiction"
+  ],
+  "same": [
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "metalogic/same-size",
+  "title": "The same size",
+  "summary": "Two sets have the same size when there’s a bijection between them, and this works without counting.",
+  "decks": [
+   "same-size"
+  ],
+  "needs": [
+   "metalogic/functions"
+  ]
+ },
+ {
+  "id": "metalogic/lists",
+  "title": "Countable sets",
+  "summary": "A set is countable when its members can be put in a list in which each comes at some finite place.",
+  "decks": [
+   "lists"
+  ],
+  "needs": [
+   "metalogic/same-size"
+  ],
+  "same": [
+   "automata/more-impossible"
+  ]
+ },
+ {
+  "id": "metalogic/zigzag",
+  "title": "Listing pairs",
+  "summary": "Going through an endless table by its diagonals gives every pair a finite place, so pairs and fractions are countable.",
+  "decks": [
+   "zigzag"
+  ],
+  "needs": [
+   "metalogic/lists"
+  ]
+ },
+ {
+  "id": "metalogic/diagonal",
+  "title": "The diagonal argument",
+  "summary": "From any list of endless rows of 0s and 1s you can make a row that isn’t on it, by changing the diagonal.",
+  "decks": [
+   "diagonal"
+  ],
+  "needs": [
+   "metalogic/zigzag",
+   "metalogic/russell"
+  ]
+ },
+ {
+  "id": "metalogic/bigger",
+  "title": "Cantor’s theorem",
+  "summary": "The power set of any set is bigger than the set, so there’s no biggest size.",
+  "decks": [
+   "bigger"
+  ],
+  "needs": [
+   "metalogic/diagonal",
+   "metalogic/parts"
+  ],
+  "same": [
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "metalogic/more-questions",
+  "title": "There are more questions than programs",
+  "summary": "Programs are countable and sets of numbers aren’t, so most sets have no program that decides them, and no formula that defines them.",
+  "decks": [
+   "more-questions"
+  ],
+  "needs": [
+   "metalogic/bigger",
+   "metalogic/lists"
+  ],
+  "same": [
+   "automata/no-machine",
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "metalogic/induction",
+  "title": "Induction",
+  "summary": "If 0 has a property and it passes from each number to the next, every number has it.",
+  "decks": [
+   "induction"
+  ],
+  "needs": [
+   "metalogic/lists",
+   "fol/arbitrary-object"
+  ],
+  "same": [
+   "algorithms/invariants",
+   "python/recursion"
+  ]
+ },
+ {
+  "id": "metalogic/strong",
+  "title": "Strong induction",
+  "summary": "In the step you may use the claim for all smaller numbers, not only for the one before.",
+  "decks": [
+   "strong"
+  ],
+  "needs": [
+   "metalogic/induction"
+  ]
+ },
+ {
+  "id": "metalogic/on-formulas",
+  "title": "Induction on formulas",
+  "summary": "What holds of the atomic formulas and passes through every way of building one holds of all formulas.",
+  "decks": [
+   "on-formulas"
+  ],
+  "needs": [
+   "metalogic/strong",
+   "fol/tfl-syntax"
+  ],
+  "same": [
+   "python/formulas"
+  ]
+ },
+ {
+  "id": "metalogic/definitions",
+  "title": "Definition by recursion on formulas",
+  "summary": "To define something for every formula, say it for the letters and for each connective; that works because a formula can be read in one way only.",
+  "decks": [
+   "definitions"
+  ],
+  "needs": [
+   "metalogic/on-formulas",
+   "fol/truth-table"
+  ],
+  "same": [
+   "python/formulas"
+  ]
+ },
+ {
+  "id": "metalogic/only-letters",
+  "title": "Only what occurs matters",
+  "summary": "Two valuations that agree on the letters of a formula give it the same value, so a finite table decides.",
+  "decks": [
+   "only-letters"
+  ],
+  "needs": [
+   "metalogic/definitions"
+  ],
+  "same": [
+   "fol/tfl-entailment"
+  ]
+ },
+ {
+  "id": "metalogic/enough",
+  "title": "Enough connectives",
+  "summary": "¬ and ∧ can say everything about truth values, and so can one connective alone; ∧, ∨ and → without ¬ can’t.",
+  "decks": [
+   "enough"
+  ],
+  "needs": [
+   "metalogic/only-letters",
+   "fol/truth-function"
+  ],
+  "same": [
+   "computers/any-table"
+  ]
+ },
+ {
+  "id": "metalogic/structure",
+  "title": "Structures",
+  "summary": "A structure is a non-empty set with, for each name, a member of it and, for each predicate, a set of tuples from it.",
+  "decks": [
+   "structure"
+  ],
+  "needs": [
+   "metalogic/pairs",
+   "fol/model",
+   "metalogic/definitions"
+  ],
+  "same": [
+   "fol/model",
+   "sql/keys"
+  ]
+ },
+ {
+  "id": "metalogic/truth",
+  "title": "Truth in a structure",
+  "summary": "Truth is defined along the formula; free variables get their values from an assignment, and ∀ and ∃ change it at one place.",
+  "decks": [
+   "truth"
+  ],
+  "needs": [
+   "metalogic/structure",
+   "fol/truth-in-model"
+  ],
+  "same": [
+   "fol/truth-in-model",
+   "lojban/lojban-variables"
+  ]
+ },
+ {
+  "id": "metalogic/expressing",
+  "title": "Definable sets",
+  "summary": "A formula with a free variable picks out a set of things in a structure: those that it’s true of.",
+  "decks": [
+   "expressing"
+  ],
+  "needs": [
+   "metalogic/truth",
+   "fol/identity"
+  ],
+  "same": [
+   "sql/columns"
+  ]
+ },
+ {
+  "id": "metalogic/same-shape",
+  "title": "Isomorphism",
+  "summary": "An isomorphism matches two structures so that all relations are kept; then the same sentences are true in both.",
+  "decks": [
+   "same-shape"
+  ],
+  "needs": [
+   "metalogic/expressing",
+   "metalogic/same-size"
+  ]
+ },
+ {
+  "id": "metalogic/cannot-say",
+  "title": "Not definable",
+  "summary": "If a structure can be moved onto itself so that x lands on y, no formula tells x and y apart.",
+  "decks": [
+   "cannot-say"
+  ],
+  "needs": [
+   "metalogic/same-shape",
+   "metalogic/enough"
+  ],
+  "same": [
+   "automata/apart"
+  ]
+ },
+ {
+  "id": "metalogic/theories",
+  "title": "Theories and axioms",
+  "summary": "A theory is a set of sentences closed under what follows; axioms pin down its models, and can never tell isomorphic ones apart.",
+  "decks": [
+   "theories"
+  ],
+  "needs": [
+   "metalogic/truth",
+   "metalogic/same-shape"
+  ],
+  "same": [
+   "sql/keys"
+  ]
+ },
+ {
+  "id": "metalogic/two-signs",
+  "title": "⊢ and ⊨",
+  "summary": "⊢ says there’s a proof, ⊨ says no structure is a counterexample; that they agree is a theorem, not a definition.",
+  "decks": [
+   "two-signs"
+  ],
+  "needs": [
+   "metalogic/theories",
+   "fol/provability"
+  ],
+  "same": [
+   "fol/soundness-completeness"
+  ]
+ },
+ {
+  "id": "metalogic/what-a-line-says",
+  "title": "Each line follows from its open assumptions",
+  "summary": "A line claims only that it follows from the premises and the assumptions still open there; proving that for every line proves soundness.",
+  "decks": [
+   "what-a-line-says"
+  ],
+  "needs": [
+   "metalogic/two-signs",
+   "metalogic/strong"
+  ],
+  "same": [
+   "algorithms/invariants"
+  ]
+ },
+ {
+  "id": "metalogic/rule-by-rule",
+  "title": "Soundness of the connective rules",
+  "summary": "For each rule: if the lines it cites follow from what they rest on, so does the new line.",
+  "decks": [
+   "rule-by-rule"
+  ],
+  "needs": [
+   "metalogic/what-a-line-says",
+   "fol/cases"
+  ]
+ },
+ {
+  "id": "metalogic/nobody-in-particular",
+  "title": "Why ∀I and ∃E have conditions",
+  "summary": "A name that occurs in nothing the line rests on may stand for anything, which is exactly what ∀I and ∃E need.",
+  "decks": [
+   "nobody-in-particular"
+  ],
+  "needs": [
+   "metalogic/rule-by-rule",
+   "metalogic/only-letters",
+   "fol/arbitrary-object",
+   "fol/witness"
+  ]
+ },
+ {
+  "id": "metalogic/tonk",
+  "title": "Not every rule is allowed",
+  "summary": "A new rule has to be sound, and Prior’s “tonk” shows how one bad pair of rules proves everything.",
+  "decks": [
+   "tonk"
+  ],
+  "needs": [
+   "metalogic/rule-by-rule"
+  ],
+  "same": [
+   "fol/derived-rules"
+  ]
+ },
+ {
+  "id": "metalogic/what-soundness-gives",
+  "title": "Consistency and unprovability",
+  "summary": "Soundness means that a model proves consistency and a counter-model proves that there is no proof.",
+  "decks": [
+   "what-soundness-gives"
+  ],
+  "needs": [
+   "metalogic/nobody-in-particular",
+   "metalogic/tonk"
+  ],
+  "same": [
+   "sql/transactions"
+  ]
+ },
+ {
+  "id": "metalogic/the-plan",
+  "title": "Completeness as a question about models",
+  "summary": "Completeness is the same as: every consistent set of sentences has a model.",
+  "decks": [
+   "the-plan"
+  ],
+  "needs": [
+   "metalogic/what-soundness-gives"
+  ],
+  "same": [
+   "fol/soundness-completeness"
+  ]
+ },
+ {
+  "id": "metalogic/consistent-sets",
+  "title": "Working with consistent sets",
+  "summary": "To a consistent set you can always add φ or ¬φ, and a proof uses only finitely many premises.",
+  "decks": [
+   "consistent-sets"
+  ],
+  "needs": [
+   "metalogic/the-plan"
+  ]
+ },
+ {
+  "id": "metalogic/answers-everything",
+  "title": "Lindenbaum’s lemma",
+  "summary": "Go through all sentences one by one and add each or its negation: a consistent set grows into one that decides everything.",
+  "decks": [
+   "answers-everything"
+  ],
+  "needs": [
+   "metalogic/consistent-sets",
+   "metalogic/more-questions"
+  ],
+  "same": [
+   "probability/worlds"
+  ]
+ },
+ {
+  "id": "metalogic/read-off",
+  "title": "Completeness of truth-functional logic",
+  "summary": "In a finished set, call a letter true if it’s in the set; then exactly the sentences in the set are true.",
+  "decks": [
+   "read-off"
+  ],
+  "needs": [
+   "metalogic/answers-everything",
+   "metalogic/only-letters"
+  ]
+ },
+ {
+  "id": "metalogic/witnesses",
+  "title": "Henkin witnesses",
+  "summary": "For each formula ∃x φ add a new name c and the sentence ∃x φ → φ(c); that never leads to a contradiction.",
+  "decks": [
+   "witnesses"
+  ],
+  "needs": [
+   "metalogic/answers-everything",
+   "metalogic/nobody-in-particular"
+  ]
+ },
+ {
+  "id": "metalogic/model-of-names",
+  "title": "The term model",
+  "summary": "Take the names as the domain and let F be true of c when F(c) is in the finished set; if c = d is in it, c and d count as one thing.",
+  "decks": [
+   "model-of-names"
+  ],
+  "needs": [
+   "metalogic/witnesses",
+   "metalogic/read-off",
+   "metalogic/kinds-of-relation"
+  ]
+ },
+ {
+  "id": "metalogic/compactness",
+  "title": "Compactness",
+  "summary": "If every finite part of a set of sentences has a model, the whole set has one.",
+  "decks": [
+   "compactness"
+  ],
+  "needs": [
+   "metalogic/model-of-names"
+  ],
+  "same": [
+   "algorithms/spanning"
+  ]
+ },
+ {
+  "id": "metalogic/beyond-numbers",
+  "title": "Non-standard numbers",
+  "summary": "There are structures in which everything true of the natural numbers is true, but which contain a number bigger than 0, 1, 2 and all the rest.",
+  "decks": [
+   "beyond-numbers"
+  ],
+  "needs": [
+   "metalogic/compactness",
+   "metalogic/theories",
+   "metalogic/same-shape"
+  ]
+ },
+ {
+  "id": "metalogic/skolem",
+  "title": "The Löwenheim–Skolem theorem",
+  "summary": "What has a model has a countable one; so even set theory, which proves that uncountable sets exist, has a countable model.",
+  "decks": [
+   "skolem"
+  ],
+  "needs": [
+   "metalogic/model-of-names",
+   "metalogic/more-questions",
+   "metalogic/beyond-numbers"
+  ]
+ },
+ {
+  "id": "metalogic/clauses",
+  "title": "Clauses",
+  "summary": "Any sentence of TFL can be turned into a list of clauses: ors of letters and negated letters, all of which hold.",
+  "decks": [
+   "clauses"
+  ],
+  "needs": [
+   "metalogic/enough"
+  ],
+  "same": [
+   "algorithms/sat"
+  ]
+ },
+ {
+  "id": "metalogic/resolution",
+  "title": "Resolution",
+  "summary": "From A ∨ (rest) and ¬A ∨ (other rest) you get both rests joined; deriving the empty clause shows a contradiction.",
+  "decks": [
+   "resolution"
+  ],
+  "needs": [
+   "metalogic/clauses",
+   "fol/contradiction"
+  ]
+ },
+ {
+  "id": "metalogic/always-found",
+  "title": "Resolution is complete for refutations",
+  "summary": "If clauses can’t be true together, resolution reaches □; in TFL there are only finitely many clauses, so the search always ends.",
+  "decks": [
+   "always-found"
+  ],
+  "needs": [
+   "metalogic/resolution",
+   "metalogic/compactness"
+  ],
+  "same": [
+   "algorithms/sat"
+  ]
+ },
+ {
+  "id": "metalogic/matching-terms",
+  "title": "Unification",
+  "summary": "Two literals match if their variables can be filled in so that both become the same; one takes the most general way.",
+  "decks": [
+   "matching-terms"
+  ],
+  "needs": [
+   "metalogic/resolution",
+   "prolog/terms",
+   "prolog/matching"
+  ],
+  "same": [
+   "prolog/matching"
+  ]
+ },
+ {
+  "id": "metalogic/skolem-functions",
+  "title": "Skolem functions",
+  "summary": "∃ becomes a new name, or a new function of the variables of the ∀s around it; the result is satisfiable exactly when the original was.",
+  "decks": [
+   "skolem-functions"
+  ],
+  "needs": [
+   "metalogic/matching-terms",
+   "metalogic/witnesses"
+  ]
+ },
+ {
+  "id": "metalogic/full-prover",
+  "title": "Resolution for first-order logic",
+  "summary": "With unification, resolution and factoring refute every contradictory set of clauses, but on others the search may never end.",
+  "decks": [
+   "full-prover"
+  ],
+  "needs": [
+   "metalogic/skolem-functions",
+   "metalogic/always-found",
+   "automata/more-impossible"
+  ]
+ },
+ {
+  "id": "metalogic/prolog-inside",
+  "title": "Prolog as resolution",
+  "summary": "A Prolog clause has one positive literal at most, a query is a denial, and Prolog searches depth first, which is quick but not complete.",
+  "decks": [
+   "prolog-inside"
+  ],
+  "needs": [
+   "metalogic/full-prover",
+   "prolog/search"
+  ],
+  "same": [
+   "prolog/search",
+   "prolog/order"
+  ]
+ },
+ {
+  "id": "metalogic/from-nothing",
+  "title": "Primitive recursive functions",
+  "summary": "From zero, next, and “the i-th argument”, composition and recursion build nearly every function one meets.",
+  "decks": [
+   "from-nothing"
+  ],
+  "needs": [
+   "metalogic/on-formulas",
+   "metalogic/functions"
+  ],
+  "same": [
+   "python/recursion",
+   "computers/nand"
+  ]
+ },
+ {
+  "id": "metalogic/yes-and-no",
+  "title": "Primitive recursive tests",
+  "summary": "A test is a function to 0 and 1; and, or, not and “is there one below n?” stay primitive recursive.",
+  "decks": [
+   "yes-and-no"
+  ],
+  "needs": [
+   "metalogic/from-nothing"
+  ]
+ },
+ {
+  "id": "metalogic/too-fast",
+  "title": "Beyond primitive recursion",
+  "summary": "By a diagonal, or by Ackermann’s function, there are computable functions that aren’t primitive recursive; searching without limit gives them all.",
+  "decks": [
+   "too-fast"
+  ],
+  "needs": [
+   "metalogic/yes-and-no",
+   "metalogic/diagonal"
+  ],
+  "same": [
+   "algorithms/growth",
+   "automata/universal"
+  ]
+ },
+ {
+  "id": "metalogic/listable-sets",
+  "title": "Decidable and listable sets",
+  "summary": "A set is decidable exactly when both it and its complement can be listed.",
+  "decks": [
+   "listable-sets"
+  ],
+  "needs": [
+   "metalogic/too-fast"
+  ],
+  "same": [
+   "automata/more-impossible"
+  ]
+ },
+ {
+  "id": "metalogic/no-method",
+  "title": "First-order logic is undecidable",
+  "summary": "A machine’s run can be described by sentences, so a method that decides what follows would decide the halting problem.",
+  "decks": [
+   "no-method"
+  ],
+  "needs": [
+   "metalogic/listable-sets",
+   "metalogic/full-prover",
+   "automata/halting"
+  ],
+  "same": [
+   "fol/soundness-completeness"
+  ]
+ },
+ {
+  "id": "metalogic/own-text",
+  "title": "Self-reference in programs",
+  "summary": "Put a text into itself, in quotes: the result speaks about itself without a circle.",
+  "decks": [
+   "own-text"
+  ],
+  "needs": [
+   "metalogic/too-fast",
+   "fol/use-mention"
+  ],
+  "same": [
+   "automata/universal"
+  ]
+ },
+ {
+  "id": "metalogic/about-numbers",
+  "title": "The language of arithmetic",
+  "summary": "With 0, ′, +, × and < one can say what even, prime and much more is, by formulas true of exactly these numbers.",
+  "decks": [
+   "about-numbers"
+  ],
+  "needs": [
+   "metalogic/expressing",
+   "metalogic/yes-and-no"
+  ]
+ },
+ {
+  "id": "metalogic/theory-q",
+  "title": "Robinson arithmetic Q",
+  "summary": "Eight axioms say how ′, +, × and < work; they prove every single calculation, but few general laws.",
+  "decks": [
+   "theory-q"
+  ],
+  "needs": [
+   "metalogic/about-numbers",
+   "metalogic/from-nothing",
+   "metalogic/theories"
+  ]
+ },
+ {
+  "id": "metalogic/with-induction",
+  "title": "Peano arithmetic",
+  "summary": "PA is Q with an axiom of induction for every formula, and it proves nearly all of ordinary number theory.",
+  "decks": [
+   "with-induction"
+  ],
+  "needs": [
+   "metalogic/theory-q",
+   "metalogic/induction"
+  ],
+  "same": [
+   "algorithms/invariants"
+  ]
+ },
+ {
+  "id": "metalogic/formula-numbers",
+  "title": "Gödel numbers",
+  "summary": "Every row of signs gets a number, so statements about formulas and proofs become statements about numbers.",
+  "decks": [
+   "formula-numbers"
+  ],
+  "needs": [
+   "metalogic/with-induction",
+   "metalogic/zigzag"
+  ],
+  "same": [
+   "computers/instruction-bits",
+   "computers/letters"
+  ]
+ },
+ {
+  "id": "metalogic/q-knows",
+  "title": "Representability",
+  "summary": "For every computable question there’s a formula for which Q proves the right answer in each single case.",
+  "decks": [
+   "q-knows"
+  ],
+  "needs": [
+   "metalogic/formula-numbers",
+   "metalogic/theory-q",
+   "metalogic/listable-sets"
+  ]
+ },
+ {
+  "id": "metalogic/self-sentence",
+  "title": "The fixed-point lemma",
+  "summary": "For every formula φ(x) there’s a sentence G for which it can be proved that G holds exactly when φ is true of G’s own number.",
+  "decks": [
+   "self-sentence"
+  ],
+  "needs": [
+   "metalogic/q-knows",
+   "metalogic/own-text"
+  ]
+ },
+ {
+  "id": "metalogic/first-theorem",
+  "title": "Gödel’s first incompleteness theorem",
+  "summary": "Every consistent theory that a program can check and that contains Q leaves some sentence of arithmetic neither proved nor refuted.",
+  "decks": [
+   "first-theorem"
+  ],
+  "needs": [
+   "metalogic/self-sentence",
+   "metalogic/listable-sets"
+  ],
+  "same": [
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "metalogic/truth-undefinable",
+  "title": "Tarski’s theorem",
+  "summary": "No formula of arithmetic is true of exactly the numbers of true sentences, or the liar’s paradox would arise.",
+  "decks": [
+   "truth-undefinable"
+  ],
+  "needs": [
+   "metalogic/first-theorem"
+  ],
+  "same": [
+   "lojban/subjective-numbers"
+  ]
+ },
+ {
+  "id": "metalogic/second-theorem",
+  "title": "Gödel’s second incompleteness theorem",
+  "summary": "A consistent theory that’s strong enough can’t prove its own consistency.",
+  "decks": [
+   "second-theorem"
+  ],
+  "needs": [
+   "metalogic/first-theorem",
+   "metalogic/what-soundness-gives"
+  ]
+ },
+ {
+  "id": "metalogic/minds",
+  "title": "What incompleteness means",
+  "summary": "The theorems are about formal theories of numbers; they don’t show that anything goes, or that minds beat machines.",
+  "decks": [
+   "minds"
+  ],
+  "needs": [
+   "metalogic/second-theorem",
+   "metalogic/no-method"
+  ]
+ },
+ {
+  "id": "metalogic/model-checker",
+  "title": "A model checker",
+  "summary": "Truth in a structure, written as a function that follows the shape of the sentence.",
+  "decks": [
+   "model-checker"
+  ],
+  "needs": [
+   "metalogic/truth",
+   "metalogic/definitions"
+  ],
+  "same": [
+   "python/recursion",
+   "fol/model"
+  ]
+ },
+ {
+  "id": "metalogic/counterexamples",
+  "title": "Searching all small structures",
+  "summary": "To show that something doesn’t follow, go through all structures with one thing, two things, and so on.",
+  "decks": [
+   "counterexamples"
+  ],
+  "needs": [
+   "metalogic/model-checker"
+  ],
+  "same": [
+   "fol/counter-model",
+   "python/generators",
+   "algorithms/growth"
+  ]
+ },
+ {
+  "id": "metalogic/clause-machine",
+  "title": "Clause form as a program",
+  "summary": "Four small functions, one for each step: get rid of arrows, push ¬ inward, open quantifiers, cut into clauses.",
+  "decks": [
+   "clause-machine"
+  ],
+  "needs": [
+   "metalogic/skolem-functions",
+   "metalogic/counterexamples"
+  ],
+  "same": [
+   "python/cases"
+  ]
+ },
+ {
+  "id": "metalogic/resolver",
+  "title": "A resolution prover",
+  "summary": "Keep a heap of waiting clauses, take the shortest, and combine it with all that came before until □ turns up.",
+  "decks": [
+   "resolver"
+  ],
+  "needs": [
+   "metalogic/clause-machine",
+   "metalogic/matching-terms"
+  ],
+  "same": [
+   "algorithms/heaps",
+   "prolog/matching"
+  ]
+ },
+ {
+  "id": "metalogic/against-the-app",
+  "title": "Testing a prover",
+  "summary": "Two methods that can each only say one thing, run together, and compared with a prover written by someone else.",
+  "decks": [
+   "against-the-app"
+  ],
+  "needs": [
+   "metalogic/resolver",
+   "metalogic/counterexamples"
+  ],
+  "same": [
+   "automata/engine-run"
+  ]
+ },
+ {
+  "id": "metalogic/prolog-in-prolog",
+  "title": "A meta-interpreter",
+  "summary": "Three clauses are enough to write Prolog in Prolog, since programs and goals are ordinary terms.",
+  "decks": [
+   "prolog-in-prolog"
+  ],
+  "needs": [
+   "metalogic/prolog-inside",
+   "metalogic/own-text"
+  ],
+  "same": [
+   "prolog/terms",
+   "automata/universal"
+  ]
+ },
+ {
+  "id": "metalogic/better-prolog",
+  "title": "Changing the search",
+  "summary": "Run the interpreter with a limit on depth, and raise the limit step by step: then nothing that follows is missed.",
+  "decks": [
+   "better-prolog"
+  ],
+  "needs": [
+   "metalogic/prolog-in-prolog"
+  ],
+  "same": [
+   "algorithms/bfs"
+  ]
+ }
+]

@@ -58,8 +58,9 @@ async function lessonHolds(d: DeckDef): Promise<void> {
 }
 
 /** Runs every program of one part of the course in the real Prolog. The parts run side by side. */
-export function provePart(part: number, of: number): void {
-  for (const d of prologCourse.decks.filter((_, i) => i % of === part - 1)) {
+export function provePart(part: number, of: number, course = prologCourse): void {
+  for (const d of course.decks.filter((_, i) => i % of === part - 1)) {
+    if (course !== prologCourse && !d.lesson?.some((b) => typeof b !== 'string' && 'prolog' in b) && !d.cards.some((c) => ['program', 'predict', 'query'].includes(c.kind))) continue;
     it(`${d.id}: every program and reply is what Prolog says`, async () => {
       await lessonHolds(d);
       for (const c of d.cards) await cardHolds(c);

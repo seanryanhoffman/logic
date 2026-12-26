@@ -296,6 +296,20 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *In the Lab.* A Machines tab: write a machine, an expression or a grammar, see it drawn, try words on it step by step, turn one form into another, and ask whether two of them are the same.
 
+## COURSE 11 SYLLABUS: METALOGIC
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It fills in the outline of Course 11 and changes nothing in it.
+
+*The material.* Richard Zach's two books from the Open Logic Project, "Sets, Logic, Computation" (Fall 2025) and "Incompleteness and Computability", both CC BY 4.0 (checked 2026-12-26). They use the notation of forall x, so everything from Course 1 carries over. The lessons follow their order and their proofs, shortened and retold for reading on a phone, with the credit on the course page. Resolution (Unit 7) isn't in them; those lessons are our own.
+
+*Where it starts and ends.* Until now you've used logic. Here logic itself is what you study: what does it mean for a rule to be right, does the proof system find everything that follows, and are there truths that no proof reaches? It starts with sets, because every definition is written in them, and ends with three programs of yours: a checker of truth tables and models, a prover, and a Prolog written in Prolog.
+
+*Unit outline.* Unit 1, sets: members, parts, combining sets, pairs and relations, functions, the set that breaks everything (Russell). Unit 2, infinity: the same size, lists without end, the zigzag, the diagonal, always something bigger, more questions than programs. Unit 3, proofs about every formula: induction on numbers, induction on formulas, definitions that follow the formula, how many connectives you need. Unit 4, structures: what a model is as a set, truth defined exactly, what a formula can say and what it can't, theories and their models, structures of the same shape. Unit 5, soundness: following and proving, rule by rule, the whole proof, why the rules for quantifiers have conditions. Unit 6, completeness: the plan, sets that answer everything, a witness for every "there is", the model made of names, then what follows: compactness, numbers beyond all numbers, Skolem's paradox. Unit 7, proof by machine: clauses, resolution, matching with variables, getting rid of quantifiers, what Prolog does with it. Unit 8, computing: functions built from almost nothing, one that grows too fast, sets that can only be listed, no method decides what follows. Unit 9, incompleteness: the language of arithmetic, proofs in a small theory of numbers, formulas as numbers, a sentence about itself, the first and second theorem, truth can't be defined, and what all this does and doesn't say about minds and machines. Unit 10, the projects.
+
+*How you practise.* Five new card kinds. You write sets, and the app works out whether they're right. You build a structure in which given sentences are true and others false. You write a formula that's true of exactly the right things, in a drawn structure or among the numbers. You refute a set of clauses by resolution, tapping which two to combine. And you put the steps of a proof in order: the app knows which step needs which, so every right order counts, and it says when a step comes too early or doesn't belong. The proof checker learns the language of arithmetic, so you write real proofs about numbers. The programs are in Python and Prolog, as before.
+
+*In the Lab.* A Metalogic tab with three sides: a calculator for sets, formulas about numbers (which numbers make it true, and which number the formula itself is), and a prover that shows each step.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

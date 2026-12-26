@@ -1,8 +1,10 @@
 // Formulas of TFL and FOL, following forall x: Calgary (chapters 6 and 27).
 // Sentence letters are predicates with no arguments. Names are a–r, variables s–z, each with
-// optional digit subscripts. There are no function symbols.
+// optional digit subscripts. The language of arithmetic (Course 11, following Open Logic) adds terms
+// made with 0, ′ (the next number), + and ×, and the predicate <; the parser reads them only when asked.
 
-export type Term = { k: 'name'; s: string } | { k: 'var'; s: string };
+export type FnSymbol = '0' | '′' | '+' | '×';
+export type Term = { k: 'name'; s: string } | { k: 'var'; s: string } | { k: 'fn'; s: FnSymbol; args: Term[] };
 
 export type Formula =
   | { k: 'pred'; p: string; args: Term[] }
@@ -36,7 +38,23 @@ export function isVariableSymbol(s: string): boolean {
 }
 
 export function termEq(x: Term, y: Term): boolean {
-  return x.k === y.k && x.s === y.s;
+  if (x.k !== y.k || x.s !== y.s) return false;
+  return x.k !== 'fn' || x.args.every((t, i) => termEq(t, (y as typeof x).args[i]));
+}
+
+/** Calls `see` on every name and variable of a term. */
+export function eachSymbol(t: Term, see: (x: Exclude<Term, { k: 'fn' }>) => void): void {
+  if (t.k === 'fn') t.args.forEach((a) => eachSymbol(a, see));
+  else see(t);
+}
+
+/** A term that names one thing: no variables in it. */
+export function isClosed(t: Term): boolean {
+  return t.k === 'name' || (t.k === 'fn' && t.args.every(isClosed));
+}
+
+export function mapTerm(t: Term, f: (x: Exclude<Term, { k: 'fn' }>) => Term): Term {
+  return t.k === 'fn' ? { ...t, args: t.args.map((a) => mapTerm(a, f)) } : f(t);
 }
 
 /** Structural equality. Bracket style never matters: formulas are compared as trees. */
@@ -69,7 +87,7 @@ export function equal(x: Formula, y: Formula): boolean {
 
 /** Every name occurring in the formula. */
 export function namesIn(f: Formula, out = new Set<string>()): Set<string> {
-  const t = (x: Term) => x.k === 'name' && out.add(x.s);
+  const t = (x: Term) => eachSymbol(x, (y) => y.k === 'name' && out.add(y.s));
   switch (f.k) {
     case 'pred': f.args.forEach(t); break;
     case 'eq': t(f.l); t(f.r); break;
@@ -82,7 +100,7 @@ export function namesIn(f: Formula, out = new Set<string>()): Set<string> {
 
 /** Variables occurring free. */
 export function freeVars(f: Formula, bound: ReadonlySet<string> = new Set(), out = new Set<string>()): Set<string> {
-  const t = (x: Term) => x.k === 'var' && !bound.has(x.s) && out.add(x.s);
+  const t = (x: Term) => eachSymbol(x, (y) => y.k === 'var' && !bound.has(y.s) && out.add(y.s));
   switch (f.k) {
     case 'pred': f.args.forEach(t); break;
     case 'eq': t(f.l); t(f.r); break;
@@ -100,7 +118,7 @@ export function isSentence(f: Formula): boolean {
 
 /** Replaces every free occurrence of variable v with term t. */
 export function substitute(f: Formula, v: string, t: Term): Formula {
-  const s = (x: Term): Term => (x.k === 'var' && x.s === v ? t : x);
+  const s = (x: Term): Term => mapTerm(x, (y) => (y.k === 'var' && y.s === v ? t : y));
   switch (f.k) {
     case 'pred': return { ...f, args: f.args.map(s) };
     case 'eq': return { k: 'eq', l: s(f.l), r: s(f.r) };
@@ -115,10 +133,11 @@ export function substitute(f: Formula, v: string, t: Term): Formula {
 export function signatureOf(fs: readonly Formula[]): { preds: Map<string, number>; names: Set<string> } {
   const preds = new Map<string, number>();
   const names = new Set<string>();
+  const named = (t: Term) => eachSymbol(t, (x) => x.k === 'name' && names.add(x.s));
   const walk = (f: Formula) => {
     switch (f.k) {
-      case 'pred': preds.set(f.p, f.args.length); f.args.forEach((t) => t.k === 'name' && names.add(t.s)); break;
-      case 'eq': for (const t of [f.l, f.r]) if (t.k === 'name') names.add(t.s); break;
+      case 'pred': preds.set(f.p, f.args.length); f.args.forEach(named); break;
+      case 'eq': named(f.l); named(f.r); break;
       case 'bot': break;
       case 'not': case 'all': case 'ex': walk(f.a); break;
       default: walk(f.a); walk(f.b);

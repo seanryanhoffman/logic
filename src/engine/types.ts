@@ -29,7 +29,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'page'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -109,6 +109,8 @@ export interface ProofCard extends CardBase {
   /** Which rules may be used: TFL's basic rules; TFL's basic and derived rules; those plus FOL's
    *  basic quantifier and identity rules; or everything, quantifier conversion included. */
   rules: 'tfl-basic' | 'tfl' | 'fol-basic' | 'all';
+  /** The sentences are about numbers: 0, ′, +, × and < may be used. */
+  numbers?: true;
   /** A proof that the checker accepts, shown on request. */
   solution: string[];
   hint?: string;
@@ -738,6 +740,76 @@ export interface PageTest {
   stored?: Record<string, string>;
 }
 
+// Cards of the metalogic course (src/meta/). The app works every answer out.
+
+/** Write a set (`answer`), or sets that make every fact true (`find` with `facts`). Sets are written as in src/meta/sets.ts. */
+export interface SetCard extends CardBase {
+  kind: 'set';
+  prompt: string;
+  /** Sets that have a name here. */
+  given?: Record<string, string>;
+  /** What to write out; it may use the names and ∪ ∩ \ × 𝒫. */
+  answer?: string;
+  /** Names of the sets to come up with, and what has to be true of them, such as `A ⊆ B` or `not injective(f)`. */
+  find?: string[];
+  facts?: string[];
+  /** One way to do it, for `find`. */
+  solution?: Record<string, string>;
+  hint?: string;
+  explain?: string;
+}
+
+/** Build a model in which some sentences are true and others false. */
+export interface BuildCard extends CardBase {
+  kind: 'build';
+  prompt?: string;
+  truths: string[];
+  falses?: string[];
+  /** What the predicates mean, if they mean anything. */
+  key?: Record<string, string>;
+  solution: ModelDef;
+  hint?: string;
+  explain?: string;
+}
+
+/** Write a formula that's true of exactly the right things: in the models given, or among the numbers up to `numbers`. */
+export interface ExpressCard extends CardBase {
+  kind: 'express';
+  prompt: string;
+  /** The variables that stay free. None: a sentence, true in the right models and false in the others. */
+  free: string[];
+  models?: ModelDef[];
+  numbers?: number;
+  /** A formula that does it; what it's true of is what's asked for. */
+  answer: string;
+  /** Symbols the answer has to do without. */
+  without?: string[];
+  hint?: string;
+  explain?: string;
+}
+
+/** Get to the empty clause by resolution, two clauses at a time. */
+export interface ResolveCard extends CardBase {
+  kind: 'resolve';
+  prompt?: string;
+  clauses: string[];
+  key?: Record<string, string>;
+  hint?: string;
+  explain?: string;
+}
+
+/** Put the steps of a proof in order. Every order in which each step comes after those it needs is right. */
+export interface StepsCard extends CardBase {
+  kind: 'steps';
+  /** What's to be proved. */
+  prompt: string;
+  /** In a right order. `needs` are the places (from 1) of the steps it rests on: the one before it unless it says otherwise. */
+  steps: { say: string; needs?: number[] }[];
+  /** Steps that don't belong, each with why. */
+  decoys?: { say: string; why: string }[];
+  explain?: string;
+}
+
 /** Write a web page, or part of one; every test opens it afresh and tries it. */
 export interface PageCard extends CardBase {
   kind: 'page';
@@ -757,6 +829,11 @@ export interface PageCard extends CardBase {
 }
 
 export type CardDef =
+  | SetCard
+  | BuildCard
+  | ExpressCard
+  | ResolveCard
+  | StepsCard
   | PageCard
   | NumberCard
   | ChancesCard
@@ -813,11 +890,11 @@ export type LessonBlock =
   | string
   | { h: string }
   | { list: string[] }
-  | { formula: string; note?: string }
+  | { formula: string; numbers?: true; note?: string }
   | { example: string; formula: string }
   /** A Lojban example with its English, and a button to hear it. */
   | Phrase
-  | { proof: string[]; note?: string }
+  | { proof: string[]; numbers?: true; note?: string }
   | { table: string }
   /** Lines typed at a terminal, shown in a terminal-style box. A line starting `$ ` is a command. */
   | { code: string[]; note?: string }
@@ -848,6 +925,14 @@ export type LessonBlock =
   | { net: Network; asks?: string[]; tables?: boolean; note?: string }
   /** A machine, expression or grammar, drawn where that's possible, with a word to try; the learner can change both. */
   | { lang: Lang['form']; text: string[]; word?: string; letters?: string; note?: string }
+  /** Sets and statements about them, worked out as they're typed. `given` names sets. */
+  | { sets: string[]; given?: Record<string, string>; note?: string }
+  /** A formula with one free variable, and which numbers it's true of; the learner can change it. `coded` shows its number instead. */
+  | { about: string; upto?: number; coded?: true; note?: string }
+  /** An argument (premises, then the conclusion) taken apart into clauses and refuted by the app's prover, a step at a time. */
+  | { refute: string[]; note?: string }
+  /** A model, drawn if it has pairs, with sentences to try in it. */
+  | { model: ModelDef; asks?: string[]; note?: string }
   /** A small table; the first row is the headings. */
   | { grid: string[][]; note?: string }
   /** A sum with what it comes to, worked out by the app. */

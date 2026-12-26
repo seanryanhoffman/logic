@@ -20,6 +20,7 @@ function lookup(I: { names: Record<string, number> }, env: Env, t: Term): number
     if (v === undefined) throw new Error(`The variable ${t.s} is free here, so the formula has no truth value.`);
     return v;
   }
+  if (t.k === 'fn') throw new Error('Numbers are looked up in logic/arithmetic.ts, not in a model.');
   const v = I.names[t.s];
   if (v === undefined) throw new Error(`The name ${t.s} isn't given a referent.`);
   return v;

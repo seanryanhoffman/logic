@@ -10,8 +10,8 @@ import type { CounterModelCard, EvaluateCard, FixProofCard, ModelDef, ProofCard,
 // The content validator and the study screens both use these, so what is checked before shipping
 // is exactly what grades the learner.
 
-export function parseOrThrow(s: string): Formula {
-  const r = tryParse(s);
+export function parseOrThrow(s: string, numbers = false): Formula {
+  const r = tryParse(s, numbers);
   if (!r.ok) throw new Error(`"${s}" doesn't parse: ${r.error}`);
   return r.formula;
 }
@@ -29,7 +29,7 @@ export interface TflQuestion {
 }
 
 export function tflQuestion(card: TflCard): TflQuestion {
-  const fs = card.sentences.map(parseOrThrow);
+  const fs = card.sentences.map((s) => parseOrThrow(s));
   const list = card.sentences.map((s) => `“${s}”`).join(', ');
   switch (card.ask) {
     case 'classify': {
@@ -121,7 +121,7 @@ export function allowedRules(r: ProofCard['rules']): readonly string[] {
 }
 
 export function proofProblem(card: ProofCard) {
-  return { premises: card.premises.map(parseOrThrow), conclusion: parseOrThrow(card.conclusion) };
+  return { premises: card.premises.map((s) => parseOrThrow(s, card.numbers)), conclusion: parseOrThrow(card.conclusion, card.numbers) };
 }
 
 export function startingLines(card: ProofCard): ProofLineInput[] {
@@ -215,7 +215,7 @@ export function evaluateAnswer(card: EvaluateCard): boolean {
 
 /** The counter-model problem, with one model the app found, shown when the learner gives up. */
 export function counterModelProblem(card: CounterModelCard): { premises: Formula[]; conclusion: Formula; example: Interpretation } {
-  const premises = card.premises.map(parseOrThrow);
+  const premises = card.premises.map((s) => parseOrThrow(s));
   const conclusion = parseOrThrow(card.conclusion);
   for (const f of [...premises, conclusion]) if (!isSentence(f)) throw new Error('every premise and the conclusion must be sentences');
   for (const [p, a] of signatureOf([...premises, conclusion]).preds) if (a > 2) throw new Error(`${p} has ${a} places; the model builder handles at most 2`);

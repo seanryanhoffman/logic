@@ -1,4 +1,4 @@
-import { isNameSymbol, isVariableSymbol, type BinaryKind, type Formula, type Term } from './syntax';
+import { isNameSymbol, isVariableSymbol, type BinaryKind, type FnSymbol, type Formula, type Term } from './syntax';
 
 // Parser for forall x: Calgary notation, with its relaxed bracketing conventions: outermost
 // brackets may be dropped, square brackets work like round ones, and a chain of only ∧ or only ∨
@@ -15,6 +15,8 @@ type Tok =
   | { t: 'bin'; op: BinaryKind; at: number; text: string }
   | { t: 'pred'; s: string; at: number; text: string }
   | { t: 'term'; s: string; at: number; text: string }
+  | { t: 'num'; s: string; at: number; text: string }
+  | { t: 'next' | 'plus' | 'times' | 'less'; at: number; text: string }
   | { t: 'end'; at: number; text: string };
 
 // Longest first, so "<->" wins over "->".
@@ -40,15 +42,24 @@ const SYMBOLS: [string, { t: Tok['t']; op?: BinaryKind }][] = [
   [',', { t: 'comma' }],
 ];
 
+// The language of arithmetic, read only when it's asked for.
+const NUMBER_SYMBOLS: [string, { t: Tok['t'] }][] = [
+  ['′', { t: 'next' }], ["'", { t: 'next' }], ['’', { t: 'next' }],
+  ['+', { t: 'plus' }], ['×', { t: 'times' }], ['*', { t: 'times' }], ['·', { t: 'times' }], ['<', { t: 'less' }],
+];
+/** The biggest numeral that may be typed as digits: 12 is short for 0 with twelve strokes. */
+const MAX_NUMERAL = 200;
+
 const CLOSE_FOR: Record<string, string> = { '(': ')', '[': ']' };
 
-function tokenize(src: string): Tok[] {
+function tokenize(src: string, numbers: boolean): Tok[] {
+  const symbols = numbers ? [...SYMBOLS, ...NUMBER_SYMBOLS] : SYMBOLS;
   const out: Tok[] = [];
   let i = 0;
   while (i < src.length) {
     const c = src[i];
     if (/\s/.test(c)) { i++; continue; }
-    const sym = SYMBOLS.find(([s]) => src.startsWith(s, i));
+    const sym = symbols.find(([s]) => src.startsWith(s, i));
     if (sym) {
       out.push({ ...sym[1], at: i, text: sym[0] } as Tok);
       i += sym[0].length;
@@ -62,6 +73,13 @@ function tokenize(src: string): Tok[] {
       i += m[0].length;
       continue;
     }
+    const digits = numbers && /^[0-9]+/.exec(src.slice(i));
+    if (digits) {
+      if (Number(digits[0]) > MAX_NUMERAL) throw new ParseError(`${digits[0]} is too long to write out as strokes; use a number up to ${MAX_NUMERAL}.`, i);
+      out.push({ t: 'num', s: digits[0], at: i, text: digits[0] });
+      i += digits[0].length;
+      continue;
+    }
     throw new ParseError(`"${c}" isn't a symbol of the language.`, i);
   }
   out.push({ t: 'end', at: src.length, text: '' });
@@ -73,7 +91,7 @@ const OP_NAME: Record<BinaryKind, string> = { and: '∧', or: '∨', imp: '→',
 class Parser {
   i = 0;
   arity = new Map<string, number>();
-  constructor(readonly toks: Tok[]) {}
+  constructor(readonly toks: Tok[], readonly numbers = false) {}
 
   peek(): Tok { return this.toks[this.i]; }
   next(): Tok { return this.toks[this.i++]; }
@@ -117,6 +135,17 @@ class Parser {
         this.next();
         return { k: 'bot' };
       case 'lp': {
+        // (x + y) = z begins with a bracket that belongs to a term.
+        if (this.numbers) {
+          const back = this.i;
+          try {
+            const l = this.term();
+            if (this.peek().t === 'eq' || this.peek().t === 'less') return this.compared(l);
+          } catch (e) {
+            if (!(e instanceof ParseError)) throw e;
+          }
+          this.i = back;
+        }
         this.next();
         const inner = this.formula();
         const close = this.next();
@@ -126,8 +155,11 @@ class Parser {
       }
       case 'pred':
         return this.atom();
+      case 'num':
+        return this.compared(this.term());
       case 'term': {
         const l = this.term();
+        if (this.numbers) return this.compared(l);
         const eq = this.next();
         if (eq.t !== 'eq') throw new ParseError(`A term like "${tok.text}" can only start an identity, like ${tok.text} = b.`, eq.at);
         return { k: 'eq', l, r: this.term() };
@@ -139,7 +171,48 @@ class Parser {
     }
   }
 
+  /** The rest of an identity, or of a < b, once its left side has been read. */
+  compared(l: Term): Formula {
+    const sign = this.next();
+    if (sign.t === 'less') return { k: 'pred', p: '<', args: [l, this.term()] };
+    if (sign.t !== 'eq') throw new ParseError(sign.t === 'end' ? 'A term says nothing on its own: go on with = or <.' : `After a term comes = or <, not "${sign.text}".`, sign.at);
+    return { k: 'eq', l, r: this.term() };
+  }
+
   term(): Term {
+    return this.numbers ? this.sum() : this.simple();
+  }
+
+  sum(): Term {
+    let t = this.product();
+    while (this.peek().t === 'plus') { this.next(); t = { k: 'fn', s: '+', args: [t, this.product()] }; }
+    return t;
+  }
+
+  product(): Term {
+    let t = this.stroked();
+    while (this.peek().t === 'times') { this.next(); t = { k: 'fn', s: '×', args: [t, this.stroked()] }; }
+    return t;
+  }
+
+  stroked(): Term {
+    const tok = this.peek();
+    let t: Term;
+    if (tok.t === 'num') {
+      this.next();
+      t = numeral(Number(tok.s));
+    } else if (tok.t === 'lp') {
+      this.next();
+      t = this.sum();
+      const close = this.next();
+      if (close.t !== 'rp' || close.text !== CLOSE_FOR[tok.text]) throw new ParseError(`Expected "${CLOSE_FOR[tok.text]}" to close the bracket opened here.`, close.at);
+    } else if (tok.t === 'term') t = this.simple();
+    else throw new ParseError(tok.t === 'end' ? 'The formula ends too early.' : `Expected a number, a variable or a name, not "${tok.text}".`, tok.at);
+    while (this.peek().t === 'next') { this.next(); t = { k: 'fn', s: '′', args: [t] }; }
+    return t;
+  }
+
+  simple(): Term {
     const tok = this.next();
     if (tok.t !== 'term') throw new ParseError('Expected a name (a to r) or a variable (s to z).', tok.at);
     return isNameSymbol(tok.s) ? { k: 'name', s: tok.s } : { k: 'var', s: tok.s };
@@ -148,7 +221,7 @@ class Parser {
   atom(): Formula {
     const tok = this.next() as Extract<Tok, { t: 'pred' }>;
     const args: Term[] = [];
-    if (this.peek().t === 'lp' && this.toks[this.i + 1]?.t === 'term' && ['comma', 'rp'].includes(this.toks[this.i + 2]?.t)) {
+    if (this.peek().t === 'lp' && (this.numbers || (this.toks[this.i + 1]?.t === 'term' && ['comma', 'rp'].includes(this.toks[this.i + 2]?.t)))) {
       // F(a, b)
       const open = this.next();
       for (;;) {
@@ -162,7 +235,7 @@ class Parser {
       }
     } else {
       // Fab, the older style without brackets.
-      while (this.peek().t === 'term' && this.toks[this.i + 1]?.t !== 'eq') args.push(this.term());
+      while (this.peek().t === 'term' && this.toks[this.i + 1]?.t !== 'eq') args.push(this.simple());
     }
     const known = this.arity.get(tok.s);
     if (known !== undefined && known !== args.length) {
@@ -176,9 +249,19 @@ class Parser {
   }
 }
 
-/** Parses one formula. Throws ParseError with a plain-language message and the position. */
-export function parse(src: string): Formula {
-  const p = new Parser(tokenize(src));
+const fn = (s: FnSymbol, ...args: Term[]): Term => ({ k: 'fn', s, args });
+
+/** 0 with n strokes. */
+export function numeral(n: number): Term {
+  let t = fn('0');
+  for (let i = 0; i < n; i++) t = fn('′', t);
+  return t;
+}
+
+/** Parses one formula. Throws ParseError with a plain-language message and the position. With `numbers`,
+ *  it may talk about numbers: 0, ′, +, × and <, and digits as short for strokes. */
+export function parse(src: string, numbers = false): Formula {
+  const p = new Parser(tokenize(src, numbers), numbers);
   const f = p.formula();
   const rest = p.peek();
   if (rest.t !== 'end') {
@@ -189,9 +272,9 @@ export function parse(src: string): Formula {
 
 export type ParseResult = { ok: true; formula: Formula } | { ok: false; error: string; at: number };
 
-export function tryParse(src: string): ParseResult {
+export function tryParse(src: string, numbers = false): ParseResult {
   try {
-    return { ok: true, formula: parse(src) };
+    return { ok: true, formula: parse(src, numbers) };
   } catch (e) {
     if (e instanceof ParseError) return { ok: false, error: e.message, at: e.at };
     throw e;
@@ -199,7 +282,8 @@ export function tryParse(src: string): ParseResult {
 }
 
 /** Replaces ASCII shortcuts with logic symbols while typing; anything else is left alone. */
-export function prettifyInput(src: string): string {
+export function prettifyInput(src: string, numbers = false): string {
+  if (numbers) src = src.replace(/['’]/g, '′').replace(/[*·]/g, '×');
   return src
     .replace(/<->|<>/g, '↔')
     .replace(/->/g, '→')

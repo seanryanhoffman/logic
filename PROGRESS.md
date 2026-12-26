@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M18)
+## WHERE THINGS STAND (2026-12-26, after M19)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -54,6 +54,8 @@ M17, JavaScript and the web, is done. Course 9 is complete: 52 lessons and 308 c
 
 M18, automata and formal languages, is done. Course 10 is complete: 52 lessons and 324 cards, from a machine with two states to Turing machines and the question no program can answer. It ends with three things you write yourself in Python: a regular-expression engine that can't get slow, a program that turns any grammar into a parser, and a seven-line grammar for eight Lojban words that gives the same verdict as camxes on every one of the 37,448 rows of up to five of them. You write machines, expressions and grammars on the cards, see them drawn as you type, and a wrong one is answered with the shortest word it gets wrong. The Lab has a Machines tab, where the whole of camxes can be opened and changed. Three AI passes read the course and found about 80 things, nearly all fixed: among them a card that took its own question as the answer, Rice's theorem stated too strongly, and a drawing that didn't match its recipe. The browser test found a crash when a machine in a lesson was changed after stepping through it; fixed.
 
+M19, metalogic, is done. Course 11 is complete: 70 lessons and 428 cards on what logic itself can and can't do: sets and the sizes of infinity, proof by induction, what "true" means exactly, why the proof rules never go wrong and miss nothing, resolution (the way a machine proves things, and what Prolog does), what no program can decide, and Gödel's two incompleteness theorems with what they don't say. It ends with a prover you write yourself, once in Python and once in Prolog, which agrees with the app on all 164 arguments it's tried on. Five new card types: write a set, find sets that show something, put the steps of a proof in order, say something in a formula, and refute clauses by resolution. The Lab has a Metalogic tab for sets, formulas about numbers and a prover. Tests run every program, check every proof, and try the wrong answers too. Three AI passes read the course and found about 100 things, nearly all fixed: no theorem was wrong, but several statements about Gödel's theorems left out a condition ("a program can recognize the axioms"), a question about provability gave a reason that doesn't hold, and four programming cards let a wrong program pass. Fixed on the way: the study screen could stop working when one kind of card followed another, because the new card was drawn once with the last card's answer.
+
 Known Prolog limits: a program can't read the keyboard, open files or use the network. The step limit is generous but fixed, so a very slow yet correct program is stopped too. The lessons were written by AI and read by a second AI pass; the programs are proven by running them, the explanations aren't.
 
 Known probability limits: the facts behind the claims are as good as Wikidata was on the day they were fetched (26 December 2026), so a population may be a few years old; the year is shown. The browser can't remind you of a forecast; the app asks when you next open it.
@@ -68,4 +70,6 @@ Known JavaScript limits: pages are tested in Chrome only. Safari on the iPhone s
 
 Known automata limits: machines with states and expressions are compared by proof, but no program can do that for grammars and Turing machines, so those are tried on every word up to a length (usually eight letters). An answer that only goes wrong on longer words would pass. In the Lab, camxes runs from its own text, without the few lines of ordinary program behind `zoi` and its like, so on those it can differ from the Lojban tab.
 
-Next: M19, metalogic and computability (Course 11). Sean asked for milestones to follow one another without a pause (2026-12-26).
+Known metalogic limits: whether a formula about numbers is true is tried on small numbers only, so the app can call a formula right that fails far out. The sets on the cards are finite. The prover doesn't know the laws of =. The proofs of the big theorems are explained and put in order on cards, not checked by machine the way the course's own derivations are.
+
+Next: M20, modal and non-classical logic (Course 12). Sean asked for milestones to follow one another without a pause (2026-12-26).

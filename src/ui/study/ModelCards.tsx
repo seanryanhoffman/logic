@@ -66,7 +66,7 @@ const MAX_SIZE = 4;
 const obj = (i: number) => String(i + 1);
 
 /** Pick a domain size, what each name refers to, and each predicate's extension. */
-function ModelBuilder({ arities, names, model, onChange, disabled }: {
+export function ModelBuilder({ arities, names, model, onChange, disabled }: {
   arities: [string, number][];
   names: string[];
   model: Interpretation;

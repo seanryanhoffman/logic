@@ -39,8 +39,6 @@ export function Session({ kind, data, cards, courses, onReview, onPractised, onE
   const byId = useMemo(() => new Map(cards.map((c) => [c.card.id, c])), [cards]);
   const [budgetMinutes, setBudgetMinutes] = useState(kind === 'quick' ? QUICK_MINUTES : data.settings.sessionMinutes);
   const [queue, setQueue] = useState<SessionItem[]>(() => plan(kind === 'quick', budgetMinutes, new Set()));
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
-  const revealed = outcome !== null;
   const [sure, setSure] = useState<number | null>(null);
   const [lessonsShown, setLessonsShown] = useState<Set<string>>(() => new Set());
   const [done, setDone] = useState(0);
@@ -71,6 +69,12 @@ export function Session({ kind, data, cards, courses, onReview, onPractised, onE
   const outOfTime = elapsedMin >= budgetMinutes;
   const current = !outOfTime ? queue[0] : undefined;
   const placed = current ? byId.get(current.cardId) : undefined;
+  // An answer belongs to one showing of one card, so that the next card never sees it, not even for a moment.
+  const turn = `${current?.cardId}#${done}`;
+  const [answered, setAnswered] = useState<{ turn: string; outcome: Outcome } | null>(null);
+  const outcome = answered?.turn === turn ? answered.outcome : null;
+  const setOutcome = useCallback((o: Outcome) => setAnswered({ turn, outcome: o }), [turn]);
+  const revealed = outcome !== null;
 
   useEffect(() => {
     if (kind === 'hour' && breakShown === 'no' && elapsedMin >= data.settings.sessionMinutes / 2) setBreakShown('showing');
@@ -78,7 +82,6 @@ export function Session({ kind, data, cards, courses, onReview, onPractised, onE
 
   useEffect(() => {
     shownAt.current = Date.now();
-    setOutcome(null);
     setSure(null);
   }, [current?.cardId, done]);
 
@@ -224,7 +227,7 @@ export function Session({ kind, data, cards, courses, onReview, onPractised, onE
         </>
       ) : (
         <>
-          <CardView key={`${placed.card.id}#${done}`} card={card} isNew={Boolean(current?.isNew)} outcome={outcome} onAnswer={setOutcome} />
+          <CardView key={turn} card={card} isNew={Boolean(current?.isNew)} outcome={outcome} onAnswer={setOutcome} />
           <div className="answer-bar">
             {!outcome && isRecall(card) && (
               askSure ? (

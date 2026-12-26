@@ -90,6 +90,9 @@ describe('content validator', () => {
   const SQL_ROWS = { kind: 'rows', db: ['CREATE TABLE a (x INTEGER);'], from: 'SELECT x FROM a', sql: ['SELECT x FROM a WHERE x > 1;'], data: { columns: ['x'], rows: [[1], [2]] }, answer: [1] };
   const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'], call: 'f(list(range(n)))', size: 'the length of the list', choices: ['log n', 'n', 'n²'], answer: 'n', measured: [[10, 11], [20, 21], [40, 41], [80, 81]] };
   it('accepts one good card of every checked kind', () => {
+    const SET = { kind: 'set', prompt: 'Write it out.', given: { A: '{1, 2}' }, answer: 'A ∪ {3}' };
+    const BUILD = { kind: 'build', truths: ['∃x F(x)'], falses: ['∀x F(x)'], solution: { domain: ['1', '2'], preds: { F: ['1'] } } };
+    const STEPS = { kind: 'steps', prompt: 'B.', steps: [{ say: 'A.' }, { say: 'If A, then B.', needs: [] }, { say: 'So B.', needs: [1, 2] }], decoys: [{ say: 'So C.', why: 'Nothing says so.' }] };
     const cards = [
       { kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 1 },
       { kind: 'symbolize', prompt: 'It rains and it pours.', key: { R: 'it rains', P: 'it pours' }, answer: 'R ∧ P' },
@@ -152,8 +155,25 @@ describe('content validator', () => {
       { kind: 'output', lang: 'js', program: ['const x = 1;'], ask: 'x + "1"', answer: '"11"' },
       { kind: 'page', prompt: 'A heading.', edit: ['html'], solution: { html: ['<h1>coi</h1>'] }, tests: [{ that: 'There’s a heading.', js: ['ok($("h1"), "none");'], width: 600, stored: { a: '1' } }] },
       { kind: 'page', prompt: 'Make it red.', html: ['<p>coi</p>'], css: ['p { }'], edit: ['css'], goal: true, solution: { css: ['p { color: red; }'] }, tests: [{ that: 'It’s red.', js: ['is(style("p", "color"), "rgb(255, 0, 0)");'] }] },
+      SET,
+      { kind: 'set', prompt: 'A part of B.', find: ['A'], given: { B: '{1, 2}' }, facts: ['A ⊆ B', 'A ≠ ∅'], solution: { A: '{1}' } },
+      BUILD,
+      { kind: 'express', prompt: 'Even.', free: ['x'], numbers: 20, answer: '∃y x = y + y', without: ['×'] },
+      { kind: 'resolve', clauses: ['A ∨ B', '¬A', '¬B'] },
+      STEPS,
+      { kind: 'proof', premises: ['∀x x + 0 = x'], conclusion: '1 + 0 = 1', rules: 'all', numbers: true, solution: ['| ∀x x + 0 = x : PR', '| 1 + 0 = 1 : ∀E 1'] },
     ];
-    for (const c of cards) expect(withCard(c)).toBe('');
+    for (const c of cards) expect(withCard(c), JSON.stringify(c)).toBe('');
+    expect(withCard({ ...SET, answer: '{1, ' })).not.toBe('');
+    expect(withCard({ kind: 'set', prompt: 'x', find: ['A'], facts: ['A = {1}'], solution: { A: '{2}' } })).not.toBe('');
+    expect(withCard({ ...BUILD, truths: ['∀x F(x)'], falses: ['∃x F(x)'] })).not.toBe('');
+    expect(withCard({ kind: 'express', prompt: 'x', free: ['x'], numbers: 20, answer: '∃y y = y' })).not.toBe('');
+    expect(withCard({ kind: 'express', prompt: 'x', free: ['x'], numbers: 20, answer: '∃y x = 2 × y', without: ['×'] })).not.toBe('');
+    expect(withCard({ kind: 'resolve', clauses: ['A ∨ B', '¬A'] })).not.toBe('');
+    expect(withCard({ ...STEPS, steps: [{ say: 'a', needs: [2] }, { say: 'b' }] })).not.toBe('');
+    const block = (b: unknown) => withCard({ kind: 'basic', front: 'Q', back: 'A' }, [b]);
+    for (const good of [{ sets: ['{1, 2} ∩ {2}', '1 ∈ {1}'] }, { about: '∃y x = y + y', upto: 20 }, { about: '0 = 0', coded: true }, { refute: ['A', 'A → B', 'B'] }, { model: { domain: ['1'], preds: { F: ['1'] } }, asks: ['∀x F(x)'] }]) expect(block(good), JSON.stringify(good)).toBe('');
+    for (const bad of [{ sets: ['{1, 2'] }, { sets: [] }, { about: 'x = = y' }, { refute: ['A', 'B'] }, { model: { domain: ['1'], preds: {} }, asks: ['∀x (F(x)'] }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], others: ['DELETE FROM a'] })).toMatch(/lists of lines/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], checks: [{}] })).toMatch(/something to do/);

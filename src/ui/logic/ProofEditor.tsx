@@ -10,12 +10,14 @@ interface Props {
   allowed?: readonly string[];
   /** Called with each check's result. */
   onCheck?: (result: ProofResult) => void;
+  /** The lines are about numbers. */
+  numbers?: boolean;
   /** Read-only once the proof is done. */
   locked?: boolean;
 }
 
 /** A line-by-line Fitch proof editor, built for a phone first. */
-export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onCheck, locked }: Props) {
+export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onCheck, numbers, locked }: Props) {
   const [focus, setFocus] = useState(0);
   const [checked, setChecked] = useState<{ lines: ProofLineInput[]; result: ProofResult } | null>(null);
   const formulaRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -55,6 +57,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
                 </span>
                 <LogicInput
                   className={`formula${hyp ? ' hyp' : ''}`}
+                  mode={numbers ? 'numbers' : 'formula'}
                   label={`Line ${i + 1} formula`}
                   value={l.formula}
                   onChange={(v) => update(i, { formula: v })}
@@ -104,7 +107,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
           type="button"
           className="primary"
           onClick={() => {
-            const result = checkProof(lines, problem, allowed);
+            const result = checkProof(lines, problem, allowed, numbers);
             setChecked({ lines, result });
             onCheck?.(result);
           }}

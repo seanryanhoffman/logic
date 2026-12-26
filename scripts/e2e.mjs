@@ -1493,6 +1493,139 @@ section('Automata (phone)', async () => {
   await c.close();
 });
 
+section('Metalogic (phone)', async () => {
+  const { c, p } = await seededPhone('metalogic', ['members/write-odd', 'parts/both', 'combining/dist-proof', 'structure/build-1', 'expressing/last-two', 'resolution/all-four', 'about-numbers/odd', 'theory-q/x-plus-1'].map((x) => `metalogic/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).click();
+  const right = () => feedback.getByText(/Right\./).first().waitFor();
+  const next = () => p.getByRole('button', { name: /Good|Hard/ }).first().click();
+
+  // Write out a set: what can't be read isn't a miss, a missing member is.
+  const set = p.getByTestId('set-answer');
+  await set.fill('{1, 3, 5');
+  await press('Check');
+  await problem.waitFor();
+  await set.fill('{7, 5, 3, 1, 1}');
+  await press('Check');
+  await right();
+  check((await p.locator('button.rate').count()) > 2, 'a set is right in any order, and a slip in writing isn’t a miss');
+  await next();
+
+  await p.getByTestId('set-A').fill('{{1}}');
+  await press('Check');
+  await problem.waitFor();
+  await shot(p, '113-sets-phone');
+  await p.getByTestId('set-A').fill('{1, 2, {1}}');
+  await press('Check');
+  await right();
+  check(true, 'any set of which the facts hold is right');
+  await next();
+
+  // The steps of a proof, with one that doesn't belong.
+  const pool = p.getByTestId('pool');
+  const step = (text) => pool.getByRole('button', { name: text }).click();
+  await step(/^Take any x that is in A ∪ B/);
+  await press('Check');
+  await problem.getByText(/start from what’s in A ∩ B/).waitFor();
+  await p.getByTestId('arranged').getByRole('button').first().click();
+  for (const t of [/^Take any x that is in A ∩ B/, /^Then x is in A and/, /^In particular/, /^So x is in A or/, /^x was any member/]) await step(t);
+  await shot(p, '114-steps-phone');
+  await press('Check');
+  await right();
+  check(true, 'the steps of a proof are put in order, and a step that doesn’t belong is explained');
+  await next();
+
+  // Build a structure.
+  const holdsOf = p.getByRole('group', { name: 'What F holds of' }).getByRole('button');
+  await holdsOf.first().click();
+  await press('Check');
+  await problem.waitFor();
+  await holdsOf.first().click();
+  await holdsOf.nth(1).click();
+  await press('R(2, 1)');
+  await press('Check');
+  await right();
+  check(true, 'a structure is built to make sentences true and false');
+  await next();
+
+  // A formula that picks out one thing in a drawn structure.
+  const formula = p.getByTestId('express-input');
+  await p.getByTestId('structure').waitFor();
+  await formula.fill('∃y R(x,y)');
+  await press('Check');
+  await problem.waitFor();
+  await shot(p, '115-express-phone');
+  await formula.fill('∃y∃z (R(z,y) ∧ (R(y,x) ∧ ∃u R(x,u)))');
+  await press('Check');
+  await right();
+  check(true, 'another formula that’s true of the same thing is right');
+  await next();
+
+  // Resolution: two clauses at a time.
+  const clause = (n) => p.getByTestId('clauses').getByRole('button').nth(n - 1).click();
+  await clause(1); await clause(1);
+  for (const [a, b] of [[1, 2], [3, 4], [5, 6]]) { await clause(a); await clause(b); }
+  await right();
+  await feedback.getByText('□').first().waitFor();
+  await shot(p, '116-resolution-phone');
+  check(true, 'clauses are combined until the empty one is reached');
+  await next();
+
+  await formula.fill('∃y x = y + y');
+  await press('Check');
+  await problem.waitFor();
+  await formula.fill('¬∃y x = 2 × y');
+  await press('Check');
+  await right();
+  await feedback.getByTestId('number-strip').waitFor();
+  await shot(p, '117-odd-numbers-phone');
+  check(true, 'a formula about numbers is right if it’s true of the same numbers');
+  await next();
+
+  // A proof about numbers, typed with ' for the stroke.
+  const lines = [["∀y a + y' = (a + y)'", '∀E 2'], ["a + 1 = (a + 0)'", '∀E 3'], ['a + 0 = a', '∀E 1'], ["a + 1 = a'", '=E 5, 4'], ["∀x x + 1 = x'", '∀I 6']];
+  for (const [i, [f, rule]] of lines.entries()) {
+    await press('+ Line');
+    await p.getByLabel(`Line ${i + 3} formula`).fill(f);
+    await p.getByLabel(`Line ${i + 3} rule`).fill(rule);
+  }
+  await press('Check proof');
+  await right();
+  await shot(p, '118-number-proof-phone');
+  check(true, 'a proof about numbers is checked');
+  await next();
+
+  // A lesson, and the Lab, offline.
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('button', { name: /^Metalogic/ }).click();
+  await press('Read the lesson: Talking about numbers');
+  const about = p.getByTestId('about').last();
+  check(/True of 2, 3, 5, 7, 11/.test(await about.getByTestId('number-strip').getAttribute('aria-label')), 'a lesson shows which numbers are prime by a formula');
+  await shot(p, '119-metalogic-lesson-phone');
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Metalogic' }).click();
+  await p.getByTestId('set-said').nth(3).waitFor();
+  check((await p.getByTestId('set-said').count()) >= 4, 'the Lab works out sets');
+  await p.getByRole('tab', { name: 'Numbers', exact: true }).click();
+  await p.getByTestId('number-strip').first().waitFor();
+  await shot(p, '120-numbers-lab-phone');
+  await p.getByRole('tab', { name: 'Prover', exact: true }).click();
+  await press('Look for a proof');
+  await p.getByTestId('prover').getByText(/It follows/).waitFor();
+  await p.getByLabel('Conclusion').last().fill('∀x M(x)');
+  await press('Look for a proof');
+  await p.getByTestId('prover').getByText(/It doesn’t follow/).waitFor();
+  await shot(p, '121-prover-lab-phone');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the prover answers both ways, and it fits a phone');
+  await c.close();
+});
+
 section('Probability (phone)', async () => {
   const { c, p } = await seededPhone('probability', ['base-rates/burglar', 'separation/two-paths', 'building/plant', 'sentences/first-table', 'evidence/test', 'conditioning/repair'].map((x) => `probability/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);
@@ -1857,6 +1990,9 @@ section('nano, and skipping a unit (phone)', async () => {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForFunction((was) => document.querySelector('.xterm-screen').style.width === was, before.split(',')[1]);
   check((await size()) === before, 'the terminal follows a turned phone and keeps its height');
+  // nano has to have redrawn for the narrow screen before the next key: a key that comes in the same moment as
+  // the new size leaves its old, wide drawing up until the key after that.
+  await p.waitForFunction(() => document.querySelector('.xterm-rows > div').textContent.includes('shopping.txt'));
   // Not a full-page shot: that resizes the page for a moment, and nano would be redrawing when Enter comes.
   if (shots) await p.screenshot({ path: join(shots, '38-nano-phone.png') });
   await p.keyboard.press('Enter');

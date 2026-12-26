@@ -3,12 +3,21 @@ import { SYMBOL, type Formula, type Term } from './syntax';
 // Prints formulas the way forall x writes them: outermost brackets dropped, chains of ∧ or ∨
 // without inner brackets, and spaces around binary connectives.
 
-const termText = (t: Term) => t.s;
+/** A term as it's written: +, × and ′ bind tighter in that order, so brackets come only where they're needed. */
+export function termText(t: Term, tight = 0): string {
+  if (t.k !== 'fn' || !t.args.length) return t.s;
+  const [a, b] = t.args;
+  if (t.s === '′') return `${termText(a, 3)}′`;
+  const level = t.s === '×' ? 2 : 1;
+  const s = `${termText(a, level)} ${t.s} ${termText(b, level + 1)}`;
+  return level < tight ? `(${s})` : s;
+}
 
 export function print(f: Formula, outer = true): string {
   switch (f.k) {
     case 'pred':
-      return f.args.length === 0 ? f.p : `${f.p}(${f.args.map(termText).join(', ')})`;
+      if (f.p === '<') return `${termText(f.args[0])} < ${termText(f.args[1])}`;
+      return f.args.length === 0 ? f.p : `${f.p}(${f.args.map((t) => termText(t)).join(', ')})`;
     case 'eq':
       return `${termText(f.l)} = ${termText(f.r)}`;
     case 'bot':

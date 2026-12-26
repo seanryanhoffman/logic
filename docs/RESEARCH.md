@@ -93,7 +93,7 @@ For a free, personal, non-commercial app, there are three kinds of license. CC B
 
 *First-order logic: forall x: Calgary.* CC BY 4.0 (checked on forallx.openlogicproject.org). Built for a first logic course from zero, with Fitch-style natural deduction. Its rules are precise enough to build the app's proof checker from them. It's part of the Open Logic Project, so its notation matches the metalogic course.
 
-*Metalogic, set theory, computability: Open Logic Project, "Sets, Logic, Computation."* CC BY 4.0 (stated across the project; the build page loaded, the license file path didn't, so recheck before bundling). It covers naive set theory, induction, soundness and completeness of first-order logic, Turing machines, undecidability, and incompleteness, all in forall x's notation. It's the only fully open textbook I know that does all of that.
+*Metalogic, set theory, computability: Open Logic Project, "Sets, Logic, Computation."* CC BY 4.0 (stated across the project; the build page loaded, the license file path didn't, so recheck before bundling). It covers naive set theory, induction, soundness and completeness of first-order logic, Turing machines, undecidability, and incompleteness, all in forall x's notation. (M19 follows its order of topics and credits it; the text and the exercises are the app's own.) It's the only fully open textbook I know that does all of that.
 
 *Python: Think Python, 3rd edition (Downey).* CC BY-NC-SA 4.0 (checked). Written for people who have never programmed, with exercises in every chapter. The official Python tutorial (PSF) works as a link-out reference.
 

@@ -140,6 +140,16 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M19 DETAILS
+
+*Judges.* `src/meta/`: `sets.ts` (a calculator for finite sets, pairs and functions, with reasons), `resolution.ts` (sentences into clauses, matching, resolution, and a prover that starts with short clauses) and `cards.ts` (judging the new cards). `src/logic/` now also reads arithmetic, 0, ′, +, × and <, when it's asked to (`numbers`), and `arithmetic.ts` works out truth on small numbers and turns formulas into Gödel numbers and back.
+
+*New card kinds.* `set` (write out a set, or find sets of which some facts hold), `build` (a structure that makes some sentences true and others false), `express` (a formula true of exactly the right things), `resolve` (get to the empty clause) and `steps` (put the steps of a proof in order; every sensible order is right). Lessons have `sets`, `about`, `refute` and `model` blocks that can be changed.
+
+*The course.* `content/metalogic/course.json`: 70 lessons and 428 cards in ten units. The first project's prover is compared with the app's on 164 arguments (`scripts/build-arguments.mjs`); its finished parts are files in `content/python/files/` (`reading.py`, `searching.py`, `clausing.py`, `resolving.py`). `tests/metalogic-course-*.test.ts` run every Python and Prolog program.
+
+*The Lab.* A Metalogic tab with three sides: sets, numbers (which numbers a formula is true of, its code, proofs in a small theory of numbers), and a prover.
+
 ## M18 DETAILS
 
 *Machines and grammars.* `src/automata/`: `machine.ts` (machines with states, with guesses, with a stack, and Turing machines, in one notation; turning guesses into sets, the smallest machine, and the shortest word on which two differ), `regex.ts` (strict expressions, to and from machines), `grammar.ts` (derivations, trees, every word up to a length), `peg.ts` (the notation of camxes), `langs.ts` (judging what a learner writes) and `layout.ts` (the drawings).

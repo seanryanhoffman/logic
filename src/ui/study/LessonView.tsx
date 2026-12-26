@@ -18,6 +18,11 @@ import { Rich } from './Rich';
 const LessonPage = lazy(() => import('../js/LessonPage').then((m) => ({ default: m.LessonPage })));
 const LessonSql = lazy(() => import('../sql/LessonSql').then((m) => ({ default: m.LessonSql })));
 const LessonLang = lazy(() => import('../automata/LiveLang').then((m) => ({ default: m.LessonLang })));
+const metaBlocks = () => import('../meta/Lesson');
+const LessonSets = lazy(() => metaBlocks().then((m) => ({ default: m.LessonSets })));
+const LessonAbout = lazy(() => metaBlocks().then((m) => ({ default: m.LessonAbout })));
+const LessonRefute = lazy(() => metaBlocks().then((m) => ({ default: m.LessonRefute })));
+const LessonStructure = lazy(() => metaBlocks().then((m) => ({ default: m.LessonStructure })));
 const LessonChip = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonChip })));
 const LessonTwig = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonTwig })));
 const LessonBits = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonBits })));
@@ -52,7 +57,7 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
         if ('formula' in b)
           return (
             <div key={i} className="display">
-              <p className="math big">{print(parse(b.formula))}</p>
+              <p className="math big">{print(parse(b.formula, b.numbers))}</p>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );
@@ -131,6 +136,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}><LessonLang {...b} /></Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('sets' in b || 'about' in b || 'refute' in b || 'model' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}>{'sets' in b ? <LessonSets {...b} /> : 'about' in b ? <LessonAbout {...b} /> : 'refute' in b ? <LessonRefute argument={b.refute} /> : <LessonStructure {...b} />}</Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

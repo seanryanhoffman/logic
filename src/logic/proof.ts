@@ -1,6 +1,6 @@
 import { tryParse } from './parse';
 import { print } from './print';
-import { equal, freeVars, namesIn, termEq, type Formula, type Term } from './syntax';
+import { equal, freeVars, isClosed, namesIn, termEq, type Formula, type Term } from './syntax';
 
 // A Fitch-style proof checker for the natural deduction system of forall x: Calgary
 // (chapters 17–21 and 34–36, rules as listed in appendix C). It reports every problem line by line
@@ -107,6 +107,7 @@ export function instanceTerm(body: Formula, x: string, inst: Formula): { ok: tru
       found = b;
       return true;
     }
+    if (a.k === 'fn') return b.k === 'fn' && a.s === b.s && a.args.every((t, i) => term(t, b.args[i], bound));
     return termEq(a, b);
   };
   const walk = (a: Formula, b: Formula, bound: boolean): boolean => {
@@ -126,9 +127,10 @@ export function instanceTerm(body: Formula, x: string, inst: Formula): { ok: tru
   return walk(body, inst, false) ? { ok: true, term: found } : { ok: false };
 }
 
-/** True if `to` is `from` with some occurrences of name `a` replaced by name `b`. */
-function replacesSome(from: Formula, to: Formula, a: string, b: string): boolean {
-  const term = (x: Term, y: Term) => termEq(x, y) || (x.k === 'name' && x.s === a && y.k === 'name' && y.s === b);
+/** True if `to` is `from` with some occurrences of the term `a` (a name, or a closed term of arithmetic) replaced by `b`. */
+function replacesSome(from: Formula, to: Formula, a: Term, b: Term): boolean {
+  const term = (x: Term, y: Term): boolean =>
+    termEq(x, y) || (termEq(x, a) && termEq(y, b)) || (x.k === 'fn' && y.k === 'fn' && x.s === y.s && x.args.every((t, i) => term(t, y.args[i])));
   const walk = (x: Formula, y: Formula): boolean => {
     if (x.k !== y.k) return false;
     switch (x.k) {
@@ -147,7 +149,8 @@ const show = (f: Formula) => `“${print(f)}”`;
 
 // ---------- the checker ----------
 
-export function checkProof(input: readonly ProofLineInput[], problem?: Problem, allowed: readonly string[] = ALL_RULES): ProofResult {
+/** `numbers` lets the lines talk about numbers (0, ′, +, ×, <); a closed term such as 0′ then does what a name does in ∀E, ∃I, =I and =E. */
+export function checkProof(input: readonly ProofLineInput[], problem?: Problem, allowed: readonly string[] = ALL_RULES, numbers = false): ProofResult {
   const n = input.length;
   const results: LineResult[] = input.map(() => ({ ok: true, messages: [] }));
   const fail = (line: number, msg: string) => {
@@ -157,7 +160,7 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
 
   // Parse formulas.
   const formulas: (Formula | null)[] = input.map((l, idx) => {
-    const r = tryParse(l.formula);
+    const r = tryParse(l.formula, numbers);
     if (!r.ok) {
       fail(idx, l.formula.trim() ? `The formula has a mistake: ${r.error}` : 'This line has no formula.');
       return null;
@@ -386,7 +389,7 @@ function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z:
       if (!isK(m, 'all')) return `∀E needs a universal, but the cited line is ${show(m)}.`;
       const r = instanceTerm(m.a, m.v, f);
       if (!r.ok) return `∀E replaces every ${m.v} bound by the ∀ with the same name; this line isn't an instance of ${show(m)}.`;
-      return r.term && r.term.k !== 'name' ? `Instantiate with a name (a to r), not a variable.` : null;
+      return r.term && !isClosed(r.term) ? `Instantiate with a name (a to r), not a variable.` : null;
     }
     case '∀I': {
       if (!isK(f, 'all')) return `∀I gives a universal, but this line is ${show(f)}.`;
@@ -401,7 +404,7 @@ function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z:
     case '∃I': {
       if (!isK(f, 'ex')) return `∃I gives an existential, but this line is ${show(f)}.`;
       const r = instanceTerm(f.a, f.v, m);
-      if (!r.ok || (r.term && r.term.k !== 'name')) return `∃I replaces some occurrences of a name with ${f.v}; the cited line should be ${show(f)} with a name in place of ${f.v}.`;
+      if (!r.ok || (r.term && !isClosed(r.term))) return `∃I replaces some occurrences of a name with ${f.v}; the cited line should be ${show(f)} with a name in place of ${f.v}.`;
       return null;
     }
     case '∃E': {
@@ -417,11 +420,11 @@ function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z:
       return null;
     }
     case '=I':
-      return isK(f, 'eq') && f.l.k === 'name' && termEq(f.l, f.r) ? null : '=I gives a sentence like c = c, with the same name on both sides.';
+      return isK(f, 'eq') && isClosed(f.l) && termEq(f.l, f.r) ? null : '=I gives a sentence like c = c, with the same name on both sides.';
     case '=E': {
       const tryOrder = (id: Formula, src: Formula) => {
-        if (!isK(id, 'eq') || id.l.k !== 'name' || id.r.k !== 'name') return false;
-        return replacesSome(src, f, id.l.s, id.r.s) || replacesSome(src, f, id.r.s, id.l.s);
+        if (!isK(id, 'eq') || !isClosed(id.l) || !isClosed(id.r)) return false;
+        return replacesSome(src, f, id.l, id.r) || replacesSome(src, f, id.r, id.l);
       };
       if (!isK(m, 'eq') && !isK(k, 'eq')) return '=E needs an identity, like a = b, among the cited lines.';
       return tryOrder(m, k) || tryOrder(k, m) ? null : '=E replaces some occurrences of one name with the other, using the identity.';

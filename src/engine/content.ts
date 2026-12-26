@@ -1,14 +1,17 @@
 import { parseBarProof } from '../logic/barproof';
-import { tryParse } from '../logic/parse';
+import { parse, tryParse } from '../logic/parse';
 import { checkProof } from '../logic/proof';
 import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
-import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
+import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, modelToInterpretation, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
 import { boardProblems, fitGrowth, GROWTHS, idsOf, stateProblems } from '../algo/board';
 import { ask as askNet, networkProblems, pathsBetween, query, type Network } from '../prob/network';
 import { evaluate } from '../prob/num';
 import { chancesProblem, numberAnswer } from '../prob/cards';
 import { splitCondition } from '../prob/worlds';
+import { argumentClauses, buildErrors, expressErrors, isSetFact, namedSets, refutation, resolveErrors, setErrors, stepsErrors } from '../meta/cards';
+import { evaluate as setValue, wrong as setWrong } from '../meta/sets';
+import { trueOf } from '../logic/arithmetic';
 import { askedErrors, belongsErrors, deriveErrors, exampleErrors, langErrors, pumpErrors, walkErrors } from '../automata/langs';
 import type { SqlTable } from '../sql/engine';
 import { isPlace } from '../chips/judge';
@@ -78,9 +81,9 @@ const MAX_TABLE_LETTERS = 3;
 const noGuillemets = (s: unknown) => typeof s === 'string' && !/[«»]/.test(s);
 const bareLojban = (s: unknown, what: string): string[] => (!text(s) ? [`${what} is missing`] : noGuillemets(s) ? [] : [`${what} is written without «»`]);
 
-function formulaErrors(s: unknown, what: string, opts: { tfl?: boolean } = {}): string[] {
+function formulaErrors(s: unknown, what: string, opts: { tfl?: boolean; numbers?: boolean } = {}): string[] {
   if (typeof s !== 'string') return [`${what} is missing`];
-  const r = tryParse(s);
+  const r = tryParse(s, opts.numbers);
   if (!r.ok) return [`${what} "${s}" doesn't parse: ${r.error}`];
   if (opts.tfl && !isTFL(r.formula)) return [`${what} "${s}" must be a TFL sentence`];
   return [];
@@ -153,7 +156,7 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('jbo' in b) return text(b.jbo) && text(b.en) && noGuillemets(b.jbo) ? [] : [`${where}: a Lojban example needs plain jbo and en`];
     if ('code' in b) return Array.isArray(b.code) && b.code.length && b.code.every((l) => typeof l === 'string') ? [] : [`${where}: a code block needs lines`];
     if ('example' in b) return [...(text(b.example) ? [] : [`${where}: empty example`]), ...formulaErrors(b.formula, `${where}: formula`)];
-    if ('formula' in b) return formulaErrors(b.formula, `${where}: formula`);
+    if ('formula' in b) return formulaErrors(b.formula, `${where}: formula`, { numbers: b.numbers });
     if ('table' in b) {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;
@@ -203,6 +206,10 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       const e = netErrors(b.net);
       return at(e.length ? e : (b.asks ?? []).flatMap((q) => { try { return askNet(b.net, q) ? [] : [`${q}: what’s given can’t happen`]; } catch (x) { return [`${q}: ${(x as Error).message}`]; } }));
     }
+    if ('sets' in b) return at(!lines(b.sets) ? ['needs sets or statements'] : tried(() => { const names = namedSets(b.given); b.sets.forEach((s) => isSetFact(s) ? setWrong(s, names) : setValue(s, names)); }));
+    if ('about' in b) return at([...formulaErrors(b.about, 'formula', { numbers: true }), ...(b.coded ? [] : tried(() => trueOf(parse(b.about, true), ['x'], b.upto ?? 30)))]);
+    if ('refute' in b) return at(!lines(b.refute) ? ['needs premises and a conclusion'] : tried(() => { if (!refutation(argumentClauses(b.refute)).found) throw new Error('the prover finds no refutation'); }));
+    if ('model' in b) return at(tried(() => { const fs = (b.asks ?? []).map((s) => parse(s)); modelToInterpretation(b.model, fs); }));
     if ('grid' in b) return at(gridErrors(b.grid));
     if ('sum' in b) { try { evaluate(b.sum); return []; } catch (x) { return at([`${b.sum}: ${(x as Error).message}`]); } }
     if ('problog' in b) return at([...(lines(b.problog) ? [] : ['needs a program']), ...givesErrors(b.gives, 'the program')]);
@@ -210,13 +217,15 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('proof' in b) {
       const e = proofErrors(b.proof, `${where}: proof`);
       if (e.length) return e;
-      const res = checkProof(parseBarProof(b.proof));
+      const res = checkProof(parseBarProof(b.proof), undefined, undefined, b.numbers);
       return res.complete ? [] : [`${where}: the worked proof doesn't check: ${describe(res)}`];
     }
   }
   return [`${where}: unknown block`];
 }
 
+/** What goes wrong, if anything does. */
+const tried = (f: () => void): string[] => { try { f(); return []; } catch (x) { return [(x as Error).message]; } };
 function tryParseOk(s: string) {
   const r = tryParse(s);
   if (!r.ok) throw new Error(r.error);
@@ -301,13 +310,13 @@ function checkCard(card: CardDef): string[] {
       }
       case 'proof': {
         if (!Array.isArray(card.premises)) e.push('premises must be a list');
-        else card.premises.forEach((p, i) => e.push(...formulaErrors(p, `premise ${i + 1}`)));
-        e.push(...formulaErrors(card.conclusion, 'conclusion'));
+        else card.premises.forEach((p, i) => e.push(...formulaErrors(p, `premise ${i + 1}`, { numbers: card.numbers })));
+        e.push(...formulaErrors(card.conclusion, 'conclusion', { numbers: card.numbers }));
         if (!['tfl-basic', 'tfl', 'fol-basic', 'all'].includes(card.rules)) e.push('rules must be tfl-basic, tfl, fol-basic or all');
         const pe = proofErrors(card.solution, 'solution');
         e.push(...pe);
         if (!e.length) {
-          const res = checkProof(parseBarProof(card.solution), proofProblem(card), allowedRules(card.rules));
+          const res = checkProof(parseBarProof(card.solution), proofProblem(card), allowedRules(card.rules), card.numbers);
           if (!res.complete) e.push(`the solution doesn't check: ${describe(res)}`);
           const prs = parseBarProof(card.solution).filter((l) => /^\s*pr\b/i.test(l.rule)).map((l) => l.formula);
           if (prs.length !== card.premises.length) e.push('the solution must list every premise, in order, as PR lines');
@@ -534,6 +543,21 @@ function checkCard(card: CardDef): string[] {
       case 'pump':
         if (!text(card.prompt)) e.push('needs a prompt');
         e.push(...pumpErrors(card));
+        break;
+      // Metalogic: sets, models, formulas, clauses and proofs in words, judged as in the study screens.
+      case 'set':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...setErrors(card));
+        break;
+      case 'build': e.push(...buildErrors(card)); break;
+      case 'express':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...expressErrors(card));
+        break;
+      case 'resolve': e.push(...resolveErrors(card)); break;
+      case 'steps':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...stepsErrors(card));
         break;
       case 'rows':
         if (!lines(card.sql)) e.push('needs SQL');

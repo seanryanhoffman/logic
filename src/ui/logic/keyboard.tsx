@@ -6,7 +6,8 @@ import { ALL_RULES } from '../../logic/proof';
 // A tap keyboard for logic symbols. It sits above the phone's own keyboard while a formula or rule
 // field has focus, and its keys insert at the cursor without taking focus away from the field.
 
-type Mode = 'formula' | 'rule';
+/** `numbers`: a formula of arithmetic. `sets`: a set, or something said about sets. `clause` isn't typed. */
+type Mode = 'formula' | 'rule' | 'numbers' | 'sets';
 interface Target {
   el: HTMLInputElement;
   mode: Mode;
@@ -27,6 +28,11 @@ export function KeyboardProvider({ children }: { children: ReactNode }) {
 }
 
 const FORMULA_KEYS = ['¬', '∧', '∨', '→', '↔', '⊥', '∀', '∃', '=', '(', ')', ','];
+const KEYS: Record<Exclude<Mode, 'rule'>, string[]> = {
+  formula: FORMULA_KEYS,
+  numbers: ['0', '′', '+', '×', '=', '<', '(', ')', '¬', '∧', '∨', '→', '↔', '∀', '∃'],
+  sets: ['{', '}', ',', '⟨', '⟩', '∅', '(', ')', '∪', '∩', '\\', '×', '𝒫(', '∈', '⊆', '='],
+};
 const RULE_KEYS = ['PR', 'AS', ...ALL_RULES];
 
 /** Space hidden at the bottom of the window by the phone's keyboard (iOS keeps fixed bars behind it). */
@@ -62,9 +68,9 @@ function SymbolBar({ target }: { target: Target }) {
     const v = rule === 'PR' || rule === 'AS' ? rule : `${rule} ${cites}`;
     target.set(v, v.length);
   };
-  const keys = target.mode === 'formula' ? FORMULA_KEYS : RULE_KEYS;
+  const keys = target.mode === 'rule' ? RULE_KEYS : KEYS[target.mode];
   return (
-    <div className={`symbol-bar ${target.mode}`} style={{ bottom: inset }} role="toolbar" aria-label={target.mode === 'formula' ? 'Logic symbols' : 'Rules'}>
+    <div className={`symbol-bar ${target.mode}`} style={{ bottom: inset }} role="toolbar" aria-label={target.mode === 'rule' ? 'Rules' : target.mode === 'sets' ? 'Set symbols' : 'Logic symbols'}>
       <div className="keys">
         {keys.map((k) => (
           <button
@@ -74,7 +80,7 @@ function SymbolBar({ target }: { target: Target }) {
             // Keep focus (and the phone keyboard) on the field.
             onPointerDown={(e) => e.preventDefault()}
             onMouseDown={(e) => e.preventDefault()}
-            onClick={() => (target.mode === 'formula' ? insert(k) : setRule(k))}
+            onClick={() => (target.mode === 'rule' ? setRule(k) : insert(k))}
           >
             {k}
           </button>
@@ -101,11 +107,14 @@ interface InputProps {
   className?: string;
   inputRef?: Ref<HTMLInputElement>;
   onFocus?: () => void;
+  onEnter?: () => void;
   testId?: string;
 }
 
+const prettify = (s: string, mode: Mode) => (mode === 'sets' ? s.replace(/</g, '⟨').replace(/>/g, '⟩').replace(/\bP\(/g, '𝒫(') : prettifyInput(s, mode === 'numbers'));
+
 /** A text field that turns typed shortcuts (->, &, ~, \A ...) into symbols and works with the symbol bar. */
-export function LogicInput({ value, onChange, mode = 'formula', label, placeholder, feedback, className, inputRef, onFocus, testId }: InputProps) {
+export function LogicInput({ value, onChange, mode = 'formula', label, placeholder, feedback, className, inputRef, onFocus, onEnter, testId }: InputProps) {
   const ctx = useContext(Ctx);
   const own = useRef<HTMLInputElement | null>(null);
   const latest = useRef(onChange);
@@ -123,7 +132,7 @@ export function LogicInput({ value, onChange, mode = 'formula', label, placehold
     pendingCaret.current = caret;
     latest.current(v);
   };
-  const parsed = feedback && value.trim() ? tryParse(value) : null;
+  const parsed = feedback && value.trim() ? tryParse(value, mode === 'numbers') : null;
   const setRef = (el: HTMLInputElement | null) => {
     own.current = el;
     if (typeof inputRef === 'function') inputRef(el);
@@ -150,11 +159,12 @@ export function LogicInput({ value, onChange, mode = 'formula', label, placehold
           const el = e.currentTarget;
           ctx?.setTarget((t) => (t?.el === el ? null : t));
         }}
+        onKeyDown={onEnter && ((e) => { if (e.key === 'Enter') onEnter(); })}
         onChange={(e) => {
           const el = e.currentTarget;
           const caret = el.selectionStart ?? el.value.length;
-          const before = prettifyInput(el.value.slice(0, caret));
-          const next = before + prettifyInput(el.value.slice(caret));
+          const before = prettify(el.value.slice(0, caret), mode);
+          const next = before + prettify(el.value.slice(caret), mode);
           if (next !== el.value) setText(next, before.length);
           else onChange(next);
         }}

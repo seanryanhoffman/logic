@@ -31,6 +31,12 @@ const BelongsView = lazy(() => automata().then((m) => ({ default: m.BelongsView 
 const DeriveView = lazy(() => automata().then((m) => ({ default: m.DeriveView })));
 const ExampleView = lazy(() => automata().then((m) => ({ default: m.ExampleView })));
 const PumpView = lazy(() => automata().then((m) => ({ default: m.PumpView })));
+const meta = () => import('./MetaCards');
+const SetView = lazy(() => meta().then((m) => ({ default: m.SetView })));
+const BuildView = lazy(() => meta().then((m) => ({ default: m.BuildView })));
+const ExpressView = lazy(() => meta().then((m) => ({ default: m.ExpressView })));
+const ResolveView = lazy(() => meta().then((m) => ({ default: m.ResolveView })));
+const StepsView = lazy(() => meta().then((m) => ({ default: m.StepsView })));
 const UpdateView = lazy(() => import('./UpdateCard').then((m) => ({ default: m.UpdateView })));
 
 const prolog = () => import('./PrologCards');
@@ -196,6 +202,16 @@ function Body(props: Props) {
       return <Suspense fallback={null}><ExampleView {...props} card={card} /></Suspense>;
     case 'pump':
       return <Suspense fallback={null}><PumpView {...props} card={card} /></Suspense>;
+    case 'set':
+      return <Suspense fallback={null}><SetView {...props} card={card} /></Suspense>;
+    case 'build':
+      return <Suspense fallback={null}><BuildView {...props} card={card} /></Suspense>;
+    case 'express':
+      return <Suspense fallback={null}><ExpressView {...props} card={card} /></Suspense>;
+    case 'resolve':
+      return <Suspense fallback={null}><ResolveView {...props} card={card} /></Suspense>;
+    case 'steps':
+      return <Suspense fallback={null}><StepsView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':
@@ -469,7 +485,7 @@ function Proof({ card, outcome, onAnswer }: Props & { card: ProofCard }) {
   return (
     <KeyboardProvider>
       <p className="front" data-testid="card-front">
-        Prove: {card.premises.length ? `${card.premises.map((p) => print(parse(p))).join(', ')} ` : ''}⊢ {print(problem.conclusion)}
+        Prove: {card.premises.length ? `${card.premises.map((p) => print(parse(p, card.numbers))).join(', ')} ` : ''}⊢ {print(problem.conclusion)}
       </p>
       <p className="muted small">
         {card.rules === 'tfl-basic' ? 'Basic rules only (no DS, MT, DNE, LEM or DeM).' : card.rules === 'tfl' ? 'Basic and derived TFL rules.' : 'Any rule.'}
@@ -480,6 +496,7 @@ function Proof({ card, outcome, onAnswer }: Props & { card: ProofCard }) {
           onChange={setLines}
           problem={problem}
           allowed={rules}
+          numbers={card.numbers}
           locked={outcome !== null}
           onCheck={(res) => {
             if (outcome) return;
