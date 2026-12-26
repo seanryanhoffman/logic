@@ -1,0 +1,688 @@
+[
+  {
+    "id": "probability/outcomes",
+    "title": "Outcomes and events",
+    "summary": "A chance is the share of the outcomes that count.",
+    "decks": [
+      "outcomes"
+    ],
+    "needs": [
+      "python/lists"
+    ]
+  },
+  {
+    "id": "probability/not-or",
+    "title": "Complement and union",
+    "summary": "Not A takes the rest; for A or B, count the overlap once.",
+    "decks": [
+      "not-or"
+    ],
+    "needs": [
+      "probability/outcomes"
+    ]
+  },
+  {
+    "id": "probability/counting-steps",
+    "title": "The multiplication rule",
+    "summary": "If one step can go m ways and the next n ways, together they can go m × n ways.",
+    "decks": [
+      "counting-steps"
+    ],
+    "needs": [
+      "probability/not-or"
+    ]
+  },
+  {
+    "id": "probability/choosing",
+    "title": "Combinations",
+    "summary": "C(n, k) counts the ways to pick k things out of n when order does not matter.",
+    "decks": [
+      "choosing"
+    ],
+    "needs": [
+      "probability/counting-steps"
+    ]
+  },
+  {
+    "id": "probability/simulating",
+    "title": "Simulation",
+    "summary": "Do it many times and take the share that came out.",
+    "decks": [
+      "simulating"
+    ],
+    "needs": [
+      "probability/outcomes",
+      "python/for",
+      "python/calling"
+    ]
+  },
+  {
+    "id": "probability/enumerating",
+    "title": "Enumeration",
+    "summary": "Let Python list every outcome, and count exactly.",
+    "decks": [
+      "enumerating"
+    ],
+    "needs": [
+      "probability/choosing",
+      "probability/simulating",
+      "python/comprehensions"
+    ]
+  },
+  {
+    "id": "probability/two-way",
+    "title": "Two-way tables",
+    "summary": "A table of counts for two yes-or-no facts, with totals along the edges.",
+    "decks": [
+      "two-way"
+    ],
+    "needs": [
+      "probability/not-or"
+    ]
+  },
+  {
+    "id": "probability/given",
+    "title": "Conditional probability",
+    "summary": "P(A | B) looks only at the cases where B holds.",
+    "decks": [
+      "given"
+    ],
+    "needs": [
+      "probability/two-way"
+    ]
+  },
+  {
+    "id": "probability/and",
+    "title": "The chain rule",
+    "summary": "P(A and B) = P(B) × P(A | B): the chance of the first step, times the chance of the second given the first.",
+    "decks": [
+      "and"
+    ],
+    "needs": [
+      "probability/given",
+      "probability/counting-steps"
+    ]
+  },
+  {
+    "id": "probability/independence",
+    "title": "Independence",
+    "summary": "A and B are independent when learning one leaves the chance of the other as it was.",
+    "decks": [
+      "independence"
+    ],
+    "needs": [
+      "probability/and"
+    ]
+  },
+  {
+    "id": "probability/base-rates",
+    "title": "Base rates",
+    "summary": "What a sign tells you depends on how common the thing was to begin with.",
+    "decks": [
+      "base-rates"
+    ],
+    "needs": [
+      "probability/and",
+      "probability/given"
+    ]
+  },
+  {
+    "id": "probability/traps",
+    "title": "Conditioning on how you found out",
+    "summary": "What you learn includes how you came to learn it.",
+    "decks": [
+      "traps"
+    ],
+    "needs": [
+      "probability/base-rates",
+      "probability/enumerating"
+    ]
+  },
+  {
+    "id": "probability/turning",
+    "title": "Bayes' rule",
+    "summary": "P(H | E) = P(H) × P(E | H) / P(E).",
+    "decks": [
+      "turning"
+    ],
+    "needs": [
+      "probability/base-rates"
+    ]
+  },
+  {
+    "id": "probability/odds",
+    "title": "Odds",
+    "summary": "Odds compare a chance with the chance of its opposite: P to 1 − P.",
+    "decks": [
+      "odds"
+    ],
+    "needs": [
+      "probability/turning"
+    ]
+  },
+  {
+    "id": "probability/strength",
+    "title": "Likelihood ratio",
+    "summary": "How many times likelier the evidence is if H is true than if it is not.",
+    "decks": [
+      "strength"
+    ],
+    "needs": [
+      "probability/odds"
+    ]
+  },
+  {
+    "id": "probability/clues",
+    "title": "Sequential updating",
+    "summary": "The posterior after one clue is the prior for the next.",
+    "decks": [
+      "clues"
+    ],
+    "needs": [
+      "probability/strength",
+      "probability/independence"
+    ]
+  },
+  {
+    "id": "probability/many-hypotheses",
+    "title": "Bayes with many hypotheses",
+    "summary": "Weigh every hypothesis by prior × likelihood, then share out so that it adds up to 1.",
+    "decks": [
+      "many-hypotheses"
+    ],
+    "needs": [
+      "probability/turning",
+      "probability/clues",
+      "python/dictionaries"
+    ]
+  },
+  {
+    "id": "probability/fooled",
+    "title": "Bad evidence",
+    "summary": "Picked, repeated or unsurprising evidence is weaker than it looks.",
+    "decks": [
+      "fooled"
+    ],
+    "needs": [
+      "probability/clues",
+      "probability/traps"
+    ]
+  },
+  {
+    "id": "probability/distributions",
+    "title": "Distributions",
+    "summary": "A distribution gives each possible value its chance, together 1.",
+    "decks": [
+      "distributions"
+    ],
+    "needs": [
+      "probability/many-hypotheses",
+      "probability/enumerating"
+    ]
+  },
+  {
+    "id": "probability/expectation",
+    "title": "Expected value",
+    "summary": "Each value times its chance, added up: the average in the long run.",
+    "decks": [
+      "expectation"
+    ],
+    "needs": [
+      "probability/distributions"
+    ]
+  },
+  {
+    "id": "probability/adding-averages",
+    "title": "Linearity of expectation",
+    "summary": "The expected value of a sum is the sum of the expected values, always.",
+    "decks": [
+      "adding-averages"
+    ],
+    "needs": [
+      "probability/expectation"
+    ]
+  },
+  {
+    "id": "probability/spread",
+    "title": "Variance and standard deviation",
+    "summary": "How far values usually are from their average.",
+    "decks": [
+      "spread"
+    ],
+    "needs": [
+      "probability/expectation"
+    ]
+  },
+  {
+    "id": "probability/patterns",
+    "title": "Common distributions",
+    "summary": "Binomial, geometric and normal: three shapes you meet everywhere.",
+    "decks": [
+      "patterns"
+    ],
+    "needs": [
+      "probability/spread",
+      "probability/choosing",
+      "probability/independence"
+    ]
+  },
+  {
+    "id": "probability/large-numbers",
+    "title": "The law of large numbers",
+    "summary": "Shares settle down over many tries, though no single try makes up for another.",
+    "decks": [
+      "large-numbers"
+    ],
+    "needs": [
+      "probability/patterns",
+      "probability/simulating"
+    ]
+  },
+  {
+    "id": "probability/degrees",
+    "title": "Degrees of belief and calibration",
+    "summary": "You are well calibrated when, of the things you give 80%, about 80% turn out true.",
+    "decks": [
+      "degrees"
+    ],
+    "needs": [
+      "probability/large-numbers",
+      "probability/turning"
+    ]
+  },
+  {
+    "id": "probability/brier",
+    "title": "The Brier score",
+    "summary": "The squared distance between what you said and what happened; lower is better.",
+    "decks": [
+      "brier"
+    ],
+    "needs": [
+      "probability/degrees",
+      "probability/expectation"
+    ]
+  },
+  {
+    "id": "probability/log-score",
+    "title": "The logarithmic score",
+    "summary": "Bits of surprise: the smaller the chance you gave to what happened, the worse.",
+    "decks": [
+      "log-score"
+    ],
+    "needs": [
+      "probability/brier"
+    ]
+  },
+  {
+    "id": "probability/forecasts",
+    "title": "Forecasting",
+    "summary": "Start from how often such things happen, then adjust; make it checkable.",
+    "decks": [
+      "forecasts"
+    ],
+    "needs": [
+      "probability/brier",
+      "probability/base-rates",
+      "probability/fooled"
+    ]
+  },
+  {
+    "id": "probability/drawing",
+    "title": "Bayesian networks",
+    "summary": "Boxes for things, arrows for direct dependence.",
+    "decks": [
+      "drawing"
+    ],
+    "needs": [
+      "probability/and",
+      "probability/independence"
+    ]
+  },
+  {
+    "id": "probability/tables",
+    "title": "Conditional probability tables",
+    "summary": "One small table per box, and the whole joint distribution is their product.",
+    "decks": [
+      "tables"
+    ],
+    "needs": [
+      "probability/drawing"
+    ]
+  },
+  {
+    "id": "probability/asking",
+    "title": "Inference in a network",
+    "summary": "Add up the stories that fit; divide by the stories that fit what you know.",
+    "decks": [
+      "asking"
+    ],
+    "needs": [
+      "probability/tables",
+      "probability/given"
+    ]
+  },
+  {
+    "id": "probability/separation",
+    "title": "d-separation",
+    "summary": "A path is blocked by a known box in a chain or fork, and by an unknown box where two arrows meet.",
+    "decks": [
+      "separation"
+    ],
+    "needs": [
+      "probability/asking"
+    ]
+  },
+  {
+    "id": "probability/explaining-away",
+    "title": "Explaining away",
+    "summary": "Two causes that have nothing to do with each other become rivals once their effect is seen.",
+    "decks": [
+      "explaining-away"
+    ],
+    "needs": [
+      "probability/separation"
+    ]
+  },
+  {
+    "id": "probability/building",
+    "title": "Modelling with networks",
+    "summary": "Name the things, draw causes to effects, estimate small tables, then test it.",
+    "decks": [
+      "building"
+    ],
+    "needs": [
+      "probability/explaining-away",
+      "probability/forecasts"
+    ]
+  },
+  {
+    "id": "probability/causes",
+    "title": "Causation and intervention",
+    "summary": "Setting a thing yourself cuts the arrows into it.",
+    "decks": [
+      "causes"
+    ],
+    "needs": [
+      "probability/separation",
+      "probability/building"
+    ]
+  },
+  {
+    "id": "probability/sentences",
+    "title": "Probability of a sentence",
+    "summary": "A sentence is as likely as all the truth-table rows where it is true, together.",
+    "decks": [
+      "sentences"
+    ],
+    "needs": [
+      "probability/two-way",
+      "fol/truth-table"
+    ]
+  },
+  {
+    "id": "probability/worlds",
+    "title": "Building a joint distribution",
+    "summary": "Conditions narrow down the table, and usually leave several.",
+    "decks": [
+      "worlds"
+    ],
+    "needs": [
+      "probability/sentences",
+      "probability/independence"
+    ]
+  },
+  {
+    "id": "probability/following",
+    "title": "Uncertain premises",
+    "summary": "In a valid argument, the conclusion's doubt is at most the premises' doubts added up.",
+    "decks": [
+      "following"
+    ],
+    "needs": [
+      "probability/worlds",
+      "fol/validity"
+    ]
+  },
+  {
+    "id": "probability/dutch-book",
+    "title": "Coherence and the Dutch book",
+    "summary": "Bet by numbers that break the rules, and someone can make you lose whatever happens.",
+    "decks": [
+      "dutch-book"
+    ],
+    "needs": [
+      "probability/worlds",
+      "probability/expectation"
+    ]
+  },
+  {
+    "id": "probability/quantifiers",
+    "title": "Probability and quantifiers",
+    "summary": "Over a finite domain, ∀ is a long “and”, ∃ a long “or”.",
+    "decks": [
+      "quantifiers"
+    ],
+    "needs": [
+      "probability/sentences",
+      "fol/quantifier",
+      "probability/counting-steps"
+    ]
+  },
+  {
+    "id": "probability/if-given",
+    "title": "Conditionals and conditional probability",
+    "summary": "P(A → B) counts the cases without A; P(B | A) leaves them out.",
+    "decks": [
+      "if-given"
+    ],
+    "needs": [
+      "probability/sentences",
+      "probability/given",
+      "fol/if"
+    ]
+  },
+  {
+    "id": "probability/fuzzy",
+    "title": "Fuzzy and many-valued logic",
+    "summary": "Degrees of truth are about the thing; degrees of belief are about you.",
+    "decks": [
+      "fuzzy"
+    ],
+    "needs": [
+      "probability/sentences",
+      "fol/truth-function"
+    ]
+  },
+  {
+    "id": "probability/chancy-facts",
+    "title": "Probabilistic facts",
+    "summary": "0.3::rain. is a fact that holds with chance 0.3, independently of the others.",
+    "decks": [
+      "chancy-facts"
+    ],
+    "needs": [
+      "probability/sentences",
+      "prolog/rules",
+      "prolog/programs"
+    ]
+  },
+  {
+    "id": "probability/chancy-rules",
+    "title": "Probabilistic rules",
+    "summary": "0.8::b :- a. fires with chance 0.8 when its body holds; several causes combine as a noisy or.",
+    "decks": [
+      "chancy-rules"
+    ],
+    "needs": [
+      "probability/chancy-facts"
+    ]
+  },
+  {
+    "id": "probability/evidence",
+    "title": "Evidence in ProbLog",
+    "summary": "evidence(wet). keeps only the worlds where wet holds.",
+    "decks": [
+      "evidence"
+    ],
+    "needs": [
+      "probability/chancy-rules",
+      "probability/given"
+    ]
+  },
+  {
+    "id": "probability/choices",
+    "title": "Annotated disjunctions",
+    "summary": "1/3::a; 1/3::b; 1/3::c. picks at most one.",
+    "decks": [
+      "choices"
+    ],
+    "needs": [
+      "probability/evidence",
+      "probability/many-hypotheses",
+      "prolog/arithmetic"
+    ]
+  },
+  {
+    "id": "probability/people",
+    "title": "Relational models",
+    "summary": "One rule with variables covers every person and every link; loops are fine.",
+    "decks": [
+      "people"
+    ],
+    "needs": [
+      "probability/choices",
+      "probability/quantifiers",
+      "prolog/recursion"
+    ]
+  },
+  {
+    "id": "probability/bridge-model",
+    "title": "A ProbLog model from start to end",
+    "summary": "Causes, tables, evidence and a check against common sense, in one program.",
+    "decks": [
+      "bridge-model"
+    ],
+    "needs": [
+      "probability/people",
+      "probability/building"
+    ]
+  },
+  {
+    "id": "probability/webppl",
+    "title": "Generative models",
+    "summary": "Write a program that acts out what happens; Infer gives the distribution of its result.",
+    "decks": [
+      "webppl"
+    ],
+    "needs": [
+      "probability/distributions",
+      "probability/chancy-facts",
+      "python/functions-as-values"
+    ]
+  },
+  {
+    "id": "probability/conditioning",
+    "title": "Conditioning a program",
+    "summary": "condition(x) throws away every run in which x is false.",
+    "decks": [
+      "conditioning"
+    ],
+    "needs": [
+      "probability/webppl",
+      "probability/evidence"
+    ]
+  },
+  {
+    "id": "probability/repeating",
+    "title": "Models with lists",
+    "summary": "repeat, map and recursion build models whose size you need not fix.",
+    "decks": [
+      "repeating"
+    ],
+    "needs": [
+      "probability/conditioning",
+      "probability/patterns",
+      "python/recursion"
+    ]
+  },
+  {
+    "id": "probability/learning",
+    "title": "Bayesian learning",
+    "summary": "Treat the unknown chance as a hypothesis, and let the data weigh the hypotheses.",
+    "decks": [
+      "learning"
+    ],
+    "needs": [
+      "probability/repeating",
+      "probability/many-hypotheses",
+      "probability/degrees"
+    ]
+  },
+  {
+    "id": "probability/own-language",
+    "title": "Enumerating the runs of a program",
+    "summary": "Run the program once for every way its coins can fall, and keep the weights.",
+    "decks": [
+      "own-language"
+    ],
+    "needs": [
+      "probability/conditioning",
+      "python/recursion",
+      "python/functions-as-values"
+    ]
+  },
+  {
+    "id": "probability/own-language-2",
+    "title": "Conditioning your own language",
+    "summary": "Drop the runs that do not fit, then share out what is left.",
+    "decks": [
+      "own-language-2"
+    ],
+    "needs": [
+      "probability/own-language",
+      "python/exceptions"
+    ]
+  },
+  {
+    "id": "probability/lojban",
+    "title": "Certainty in Lojban",
+    "summary": "Attitudinals say how sure you feel; predicates claim a likelihood.",
+    "decks": [
+      "lojban"
+    ],
+    "needs": [
+      "probability/degrees",
+      "lojban/evidentials",
+      "lojban/attitudinals"
+    ],
+    "same": [
+      "lojban/evidentials"
+    ]
+  },
+  {
+    "id": "probability/capstone-build",
+    "title": "Building a model of a real question",
+    "summary": "Your own question as a network, with a source for every number.",
+    "decks": [
+      "capstone-build"
+    ],
+    "needs": [
+      "probability/building",
+      "probability/bridge-model",
+      "probability/forecasts"
+    ]
+  },
+  {
+    "id": "probability/capstone-test",
+    "title": "Testing a model",
+    "summary": "Known answers, sensitivity, a forecast, and an update when the news comes in.",
+    "decks": [
+      "capstone-test"
+    ],
+    "needs": [
+      "probability/capstone-build",
+      "probability/brier",
+      "probability/causes"
+    ]
+  }
+]

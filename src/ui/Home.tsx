@@ -1,5 +1,6 @@
 import { buildSession } from '../engine/session';
-import { sameDay } from '../engine/practice';
+import { COURSE, forecasts, FROM_UNIT } from '../engine/calibration';
+import { sameDay, unitReached } from '../engine/practice';
 import type { CourseDef, PlacedCard } from '../engine/types';
 import type { AppData } from './App';
 import { practiceFor, type PracticeName } from './practice/Practice';
@@ -29,6 +30,11 @@ export function Home({ data, cards, courses, onStart, onCourse, onPractice }: Pr
   // Two short things to do outside the session, once a course that has them is under way.
   const speaking = courses.find((c) => c.decks.some((d) => d.cards.some((k) => data.states.has(k.id))) && practiceFor(c, data).includes('line'));
   const wroteToday = data.practice.some((p) => p.kind === 'journal' && sameDay(p.at, now));
+  // Once the lessons on certainty have begun, a few claims a day, and forecasts whose day has come.
+  const chances = courses.find((c) => c.id === COURSE);
+  const judging = chances && unitReached(chances, data.states) >= FROM_UNIT;
+  const weighed = data.practice.some((p) => (p.kind === 'claim' || p.kind === 'range') && sameDay(p.at, now));
+  const toSettle = forecasts(data.practice).filter((f) => f.came === undefined && f.due <= now.getTime()).length;
 
   return (
     <main className="page">
@@ -64,6 +70,17 @@ export function Home({ data, cards, courses, onStart, onCourse, onPractice }: Pr
           <div className="actions">
             <button onClick={() => onPractice(speaking.id, 'line')}>{wroteToday ? 'Write another line' : 'Write today’s line'}</button>
             <button onClick={() => onPractice(speaking.id, 'drill')}>One-minute drill</button>
+          </div>
+        </section>
+      )}
+
+      {(judging || toSettle > 0) && (
+        <section className="panel" aria-label="How sure are you?">
+          <h2>How sure are you?</h2>
+          <p className="muted">{toSettle > 0 ? `${toSettle === 1 ? 'A forecast of yours has' : `${toSettle} of your forecasts have`} come due. How did it go?` : weighed ? 'You’ve weighed some claims today.' : 'Weigh five claims, or guess three ranges. It doesn’t change your reviews.'}</p>
+          <div className="actions">
+            {toSettle > 0 && <button onClick={() => onPractice(COURSE, 'forecasts')}>Settle {toSettle === 1 ? 'it' : 'them'}</button>}
+            {judging && <button onClick={() => onPractice(COURSE, 'sure')}>{weighed ? 'Weigh some more' : 'Weigh some claims'}</button>}
           </div>
         </section>
       )}

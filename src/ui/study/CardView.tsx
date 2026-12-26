@@ -31,6 +31,12 @@ const python = () => import('./PythonCards');
 const CodeView = lazy(() => python().then((m) => ({ default: m.CodeView })));
 const OutputView = lazy(() => python().then((m) => ({ default: m.OutputView })));
 const ArrangeView = lazy(() => python().then((m) => ({ default: m.ArrangeView })));
+const prob = () => import('./ProbCards');
+const NumberView = lazy(() => prob().then((m) => ({ default: m.NumberView })));
+const ChancesView = lazy(() => prob().then((m) => ({ default: m.ChancesView })));
+const NetworkView = lazy(() => prob().then((m) => ({ default: m.NetworkView })));
+const IndependentView = lazy(() => prob().then((m) => ({ default: m.IndependentView })));
+const ModelView = lazy(() => prob().then((m) => ({ default: m.ModelView })));
 const PredictView = lazy(() => prolog().then((m) => ({ default: m.PredictView })));
 
 /** Kinds whose answer is revealed by a button and rated by the learner. */
@@ -132,6 +138,16 @@ function Body(props: Props) {
       return <Suspense fallback={null}><OutputView {...props} card={card} /></Suspense>;
     case 'arrange':
       return <Suspense fallback={null}><ArrangeView {...props} card={card} /></Suspense>;
+    case 'number':
+      return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
+    case 'chances':
+      return <Suspense fallback={null}><ChancesView {...props} card={card} /></Suspense>;
+    case 'network':
+      return <Suspense fallback={null}><NetworkView {...props} card={card} /></Suspense>;
+    case 'independent':
+      return <Suspense fallback={null}><IndependentView {...props} card={card} /></Suspense>;
+    case 'model':
+      return <Suspense fallback={null}><ModelView {...props} card={card} /></Suspense>;
     case 'write':
     case 'think':
       return <Suspense fallback={null}><WriteView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;

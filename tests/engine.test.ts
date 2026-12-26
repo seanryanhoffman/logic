@@ -74,6 +74,25 @@ describe('backup and merging', () => {
     expect(() => parseBackup(JSON.stringify(v2))).toThrow(/no practice list/);
     expect(() => parseBackup(JSON.stringify({ ...v2, practice: [{ ...practice[0], kind: 'other' }] }))).toThrow(/Practice entry number 1/);
   });
+  it('a version-2 file, from before “How sure are you?”, still imports whole', () => {
+    const v2 = { format: 'logic-backup', version: 2, exportedAt: 'x', deviceId: 'a', settings: { newCardsPerDay: 20, sessionMinutes: 60 }, reviews: a, practice };
+    const back = parseBackup(JSON.stringify(v2));
+    expect(back.reviews).toEqual(a);
+    expect(back.practice).toEqual(practice);
+  });
+  it('keeps claims, forecasts and how they turned out', () => {
+    const base = { at: T0, course: 'probability', durationMs: 0, deviceId: 'a' };
+    const sure: PracticeRecord[] = [
+      { ...base, id: 'c', kind: 'claim', ref: 'river:Q1/Q2', text: 'x', p: 0.8, right: 1, asked: 1 },
+      { ...base, id: 'f', kind: 'forecast', ref: '', text: 'rain', p: 0.3, due: T0 + 1 },
+      { ...base, id: 'o', kind: 'outcome', ref: 'f', right: 0, asked: 1 },
+    ];
+    const text = JSON.stringify(makeBackup(a, sure, { deviceId: 'a', newCardsPerDay: 20, sessionMinutes: 60 }));
+    expect(parseBackup(text).version).toBe(3);
+    expect(newRecords([], parseBackup(text).practice).map((r) => r.id).sort()).toEqual(['c', 'f', 'o']);
+    expect(parseBackup(text).practice.find((r) => r.id === 'f')).toEqual(sure[1]);
+    expect(() => parseBackup(text.replace('"p":0.8', '"p":8'))).toThrow(/damaged/);
+  });
   it('a backup survives a round trip through text', () => {
     const backup = makeBackup(a, practice, { deviceId: 'a', newCardsPerDay: 20, sessionMinutes: 60 }, new Date(T0));
     const back = parseBackup(JSON.stringify(backup));

@@ -20,7 +20,7 @@ async function problem(c: Extract<CardDef, { kind: 'code' | 'arrange' }>, progra
   return null;
 }
 
-async function cardHolds(c: CardDef): Promise<void> {
+export async function cardHolds(c: CardDef): Promise<void> {
   if (c.kind === 'output') {
     const job = outputJob(c);
     const r = (await python()).run({ ...job, files: filled(job.files) });
@@ -41,7 +41,7 @@ async function cardHolds(c: CardDef): Promise<void> {
   }
 }
 
-async function lessonHolds(d: DeckDef): Promise<void> {
+export async function lessonHolds(d: DeckDef): Promise<void> {
   const py = await python();
   for (const b of d.lesson ?? []) {
     if (typeof b === 'string' || !('python' in b)) continue;

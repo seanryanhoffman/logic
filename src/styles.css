@@ -15,6 +15,7 @@
   --warm: #e87650;
   --gold: #c9a14a;
   --green: #7cc99a;
+  --chart: #3f93d8;
   --accent: var(--blue);
   --again: var(--warm);
   --hard: var(--gold);
@@ -438,3 +439,85 @@ pre.commands.py { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
 .lines.pool { background: none; border-style: dashed; }
 .lines li { margin: 4px 0; }
 .lines button { width: 100%; justify-content: flex-start; text-align: left; font: 14.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; border-radius: 6px; padding: 7px 10px; }
+
+/* Probability: networks, chances as bars, and small charts. */
+.network { display: block; width: 100%; height: auto; margin: 10px auto 4px; }
+.network text { font: 14px var(--sans); fill: var(--ink); text-anchor: middle; }
+.network .net-under { font-size: 12px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+.net-box rect:first-child { fill: var(--panel3); stroke: var(--line); stroke-width: 1.5; }
+.net-box.marked rect:first-child { stroke: var(--ink2); }
+.net-box.known rect:first-child { fill: var(--ink); stroke: var(--ink); }
+.net-box.known text, .net-box.known .net-under { fill: var(--bg); }
+.net-box.known .net-under { font-weight: 600; }
+.net-box.tap { cursor: pointer; }
+.net-box.tap:hover rect:first-child { stroke: var(--muted); }
+.net-box:focus { outline: none; }
+.net-box:focus-visible rect:first-child { stroke: var(--accent); stroke-width: 2.5; }
+.net-box .net-track { fill: var(--line); }
+.net-box .net-fill { fill: var(--chart); }
+.net-arrow { fill: none; stroke: var(--muted2); stroke-width: 1.8; }
+#net-tip path { fill: var(--muted2); }
+.net-panel details { margin: 4px 0 10px; }
+.net-tables { gap: 10px 24px; align-items: flex-start; }
+.net-var { border-top: 1px solid var(--line); padding: 12px 0; }
+.net-var h4 { margin: 0 0 8px; font-weight: 500; }
+.net-name { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.net-name input { flex: 1; min-width: 0; }
+.net-rows { display: grid; gap: 6px; margin-top: 10px; }
+.net-rows label { display: flex; gap: 12px; align-items: center; justify-content: space-between; font-size: 14.5px; color: var(--ink2); }
+.chance-input, .number-input, .net-name input { font: 16px var(--sans); font-variant-numeric: tabular-nums; min-height: 2.5rem; padding: 0.3rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); }
+.chance-input { width: 6.2rem; flex: none; }
+.logic-input .number-input { max-width: 16rem; }
+.logic-input .number-input.wide { max-width: none; }
+.chance-input:focus, .number-input:focus, .net-name input:focus { outline: none; border-color: var(--muted); }
+table.truth.chances td:last-child { padding: 3px 0.55rem; }
+table.truth.grid th { color: var(--ink2); white-space: normal; }
+table.truth.grid tbody th { text-align: left; }
+.matters tr.on th button { color: var(--ink); }
+.matters { margin: 10px 0; }
+.matters tbody th button { text-align: left; }
+.net-builder + .logic-input, .table-wrap + .logic-input { margin-top: 18px; }
+.answer-number { font-size: 19px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.feedback .answer-number { color: var(--ink); }
+.conditions, .key { margin: 10px 0; padding-left: 1.2rem; }
+.conditions li, .key li { margin: 4px 0; }
+.chance-bars { display: grid; gap: 7px; margin: 12px 0; }
+.chance-row { display: grid; grid-template-columns: minmax(3.5rem, 38%) 1fr minmax(3.6rem, max-content); gap: 10px; align-items: center; font-size: 14.5px; }
+.chance-name { overflow-wrap: anywhere; color: var(--ink2); font: 13.5px/1.35 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.chance-track { height: 10px; background: var(--panel3); border-radius: 0 4px 4px 0; overflow: hidden; }
+.chance-track span { display: block; height: 100%; background: var(--chart); border-radius: 0 4px 4px 0; }
+.chance-value { font-variant-numeric: tabular-nums; }
+.chance-value small { color: var(--muted); }
+.chart { display: block; width: 100%; max-width: 520px; height: auto; margin: 6px 0; }
+.chart text { font: 11px var(--sans); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.chart .grid-line { stroke: var(--line); stroke-width: 1; }
+.chart .cross { stroke: var(--muted2); stroke-width: 1; }
+.chart .ref { stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.chart .series { fill: none; stroke: var(--chart); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .dot { fill: var(--chart); stroke: var(--panel); stroke-width: 2; }
+.slider { display: grid; gap: 6px; font-size: 14.5px; color: var(--ink2); max-width: 520px; }
+.slider input { width: 100%; accent-color: var(--chart); }
+.display.sum code.math, .feedback p.small code.math { white-space: normal; }
+
+/* How sure are you? */
+.sure-steps { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; margin: 10px 0 4px; }
+.sure-steps button { padding: 0; min-height: 46px; min-width: 0; justify-content: center; font-variant-numeric: tabular-nums; font-size: 14.5px; }
+.sure-steps button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); opacity: 1; }
+.sure-steps.few { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 640px) { .sure-steps:not(.few) { grid-template-columns: repeat(12, 1fr); } .sure-steps:not(.few) button { grid-column: span 2; } .sure-steps:not(.few) button:nth-child(7) { grid-column: 2 / span 2; } }
+.ends { display: flex; justify-content: space-between; margin: 4px 0 0; }
+.range-inputs { display: flex; flex-wrap: wrap; gap: 10px 14px; margin: 10px 0; }
+.range-inputs label { display: flex; align-items: center; gap: 8px; color: var(--ink2); }
+.range-inputs .number-input { width: 8.5rem; }
+.ask-sure { text-align: center; }
+.ask-sure p { margin: 0; color: var(--ink2); }
+.scores { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 14px 0 6px; }
+.scores dt { font-size: 13px; color: var(--muted); }
+.scores dd { margin: 0; font-size: 20px; font-variant-numeric: tabular-nums; }
+.chart .hit { fill: transparent; }
+.chart .spread { stroke: var(--chart); stroke-width: 2; opacity: 0.45; }
+.chart .bin.on .spread { opacity: 1; }
+.chart-key { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; }
+.chart-key svg { width: 28px; height: 8px; flex: none; }
+.chart-key line { stroke: var(--ink2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.logic-input + .logic-input, .logic-input + .slider { margin-top: 16px; }

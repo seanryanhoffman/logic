@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { asksSure, COURSE, sureOf } from '../engine/calibration';
+import { unitReached, type Practised } from '../engine/practice';
 import { previewDue, SCHEDULER_ID } from '../engine/scheduler';
 import { buildSession, REQUEUE_WINDOW_MS, type SessionItem } from '../engine/session';
 import { TopBar } from './TopBar';
@@ -16,6 +18,7 @@ interface Props {
   cards: PlacedCard[];
   courses: CourseDef[];
   onReview: (r: ReviewRecord) => Promise<void>;
+  onPractised: (p: Practised) => Promise<void>;
   onExit: () => void;
   /** Leaves the session for a unit's skip-ahead check. */
   onCheck: (courseId: string, unit: number) => void;
@@ -24,6 +27,7 @@ interface Props {
 const QUICK_MINUTES = 10;
 const EXTRA_BLOCK_MINUTES = 25;
 const MAX_ANSWER_MS = 120_000;
+const SURE_STEPS = [0.1, 0.3, 0.5, 0.7, 0.9, 0.99];
 const RATINGS: { rating: Rating; label: string; key: string }[] = [
   { rating: 1, label: 'Again', key: '1' },
   { rating: 2, label: 'Hard', key: '2' },
@@ -31,12 +35,13 @@ const RATINGS: { rating: Rating; label: string; key: string }[] = [
   { rating: 4, label: 'Easy', key: '4' },
 ];
 
-export function Session({ kind, data, cards, courses, onReview, onExit, onCheck }: Props) {
+export function Session({ kind, data, cards, courses, onReview, onPractised, onExit, onCheck }: Props) {
   const byId = useMemo(() => new Map(cards.map((c) => [c.card.id, c])), [cards]);
   const [budgetMinutes, setBudgetMinutes] = useState(kind === 'quick' ? QUICK_MINUTES : data.settings.sessionMinutes);
   const [queue, setQueue] = useState<SessionItem[]>(() => plan(kind === 'quick', budgetMinutes, new Set()));
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const revealed = outcome !== null;
+  const [sure, setSure] = useState<number | null>(null);
   const [lessonsShown, setLessonsShown] = useState<Set<string>>(() => new Set());
   const [done, setDone] = useState(0);
   const [breakShown, setBreakShown] = useState<'no' | 'showing' | 'dismissed'>('no');
@@ -74,6 +79,7 @@ export function Session({ kind, data, cards, courses, onReview, onExit, onCheck 
   useEffect(() => {
     shownAt.current = Date.now();
     setOutcome(null);
+    setSure(null);
   }, [current?.cardId, done]);
 
   // Teach, then mix: a deck's lesson comes before its first new card.
@@ -107,6 +113,7 @@ export function Session({ kind, data, cards, courses, onReview, onExit, onCheck 
         scheduler: SCHEDULER_ID,
       };
       await onReview(r);
+      if (sure !== null) await onPractised(sureOf(placed.card.id, sure, rating > 1));
       const nextDue = preview?.[rating];
       setQueue((q) => {
         const rest = q.slice(1);
@@ -117,7 +124,7 @@ export function Session({ kind, data, cards, courses, onReview, onExit, onCheck 
       setDone((n) => n + 1);
       setNow(Date.now());
     },
-    [placed, preview, data.settings.deviceId, onReview],
+    [placed, preview, sure, data.settings.deviceId, onReview, onPractised],
   );
 
   useEffect(() => {
@@ -135,6 +142,10 @@ export function Session({ kind, data, cards, courses, onReview, onExit, onCheck 
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [placed, outcome, rate, needsLesson]);
+
+  // On a few reviews a day, how sure you are comes before the answer. It goes in the practice log only.
+  const chances = courses.find((c) => c.id === COURSE);
+  const askSure = Boolean(placed && chances && isRecall(placed.card) && asksSure({ practice: data.practice, unit: unitReached(chances, data.states), cardId: placed.card.id, reviewed: data.states.has(placed.card.id), now: new Date() }));
 
   /** Somewhere quiet or noisy: takes this session's listening or speaking cards out. They stay due for next time. */
   function leaveOut(kinds: CardKind[]) {
@@ -216,7 +227,13 @@ export function Session({ kind, data, cards, courses, onReview, onExit, onCheck 
           <CardView key={`${placed.card.id}#${done}`} card={card} isNew={Boolean(current?.isNew)} outcome={outcome} onAnswer={setOutcome} />
           <div className="answer-bar">
             {!outcome && isRecall(card) && (
-              <div><button className="primary wide" onClick={() => setOutcome(SELF)}>Show answer</button></div>
+              askSure ? (
+                <div className="ask-sure" role="group" aria-label="How sure are you that you know it?">
+                  <p className="small">How sure are you that you know it?</p>
+                  <div className="sure-steps few">{SURE_STEPS.map((p) => <button key={p} type="button" onClick={() => { setSure(p); setOutcome(SELF); }}>{Math.round(p * 100)}%</button>)}</div>
+                  <button type="button" className="link small" onClick={() => setOutcome(SELF)}>Just show the answer</button>
+                </div>
+              ) : <div><button className="primary wide" onClick={() => setOutcome(SELF)}>Show answer</button></div>
             )}
             {!outcome && (card.kind === 'listen' || card.kind === 'say') && (
               <div><button className="link" onClick={() => leaveOut(card.kind === 'listen' ? ['listen', 'say'] : ['say'])}>

@@ -1,4 +1,4 @@
-import { useLayoutEffect } from 'react';
+import { lazy, Suspense, useLayoutEffect } from 'react';
 import { parseBarProof } from '../../logic/barproof';
 import { parse } from '../../logic/parse';
 import { print } from '../../logic/print';
@@ -7,8 +7,13 @@ import { PlayButtons } from '../audio/Speak';
 import { TruthTable } from '../logic/TruthTable';
 import { LessonProgram } from '../prolog/LessonProgram';
 import { LessonPython } from '../python/LessonPython';
+import { evaluate, show } from '../../prob/num';
+import { Grid } from '../prob/Grid';
 import { ProofView } from './ProofView';
 import { Rich } from './Rich';
+
+const NetworkPanel = lazy(() => import('../prob/NetworkPanel').then((m) => ({ default: m.NetworkPanel })));
+const LessonModel = lazy(() => import('../prob/Models').then((m) => ({ default: m.LessonModel })));
 
 /** A deck's lesson: short explanation and worked examples, read before its cards. */
 export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: string }) {
@@ -67,6 +72,22 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <LessonProgram prolog={b.prolog} asks={b.asks} />
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('sum' in b)
+          return (
+            <div key={i} className="display sum">
+              <p>{b.says && <><Rich text={b.says} /><br /></>}<code className="math">{b.sum.replace(/\*/g, '×')}</code> = {show(evaluate(b.sum), b.as)}</p>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('grid' in b || 'net' in b || 'problog' in b || 'webppl' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}>
+                {'grid' in b ? <Grid rows={b.grid} /> : 'net' in b ? <NetworkPanel net={b.net} asks={b.asks} tables={b.tables} /> : 'problog' in b ? <LessonModel lang="problog" program={b.problog} gives={b.gives} /> : <LessonModel lang="webppl" program={b.webppl} gives={b.gives} />}
+              </Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

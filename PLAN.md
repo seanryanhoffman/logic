@@ -139,3 +139,13 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *New card kinds.* `code` (write or repair a program; tests look at values, printed text, errors raised and files left behind, some with other data so the answer can't just be written down), `output` (say exactly what a program prints; typed, or picked when it ends in an error) and `arrange` (put shuffled lines in order, sometimes with one that doesn't belong). Lessons have a `python` block with a "Try it" button, typed input and files.
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
+
+## M12 DETAILS
+
+*The engines.* Chances are exact fractions (`src/prob/num.ts`) with one checker for tables of worlds (`worlds.ts`) and one for Bayesian networks (`network.ts`, by adding up every world). ProbLog 2.3.0 (Apache 2.0) runs on the same Python as Course 4, from a 120 KB bundle; `driver.py` works out the answers itself, because the solver ProbLog can use in a browser gives wrong chances when a clause has several alternatives. WebPPL 0.9.15 (MIT) runs in its own worker. The three check each other: `tests/probability-course.test.ts` compares every network in the course in all of them.
+
+*New card kinds.* `number` (a chance, typed as a fraction, a decimal, a percentage or a sum), `chances` (fill a table of worlds so that it meets some conditions), `network` (build one), `independent` (does learning this change that?) and `model` (write a ProbLog or WebPPL program that gives the right chances). The Lab's Probability tab has a network builder with questions, a table for sentences of logic, and both languages.
+
+*The course.* `content/probability/course.json`: 57 lessons and 390 cards in ten units, ending with a network about your own question.
+
+*How sure are you?* The calibration track: claims to weigh and 90% ranges to guess, made from about 660 facts out of Wikidata (`content/probability/facts.json`, built by `scripts/build-facts.mjs`, each linked to its entry), a question before the answer on up to five review cards a day, and a forecast journal. `src/engine/calibration.ts` reads all scores and the chart off the practice log. A fact you report as wrong is never asked again and its answers stop counting. Backups are now version 3; versions 1 and 2 still import.

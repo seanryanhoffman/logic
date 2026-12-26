@@ -1,5 +1,5 @@
 import type { CodeCard, PythonTest } from '../engine/types';
-import type { AskResult, RunJob, RunResult } from './engine';
+import type { AskResult, RunJob, RunResult, SolveResult } from './engine';
 import { jobFor, judge } from './explain';
 import { withShared } from './files';
 
@@ -31,10 +31,11 @@ export function startPython(): Promise<void> {
     w.onmessage = (e: MessageEvent<{ ready?: true; failed?: string; id?: number; result?: unknown; crashed?: string }>) => {
       const m = e.data;
       if (m.ready) return ok();
-      if (m.failed) return failed();
+      if (m.failed && m.id === undefined) return failed();
       const job = waiting.get(m.id!);
       waiting.delete(m.id!);
-      if (m.crashed) {
+      if (m.failed) job?.fail(new Error(m.failed));
+      else if (m.crashed) {
         job?.fail(new Error('That was too much for Python, probably for its memory. It’s been started again.'));
         stop('Python was restarted.');
       } else job?.done(m.result);
@@ -44,7 +45,7 @@ export function startPython(): Promise<void> {
   return ready;
 }
 
-type Message = { do: 'run'; job: RunJob } | { do: 'ask'; ask: string; input?: string[] };
+type Message = { do: 'run'; job: RunJob } | { do: 'ask'; ask: string; input?: string[] } | { do: 'problog'; program: string };
 
 async function send<T>(job: Message, late: T): Promise<T> {
   await startPython();
@@ -75,6 +76,9 @@ export const stillRunning = (by: unknown): boolean => owner === by && worker !==
 /** One line typed after the program that ran last. */
 export const askPython = (ask: string, input?: string[]): Promise<AskResult> =>
   send({ do: 'ask', ask, input }, { value: null, error: null, stopped: true, out: '', said: '', same: null });
+
+/** Answers a ProbLog program's queries. The names of the Python program that ran last stay. */
+export const runProblog = (program: string): Promise<SolveResult> => send({ do: 'problog', program }, { stopped: true });
 
 export interface Tried {
   /** What's wrong, in lesson markup; 'error' when the program itself stops with one; null when all is well. */

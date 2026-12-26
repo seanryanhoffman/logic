@@ -1,10 +1,12 @@
 import type { CourseDef } from './types';
 
-// Practice outside the reviews: a line written each day, timed drills, readings, and sentences for
-// Claude. Each go is one record in its own log. Like the review log it only ever grows, and it
+// Practice outside the reviews: a line written each day, timed drills, readings, sentences for
+// Claude, and saying how sure you are. Each go is one record in its own log. Like the review log it only ever grows, and it
 // never changes when a card comes back.
 
-export const PRACTICE_KINDS = ['journal', 'drill', 'reading', 'chat'] as const;
+// The last six are about how sure you are (see calibration.ts): a claim weighed, a range given, how
+// sure you were of a review card, a forecast, how a forecast turned out, and a fact that looks wrong.
+export const PRACTICE_KINDS = ['journal', 'drill', 'reading', 'chat', 'claim', 'range', 'sure', 'forecast', 'outcome', 'doubt'] as const;
 export type PracticeKind = (typeof PRACTICE_KINDS)[number];
 
 export interface PracticeRecord {
@@ -18,11 +20,15 @@ export interface PracticeRecord {
   ref: string;
   /** What was written. */
   text?: string;
-  /** For writing: 1 of 1 if the parser accepted it. */
+  /** For writing: 1 of 1 if the parser accepted it. For a claim, a range or an outcome: 1 or 0. */
   right?: number;
   asked?: number;
   /** Median time per answer in a drill, in ms. */
   medianMs?: number;
+  /** How sure, from 0 to 1. */
+  p?: number;
+  /** The day a forecast is settled, in ms. */
+  due?: number;
   durationMs: number;
   deviceId: string;
 }
@@ -38,7 +44,8 @@ export function isPracticeRecord(x: unknown): x is PracticeRecord {
     (PRACTICE_KINDS as readonly unknown[]).includes(r.kind) &&
     typeof r.course === 'string' && typeof r.ref === 'string' &&
     (r.text === undefined || typeof r.text === 'string') &&
-    count(r.right) && count(r.asked) && count(r.medianMs) &&
+    count(r.right) && count(r.asked) && count(r.medianMs) && count(r.due) &&
+    (r.p === undefined || (count(r.p) && (r.p as number) <= 1)) &&
     count(r.durationMs) && r.durationMs !== undefined &&
     typeof r.deviceId === 'string'
   );

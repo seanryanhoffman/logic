@@ -4,6 +4,10 @@ import { checkProof } from '../logic/proof';
 import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
 import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
+import { ask as askNet, networkProblems, pathsBetween, query, type Network } from '../prob/network';
+import { evaluate } from '../prob/num';
+import { chancesProblem, numberAnswer } from '../prob/cards';
+import { splitCondition } from '../prob/worlds';
 import { clipName } from '../lang/audio';
 import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard, type PythonTest } from './types';
 
@@ -100,6 +104,23 @@ function pythonTests(tests: unknown): string[] {
   });
 }
 
+const netErrors = (n: unknown): string[] => {
+  const vars = (n as Network | undefined)?.vars;
+  return Array.isArray(vars) && vars.every((v) => v && typeof v.id === 'string' && lines(v.p)) ? networkProblems(n as Network) : ['the network needs vars, each with an id and its chances'];
+};
+const gridErrors = (g: unknown): string[] => (Array.isArray(g) && g.length > 1 && g.every((r) => Array.isArray(r) && r.length === (g[0] as unknown[]).length && r.every((c) => typeof c === 'string')) ? [] : ['a table needs a row of headings and rows as long as it']);
+function givesErrors(g: unknown, what: string): string[] {
+  if (!g || typeof g !== 'object' || !Object.keys(g).length) return [`${what} needs gives: each answer with its chance`];
+  return Object.entries(g).flatMap(([k, v]) => {
+    try {
+      const x = evaluate(String(v)).x;
+      return x >= 0 && x <= 1 ? [] : [`${what}: ${k} has chance ${v}`];
+    } catch (e) {
+      return [`${what}: ${k}: ${(e as Error).message}`];
+    }
+  });
+}
+
 function checkBlock(b: LessonBlock, where: string): string[] {
   if (typeof b === 'string') return b.trim() ? [] : [`${where}: empty paragraph`];
   if (b && typeof b === 'object') {
@@ -123,6 +144,15 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       if (b.files && !fileList(b.files)) return [`${where}: files must be names with their text`];
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every ask needs what it gives`];
     }
+    const at = (e: string[]) => e.map((x) => `${where}: ${x}`);
+    if ('net' in b) {
+      const e = netErrors(b.net);
+      return at(e.length ? e : (b.asks ?? []).flatMap((q) => { try { return askNet(b.net, q) ? [] : [`${q}: what’s given can’t happen`]; } catch (x) { return [`${q}: ${(x as Error).message}`]; } }));
+    }
+    if ('grid' in b) return at(gridErrors(b.grid));
+    if ('sum' in b) { try { evaluate(b.sum); return []; } catch (x) { return at([`${b.sum}: ${(x as Error).message}`]); } }
+    if ('problog' in b) return at([...(lines(b.problog) ? [] : ['needs a program']), ...givesErrors(b.gives, 'the program')]);
+    if ('webppl' in b) return at([...(lines(b.webppl) ? [] : ['needs a program']), ...givesErrors(b.gives, 'the program')]);
     if ('proof' in b) {
       const e = proofErrors(b.proof, `${where}: proof`);
       if (e.length) return e;
@@ -300,6 +330,60 @@ function checkCard(card: CardDef): string[] {
         e.push(...pythonTests(card.tests));
         break;
       }
+      // Probability cards. tests/probability-course.test.ts works out every network and every counted
+      // answer again by another road, and runs the programs.
+      case 'number': {
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (card.net !== undefined) e.push(...netErrors(card.net));
+        if (card.grid !== undefined) e.push(...gridErrors(card.grid));
+        if (!text(card.answer)) { e.push('needs an answer'); break; }
+        const x = e.length ? 0 : numberAnswer(card).x;
+        if ((card.as ?? 'chance') === 'chance' && (x < 0 || x > 1)) e.push(`its answer is ${x}, which isn’t a chance (is it as: "number"?)`);
+        if (card.within !== undefined && !(card.within > 0)) e.push('within must be more than 0');
+        if (card.check !== undefined && !lines(card.check)) e.push('check must be lines of Python');
+        break;
+      }
+      case 'chances': {
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!Array.isArray(card.letters) || !card.letters.length || card.letters.length > MAX_TABLE_LETTERS || !card.letters.every((l) => /^[A-Z]$/.test(l))) { e.push(`needs one to ${MAX_TABLE_LETTERS} letters`); break; }
+        if (!lines(card.conditions)) { e.push('needs conditions'); break; }
+        for (const c of card.conditions) splitCondition(c);
+        if (!lines(card.solution) || card.solution.length !== 2 ** card.letters.length) { e.push(`the solution needs ${2 ** card.letters.length} chances`); break; }
+        const p = chancesProblem(card, card.solution);
+        if (p) e.push(`the solution doesn’t work: ${p.text}`);
+        if (!chancesProblem(card, card.solution.map(() => `1/${card.solution.length}`))) e.push('giving every row the same chance would already do');
+        break;
+      }
+      case 'network':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...netErrors(card.answer));
+        if (!e.length) for (const v of card.answer.vars) if (!card.prompt.includes(`\`${v.id}\``)) e.push(`the prompt doesn’t mention \`${v.id}\``);
+        break;
+      case 'independent': {
+        e.push(...netErrors(card.net));
+        if (e.length) break;
+        const ids = card.net.vars.map((v) => v.id);
+        const given = card.given ?? [];
+        if (!Array.isArray(card.about) || card.about.length !== 2 || card.about[0] === card.about[1] || ![...card.about, ...given].every((v) => ids.includes(v)) || given.some((g) => card.about.includes(g))) { e.push('about needs two different things of the network, and given others'); break; }
+        const [a, b] = card.about;
+        // The numbers have to show what the drawing says, or the feedback would puzzle.
+        const open = pathsBetween(card.net, a, b, new Set(given)).some((p) => !p.blockedBy);
+        const known = Array.from({ length: 2 ** given.length }, (_, r) => given.map((g, i) => ((r >> i) & 1 ? `!${g}` : g)));
+        const moves = known.some((k) => { const [x, y] = [query(card.net, b, k.join(',')), query(card.net, b, [...k, a].join(','))]; return x && y && Math.abs(x.x - y.x) > 1e-12; });
+        if (open !== moves) e.push(open ? 'the drawing has an open path, but the numbers don’t move' : 'the numbers move without an open path');
+        break;
+      }
+      case 'model':
+        if (card.lang !== 'problog' && card.lang !== 'webppl') e.push('lang must be problog or webppl');
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.solution)) e.push('needs a solution');
+        for (const k of ['given', 'starter'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be lines of program`);
+        if (!Array.isArray(card.tests) || !card.tests.length) e.push('needs tests');
+        else card.tests.forEach((t, i) => {
+          e.push(...givesErrors(t?.gives, `test ${i + 1}`));
+          for (const k of ['with', 'then'] as const) if (t?.[k] !== undefined && !lines(t[k])) e.push(`test ${i + 1}: ${k} must be lines of program`);
+        });
+        break;
       // Language cards. Whether the Lojban parses, is in the dictionary and has audio is proved by
       // tests/lojban-course.test.ts, because the parser and dictionary are too large to load here.
       case 'word':

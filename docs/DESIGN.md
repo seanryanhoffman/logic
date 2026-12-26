@@ -202,6 +202,22 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *Unit outline.* Unit 1, first steps: orders, numbers, names, text, reading errors, input. Unit 2, functions: calling, defining, `return` against `print`, local names, testing. Unit 3, deciding: truth values, `if`, several cases, recursion. Unit 4, repeating: `for`, accumulating, `while`, nested loops, searching. Unit 5, text and lists: slices, text tools, lists, two names for one list, ready-made tools, comprehensions. Unit 6, dictionaries, counting and grouping, tuples, sets, choosing a structure. Unit 7, files and things going wrong: reading, writing, CSV and JSON, exceptions, finding a mistake. Unit 8, your own kinds of things: classes, data classes, formulas as trees with a tautology checker, functions as values, generators, type hints. Unit 9, building something real: patterns, the standard library, several files, Python on the laptop, then the bridge project in six lessons, three for the glosser and three for the quiz.
 
+## COURSE 5 SYLLABUS: PROBABILITY AND PROBABILISTIC LOGIC
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It fills in the outline in "Course 5" above and changes nothing in it.
+
+*Where it starts and ends.* It starts from zero in probability, and leans on the logic, Prolog and Python already learned. It ends with a model of a question you care about, built in the app, with its assumptions written down and tested. About 55 lessons.
+
+*Unit outline.* Unit 1, chance and counting: outcomes and events, "not" and "or", counting in steps, choosing, checking by trying it out in Python, counting exactly in Python. Unit 2, knowing something: two-way tables, "given", "and", independence, base rates, famous traps. Unit 3, changing your mind: turning a condition around, Bayes' rule, odds, the strength of evidence, one clue after another, evidence that fools people. Unit 4, numbers from chance: distributions, averages, adding averages, spread, common patterns, large numbers. Unit 5, being as sure as you should be: calibration, the Brier score, the log score, ranges and forecasts. Unit 6, networks: drawing what depends on what, tables, answering questions, reading independence off the drawing, explaining away, building your own, causes. Unit 7, logic meets probability: chances for sentences, tables of worlds, what follows, being consistent (the Dutch book), quantified sentences, "if" and "given", fuzzy and many-valued logic. Unit 8, ProbLog: chancy facts, chancy rules, evidence, choices, networks of people, a model from start to end (the bridge project). Unit 9, models as programs: WebPPL, conditions, lists and repeating, learning a chance from data, then a small probabilistic language of your own in Python in two steps. Unit 10, bringing it together: how sure you are in Lojban, and the capstone in two steps, building a model and testing its guesses.
+
+*How answers are worked out.* The content gives a sum and the app does it, in exact fractions, so a slip in the content can't teach a wrong number. Every counting answer is also checked by a second route in the tests, a short Python program that goes through all the outcomes. You can type `3/8`, `0.375`, `37.5%` or a sum like `3/4 * 1/2`. Networks are worked out by the app's own exact engine, and the tests work out each of them again in ProbLog and in WebPPL.
+
+*ProbLog, corrected.* The research note said ProbLog works in Pyodide with its alternative BDD solver. That was tested on one model only. On programs with choices that exclude each other that solver gives wrong answers, once a "probability" of 1.48. So the app lets ProbLog read and ground the program, and does the adding up itself, exactly. It agreed with ProbLog's own compiled solver on 400 random programs.
+
+*Calibration practice.* As in the outline: claims made from Wikidata facts, ranges, how sure you are of your own review cards, and a forecast journal. They're under Practice on the course page and start with Unit 5. All of it goes in the practice log and never changes when a card comes back.
+
+*The capstone question.* Sean chooses the question inside the app, on the Lab's network tool, instead of being asked now. The lessons give a worked example to copy from.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

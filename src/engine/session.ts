@@ -63,6 +63,11 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   code: { review: 90, first: 180 },
   output: { review: 25, first: 50 },
   arrange: { review: 45, first: 80 },
+  number: { review: 30, first: 60 },
+  chances: { review: 60, first: 120 },
+  network: { review: 90, first: 180 },
+  independent: { review: 20, first: 40 },
+  model: { review: 90, first: 180 },
 };
 
 /** Median answer time of recent reviews, in seconds, or a default with no history. */

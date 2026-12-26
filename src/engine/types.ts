@@ -1,3 +1,5 @@
+import type { Network } from '../prob/network';
+
 // Core data types. The review log is the only source of truth for scheduling: every review is a
 // permanent record, and card schedules are recomputed from those records.
 
@@ -24,7 +26,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'program', 'query', 'predict', 'code', 'output', 'arrange'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'number', 'chances', 'network', 'independent', 'model'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -336,7 +338,94 @@ export interface ArrangeCard extends CardBase {
   explain?: string;
 }
 
+// Probability cards. The sums are worked out exactly by the app (src/prob/), and every network is
+// worked out again in ProbLog and WebPPL by tests/probability-course.test.ts.
+
+/** Something to look at beside a question: a network, or a small table. */
+export interface ShowsData {
+  net?: Network;
+  /** A table of counts or chances: the first row is the headings. */
+  grid?: string[][];
+}
+
+/** Type a number: a fraction, a decimal, a percentage, or a sum that comes to it. */
+export interface NumberCard extends CardBase, ShowsData {
+  kind: 'number';
+  prompt: string;
+  /** A sum the app works out, such as "1 - (5/6)^4"; or, with `net`, a question to it: "rain | wet". */
+  answer: string;
+  /** 'chance' (the default) also shows a percentage; 'number' doesn't. */
+  as?: 'chance' | 'number';
+  /** How far off still counts, when it isn't a matter of rounding. */
+  within?: number;
+  /** Python that reaches the same number by another road, on its last line. The tests run it; the learner can too. */
+  check?: string[];
+  explain?: string;
+}
+
+/** Fill in a chance for every way some sentences can be true or false, so that the conditions hold. */
+export interface ChancesCard extends CardBase {
+  kind: 'chances';
+  prompt: string;
+  letters: string[];
+  /** What the letters stand for. */
+  key?: Record<string, string>;
+  /** Such as "P(A) = 1/2" or "P(A & B) != P(A) * P(B)". */
+  conditions: string[];
+  /** Chances that meet them, in truth-table order (all true first). */
+  solution: string[];
+  hint?: string;
+  explain?: string;
+}
+
+/** Build a network from a description: which things depend on which, and with what chances. */
+export interface NetworkCard extends CardBase {
+  kind: 'network';
+  prompt: string;
+  answer: Network;
+  /** The arrows are given, and only the chances are asked. */
+  arrows?: boolean;
+  explain?: string;
+}
+
+/** Can one thing tell you about another, given what's known? The app reads it off the drawing. */
+export interface IndependentCard extends CardBase {
+  kind: 'independent';
+  net: Network;
+  about: [string, string];
+  given?: string[];
+}
+
+/** What a ProbLog or WebPPL program should give, with other facts if `with` is there. */
+export interface ModelTest {
+  /** Lines to use in place of the card's `given`. */
+  with?: string[];
+  /** Lines added after the program: queries and evidence for ProbLog, the final Infer for WebPPL. */
+  then?: string[];
+  /** Each query (ProbLog) or value (WebPPL) with its chance, as a sum: "1/3". */
+  gives: Record<string, string>;
+}
+
+/** Write (or repair) a probabilistic program; it passes when every test gives the right chances. */
+export interface ModelCard extends CardBase {
+  kind: 'model';
+  lang: 'problog' | 'webppl';
+  prompt: string;
+  given?: string[];
+  starter?: string[];
+  tests: ModelTest[];
+  /** How far off still counts; for programs that sample. */
+  within?: number;
+  solution: string[];
+  hint?: string;
+}
+
 export type CardDef =
+  | NumberCard
+  | ChancesCard
+  | NetworkCard
+  | IndependentCard
+  | ModelCard
   | BasicCard
   | ChoiceCard
   | SymbolizeCard
@@ -381,7 +470,16 @@ export type LessonBlock =
   /** A Prolog program and questions put to it, each with Prolog's reply; the learner can change both and run them. */
   | { prolog: string[]; asks?: { ask: string; gives: string }[]; note?: string }
   /** A Python program with what it prints, and lines typed after it with what they give. */
-  | { python: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string };
+  | { python: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string }
+  /** A network, drawn, with its tables, and questions put to it ("rain | wet"); the app works out the answers. */
+  | { net: Network; asks?: string[]; tables?: boolean; note?: string }
+  /** A small table; the first row is the headings. */
+  | { grid: string[][]; note?: string }
+  /** A sum with what it comes to, worked out by the app. */
+  | { sum: string; says?: string; as?: 'chance' | 'number'; note?: string }
+  /** A ProbLog or WebPPL program and what it gives; the learner can change it and run it. */
+  | { problog: string[]; gives: Record<string, string>; note?: string }
+  | { webppl: string[]; gives: Record<string, string>; note?: string };
 
 export interface DeckDef {
   id: string;

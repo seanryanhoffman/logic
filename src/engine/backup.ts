@@ -2,11 +2,11 @@ import { isPracticeRecord, type PracticeRecord } from './practice';
 import type { Rating, ReviewRecord, Settings } from './types';
 
 // The backup file is the whole review log and practice log, plus settings. Version 1 had no practice
-// log; those files still import. Importing merges by record id, so it can
-// never remove or change a review that's already there.
+// log, and version 2 no records about how sure you were; those files still import. Importing merges
+// by record id, so it can never remove or change a review that's already there.
 
 export const BACKUP_FORMAT = 'logic-backup';
-export const BACKUP_VERSION = 2;
+export const BACKUP_VERSION = 3;
 
 export interface Backup {
   format: typeof BACKUP_FORMAT;

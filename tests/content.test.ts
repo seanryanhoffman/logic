@@ -79,6 +79,7 @@ describe('content validator', () => {
     return validateCourses([c]).join('\n');
   };
 
+  const NET = { vars: [{ id: 'rain', p: ['0.3'] }, { id: 'sprinkler', p: ['0.4'] }, { id: 'wet', parents: ['rain', 'sprinkler'], p: ['0.99', '0.9', '0.8', '0'] }] };
   it('accepts one good card of every checked kind', () => {
     const cards = [
       { kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 1 },
@@ -107,6 +108,13 @@ describe('content validator', () => {
       { kind: 'output', program: ['print(1 + 1)'], answer: '2' },
       { kind: 'output', program: ['print(x)'], answer: 'NameError', choices: ['NameError', 'x'] },
       { kind: 'arrange', prompt: 'Count.', lines: ['print(1)', 'print(2)', 'print(3)'], extra: ['print(0)'], tests: [{ prints: '1\n2\n3' }] },
+      { kind: 'number', prompt: 'Two sixes?', answer: '(1/6)^2', check: ['1 / 36'] },
+      { kind: 'number', prompt: 'How likely is rain?', net: NET, answer: 'rain | wet' },
+      { kind: 'number', prompt: 'How many?', answer: 'C(5, 2)', as: 'number', grid: [['a', 'b'], ['1', '2']] },
+      { kind: 'chances', prompt: 'Fill it in.', letters: ['A', 'B'], conditions: ['P(A) = 1/2', 'P(A & B) = 0'], solution: ['0', '1/2', '1/2', '0'] },
+      { kind: 'network', prompt: '`rain` and `sprinkler` both make it `wet`.', answer: NET },
+      { kind: 'independent', net: NET, about: ['rain', 'sprinkler'], given: ['wet'] },
+      { kind: 'model', lang: 'problog', prompt: 'A coin.', tests: [{ then: ['query(heads).'], gives: { heads: '1/2' } }], solution: ['0.5::heads.'] },
       { kind: 'think', show: '🐈 💤', ask: 'lo mlatu cu mo', answer: 'lo mlatu cu sipna', also: ['sipna'], en: 'The cat is asleep.' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
@@ -162,7 +170,21 @@ describe('content validator', () => {
     expect(withCard({ kind: 'output', program: ['print(1)'], answer: '1', choices: ['2', '3'] })).toMatch(/include the answer/);
     expect(withCard({ kind: 'arrange', prompt: 'x', lines: ['a = 1', 'b = 2'], tests: [{ prints: '' }] })).toMatch(/at least three lines/);
     expect(withCard({ kind: 'arrange', prompt: 'x', lines: ['a = 1', 'b = 2', 'c = 3'], extra: ['a = 1'], tests: [{ ask: 'c', gives: '3' }] })).toMatch(/extra must be/);
+    expect(withCard({ kind: 'number', prompt: 'x', answer: '3 / 2' })).toMatch(/isn’t a chance/);
+    expect(withCard({ kind: 'number', prompt: 'x', answer: '1 +' })).toMatch(/stops too soon/);
+    expect(withCard({ kind: 'number', prompt: 'x', net: NET, answer: 'snow | wet' })).toMatch(/nothing called “snow”/);
+    expect(withCard({ kind: 'chances', prompt: 'x', letters: ['A', 'B'], conditions: ['P(A) = 1/2'], solution: ['1/4', '1/4', '1/4', '1/4'] })).toMatch(/already do/);
+    expect(withCard({ kind: 'chances', prompt: 'x', letters: ['A', 'B'], conditions: ['P(A) = 1'], solution: ['1/4', '1/4', '1/4', '1/4'] })).toMatch(/doesn’t work/);
+    expect(withCard({ kind: 'network', prompt: '`rain` only', answer: NET })).toMatch(/doesn’t mention `sprinkler`/);
+    expect(withCard({ kind: 'network', prompt: 'x', answer: { vars: [{ id: 'a', parents: ['b'], p: ['1', '0'] }, { id: 'b', parents: ['a'], p: ['1', '0'] }] } })).toMatch(/circle/);
+    expect(withCard({ kind: 'independent', net: NET, about: ['rain', 'rain'] })).toMatch(/two different things/);
+    expect(withCard({ kind: 'independent', net: { vars: [{ id: 'a', p: ['0.5'] }, { id: 'b', parents: ['a'], p: ['0.5', '0.5'] }] }, about: ['a', 'b'] })).toMatch(/numbers don’t move/);
+    expect(withCard({ kind: 'model', lang: 'problog', prompt: 'x', tests: [{ gives: { a: '2' } }], solution: ['a.'] })).toMatch(/has chance 2/);
     const ask = { kind: 'basic', front: 'Q', back: 'A' };
+    expect(withCard(ask, [{ net: NET, asks: ['rain | wet'] }, { grid: [['a'], ['1']] }, { sum: '1/2 + 1/4' }, { problog: ['0.5::a.'], gives: { a: '1/2' } }])).toBe('');
+    expect(withCard(ask, [{ net: NET, asks: ['rain | snow'] }])).toMatch(/nothing called/);
+    expect(withCard(ask, [{ sum: '1/0' }])).toMatch(/divides by zero/);
+    expect(withCard(ask, [{ grid: [['a', 'b'], ['1']] }])).toMatch(/rows as long/);
     expect(withCard(ask, [{ python: ['x = 1'], asks: [{ ask: 'x', gives: '1' }] }])).toBe('');
     expect(withCard(ask, [{ python: [] }])).toMatch(/needs a program/);
     expect(withCard(ask, [{ python: ['x = 1'], asks: [{ ask: 'x' }] }])).toMatch(/what it gives/);

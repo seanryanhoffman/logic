@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M11)
+## WHERE THINGS STAND (2026-12-26, after M12)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -28,6 +28,8 @@ M10, Prolog and git, is done. Course 3 is complete: 44 lessons and 375 cards tha
 
 M11, Python, is done. Course 4 is complete: 52 lessons and 412 cards, from the first `print` to a Lojban glosser and a quiz on the places of words, both working on the real dictionary. The real Python 3.14 runs inside the app, offline once used. Three new card types: write or repair a program that has to pass tests, say exactly what a program prints, and put shuffled lines in order. Errors are explained in plain English, and a program that never ends is stopped. The Lab has a Python tab with the word list ready, and the list can be saved to the laptop. Tests run every program in the course and prove every result it shows. A second AI pass read every lesson and card and found 31 problems, all fixed. Fixed on the way: a seventh tab made the Lab wider than a phone (the browser test now checks the width), and long pieces of code inside a sentence could do the same to a lesson.
 
+M12, probability, is done. Course 5 is complete: 57 lessons and 390 cards from the first coin to Bayesian networks and programs that reason about chances, with a unit on judging your own certainty and a lesson on saying it in Lojban. Five new card types: work out a chance, fill a table of worlds, build a network, say whether one thing tells you about another, and write a ProbLog or WebPPL program. Both languages run inside the app, offline once used, and the Lab has a Probability tab. Practice for the course has "How sure are you?" (claims, ranges and a chart of how well your certainty fits) and a forecast journal that asks what happened when the day comes. From unit 5 on, up to five review cards a day ask how sure you are first. The backup file is now version 3; older ones still import. Tests work out every answer in the course, run every program, and compare every network in three engines. A second AI pass read every lesson and card: no wrong answers, about 50 faults of wording or claims, all fixed. Fixed on the way: ProbLog's own solver gives wrong chances for some programs in a browser, so the app has its own; and WebPPL ran in the tests but not in a browser until a missing piece was added, which a test now covers.
+
 Lojprob (Sean's add-on language, github.com/seanryanhoffman/lojprob at commit 007da8f) is placed as Course 5L, right after Course 5, with its own milestone then (`docs/DESIGN.md`, ADDING LANGUAGES LATER).
 
 ## OPEN ITEMS
@@ -44,4 +46,6 @@ Known sandbox limits: the first boot takes a few seconds (longer on the phone), 
 
 Known Prolog limits: a program can't read the keyboard, open files or use the network. The step limit is generous but fixed, so a very slow yet correct program is stopped too. The lessons were written by AI and read by a second AI pass; the programs are proven by running them, the explanations aren't.
 
-Next: M11, Course 4, Python. Sean asked for milestones to follow one another without a pause (2026-12-26).
+Known probability limits: the facts behind the claims are as good as Wikidata was on the day they were fetched (26 December 2026), so a population may be a few years old; the year is shown. The browser can't remind you of a forecast; the app asks when you next open it.
+
+Next: M13, Lojprob (Course 5L). Sean asked for milestones to follow one another without a pause (2026-12-26).

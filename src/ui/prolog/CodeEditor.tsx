@@ -6,6 +6,9 @@ const TAB = '⇥';
 const PYTHON_KEYS = [TAB, ':', '=', '(', ')', '[', ']', "'", '"', '_', '#', '{', '}', '+', '-', '*', '/', '%', '<', '>'];
 const PYTHON_LINE_KEYS = ['(', ')', '[', ']', "'", '"', '_', '.', '=', '{', '}', ':'];
 
+const PROBLOG_KEYS = ['::', ':-', ',', ';', '.', '(', ')', '\\+', '_', '=', '<', '[', ']'];
+const WEBPPL_KEYS = ['(', ')', '{', '}', '[', ']', ',', ';', ':', '=', '"', '?', '!', '&', '|', '+', '*', '<', '>'];
+
 interface Props {
   value: string;
   onChange: (v: string) => void;
@@ -15,7 +18,7 @@ interface Props {
   onEnter?: () => void;
   placeholder?: string;
   minRows?: number;
-  lang?: 'prolog' | 'python';
+  lang?: 'prolog' | 'python' | 'problog' | 'webppl';
 }
 
 /** A plain code box with a row of the signs a phone keyboard hides. A new line keeps its indent. */
@@ -62,6 +65,12 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
       return;
     }
     const line = value.slice(0, box.current!.selectionStart).split('\n').pop()!;
+    if (lang === 'webppl') {
+      const in0 = /^ */.exec(line)![0];
+      e.preventDefault();
+      insert(`\n${/[{([]\s*$/.test(line) ? `${in0}  ` : in0}`);
+      return;
+    }
     const indent = /(:-|-->)\s*$/.test(line) ? '    ' : /\.\s*(%.*)?$/.test(line) ? '' : /^\s*/.exec(line)![0];
     if (!indent) return;
     e.preventDefault();
@@ -79,7 +88,7 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
         />
       </label>
       <div className="sandbox-keys" role="toolbar" aria-label={`Signs for ${label.toLowerCase()}`}>
-        {(lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS).map((k) => (
+        {(lang === 'problog' ? PROBLOG_KEYS : lang === 'webppl' ? WEBPPL_KEYS : lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS).map((k) => (
           <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} aria-label={k === TAB ? 'Indent' : undefined} onClick={() => insert(k === TAB ? '    ' : k === ':-' || k === '-->' ? ` ${k} ` : k)}>{k}</button>
         ))}
       </div>

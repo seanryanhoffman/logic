@@ -15,6 +15,8 @@ const shots = process.env.SCREENSHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
 const server = spawn(join('node_modules', '.bin', 'vite'), ['preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' });
+let serverSaid = '';
+server.stderr.on('data', (d) => { serverSaid += d; });
 const AT_ONCE = 3;
 const output = new AsyncLocalStorage();
 const say = (line) => output.getStore()?.push(line) ?? console.log(line);
@@ -27,13 +29,13 @@ function check(cond, what) {
 }
 
 async function waitForServer() {
-  for (let i = 0; i < 300; i++) {
+  for (let i = 0; i < 300 && server.exitCode === null; i++) {
     try {
       if ((await fetch(URL)).ok) return;
     } catch {}
     await new Promise((r) => setTimeout(r, 100));
   }
-  throw new Error('preview server did not start');
+  throw new Error(`preview server did not start\n${serverSaid}`);
 }
 
 async function shot(page, name) {
@@ -50,11 +52,12 @@ function watch(page) {
 const COURSE_FILES = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join('content', d.name, 'course.json'));
 const courseCards = () => COURSE_FILES.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).decks.flatMap((d) => d.cards));
 
-async function seededPhone(name, unseen, scale) {
+/** A phone on which every card but `unseen` was studied two days ago; the `due` ones are due again. */
+async function seededPhone(name, unseen, scale, due = []) {
   const ids = courseCards().map((k) => k.id);
   const keep = (id) => !unseen.some((u) => (u.endsWith('/') ? id.startsWith(u) : id === u));
   const at = Date.now() - 2 * 86400e3;
-  const reviews = ids.filter(keep).map((cardId) => ({ id: `seed-${cardId}`, cardId, rating: 4, reviewedAt: at, durationMs: 5000, deviceId: 'seed', scheduler: 'fsrs-7' }));
+  const reviews = ids.filter(keep).map((cardId) => ({ id: `seed-${cardId}`, cardId, rating: due.includes(cardId) ? 1 : 4, reviewedAt: at, durationMs: 5000, deviceId: 'seed', scheduler: 'fsrs-7' }));
   const file = join(tmpdir(), `logic-e2e-${name}.json`);
   writeFileSync(file, JSON.stringify({ format: 'logic-backup', version: 1, exportedAt: new Date().toISOString(), deviceId: 'seed', settings: { newCardsPerDay: 20, sessionMinutes: 60 }, reviews }));
   const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale });
@@ -435,7 +438,7 @@ section('model cards, Lojban and the map (phone)', async () => {
   await p.getByRole('button', { name: '← Map' }).click();
   check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
   await p.getByRole('button', { name: 'All subjects' }).click();
-  await p.getByRole('button', { name: /^5\. Probability.*, not built yet/ }).click();
+  await p.getByRole('button', { name: /^6\. .*, not built yet/ }).click();
   check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
   if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
   await c.close();
@@ -651,7 +654,7 @@ section('practice (phone)', async () => {
   await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
   const [download] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export backup' }).click()]);
   const saved = JSON.parse(readFileSync(await download.path(), 'utf8'));
-  check(saved.version === 2 && saved.practice.length === 4, `the backup holds the practice log (${saved.practice.length} entries)`);
+  check(saved.version === 3 && saved.practice.length === 4, `the backup holds the practice log (${saved.practice.length} entries)`);
   const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const p2 = await c2.newPage();
   watch(p2);
@@ -881,6 +884,256 @@ section('Python (phone)', async () => {
   await run.click();
   await reply.getByText('42').waitFor({ timeout: 40_000 });
   check(true, 'Python works offline once it has been used');
+  await c.close();
+});
+
+section('Probability (phone)', async () => {
+  const { c, p } = await seededPhone('probability', ['base-rates/burglar', 'separation/two-paths', 'building/plant', 'sentences/first-table', 'evidence/test', 'conditioning/repair'].map((x) => `probability/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const checkIt = () => p.getByRole('button', { name: 'Check', exact: true }).click();
+  const tests = p.getByRole('button', { name: 'Run the tests' });
+  const next = async (n) => { await p.getByRole('button', { name: /Good|Hard/ }).first().click(); await p.getByText(new RegExp(`^${n} done`)).waitFor(); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+
+  // A number: unreadable, then right as a sum, and the same by counting.
+  const number = p.getByTestId('number-input');
+  await number.fill('1 /');
+  await checkIt();
+  await p.getByRole('alert').waitFor();
+  await number.fill('0.95 / (0.95 + 9.99)');
+  await p.getByText(/That comes to .*8\.7%/).waitFor();
+  await checkIt();
+  await feedback.getByText('Right.').waitFor();
+  check(/8\.7%/.test(await p.getByTestId('answer-number').textContent()), 'a chance can be answered with a sum, and unreadable input isn’t marked wrong');
+  await shot(p, '58-chance-phone');
+  await next(1);
+
+  // Does learning about one thing tell you about another?
+  await p.getByRole('button', { name: 'No, it can’t' }).click();
+  await feedback.getByText('Right.').waitFor();
+  check((await feedback.getByText(/is blocked/).count()) === 2, 'an independence question shows each path and what blocks it');
+  await shot(p, '59-independent-phone');
+  await next(2);
+
+  // Building a network: a wrong table, then right.
+  const builder = p.getByTestId('network-builder');
+  const thing = (id) => builder.locator(`[data-id="${id}"]`);
+  await fits('the network builder');
+  await thing('wilts').getByRole('button', { name: 'forget' }).click();
+  await thing('wilts').getByRole('button', { name: 'heatwave' }).click();
+  const chances = async (id, list) => { for (const [i, x] of list.entries()) await thing(id).getByRole('textbox').nth(i).fill(x); };
+  await chances('forget', ['0.3']);
+  await chances('heatwave', ['20%']);
+  await chances('wilts', ['0.9', '0.4', '0.5', '0.05']);
+  await checkIt();
+  await problem.waitFor();
+  await shot(p, '60-network-phone');
+  await chances('wilts', ['0.9', '0.5', '0.4', '0.05']);
+  await checkIt();
+  await feedback.getByText('That’s the network.').waitFor();
+  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'a network is built and checked, table by table');
+  await next(3);
+
+  // Chances for the rows of a truth table.
+  const rows = p.locator('.chances').getByRole('textbox');
+  for (const [i, x] of ['0.3', '0.1', '0.2', '0.4'].entries()) await rows.nth(i).fill(x);
+  await checkIt();
+  await problem.waitFor();
+  for (const [i, x] of ['1/4', '0', '1/2', '1/4'].entries()) await rows.nth(i).fill(x);
+  await checkIt();
+  await feedback.getByText('Every condition holds.').waitFor();
+  check(true, 'any table of chances that meets the conditions is right');
+  await shot(p, '61-chances-phone');
+  await next(4);
+
+  // ProbLog, then WebPPL.
+  const program = p.getByTestId('program-input');
+  await program.fill('0.01::ill.\n0.9::positive :- ill.\n0.05::positive :- \\+ ill.');
+  await tests.click();
+  await problem.waitFor({ timeout: 40_000 });
+  await program.fill('0.01::ill.\n0.9::positive :- ill.\n0.05::positive :- \\+ ill.\nevidence(positive).');
+  await tests.click();
+  await feedback.getByText('Every test passes.').waitFor({ timeout: 20_000 });
+  check(true, 'a ProbLog program is judged by the chances it gives');
+  await shot(p, '62-problog-phone');
+  await next(5);
+  await tests.click();
+  await problem.waitFor({ timeout: 20_000 });
+  await program.fill((await program.inputValue()).replace('  return rain;', '  condition(wet);\n  return rain;'));
+  await tests.click();
+  await feedback.getByText('Every test passes.').waitFor({ timeout: 20_000 });
+  check(true, 'a WebPPL program is judged by the distribution it gives');
+  await shot(p, '63-webppl-phone');
+  await p.getByRole('button', { name: /Good|Hard/ }).first().click();
+  await p.getByRole('button', { name: 'Back to Today' }).first().click();
+
+  // The Lab.
+  const lab = async (tool) => {
+    await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+    await p.getByRole('tab', { name: 'Probability' }).click();
+    await p.getByRole('group', { name: 'Probability tools' }).getByRole('button', { name: tool }).click();
+  };
+  const answer = p.getByTestId('net-answer');
+  await lab('Network');
+  const first = await answer.textContent();
+  await p.getByTestId('net-question').fill('rain | wet, sprinkler');
+  await p.waitForFunction((t) => document.querySelector('[data-testid=net-answer]')?.textContent !== t, first);
+  check(Number(/([\d.]+)%/.exec(await answer.textContent())[1]) < Number(/([\d.]+)%/.exec(first)[1]), 'the Lab’s network answers questions, and explaining away shows');
+  await p.getByText('How much each number matters').click();
+  await fits('the network tool');
+  await shot(p, '64-network-lab-phone');
+  await p.getByRole('button', { name: 'Add a thing' }).click();
+  await p.getByTestId('net-notes').fill('About my lawn.');
+  const [copy] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Save a copy' }).click()]);
+  const saved = JSON.parse(readFileSync(await copy.path(), 'utf8'));
+  check(JSON.stringify(saved).includes('About my lawn.') && JSON.stringify(saved).includes('thing4'), 'a network can be saved to a file');
+  await p.reload();
+  await lab('Network');
+  check((await p.getByTestId('net-notes').inputValue()) === 'About my lawn.', 'and it’s still there after a reload');
+  const exact = /([\d.]+)%/.exec(await answer.textContent())[1];
+  const run = p.getByRole('button', { name: 'Run', exact: true });
+  for (const lang of ['ProbLog', 'WebPPL']) {
+    await lab('Network');
+    await p.getByRole('button', { name: `As ${lang}` }).click();
+    await run.click();
+    await p.getByText(`${exact}%`).first().waitFor({ timeout: 40_000 });
+  }
+  check(true, 'the same network gives the same answer as ProbLog and as WebPPL');
+  await lab('Sentences');
+  await p.getByTestId('sentence-question').fill('P(A -> B)');
+  await p.getByTestId('sentence-answer').getByText(/80%/).waitFor();
+  check(true, 'sentences of logic get their chance from a table');
+  await shot(p, '65-sentences-lab-phone');
+
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
+  await p.getByRole('button', { name: /^Probability/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: Telling it what you saw', exact: true }).click();
+  await p.getByTestId('lesson').getByTestId('chance-bars').first().waitFor();
+  check(await p.getByText(/67\.8%/).isVisible(), 'a lesson shows a program with the chances it gives');
+  await shot(p, '66-problog-lesson-phone');
+
+  await c.setOffline(true);
+  await p.reload();
+  for (const lang of ['ProbLog', 'WebPPL']) {
+    await lab(lang);
+    await run.click();
+    await p.getByText(/55\.5%/).first().waitFor({ timeout: 40_000 });
+  }
+  check(true, 'ProbLog and WebPPL work offline once they have been used');
+  await c.close();
+});
+
+section('How sure are you? (phone)', async () => {
+  const basics = JSON.parse(readFileSync('content/probability/course.json', 'utf8')).decks.flatMap((d) => d.cards).filter((k) => k.kind === 'basic').slice(0, 2).map((k) => k.id);
+  const { c, p } = await seededPhone('sure', [], scale, basics);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  const nav = (name) => p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name }).click();
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+
+  // On a review: how sure comes before the answer.
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const before = p.getByRole('group', { name: 'How sure are you that you know it?' });
+  await before.waitFor();
+  await shot(p, '67-sure-card-phone');
+  await before.getByRole('button', { name: '90%' }).click();
+  await rateGood(p, 1);
+  await before.getByRole('button', { name: '70%' }).click();
+  await p.getByRole('button', { name: /Again/ }).click();
+  await p.getByText(/^2 done/).waitFor();
+  check((await before.count()) === 0, 'a review asks how sure you are, and not twice about one card');
+  await p.getByRole('button', { name: 'End session' }).click();
+
+  // Five claims, one of them reported.
+  await p.getByRole('button', { name: 'Weigh some claims' }).click();
+  await p.getByRole('button', { name: 'Five claims' }).click();
+  const question = p.getByTestId('sure-question');
+  for (let i = 0; i < 5; i++) {
+    await p.getByText(`${i + 1} of 5.`).waitFor();
+    if (i === 1) { await fits('a claim'); await shot(p, '68-claim-phone'); }
+    await question.getByRole('button', { name: i === 4 ? '99%' : '80%', exact: true }).click();
+    const answer = p.getByTestId('sure-answer');
+    await answer.waitFor();
+    if (i === 0) {
+      check(/^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(await answer.getByRole('link').first().getAttribute('href')), 'an answer links to its source');
+      await answer.getByRole('button', { name: 'This is wrong' }).first().click();
+      await answer.getByText(/Taken out/).waitFor();
+    }
+    if (i === 1) await shot(p, '69-claim-answer-phone');
+    await p.getByRole('button', { name: /Next|Finish/ }).click();
+  }
+  check(/Brier score 0\.\d{3}/.test(await p.getByTestId('round-result').textContent()), 'a round of claims ends with its Brier score');
+  await p.getByRole('button', { name: 'See your chart' }).click();
+  const answers = await p.getByTestId('answers').textContent();
+  check(Number(answers) >= 2 && Number(answers) <= 6, `the chart counts claims and review cards, without the reported one (${answers})`);
+  check(await p.getByTestId('calibration').isVisible(), 'the calibration chart is drawn');
+
+  // Ranges.
+  await p.getByRole('button', { name: 'Three ranges' }).click();
+  await p.getByLabel('From').fill('9');
+  await p.getByLabel('to', { exact: true }).fill('3');
+  check(await p.getByRole('button', { name: 'That’s my range' }).isDisabled(), 'a range the wrong way round isn’t accepted');
+  for (let i = 0; i < 3; i++) {
+    await p.getByText(`${i + 1} of 3.`).waitFor();
+    await p.getByLabel('From').fill(i === 2 ? '0.1' : '0');
+    await p.getByLabel('to', { exact: true }).fill(i === 2 ? '0.2' : '99,000,000');
+    if (i === 1) await shot(p, '70-range-phone');
+    await p.getByRole('button', { name: 'That’s my range' }).click();
+    await p.getByTestId('sure-answer').getByText(i === 2 ? 'Your range misses it.' : 'Your range holds it.').waitFor();
+    await p.getByRole('button', { name: /Next|Finish/ }).click();
+  }
+  await p.getByRole('button', { name: 'See your chart' }).click();
+  check((await p.getByTestId('ranges-held').textContent()).includes('2 of 3'), 'ranges are counted');
+
+  // A forecast, and its day.
+  await nav('Today');
+  await p.getByRole('button', { name: /^Probability/ }).click();
+  await p.getByRole('button', { name: 'Open: Forecast journal' }).click();
+  await p.getByLabel('What exactly?').fill('I’ll have weighed a hundred claims');
+  const inDays = (d) => new Date(Date.now() + d * 86400e3);
+  await p.getByLabel('By when?').fill(await p.evaluate(() => { const d = new Date(Date.now() + 2 * 864e5); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }));
+  await p.getByLabel(/How sure\?/).fill('30');
+  await p.getByRole('button', { name: 'Write it down' }).click();
+  await p.getByTestId('open-forecasts').getByText(/a hundred claims/).waitFor();
+  await fits('the forecast journal');
+  await shot(p, '71-forecasts-phone');
+  check((await p.getByTestId('due-forecasts').count()) === 0, 'a forecast waits for its day');
+  await p.clock.setFixedTime(inDays(3));
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByText(/A forecast of yours has come due/).waitFor();
+  await p.getByRole('button', { name: 'Settle it' }).click();
+  await p.getByTestId('due-forecasts').getByRole('button', { name: 'It didn’t' }).click();
+  await p.getByTestId('settled-forecasts').getByText(/You said 30%\. It didn’t happen/).waitFor();
+  check(true, 'on its day the app asks what happened, offline too');
+  await nav('Today');
+  await p.getByRole('button', { name: 'Weigh some claims' }).click();
+  await p.getByRole('button', { name: 'Forecasts', exact: true }).click();
+  check((await p.getByTestId('answers').textContent()) === '1', 'a settled forecast joins the chart');
+  await p.getByRole('button', { name: 'Five claims' }).click();
+  await question.waitFor();
+  check(true, 'claims work offline');
+  await c.setOffline(false);
+
+  // Into a backup and back.
+  await nav('Settings');
+  const [download] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Export backup' }).click()]);
+  const saved = JSON.parse(readFileSync(await download.path(), 'utf8'));
+  const kinds = saved.practice.map((r) => r.kind).sort().join(' ');
+  check(kinds === 'claim claim claim claim claim doubt forecast outcome range range range sure sure', `the backup holds them all (${kinds})`);
+  const c2 = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p2 = await c2.newPage();
+  watch(p2);
+  await p2.goto(URL);
+  await p2.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
+  await p2.getByTestId('import-input').setInputFiles(await download.path());
+  await p2.getByText(/Practice: 13 new/).waitFor();
+  check(true, 'and they come back on another device');
+  await c2.close();
   await c.close();
 });
 

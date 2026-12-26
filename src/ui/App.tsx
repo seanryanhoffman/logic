@@ -98,6 +98,7 @@ export function App() {
           cards={cards}
           courses={COURSES}
           onReview={record}
+          onPractised={practised}
           onExit={() => { setScreen({ name: 'home' }); void sync.syncNow(); }}
           onCheck={(id, unit) => setScreen({ name: 'check', id, unit })}
         />

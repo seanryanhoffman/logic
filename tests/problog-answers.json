@@ -1,0 +1,499 @@
+[
+ {
+  "program": "person(a). person(b). person(c). friend(a,b). friend(b,c). friend(c,a).\n0.3::stress(X) :- person(X). 0.2::influences(X,Y) :- person(X), person(Y).\nsmokes(X) :- stress(X). smokes(X) :- friend(X,Y), influences(Y,X), smokes(Y).\nevidence(smokes(b),true). query(smokes(X)).",
+  "answers": {
+   "smokes(a)": 0.449465332873,
+   "smokes(b)": 1.0,
+   "smokes(c)": 0.449465332873
+  }
+ },
+ {
+  "program": "0.5::c(X,Y) :- e(X,Y). e(1,2). e(2,3). e(1,3). e(3,4). e(2,4). e(4,1).\npath(X,Y) :- c(X,Y). path(X,Y) :- c(X,Z), path(Z,Y). query(path(1,X)).",
+  "answers": {
+   "path(1,2)": 0.5,
+   "path(1,3)": 0.625,
+   "path(1,1)": 0.234375,
+   "path(1,4)": 0.46875
+  }
+ },
+ {
+  "program": "0.8::a.\n0.2::a; 0.30::aa.\n0.25::b; 0.25::bb :- \\+a.\n0.7::b :- a.\n0.4::c :- \\+a, \\+b.\n0.4::d :- b.\n0.5::d :- \\+b, \\+c.\n0.05::e; 0.45::ee :- c, b.\n0.35::f; 0.15::ff :- a.\n0.8::g :- \\+a, b.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.773371104816,
+   "b": 0.598016997167,
+   "c": 0.067988668555,
+   "d": 0.406203966006,
+   "e": 0.0,
+   "f": 0.0,
+   "g": 0.045325779037
+  }
+ },
+ {
+  "program": "0.4::a.\n0.1::b :- a.\n0.15::b; 0.35::bb.\n0.1::c.\n0.45::d; 0.05::dd.\n0.7::d :- a, c.\n0.5::e.\n0.2::f; 0.30::ff.\n0.4::f; 0.10::ff :- \\+e, \\+a.\n0.2::g :- \\+d.\n0.8::g :- b, a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+g).",
+  "answers": {
+   "a": 0.353176489695,
+   "b": 0.117466008092,
+   "c": 0.102726426505,
+   "d": 0.519233091161,
+   "e": 0.5,
+   "f": 0.303491761649,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.3::a.\n0.4::b.\n0.45::b; 0.05::bb.\n0.1::c; 0.40::cc :- a.\n0.7::c :- b, a.\n0.1::d; 0.40::dd :- \\+c.\n0.1::d; 0.40::dd :- c.\n0.05::e; 0.45::ee :- \\+a, d.\n0.15::f; 0.35::ff :- e.\n0.8::f.\n0.5::g :- a, f.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(g).",
+  "answers": {
+   "a": 1.0,
+   "b": 0.67,
+   "c": 0.5221,
+   "d": 0.1,
+   "e": 0.0,
+   "f": 1.0,
+   "g": 1.0
+  }
+ },
+ {
+  "program": "0.2::a.\n0.1::b; 0.40::bb.\n0.3::b :- a.\n0.2::c :- a.\n0.1::c :- a.\n0.1::d; 0.40::dd :- \\+c.\n0.7::d :- a, b.\n0.2::e :- d.\n0.4::e :- a, b.\n0.4::f; 0.10::ff :- e.\n0.4::g :- \\+c.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+g).",
+  "answers": {
+   "a": 0.228791773779,
+   "b": 0.16177377892,
+   "c": 0.089974293059,
+   "d": 0.146664267352,
+   "e": 0.058330200514,
+   "f": 0.023332080206,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.2::a; 0.30::aa.\n0.25::a; 0.25::aa.\n0.2::b; 0.30::bb.\n0.3::b :- \\+a.\n0.4::c; 0.10::cc :- a, \\+b.\n0.8::d :- b.\n0.5::e :- a.\n0.5::e.\n0.2::f; 0.30::ff :- e, a.\n0.1::f :- b.\n0.6::g :- a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(e).",
+  "answers": {
+   "a": 0.5,
+   "b": 0.32,
+   "c": 0.16,
+   "d": 0.256,
+   "e": 1.0,
+   "f": 0.13,
+   "g": 0.3
+  }
+ },
+ {
+  "program": "0.3::a.\n0.9::a.\n0.5::b.\n0.35::c; 0.15::cc :- \\+a.\n0.05::d; 0.45::dd.\n0.2::d; 0.30::dd :- c, b.\n0.4::e.\n0.3::f; 0.20::ff :- e.\n0.8::g :- \\+e.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.93,
+   "b": 0.5,
+   "c": 0.0245,
+   "d": 0.0523275,
+   "e": 0.318181818182,
+   "f": 0.0,
+   "g": 0.545454545455
+  }
+ },
+ {
+  "program": "0.4::a.\n0.7::a.\n0.3::b :- a.\n0.8::c :- a.\n0.45::c; 0.05::cc :- a.\n0.45::d; 0.05::dd :- a, b.\n0.2::d :- a.\n0.9::e.\n0.4::e; 0.10::ee :- d, c.\n0.9::f.\n0.3::g :- b.\n0.4::g :- e.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(f).",
+  "answers": {
+   "a": 0.82,
+   "b": 0.246,
+   "c": 0.7298,
+   "d": 0.25256,
+   "e": 0.908991136,
+   "f": 1.0,
+   "g": 0.41023994368
+  }
+ },
+ {
+  "program": "0.05::a; 0.45::aa.\n0.1::b.\n0.2::c :- b, \\+a.\n0.05::c; 0.45::cc :- b, a.\n0.9::d :- c, a.\n0.6::d :- \\+a, c.\n0.1::e; 0.40::ee :- \\+c, a.\n0.3::e.\n0.7::f :- a.\n0.05::f; 0.45::ff :- b, e.\n0.6::g :- a.\n0.9::g :- b, \\+a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+e).",
+  "answers": {
+   "a": 0.045250119344,
+   "b": 0.100022612497,
+   "c": 0.019346247582,
+   "d": 0.01168312354,
+   "e": 0.0,
+   "f": 0.031675083541,
+   "g": 0.113077560865
+  }
+ },
+ {
+  "program": "0.1::a; 0.40::aa.\n0.3::b :- a.\n0.1::c; 0.40::cc.\n0.35::c; 0.15::cc :- b.\n0.1::d.\n0.7::d.\n0.2::e :- b.\n0.6::e.\n0.25::f; 0.25::ff :- e, b.\n0.3::f.\n0.6::g.\n0.3::g :- c, d.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.095386471002,
+   "b": 0.025027640969,
+   "c": 0.107883706905,
+   "d": 0.73,
+   "e": 0.600361845412,
+   "f": 0.0,
+   "g": 0.609450612725
+  }
+ },
+ {
+  "program": "0.1::a.\n0.05::a; 0.45::aa.\n0.3::b :- a.\n0.2::b :- a.\n0.2::c.\n0.4::d :- b.\n0.1::d; 0.40::dd.\n0.2::e :- d.\n0.05::e; 0.45::ee :- a, c.\n0.8::f :- d.\n0.9::g :- d.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.127575791992,
+   "b": 0.044721001711,
+   "c": 0.2,
+   "d": 0.027276953982,
+   "e": 0.006714526296,
+   "f": 0.0,
+   "g": 0.024549258584
+  }
+ },
+ {
+  "program": "0.5::a.\n0.25::a; 0.25::aa.\n0.7::b :- a.\n0.6::c.\n0.3::c; 0.20::cc.\n0.2::d; 0.30::dd :- c.\n0.1::e; 0.40::ee :- d, a.\n0.05::f; 0.45::ff :- \\+a.\n0.1::f; 0.40::ff.\n0.7::g :- d, f.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(f).",
+  "answers": {
+   "a": 0.534759358289,
+   "b": 0.374331550802,
+   "c": 0.72,
+   "d": 0.144,
+   "e": 0.007700534759,
+   "f": 1.0,
+   "g": 0.1008
+  }
+ },
+ {
+  "program": "0.4::a; 0.10::aa.\n0.4::b :- \\+a.\n0.4::b.\n0.1::c :- \\+a, \\+b.\n0.45::d; 0.05::dd.\n0.8::e :- \\+b, c.\n0.3::f :- c.\n0.8::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(f).",
+  "answers": {
+   "a": 0.0,
+   "b": 0.0,
+   "c": 1.0,
+   "d": 0.45,
+   "e": 0.8,
+   "f": 1.0,
+   "g": 0.8
+  }
+ },
+ {
+  "program": "0.25::a; 0.25::aa.\n0.3::a; 0.20::aa.\n0.6::b :- a.\n0.2::b :- \\+a.\n0.25::c; 0.25::cc :- b, \\+a.\n0.3::c; 0.20::cc :- a, b.\n0.6::d.\n0.8::e :- a.\n0.4::e; 0.10::ee :- c, b.\n0.05::f; 0.45::ff :- \\+e, b.\n0.4::f :- e.\n0.3::g :- \\+e.\n0.4::g :- c.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(g).",
+  "answers": {
+   "a": 0.267189742815,
+   "b": 0.382129790518,
+   "c": 0.222063632537,
+   "d": 0.6,
+   "e": 0.154224721284,
+   "f": 0.073085141975,
+   "g": 1.0
+  }
+ },
+ {
+  "program": "0.35::a; 0.15::aa.\n0.5::a.\n0.2::b :- \\+a.\n0.15::c; 0.35::cc.\n0.4::d.\n0.6::d :- b, c.\n0.1::e :- a.\n0.8::e :- c, a.\n0.7::f :- c, a.\n0.7::g :- b, d.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.65020852953,
+   "b": 0.069958294094,
+   "c": 0.085160769541,
+   "d": 0.403777747881,
+   "e": 0.088559128212,
+   "f": 0.0,
+   "g": 0.022232745863
+  }
+ },
+ {
+  "program": "0.5::a.\n0.3::b :- a.\n0.05::b; 0.45::bb :- a.\n0.3::c; 0.20::cc.\n0.3::d :- c, \\+b.\n0.5::e.\n0.6::e :- d, b.\n0.4::f :- b.\n0.4::g :- e, \\+c.\n0.4::g :- c.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(f).",
+  "answers": {
+   "a": 1.0,
+   "b": 1.0,
+   "c": 0.3,
+   "d": 0.0,
+   "e": 0.5,
+   "f": 1.0,
+   "g": 0.26
+  }
+ },
+ {
+  "program": "0.15::a; 0.35::aa.\n0.05::b; 0.45::bb :- a.\n0.4::c.\n0.1::d; 0.40::dd.\n0.9::e :- \\+d.\n0.4::f.\n0.9::f :- \\+a, d.\n0.9::g :- c.\n0.6::g :- f.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(e).",
+  "answers": {
+   "a": 0.15,
+   "b": 0.0075,
+   "c": 0.4,
+   "d": 0.0,
+   "e": 1.0,
+   "f": 0.4,
+   "g": 0.5136
+  }
+ },
+ {
+  "program": "0.8::a.\n0.4::a; 0.10::aa.\n0.2::b :- \\+a.\n0.4::b.\n0.5::c :- b.\n0.1::d; 0.40::dd :- \\+c, \\+a.\n0.6::d :- c.\n0.1::e; 0.40::ee.\n0.3::e.\n0.4::f.\n0.2::g :- \\+f, \\+a.\n0.6::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+g).",
+  "answers": {
+   "a": 0.892857142857,
+   "b": 0.412857142857,
+   "c": 0.206428571429,
+   "d": 0.131785714286,
+   "e": 0.37,
+   "f": 0.405844155844,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.4::a.\n0.1::b :- a.\n0.4::b :- a.\n0.5::c :- \\+b.\n0.2::d :- b, a.\n0.6::e :- c.\n0.4::f :- b, \\+e.\n0.8::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.352331606218,
+   "b": 0.119170984456,
+   "c": 0.440414507772,
+   "d": 0.023834196891,
+   "e": 0.264248704663,
+   "f": 0.0,
+   "g": 0.8
+  }
+ },
+ {
+  "program": "0.5::a.\n0.9::b :- \\+a.\n0.6::c :- b, a.\n0.5::d.\n0.6::e.\n0.9::e.\n0.35::f; 0.15::ff.\n0.7::f :- b, c.\n0.4::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(e).",
+  "answers": {
+   "a": 0.5,
+   "b": 0.45,
+   "c": 0.0,
+   "d": 0.5,
+   "e": 1.0,
+   "f": 0.35,
+   "g": 0.4
+  }
+ },
+ {
+  "program": "0.35::a; 0.15::aa.\n0.15::a; 0.35::aa.\n0.1::b.\n0.7::b.\n0.7::c :- b.\n0.35::d; 0.15::dd :- c.\n0.45::d; 0.05::dd.\n0.05::e; 0.45::ee :- a.\n0.5::e :- d, c.\n0.2::f.\n0.4::g :- d, \\+a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+e).",
+  "answers": {
+   "a": 0.434854877893,
+   "b": 0.676972152308,
+   "c": 0.414960675846,
+   "d": 0.459667131767,
+   "e": 0.0,
+   "f": 0.2,
+   "g": 0.103911454924
+  }
+ },
+ {
+  "program": "0.6::a.\n0.7::b :- \\+a.\n0.2::b.\n0.9::c.\n0.25::d; 0.25::dd.\n0.2::d :- a.\n0.05::e; 0.45::ee :- d, a.\n0.4::e; 0.10::ee :- c.\n0.2::f; 0.30::ff.\n0.4::f; 0.10::ff :- a, b.\n0.1::g :- \\+f, b.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+g).",
+  "answers": {
+   "a": 0.61266908611,
+   "b": 0.406136588585,
+   "c": 0.9,
+   "d": 0.341900362917,
+   "e": 0.367842164302,
+   "f": 0.245793467502,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.7::a.\n0.6::a.\n0.25::b; 0.25::bb :- \\+a.\n0.4::b :- \\+a.\n0.9::c :- b.\n0.2::c; 0.30::cc :- a, \\+b.\n0.45::d; 0.05::dd :- a.\n0.5::e.\n0.2::f; 0.30::ff :- \\+a, b.\n0.1::f :- \\+e, a.\n0.8::g.\n0.9::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.886720407297,
+   "b": 0.056003394145,
+   "c": 0.22774713619,
+   "d": 0.399024183284,
+   "e": 0.52333474756,
+   "f": 0.0,
+   "g": 0.98
+  }
+ },
+ {
+  "program": "0.45::a; 0.05::aa.\n0.9::a.\n0.35::b; 0.15::bb :- \\+a.\n0.4::c; 0.10::cc :- \\+b, a.\n0.1::c.\n0.8::d :- a.\n0.9::e :- \\+c, a.\n0.1::e :- \\+b, c.\n0.35::f; 0.15::ff :- d, a.\n0.8::f.\n0.6::g.\n0.1::g :- \\+f.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(e).",
+  "answers": {
+   "a": 0.999289402154,
+   "b": 0.0,
+   "c": 0.087115320589,
+   "d": 0.799431521723,
+   "e": 1.0,
+   "f": 0.855960206521,
+   "g": 0.605761591739
+  }
+ },
+ {
+  "program": "0.05::a; 0.45::aa.\n0.45::a; 0.05::aa.\n0.2::b :- a.\n0.2::b :- \\+a.\n0.2::c; 0.30::cc :- \\+b.\n0.1::d :- \\+a, c.\n0.2::d; 0.30::dd :- c, a.\n0.35::e; 0.15::ee.\n0.8::f :- \\+b, \\+d.\n0.3::g :- d.\n0.9::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(e).",
+  "answers": {
+   "a": 0.4775,
+   "b": 0.2,
+   "c": 0.16,
+   "d": 0.02364,
+   "e": 1.0,
+   "f": 0.621088,
+   "g": 0.9007092
+  }
+ },
+ {
+  "program": "0.5::a.\n0.3::a.\n0.3::b; 0.20::bb :- \\+a.\n0.4::b :- \\+a.\n0.6::c.\n0.35::d; 0.15::dd.\n0.4::d; 0.10::dd :- c, a.\n0.8::e :- \\+b, a.\n0.35::f; 0.15::ff :- e, c.\n0.7::g :- e.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+e).",
+  "answers": {
+   "a": 0.270833333333,
+   "b": 0.422916666667,
+   "c": 0.6,
+   "d": 0.39225,
+   "e": 0.0,
+   "f": 0.0,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.3::a; 0.20::aa.\n0.1::b.\n0.4::c :- a, \\+b.\n0.3::c; 0.20::cc :- a.\n0.35::d; 0.15::dd.\n0.3::d; 0.20::dd :- a.\n0.3::e.\n0.8::e.\n0.3::f :- b, a.\n0.1::f :- e.\n0.5::g :- a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+g).",
+  "answers": {
+   "a": 0.176470588235,
+   "b": 0.1,
+   "c": 0.097411764706,
+   "d": 0.384411764706,
+   "e": 0.86,
+   "f": 0.090838823529,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.6::a.\n0.05::a; 0.45::aa.\n0.3::b :- \\+a.\n0.3::b; 0.20::bb :- a.\n0.1::c.\n0.4::d; 0.10::dd :- \\+b, a.\n0.45::d; 0.05::dd :- a.\n0.3::e :- d.\n0.2::e; 0.30::ee :- \\+b.\n0.45::f; 0.05::ff :- \\+d, a.\n0.1::g :- \\+c.\n0.3::g :- b, d.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+g).",
+  "answers": {
+   "a": 0.610212434223,
+   "b": 0.281970273569,
+   "c": 0.10989010989,
+   "d": 0.358368636462,
+   "e": 0.233220363323,
+   "f": 0.113329708993,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.35::a; 0.15::aa.\n0.9::a.\n0.9::b :- a.\n0.2::c.\n0.8::d.\n0.4::d; 0.10::dd :- \\+b, a.\n0.25::e; 0.25::ee :- \\+d.\n0.3::e :- c, a.\n0.7::f :- b, \\+c.\n0.1::f :- b.\n0.5::g :- \\+f.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.867814712833,
+   "b": 0.677671261292,
+   "c": 0.372498139238,
+   "d": 0.815211476123,
+   "e": 0.145052711425,
+   "f": 0.0,
+   "g": 0.5
+  }
+ },
+ {
+  "program": "0.3::a.\n0.2::b; 0.30::bb.\n0.9::c :- b.\n0.25::d; 0.25::dd :- a.\n0.7::e.\n0.45::e; 0.05::ee.\n0.9::f :- b.\n0.6::g :- \\+d.\n0.5::g :- e.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.3,
+   "b": 0.024390243902,
+   "c": 0.021951219512,
+   "d": 0.075,
+   "e": 0.835,
+   "f": 0.0,
+   "g": 0.7407875
+  }
+ },
+ {
+  "program": "0.4::a; 0.10::aa.\n0.1::b :- \\+a.\n0.6::b :- \\+a.\n0.6::c :- \\+b.\n0.25::d; 0.25::dd :- a, c.\n0.8::d :- a.\n0.1::e.\n0.25::f; 0.25::ff :- a, c.\n0.4::g.\n0.5::g :- a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.36170212766,
+   "b": 0.408510638298,
+   "c": 0.329361702128,
+   "d": 0.298936170213,
+   "e": 0.1,
+   "f": 0.0,
+   "g": 0.508510638298
+  }
+ },
+ {
+  "program": "0.2::a.\n0.7::a.\n0.15::b; 0.35::bb :- \\+a.\n0.5::b :- a.\n0.6::c :- b, \\+a.\n0.15::c; 0.35::cc :- \\+b.\n0.15::d; 0.35::dd :- \\+b, \\+a.\n0.45::e; 0.05::ee :- \\+a.\n0.2::f; 0.30::ff :- e.\n0.2::g :- a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.776778413737,
+   "b": 0.421872444808,
+   "c": 0.106809076043,
+   "d": 0.028460752249,
+   "e": 0.08830744072,
+   "f": 0.0,
+   "g": 0.155355682747
+  }
+ },
+ {
+  "program": "0.8::a.\n0.3::a.\n0.6::b :- a.\n0.05::c; 0.45::cc :- a, b.\n0.9::c :- b, a.\n0.8::d.\n0.7::e :- d.\n0.8::e :- a, c.\n0.5::f :- \\+a, c.\n0.8::g.\n0.3::g :- a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+e).",
+  "answers": {
+   "a": 0.77650634722,
+   "b": 0.227350514674,
+   "c": 0.149095808536,
+   "d": 0.545454545455,
+   "e": 0.0,
+   "f": 0.0,
+   "g": 0.846590380833
+  }
+ },
+ {
+  "program": "0.3::a.\n0.1::b; 0.40::bb :- a.\n0.4::c :- b, a.\n0.4::d; 0.10::dd.\n0.8::d :- \\+a, c.\n0.9::e :- a.\n0.3::f; 0.20::ff.\n0.6::g.\n0.5::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(g).",
+  "answers": {
+   "a": 0.3,
+   "b": 0.03,
+   "c": 0.012,
+   "d": 0.4,
+   "e": 0.27,
+   "f": 0.3,
+   "g": 1.0
+  }
+ },
+ {
+  "program": "0.8::a.\n0.2::a.\n0.4::b :- a.\n0.6::c :- a.\n0.3::c :- a.\n0.5::d :- \\+c, \\+b.\n0.2::e :- \\+b.\n0.2::e :- c, \\+b.\n0.4::f; 0.10::ff :- e.\n0.1::f; 0.40::ff.\n0.8::g.\n0.5::g :- a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(g).",
+  "answers": {
+   "a": 0.85520361991,
+   "b": 0.342081447964,
+   "c": 0.615746606335,
+   "d": 0.144235294118,
+   "e": 0.190695384615,
+   "f": 0.168650338462,
+   "g": 1.0
+  }
+ },
+ {
+  "program": "0.4::a; 0.10::aa.\n0.7::a.\n0.3::b; 0.20::bb :- a.\n0.1::b :- \\+a.\n0.35::c; 0.15::cc.\n0.2::d :- \\+b.\n0.3::d; 0.20::dd :- a, \\+c.\n0.1::e; 0.40::ee :- c, \\+a.\n0.4::f :- c, d.\n0.9::f :- d.\n0.8::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(g).",
+  "answers": {
+   "a": 0.82,
+   "b": 0.264,
+   "c": 0.35,
+   "d": 0.284714,
+   "e": 0.0063,
+   "f": 0.2583034,
+   "g": 1.0
+  }
+ },
+ {
+  "program": "0.6::a.\n0.1::b; 0.40::bb.\n0.8::b :- a.\n0.6::c :- \\+b.\n0.6::d.\n0.5::e.\n0.2::f; 0.30::ff.\n0.4::g :- \\+e, c.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+e).",
+  "answers": {
+   "a": 0.6,
+   "b": 0.532,
+   "c": 0.2808,
+   "d": 0.6,
+   "e": 0.0,
+   "f": 0.2,
+   "g": 0.11232
+  }
+ },
+ {
+  "program": "0.4::a; 0.10::aa.\n0.2::b :- a.\n0.45::c; 0.05::cc.\n0.2::d :- \\+a.\n0.5::e.\n0.35::e; 0.15::ee.\n0.5::f :- a, \\+d.\n0.9::f :- d, \\+c.\n0.5::g :- \\+f.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(f).",
+  "answers": {
+   "a": 0.77101002313,
+   "b": 0.154202004626,
+   "c": 0.346954510409,
+   "d": 0.22898997687,
+   "e": 0.675,
+   "f": 1.0,
+   "g": 0.0
+  }
+ },
+ {
+  "program": "0.6::a.\n0.4::a; 0.10::aa.\n0.7::b :- \\+a.\n0.3::b; 0.20::bb :- a.\n0.9::c :- a.\n0.6::c.\n0.6::d.\n0.05::e; 0.45::ee :- \\+c, b.\n0.3::e; 0.20::ee :- a.\n0.5::f.\n0.2::g :- \\+c, d.\n0.5::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+e).",
+  "answers": {
+   "a": 0.692003652641,
+   "b": 0.421595770933,
+   "c": 0.852144052328,
+   "d": 0.6,
+   "e": 0.0,
+   "f": 0.5,
+   "g": 0.50887135686
+  }
+ },
+ {
+  "program": "0.25::a; 0.25::aa.\n0.7::b.\n0.1::b :- a.\n0.1::c; 0.40::cc :- a, b.\n0.7::d :- c.\n0.4::e; 0.10::ee.\n0.9::e :- a, d.\n0.45::f; 0.05::ff :- c.\n0.7::g.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(e).",
+  "answers": {
+   "a": 0.262715394625,
+   "b": 0.712459003904,
+   "c": 0.034894451565,
+   "d": 0.029512273945,
+   "e": 1.0,
+   "f": 0.015702503204,
+   "g": 0.7
+  }
+ },
+ {
+  "program": "0.8::a.\n0.8::b :- a.\n0.4::b; 0.10::bb :- a.\n0.3::c; 0.20::cc :- \\+b, a.\n0.4::d; 0.10::dd :- c.\n0.2::d :- a, b.\n0.5::e :- c, b.\n0.7::f :- b.\n0.45::f; 0.05::ff.\n0.2::g :- d, \\+f.\n0.3::g :- b, a.\nquery(a).\nquery(b).\nquery(c).\nquery(d).\nquery(e).\nquery(f).\nquery(g).\nevidence(\\+f).",
+  "answers": {
+   "a": 0.605678233438,
+   "b": 0.416403785489,
+   "c": 0.056782334385,
+   "d": 0.105993690852,
+   "e": 0.0,
+   "f": 0.0,
+   "g": 0.141123028391
+  }
+ }
+]
