@@ -7,17 +7,19 @@ import { isTFL, signatureOf, type Formula } from '../logic/syntax';
 import { classify, entailsTFL, lettersOf } from '../logic/truth';
 import type { CourseDef, ReviewRecord } from '../engine/types';
 import type { SqlDraft } from './sql/SqlLab';
+import type { ComputerDraft } from './chips/ComputerLab';
 import { KeyboardProvider, LogicInput } from './logic/keyboard';
 import { ProofEditor } from './logic/ProofEditor';
 import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
 
-type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'sql' | 'probability' | 'linux';
-const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['sql', 'SQL'], ['probability', 'Probability'], ['linux', 'Linux']];
+type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'sql' | 'computer' | 'probability' | 'linux';
+const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['sql', 'SQL'], ['computer', 'Computer'], ['probability', 'Probability'], ['linux', 'Linux']];
 
 // The sandbox (v86 and xterm) is large, so it loads only when the Linux tab is opened.
 const SandboxTerminal = lazy(() => import('../sandbox/SandboxTerminal').then((m) => ({ default: m.SandboxTerminal })));
 const PythonLab = lazy(() => import('./python/PythonLab').then((m) => ({ default: m.PythonLab })));
 const ProbLab = lazy(() => import('./prob/ProbLab').then((m) => ({ default: m.ProbLab })));
+const ComputerLab = lazy(() => import('./chips/ComputerLab').then((m) => ({ default: m.ComputerLab })));
 const SqlLab = lazy(() => import('./sql/SqlLab').then((m) => ({ default: m.SqlLab })));
 const PrologLab = lazy(() => import('./prolog/PrologLab').then((m) => ({ default: m.PrologLab })));
 const LojbanLab = lazy(() => import('./lojban/LojbanLab').then((m) => ({ default: m.LojbanLab })));
@@ -32,6 +34,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
   const [lojban, setLojban] = useState('');
   const [program, setProgram] = useState<string | null>(null);
   const [script, setScript] = useState<string | null>(null);
+  const [machine, setMachine] = useState<ComputerDraft | null>(null);
   const [query, setQuery] = useState<SqlDraft | null>(null);
   const [problem, setProblem] = useState<Problem | undefined>(undefined);
 
@@ -45,7 +48,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python or SQL, work with chances, or try things on the practice Linux computer.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python or SQL, build chips, work with chances, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {TABS.map(([t, name]) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
@@ -84,6 +87,11 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
         {tab === 'python' && (
           <Suspense fallback={<p className="muted small">Loading…</p>}>
             <PythonLab value={script} onChange={setScript} />
+          </Suspense>
+        )}
+        {tab === 'computer' && (
+          <Suspense fallback={<p className="muted small">Loading…</p>}>
+            <ComputerLab value={machine} onChange={setMachine} />
           </Suspense>
         )}
         {tab === 'sql' && (

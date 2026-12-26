@@ -54,7 +54,7 @@ Course 6: Algorithms and data structures, from Erickson's Algorithms (CC BY 4.0)
 
 Course 7: Databases and SQL. How data is stored and queried, from tables and SQL to designing a database. SQL runs offline in the app (SQLite compiled to WebAssembly), and every query is checked by running it against test data. It's short, and it fits here because a database query is first-order logic over tables, and Prolog already taught you to query facts.
 
-Course 8: How computers work, from gates to a CPU: Nand2Tetris part 1. You build every chip of a working computer, starting from a single NAND gate, through adders, memory and a CPU, then write programs in its machine language and build an assembler in Python. Every chip is graded by the course's own test scripts in the Nand2Tetris simulator, which is open source (MIT) and runs inside the app. Logic gates are truth-functional logic from Course 1, and everything about operating systems makes more sense once you know what a CPU does.
+Course 8: How computers work, from gates to a CPU, along the path of Nand2Tetris part 1. You build every chip of a working computer, starting from a single NAND gate, through adders, memory and a CPU, then write programs in its machine language and build an assembler in Python. Every chip is graded by a simulator inside the app. (Changed in M16: the computer is our own, see the Course 8 syllabus.) Logic gates are truth-functional logic from Course 1, and everything about operating systems makes more sense once you know what a CPU does.
 
 Course 9: JavaScript and the web, from Eloquent JavaScript plus web fundamentals (HTML, CSS and how a website works). A quick third language, and it's what the app is written in, so you can read and change your own tool.
 
@@ -70,7 +70,7 @@ Course 14: Operating systems and Linux internals, from Operating Systems: Three 
 
 Course 15: Rattle. Details in their own section below.
 
-Course 16: Compilers and interpreters: Nand2Tetris part 2 (a virtual machine, a compiler and a tiny operating system for the computer you built in Course 8), then Crafting Interpreters (code MIT, text link only). It completes the picture from gates to programs, and uses automata, type theory and everything about parsing.
+Course 16: Compilers and interpreters: along the path of Nand2Tetris part 2 (a virtual machine, a compiler and a tiny operating system for the computer you built in Course 8), then Crafting Interpreters (code MIT, text link only). It completes the picture from gates to programs, and uses automata, type theory and everything about parsing.
 
 Course 17: Networking: how the internet works, from packets and addresses up to the web, DNS and encryption in transit, from Computer Networks: A Systems Approach. Exercises run in the sandbox.
 
@@ -252,6 +252,20 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *In the Lab.* An SQL tab with the course's databases, the Lojban dictionary, and your own reviews from this app, as tables you can ask. It works on a copy, so nothing you do there can touch the review log.
 
+## COURSE 8 SYLLABUS: HOW COMPUTERS WORK
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It keeps the path of the outline, from one gate to a working computer and an assembler, but changes one thing, explained next.
+
+*Our own computer instead of Nand2Tetris's.* The outline says Nand2Tetris part 1, graded by its own test scripts. Two things speak against copying it here. Its authors ask that nobody posts solutions in public, and this app is public and carries the solution of every card. And its licence isn't clear: the website says non-commercial and share-alike, the simulator's repository says MIT. So the course follows the same path with a small computer of its own, called Twig: sixteen-bit words, eight registers, sixteen instructions, a screen of 16 by 16 dots. It's a little closer to today's processors than the one in the book, and every part of it can be shown, solved and asked about again weeks later. The course page links to Nand2Tetris. Whoever finishes this course can do its projects as a second, independent test. Course 16 will write its compiler for Twig.
+
+*Where it starts and ends.* It starts from what you know: "and", "or" and "not" from Course 1, and Python. It ends with an assembler you wrote in Python, turning your own programs into numbers that run on a processor you built from a single kind of gate.
+
+*Unit outline.* Unit 1, bits: everything is on or off, counting with bits, hexadecimal, numbers below zero, letters as numbers. Unit 2, gates: NAND, the three from logic, any truth table as a chip, "one or the other", choosing, many wires at once. Unit 3, calculating: adding two bits, adding sixteen, subtracting, comparing, the calculating unit, how fast it is. Unit 4, remembering: the clock, keeping a bit, registers, a counter, memory. Unit 5, telling it what to do: registers and instructions, memory, jumps and loops, choices, lists, screen and keys, calling and coming back, the stack. Unit 6, the processor: an instruction as bits, reading it, the path of the numbers, loading and storing, jumping, the whole machine. Unit 7, the assembler in Python: lines and words, numbers from text, one instruction, labels, mistakes, the whole program. Unit 8, real machines: what's different in the processor of your laptop, waiting for memory, several things at once, from Python down to the gates, and a last round of building without help.
+
+*How you practise.* Five new card kinds. You build a chip from the parts named on the card, and the app compares it with a model for every input, or for hundreds when there are too many. You follow values through a drawing and tap the gates that give a 1. You set bits by hand or read them. You write programs for Twig, judged by what they leave in registers and memory, from several starting points. And you say what a program leaves before you see it run. Every chip in the course is taken apart down to NAND gates, so the app can tell how many it needs: the whole processor takes 3,366 of them and 128 one-bit memories.
+
+*In the Lab.* A Computer tab: write chips and see them drawn as you type, or write programs for Twig and run them step by step, with a small game to change. A program can be run a second time on the gates themselves, to see that it's all one machine.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.
@@ -307,7 +321,7 @@ Each course lists its concepts with IDs, which lessons teach them, and links to 
 
 *Sync details (Claude (delegated), 2026-12-19).* The sign-in email carries a 6-digit code as well as the link, because on the iPhone a link tapped in Mail opens Safari rather than the home-screen app. The server table only accepts new rows from their owner and has no way to change or delete one, matching the app's append-only log. Recommended project: reuse Sean's existing free Supabase project (one new table, `logic_reviews`), which needs his go-ahead and two dashboard settings only he can change; the steps are in `docs/SYNC_SETUP.md`. "Cards studied" and "solid" on the progress page: a card counts as solid once the scheduler expects you to still recall it in three weeks. Finish dates use the last two weeks' pace of new cards (the daily cap until there is a week of history) and assume one main course at a time, in order.
 
-*Checkers.* The app's own proof checker and model checker for logic (and later the lambda calculus); camxes for Lojban; SWI-Prolog's WebAssembly build for Prolog; Pyodide for Python and ProbLog; the browser for JavaScript and WebPPL; SQLite's WebAssembly build for SQL; the app's own Bayesian-network engine and calibration scoring; the Nand2Tetris simulator for chips; v86 for the Linux sandbox; and the Codespace runner for Rattle and AnTT. Heavy parts load only when a course needs them and then stay cached for offline use.
+*Checkers.* The app's own proof checker and model checker for logic (and later the lambda calculus); camxes for Lojban; SWI-Prolog's WebAssembly build for Prolog; Pyodide for Python and ProbLog; the browser for JavaScript and WebPPL; SQLite's WebAssembly build for SQL; the app's own Bayesian-network engine and calibration scoring; the app's own simulator for chips and for Twig, the computer of Course 8; v86 for the Linux sandbox; and the Codespace runner for Rattle and AnTT. Heavy parts load only when a course needs them and then stay cached for offline use.
 
 *The Linux sandbox.* v86 (open source, BSD license) simulates a small PC running Linux entirely inside the app, with no server, so it works offline and on the phone (slower there, but usable). It resets to a clean state with one tap, so deleting everything is a safe lesson. A hidden script inside it checks each task. I chose it over WebVM, which is faster but depends on a proprietary engine and streams its disk from the company's servers. Your real laptop's WSL is used only for lessons about your real laptop.
 
@@ -345,7 +359,7 @@ The Rattle runner depends on GitHub's free Codespace hours (120 core-hours a mon
 
 AnTT uses an advanced kind of equality (cubical type theory) that will be the hardest part of Course 13's last unit. The course will introduce it slowly, but it's less well-trodden than Lean.
 
-The Nand2Tetris course materials' license page couldn't be read reliably from here. The simulator is MIT; I'll recheck the project files and tests before bundling them, and write our own if needed.
+The Nand2Tetris course materials' license page couldn't be read reliably from here. The simulator is MIT; I'll recheck the project files and tests before bundling them, and write our own if needed. (Done in M16: nothing of it is bundled, and the course has its own computer and tests.)
 
 v86 simulates an old 32-bit PC, so it's slow for heavy work and on the phone. It's fine for shell lessons; anything heavy runs on the runner instead.
 

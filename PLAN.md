@@ -140,6 +140,18 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M16 DETAILS
+
+*Our own computer.* The design named Nand2Tetris. Its authors ask that solutions aren't posted in public, and this app is public and carries every solution; its licence is also stated in two ways. So the course follows the same path with a computer of its own, Twig (`docs/DESIGN.md`, Course 8 syllabus). Course 16's compiler will be written for Twig.
+
+*The simulator.* `src/chips/`: a small chip language (`hdl.ts`) that takes every chip apart into NAND gates, flip-flops and ready-made memories; the course's chips in `library.txt`, up to the processor; Twig's assembler and emulator (`twig.ts`); the judging (`judge.ts`) and the drawing (`layout.ts`). `tests/twig.test.ts` runs random programs on the gates and on the emulator and compares them after every step.
+
+*New card kinds.* `chip` (build a chip, compared with a model on every input or hundreds), `wires` (tap the gates that give a 1), `bits` (set or read bits), `asm` (write a program for Twig, judged from several starting points) and `trace` (say what a program leaves). Lessons have `chip`, `twig` and `bits` blocks.
+
+*The course.* `content/computers/course.json`: 55 lessons and 343 cards in eight units, from a bit to an assembler in Python. `tests/computers-course-*.test.ts` build every chip and run every program again.
+
+*The Lab.* A Computer tab: write chips and see them drawn, or run programs on Twig, among them a small game, and run them a second time on the gates.
+
 ## M15 DETAILS
 
 *The engine.* The real SQLite (`@sqlite.org/sqlite-wasm`, 3.55) runs in a worker (`src/sql/`), offline once used. Every run starts on a fresh copy of its database, with foreign keys on. A query stops after 30 million of SQLite's own steps, and the step count is shown and can be limited by a card.

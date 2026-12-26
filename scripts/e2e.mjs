@@ -1081,6 +1081,130 @@ section('SQL (phone)', async () => {
   await c.close();
 });
 
+section('Computers (phone)', async () => {
+  const { c, p } = await seededPhone('computers', ['negative/set-neg', 'three/or', 'three/mixed', 'one-bit/build-bit', 'jumps/loop', 'jumps/times', 'instruction-bits/read-jump'].map((x) => `computers/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const checkIt = p.getByRole('button', { name: 'Check', exact: true });
+  const good = () => p.getByRole('button', { name: /Good|Hard/ }).first().click();
+
+  // Bits to set: 1101, from the left.
+  const bit = (n) => p.getByRole('button', { name: new RegExp(`^${n} bit from the right`) });
+  for (const n of ['4th', '3rd', '1st']) await bit(n).click();
+  await checkIt.click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, 'bits can be set by hand');
+  await good();
+
+  // A chip: a slip in the writing, a wrong one, then a right one.
+  const chip = p.getByTestId('chip-input');
+  await chip.fill('chip Or(a, b) -> out\n  out = Nnad(Not(a), Not(b))');
+  await checkIt.click();
+  await problem.getByText(/Do you mean/).waitFor();
+  await chip.fill('chip Or(a, b) -> out\n  out = Not(Nand(a, b))');
+  await checkIt.click();
+  await problem.getByRole('table').waitFor();
+  await shot(p, '89-chip-wrong-phone');
+  check(true, 'a wrong chip is shown the case where it fails');
+  await chip.fill('chip Or(a, b) -> out\n  out = Nand(Not(a), Not(b))');
+  await p.getByRole('button', { name: 'Draw it' }).click();
+  await p.getByRole('button', { name: 'a is 0. Switch it.' }).click();
+  await p.getByRole('button', { name: 'a is 1. Switch it.' }).waitFor();
+  await checkIt.click();
+  await feedback.getByText('Right.').waitFor();
+  await shot(p, '90-chip-right-phone');
+  check(true, 'a chip is drawn, can be switched, and is judged by what it does');
+  await good();
+
+  // Tap the gates that give a 1.
+  await p.getByRole('button', { name: /^Or, part 1/ }).click();
+  await p.getByRole('button', { name: /^And, part 3/ }).click();
+  await p.getByRole('button', { name: /^And, part 3, picked/ }).click();
+  await p.getByRole('button', { name: /^Nand, part 4/ }).click();
+  await shot(p, '91-wires-phone');
+  await p.getByRole('button', { name: 'Check 2 gates' }).click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, 'lit gates can be tapped in a drawing');
+  await good();
+
+  // A chip that remembers, wrong first.
+  await chip.fill('chip Bit(in, load) -> out\n  out = Dff(in)');
+  await checkIt.click();
+  await problem.getByRole('table').waitFor();
+  await p.getByRole('button', { name: 'Show the answer' }).click();
+  await feedback.getByText('Here is one way:').waitFor();
+  await feedback.getByRole('button', { name: 'Tick' }).click();
+  await feedback.getByRole('table', { name: /ticks so far/ }).waitFor();
+  check(true, 'a chip that remembers can be ticked');
+  await p.getByRole('button', { name: /Again/ }).click();
+
+  // What does a program leave, then a program of one's own.
+  await p.getByTestId('trace-input').fill('6');
+  await checkIt.click();
+  await feedback.getByText('Not quite.').waitFor();
+  check(true, '"what does it leave" is graded, and the program can then be run');
+  await p.getByRole('button', { name: /Again/ }).click();
+  const twig = p.getByTestId('twig-input');
+  await twig.fill('  mov r3, r1');
+  await checkIt.click();
+  await problem.getByText(/no instruction/).waitFor();
+  await twig.fill('  set r3, 42');
+  await checkIt.click();
+  await problem.getByText(/should be/).waitFor();
+  await shot(p, '92-twig-wrong-phone');
+  check(true, 'a program that only fits the first start is caught by another');
+  await twig.fill('again:\n  jz r2, done\n  add r3, r3, r1\n  addi r2, r2, -1\n  jz r0, again\ndone:');
+  await checkIt.click();
+  await feedback.getByText('Right.').waitFor();
+  await feedback.getByRole('button', { name: 'Step' }).click();
+  await feedback.getByText('1 step.').waitFor();
+  check(true, 'a program for Twig is judged by what it leaves, and can be stepped through');
+  await good();
+  await p.getByTestId('bits-input').fill('−3');
+  await checkIt.click();
+  await feedback.getByText('Right.').waitFor();
+  await shot(p, '93-instruction-bits-phone');
+  check(true, 'an instruction can be read from its bits, with either kind of minus sign');
+  await good();
+
+  // A lesson with a chip that takes instructions, and the Lab, offline.
+  await p.reload();
+  await p.getByRole('button', { name: /^How computers work/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: The path of the numbers', exact: true }).click();
+  const second = p.getByTestId('live-chip').nth(1);
+  for (const [i, s] of ['addi r1, r0, 7', 'addi r2, r0, 5', 'add r3, r1, r2'].entries()) {
+    await second.getByRole('textbox', { name: 'ins, an instruction' }).fill(s);
+    if (i < 2) await second.getByRole('button', { name: 'Tick' }).click();
+  }
+  check((await second.getByTestId('chip-outs').textContent()) === 'result 12', 'a processor in a lesson does the instructions typed into it');
+  await shot(p, '94-computers-lesson-phone');
+
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Computer' }).click();
+  await p.getByTestId('program-pick').selectOption('Times');
+  await p.getByRole('button', { name: 'Run', exact: true }).click();
+  await p.getByRole('button', { name: 'Run it on the gates too' }).click({ timeout: 30_000 });
+  await p.getByTestId('on-gates').waitFor();
+  check(/same/.test(await p.getByTestId('on-gates').textContent()), 'the gates give the same answer as the emulator, offline');
+  await p.getByTestId('program-pick').selectOption('Catch');
+  await p.getByRole('button', { name: 'Run', exact: true }).click();
+  await p.getByTestId('twig-text').waitFor({ timeout: 30_000 });
+  await shot(p, '95-computer-lab-phone');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the game runs, and it fits a phone');
+  await p.getByRole('tab', { name: 'Chips' }).click();
+  await p.getByTestId('chip-pick').selectOption('Alu');
+  await p.getByRole('textbox', { name: /^x, a number/ }).fill('100');
+  await p.getByRole('textbox', { name: /^y, a number/ }).fill('-30');
+  check((await p.getByTestId('chip-outs').textContent()) === 'out 70', 'chips from the course can be tried in the Lab');
+  await shot(p, '96-chip-lab-phone');
+  await c.close();
+});
+
 section('Probability (phone)', async () => {
   const { c, p } = await seededPhone('probability', ['base-rates/burglar', 'separation/two-paths', 'building/plant', 'sentences/first-table', 'evidence/test', 'conditioning/repair'].map((x) => `probability/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

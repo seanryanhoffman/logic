@@ -405,7 +405,7 @@ a.button { text-decoration: none; }
 
 /* Prolog */
 .source, .source code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.logic-input textarea.source { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.5; tab-size: 4; white-space: pre; overflow-x: auto; }
+.logic-input textarea.source { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.5; tab-size: 4; white-space: pre; overflow-x: auto; max-height: 60vh; }
 .logic-input textarea.source.wrap { white-space: pre-wrap; field-sizing: content; max-height: 60vh; }
 code.source { font-size: 14.5px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .front code.source { font-size: 17px; }
@@ -622,3 +622,74 @@ table.data tr.left td { color: var(--muted); }
 .two-tables > div { min-width: 0; max-width: 100%; }
 .logic-input select { font: 16px var(--sans); min-height: 2.5rem; padding: 0.3rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); max-width: 100%; }
 pre.commands.sql { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Chips and Twig (Course 8). A lit wire carries a 1. */
+.chip-scroll { overflow-x: auto; margin: 10px 0 4px; }
+.chip-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.chip-svg text { font: 12px var(--sans); fill: var(--ink); text-anchor: middle; }
+.chip-svg text.small { font-size: 11px; }
+.chip-svg .wire { fill: none; stroke: #5c5c5c; stroke-width: 1.6; }
+.chip-svg .wire.bundle { stroke-width: 3.2; }
+.chip-svg .wire.lit { stroke: var(--gold); }
+.chip-svg .wire-value { font-size: 11px; fill: var(--gold); text-anchor: start; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; font-variant-numeric: tabular-nums; }
+.chip-svg .wire-num { fill: var(--muted); text-anchor: end; }
+.chip-svg .gate path, .chip-svg .gate rect, .chip-svg .gate circle { fill: var(--panel2); stroke: #8a8a8a; stroke-width: 1.5; }
+.chip-svg .gate path.open { fill: none; }
+.chip-svg .gate .behind { fill: var(--panel); stroke: #5c5c5c; }
+.chip-svg .gate rect.touch { fill: transparent; stroke: none; }
+.chip-svg .gate .times { font-size: 10px; fill: var(--muted); text-anchor: end; }
+.chip-svg .gate.picked path, .chip-svg .gate.picked circle, .chip-svg .gate.picked rect:not(.touch) { stroke: var(--gold); stroke-width: 2.5; fill: #2b2414; }
+.chip-svg .gate.good path, .chip-svg .gate.good circle, .chip-svg .gate.good rect:not(.touch) { stroke: var(--green); stroke-width: 2.2; }
+.chip-svg .gate.missed path, .chip-svg .gate.missed circle, .chip-svg .gate.missed rect:not(.touch) { stroke: var(--warm); stroke-width: 2.5; }
+.chip-svg .port rect { fill: var(--panel); stroke: #6a6a6a; stroke-width: 1.5; }
+.chip-svg .port.lit rect { stroke: var(--gold); fill: #2b2414; }
+.chip-svg .port text { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.chip-svg .port .name { font-weight: 400; fill: var(--ink2); }
+.chip-svg .tap { cursor: pointer; }
+.chip-svg .tap:focus { outline: none; }
+.chip-svg .tap:focus-visible rect, .chip-svg .tap:focus-visible path { stroke: var(--ink); stroke-width: 3; }
+.chip-inputs { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 6px 0; }
+.chip-inputs label { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.chip-inputs input { width: 5.2rem; min-height: 40px; padding: 4px 8px; font-size: 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); }
+.chip-parts ul, .chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; padding: 0; }
+.chip-list { display: block; }
+.chip-list li { margin: 5px 0; }
+.chip-parts code, .chip-list code { overflow-wrap: anywhere; }
+.actions.tight { margin: 6px 0; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bit-row { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 12px 0 8px; }
+.bit-group { flex: none; max-width: 100%; }
+.bit-cells { display: flex; gap: 3px; }
+.bit-cell { display: flex; flex-direction: column; align-items: center; flex: 0 1 34px; min-width: 0; }
+.bit-cell small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bit { display: flex; align-items: center; justify-content: center; width: 100%; height: 42px; min-height: 0; padding: 0; border-radius: 7px; border: 1px solid #4a4a4a; background: var(--panel2); color: var(--muted); font: 600 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bit.on { color: var(--gold); border-color: var(--gold); background: #2b2414; }
+.bit.off-by { box-shadow: 0 0 0 2px var(--warm); }
+.bit-name { font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 2px; }
+.readings { margin: 6px 0; }
+.readings > div { display: flex; gap: 10px; align-items: baseline; }
+.readings dt { color: var(--muted); font-size: 14px; min-width: 9.5rem; }
+.readings dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.twig { margin: 8px 0; }
+.twig-program { list-style: none; margin: 0 0 8px; padding: 6px 0; max-height: 19rem; overflow: auto; position: relative; background: #0f0f0f; border: 1px solid var(--line); border-radius: 8px; }
+.twig-program li { display: flex; gap: 10px; padding: 1px 10px; border-left: 3px solid transparent; font-size: 13.5px; }
+.twig-program li.now { background: #2b2414; border-left-color: var(--gold); }
+.twig-program code { white-space: pre; background: none; border: 0; padding: 0; font-size: 13.5px; }
+.twig-program .pc { flex: 0 0 1.6rem; text-align: right; color: var(--muted2); font-variant-numeric: tabular-nums; }
+.twig-regs { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.twig-regs div { min-width: 3.4rem; padding: 3px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); text-align: center; }
+.twig-regs span { display: block; font-size: 11px; color: var(--muted); }
+.twig-regs b { font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.twig-regs .changed { border-color: var(--gold); }
+.twig-mem { margin: 4px 0; overflow-wrap: anywhere; }
+.twig-screen { display: block; width: 160px; height: 160px; background: #0a0f0a; border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; }
+.twig-screen rect { fill: var(--green); }
+.twig-keys { display: flex; gap: 6px; margin: 8px 0; }
+.twig-keys button { min-width: 48px; min-height: 48px; padding: 0 12px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.twig-pace select { min-height: 36px; margin-left: 4px; background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+.chip-inputs label.wide { flex: 1 1 100%; }
+.chip-inputs label.wide input { flex: 1; max-width: 18rem; }
+.chip-inputs input[aria-invalid='true'] { border-color: var(--warm); }
+.chip-outs { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 4px 0; font-size: 14px; }
+.chip-outs b { color: var(--gold); font: 600 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lesson .live-chip { margin-bottom: 14px; }
+.lesson .live-chip p { font-size: 14px; margin: 4px 0; }

@@ -36,6 +36,12 @@ const ArrangeView = lazy(() => python().then((m) => ({ default: m.ArrangeView })
 const sql = () => import('./SqlCards');
 const SqlView = lazy(() => sql().then((m) => ({ default: m.SqlView })));
 const RowsView = lazy(() => sql().then((m) => ({ default: m.RowsView })));
+const chips = () => import('./ChipCards');
+const ChipView = lazy(() => chips().then((m) => ({ default: m.ChipView })));
+const WiresView = lazy(() => chips().then((m) => ({ default: m.WiresView })));
+const BitsView = lazy(() => chips().then((m) => ({ default: m.BitsView })));
+const AsmView = lazy(() => chips().then((m) => ({ default: m.AsmView })));
+const TraceView = lazy(() => chips().then((m) => ({ default: m.TraceView })));
 const ResultView = lazy(() => sql().then((m) => ({ default: m.ResultView })));
 const prob = () => import('./ProbCards');
 const TapView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.TapView })));
@@ -158,6 +164,16 @@ function Body(props: Props) {
       return <Suspense fallback={null}><RowsView {...props} card={card} /></Suspense>;
     case 'result':
       return <Suspense fallback={null}><ResultView {...props} card={card} /></Suspense>;
+    case 'chip':
+      return <Suspense fallback={null}><ChipView {...props} card={card} /></Suspense>;
+    case 'wires':
+      return <Suspense fallback={null}><WiresView {...props} card={card} /></Suspense>;
+    case 'bits':
+      return <Suspense fallback={null}><BitsView {...props} card={card} /></Suspense>;
+    case 'asm':
+      return <Suspense fallback={null}><AsmView {...props} card={card} /></Suspense>;
+    case 'trace':
+      return <Suspense fallback={null}><TraceView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

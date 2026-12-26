@@ -1,0 +1,715 @@
+[
+ {
+  "id": "computers/on-off",
+  "title": "Bit",
+  "summary": "One choice between two values, 0 or 1. With n bits there are 2ⁿ patterns.",
+  "decks": [
+   "on-off"
+  ],
+  "needs": [
+   "fol/sentence-letter"
+  ]
+ },
+ {
+  "id": "computers/binary",
+  "title": "Binary numbers",
+  "summary": "Each place is worth twice the place to its right.",
+  "decks": [
+   "binary"
+  ],
+  "needs": [
+   "computers/on-off"
+  ]
+ },
+ {
+  "id": "computers/hex",
+  "title": "Hexadecimal",
+  "summary": "A short way to write bits: one digit, 0 to F, for every four.",
+  "decks": [
+   "hex"
+  ],
+  "needs": [
+   "computers/binary"
+  ]
+ },
+ {
+  "id": "computers/negative",
+  "title": "Two’s complement",
+  "summary": "The leftmost bit counts as negative, so one adder does for all numbers.",
+  "decks": [
+   "negative"
+  ],
+  "needs": [
+   "computers/binary"
+  ]
+ },
+ {
+  "id": "computers/letters",
+  "title": "Encoding",
+  "summary": "An agreement about which number stands for which thing.",
+  "decks": [
+   "letters"
+  ],
+  "needs": [
+   "computers/hex",
+   "computers/negative"
+  ]
+ },
+ {
+  "id": "computers/nand",
+  "title": "NAND gate",
+  "summary": "Gives 0 only when both inputs are 1. Everything else in the computer is made of it.",
+  "decks": [
+   "nand"
+  ],
+  "needs": [
+   "computers/on-off",
+   "fol/truth-table"
+  ]
+ },
+ {
+  "id": "computers/three",
+  "title": "NOT, AND and OR",
+  "summary": "The three connectives as chips, all made of NAND.",
+  "decks": [
+   "three"
+  ],
+  "needs": [
+   "computers/nand",
+   "fol/and-not",
+   "fol/or"
+  ],
+  "same": [
+   "fol/and-not",
+   "fol/or"
+  ]
+ },
+ {
+  "id": "computers/any-table",
+  "title": "From a truth table to a chip",
+  "summary": "One AND for each line that gives 1, all joined by OR. It works for every table.",
+  "decks": [
+   "any-table"
+  ],
+  "needs": [
+   "computers/three",
+   "fol/truth-function"
+  ]
+ },
+ {
+  "id": "computers/xor",
+  "title": "XOR",
+  "summary": "Gives 1 when its two inputs differ.",
+  "decks": [
+   "xor"
+  ],
+  "needs": [
+   "computers/any-table",
+   "fol/iff"
+  ],
+  "same": [
+   "fol/iff"
+  ]
+ },
+ {
+  "id": "computers/choosing",
+  "title": "Multiplexer",
+  "summary": "Lets one of several inputs through, picked by a selecting input. It’s “if” as a chip.",
+  "decks": [
+   "choosing"
+  ],
+  "needs": [
+   "computers/xor",
+   "python/if"
+  ],
+  "same": [
+   "python/if"
+  ]
+ },
+ {
+  "id": "computers/bundles",
+  "title": "Bundles of wires",
+  "summary": "Sixteen wires treated as one number. A gate given bundles works on each wire by itself.",
+  "decks": [
+   "bundles"
+  ],
+  "needs": [
+   "computers/choosing",
+   "computers/negative"
+  ]
+ },
+ {
+  "id": "computers/same-chip",
+  "title": "Equivalent chips",
+  "summary": "Two chips are the same when they agree in every case. Few inputs: try all. Many: prove it.",
+  "decks": [
+   "same-chip"
+  ],
+  "needs": [
+   "computers/bundles",
+   "fol/tautology",
+   "fol/tfl-entailment"
+  ],
+  "same": [
+   "fol/tautology"
+  ]
+ },
+ {
+  "id": "computers/adding",
+  "title": "Half and full adder",
+  "summary": "Two bits, or three, added to a sum and a carry.",
+  "decks": [
+   "adding"
+  ],
+  "needs": [
+   "computers/xor",
+   "computers/binary"
+  ]
+ },
+ {
+  "id": "computers/sixteen",
+  "title": "Adder",
+  "summary": "Sixteen full adders in a row, each passing its carry to the next.",
+  "decks": [
+   "sixteen"
+  ],
+  "needs": [
+   "computers/adding",
+   "computers/bundles",
+   "python/for"
+  ]
+ },
+ {
+  "id": "computers/subtracting",
+  "title": "Subtraction",
+  "summary": "x − y is x + (−y), or with less effort: flip x, add y, flip the answer.",
+  "decks": [
+   "subtracting"
+  ],
+  "needs": [
+   "computers/sixteen",
+   "computers/negative"
+  ]
+ },
+ {
+  "id": "computers/comparing",
+  "title": "Comparing numbers",
+  "summary": "Equal means the difference is 0. Smaller means the difference is below 0, if nothing overflows.",
+  "decks": [
+   "comparing"
+  ],
+  "needs": [
+   "computers/subtracting",
+   "computers/choosing"
+  ]
+ },
+ {
+  "id": "computers/alu",
+  "title": "ALU",
+  "summary": "One chip that does several calculations, with wires that say which one.",
+  "decks": [
+   "alu"
+  ],
+  "needs": [
+   "computers/comparing",
+   "computers/bundles"
+  ]
+ },
+ {
+  "id": "computers/speed",
+  "title": "Gate delay",
+  "summary": "A signal needs time for each gate. The longest way through a chip decides how fast it is.",
+  "decks": [
+   "speed"
+  ],
+  "needs": [
+   "computers/alu",
+   "algorithms/growth"
+  ],
+  "same": [
+   "algorithms/growth"
+  ]
+ },
+ {
+  "id": "computers/clock",
+  "title": "Clock and flip-flop",
+  "summary": "A flip-flop gives the value that stood at its input one tick ago.",
+  "decks": [
+   "clock"
+  ],
+  "needs": [
+   "computers/speed"
+  ]
+ },
+ {
+  "id": "computers/one-bit",
+  "title": "Register for one bit",
+  "summary": "A flip-flop that takes its own old value again, unless it’s told to load.",
+  "decks": [
+   "one-bit"
+  ],
+  "needs": [
+   "computers/clock",
+   "computers/choosing"
+  ]
+ },
+ {
+  "id": "computers/registers",
+  "title": "Register",
+  "summary": "Sixteen bits with one load wire: a place that keeps a number.",
+  "decks": [
+   "registers"
+  ],
+  "needs": [
+   "computers/one-bit",
+   "computers/bundles"
+  ]
+ },
+ {
+  "id": "computers/counter",
+  "title": "Program counter",
+  "summary": "A register that goes up by one each tick, unless it’s told to jump or go back to 0.",
+  "decks": [
+   "counter"
+  ],
+  "needs": [
+   "computers/registers",
+   "computers/sixteen"
+  ]
+ },
+ {
+  "id": "computers/memory",
+  "title": "Memory (RAM)",
+  "summary": "Numbered places. An address picks the one that’s read or written.",
+  "decks": [
+   "memory"
+  ],
+  "needs": [
+   "computers/counter",
+   "computers/choosing",
+   "python/positions"
+  ],
+  "same": [
+   "python/positions"
+  ]
+ },
+ {
+  "id": "computers/register-file",
+  "title": "Register file",
+  "summary": "Eight registers, of which two can be read and one written in the same tick.",
+  "decks": [
+   "register-file"
+  ],
+  "needs": [
+   "computers/memory",
+   "computers/alu"
+  ]
+ },
+ {
+  "id": "computers/instructions",
+  "title": "Instruction",
+  "summary": "One small order to the processor, such as “add these two registers”.",
+  "decks": [
+   "instructions"
+  ],
+  "needs": [
+   "computers/register-file",
+   "python/orders"
+  ],
+  "same": [
+   "python/orders"
+  ]
+ },
+ {
+  "id": "computers/wire-by-wire",
+  "title": "Masks",
+  "summary": "and, or, xor and right work on the single bits of a number.",
+  "decks": [
+   "wire-by-wire"
+  ],
+  "needs": [
+   "computers/instructions",
+   "computers/bundles",
+   "computers/hex"
+  ]
+ },
+ {
+  "id": "computers/memory-use",
+  "title": "Load and store",
+  "summary": "Load copies from memory to a register, store from a register to memory.",
+  "decks": [
+   "memory-use"
+  ],
+  "needs": [
+   "computers/instructions",
+   "computers/memory"
+  ]
+ },
+ {
+  "id": "computers/jumps",
+  "title": "Jump",
+  "summary": "Sets the program counter, if a register is zero or isn’t. All loops are made of it.",
+  "decks": [
+   "jumps"
+  ],
+  "needs": [
+   "computers/counter",
+   "computers/instructions",
+   "python/while"
+  ],
+  "same": [
+   "python/while"
+  ]
+ },
+ {
+  "id": "computers/choices",
+  "title": "Branching",
+  "summary": "Compare, then jump over the part that isn’t wanted.",
+  "decks": [
+   "choices"
+  ],
+  "needs": [
+   "computers/jumps",
+   "computers/comparing",
+   "python/if"
+  ],
+  "same": [
+   "python/if"
+  ]
+ },
+ {
+  "id": "computers/lists",
+  "title": "Array",
+  "summary": "Values side by side in memory, reached by the address of the first plus a position.",
+  "decks": [
+   "lists"
+  ],
+  "needs": [
+   "computers/choices",
+   "computers/memory-use",
+   "python/for",
+   "algorithms/steps"
+  ],
+  "same": [
+   "python/lists"
+  ]
+ },
+ {
+  "id": "computers/screen",
+  "title": "Memory-mapped devices",
+  "summary": "Some addresses aren’t memory but a device: storing there draws, loading there reads a key.",
+  "decks": [
+   "screen"
+  ],
+  "needs": [
+   "computers/lists",
+   "computers/letters"
+  ]
+ },
+ {
+  "id": "computers/calling",
+  "title": "Calling",
+  "summary": "Jump to a routine and keep the address to come back to.",
+  "decks": [
+   "calling"
+  ],
+  "needs": [
+   "computers/choices",
+   "python/calling"
+  ],
+  "same": [
+   "python/calling"
+  ]
+ },
+ {
+  "id": "computers/stack-use",
+  "title": "Call stack",
+  "summary": "A pile in memory where functions keep what they need later, such as the way back.",
+  "decks": [
+   "stack-use"
+  ],
+  "needs": [
+   "computers/calling",
+   "computers/lists",
+   "algorithms/stacks",
+   "python/recursion"
+  ],
+  "same": [
+   "algorithms/stacks"
+  ]
+ },
+ {
+  "id": "computers/instruction-bits",
+  "title": "Machine code",
+  "summary": "Each instruction packed into 16 bits: which kind, which registers, which number.",
+  "decks": [
+   "instruction-bits"
+  ],
+  "needs": [
+   "computers/instructions",
+   "computers/hex"
+  ]
+ },
+ {
+  "id": "computers/decoding",
+  "title": "Decoding",
+  "summary": "Splitting an instruction into fields, and switching on the wires its kind calls for.",
+  "decks": [
+   "decoding"
+  ],
+  "needs": [
+   "computers/instruction-bits",
+   "computers/choosing"
+  ]
+ },
+ {
+  "id": "computers/data-path",
+  "title": "Data path",
+  "summary": "From two registers through the ALU and back to a register, once in each tick.",
+  "decks": [
+   "data-path"
+  ],
+  "needs": [
+   "computers/decoding",
+   "computers/register-file",
+   "computers/alu"
+  ]
+ },
+ {
+  "id": "computers/memory-path",
+  "title": "Memory path",
+  "summary": "The ALU works out the address. Load brings a word in, store sends one out.",
+  "decks": [
+   "memory-path"
+  ],
+  "needs": [
+   "computers/data-path",
+   "computers/memory-use"
+  ]
+ },
+ {
+  "id": "computers/jump-path",
+  "title": "Next address",
+  "summary": "Usually pc + 1. A jump that’s taken puts another number into the program counter.",
+  "decks": [
+   "jump-path"
+  ],
+  "needs": [
+   "computers/memory-path",
+   "computers/counter",
+   "computers/jumps"
+  ]
+ },
+ {
+  "id": "computers/whole-machine",
+  "title": "Computer",
+  "summary": "Fetch, decode, do, move on: at every tick, for as long as there’s power.",
+  "decks": [
+   "whole-machine"
+  ],
+  "needs": [
+   "computers/jump-path",
+   "computers/stack-use"
+  ]
+ },
+ {
+  "id": "computers/packing",
+  "title": "Shifting and masking",
+  "summary": "Moving bits into place, joining them, and taking them out again.",
+  "decks": [
+   "packing"
+  ],
+  "needs": [
+   "computers/instruction-bits",
+   "computers/wire-by-wire",
+   "python/defining"
+  ]
+ },
+ {
+  "id": "computers/reading-lines",
+  "title": "Reading a line",
+  "summary": "Take off the note, find the instruction’s name, split what follows.",
+  "decks": [
+   "reading-lines"
+  ],
+  "needs": [
+   "computers/packing",
+   "python/text-tools",
+   "python/tuples"
+  ]
+ },
+ {
+  "id": "computers/reading-numbers",
+  "title": "Operands",
+  "summary": "Turning r3, 0x1F or −5 into the bits of a field.",
+  "decks": [
+   "reading-numbers"
+  ],
+  "needs": [
+   "computers/reading-lines",
+   "computers/negative",
+   "python/exceptions"
+  ]
+ },
+ {
+  "id": "computers/encoding",
+  "title": "Encoding by table",
+  "summary": "A table says which shape each instruction has, and one function serves them all.",
+  "decks": [
+   "encoding"
+  ],
+  "needs": [
+   "computers/reading-numbers",
+   "python/dictionaries"
+  ]
+ },
+ {
+  "id": "computers/two-passes",
+  "title": "Two passes",
+  "summary": "First find where every label is, then encode, since jumps may point forwards.",
+  "decks": [
+   "two-passes"
+  ],
+  "needs": [
+   "computers/encoding",
+   "computers/jumps"
+  ]
+ },
+ {
+  "id": "computers/good-errors",
+  "title": "Error reports",
+  "summary": "Say which line, what’s wrong, and go on to find the next mistake.",
+  "decks": [
+   "good-errors"
+  ],
+  "needs": [
+   "computers/two-passes",
+   "python/exceptions"
+  ]
+ },
+ {
+  "id": "computers/assembler",
+  "title": "Assembler",
+  "summary": "A program that turns assembly language into machine code.",
+  "decks": [
+   "assembler"
+  ],
+  "needs": [
+   "computers/good-errors",
+   "computers/calling",
+   "computers/whole-machine"
+  ]
+ },
+ {
+  "id": "computers/machine-in-python",
+  "title": "Emulator",
+  "summary": "A program that behaves like a machine: fetch, decode, do, move on.",
+  "decks": [
+   "machine-in-python"
+  ],
+  "needs": [
+   "computers/assembler",
+   "computers/whole-machine"
+  ]
+ },
+ {
+  "id": "computers/real-processors",
+  "title": "Instruction set",
+  "summary": "The list of instructions a processor understands. A program is made for one of them.",
+  "decks": [
+   "real-processors"
+  ],
+  "needs": [
+   "computers/whole-machine"
+  ]
+ },
+ {
+  "id": "computers/caches",
+  "title": "Cache",
+  "summary": "A small fast memory with copies of what was used last, since it’s likely to be needed again.",
+  "decks": [
+   "caches"
+  ],
+  "needs": [
+   "computers/real-processors",
+   "computers/memory",
+   "algorithms/steps"
+  ]
+ },
+ {
+  "id": "computers/pipelines",
+  "title": "Pipeline",
+  "summary": "Work on the next instruction begins before the last is finished, like washing and drying.",
+  "decks": [
+   "pipelines"
+  ],
+  "needs": [
+   "computers/caches",
+   "computers/jump-path"
+  ]
+ },
+ {
+  "id": "computers/many-cores",
+  "title": "Cores",
+  "summary": "Ticks can’t get much faster because of heat, so there are more processors in place of faster ones.",
+  "decks": [
+   "many-cores"
+  ],
+  "needs": [
+   "computers/pipelines"
+  ]
+ },
+ {
+  "id": "computers/from-python",
+  "title": "Layers",
+  "summary": "Each layer is built from the one below and hides it: Python, bytecode, machine code, chips, gates.",
+  "decks": [
+   "from-python"
+  ],
+  "needs": [
+   "computers/assembler",
+   "computers/real-processors",
+   "python/defining"
+  ]
+ },
+ {
+  "id": "computers/sharing",
+  "title": "Interrupts and the kernel",
+  "summary": "A timer hands the processor back to the operating system, which decides who goes next.",
+  "decks": [
+   "sharing"
+  ],
+  "needs": [
+   "computers/many-cores",
+   "computers/stack-use",
+   "skills/process",
+   "skills/operating-system"
+  ]
+ },
+ {
+  "id": "computers/last-chips",
+  "title": "Designing chips",
+  "summary": "From a sentence that says what a chip should do to the chip.",
+  "decks": [
+   "last-chips"
+  ],
+  "needs": [
+   "computers/whole-machine",
+   "computers/any-table"
+  ]
+ },
+ {
+  "id": "computers/last-programs",
+  "title": "Programming the bare machine",
+  "summary": "Whole small programs for a machine with nothing on it.",
+  "decks": [
+   "last-programs"
+  ],
+  "needs": [
+   "computers/last-chips",
+   "computers/stack-use",
+   "computers/screen",
+   "computers/assembler"
+  ]
+ }
+]

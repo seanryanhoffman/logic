@@ -10,8 +10,9 @@ import { evaluate } from '../prob/num';
 import { chancesProblem, numberAnswer } from '../prob/cards';
 import { splitCondition } from '../prob/worlds';
 import type { SqlTable } from '../sql/engine';
+import { isPlace } from '../chips/judge';
 import { clipName } from '../lang/audio';
-import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard, type PythonTest } from './types';
+import { CARD_KINDS, type BitField, type CardDef, type CourseDef, type LessonBlock, type PlacedCard, type PythonTest, type TwigGiven } from './types';
 
 // Course content lives as JSON under content/. This checks it before anything ships.
 
@@ -127,6 +128,19 @@ const dbErrors = (c: { db?: unknown; with?: unknown }): string[] => [
   ...(c.db === undefined || text(c.db) || lines(c.db) ? [] : ['db must be a name, or lines of SQL']),
   ...(c.with === undefined || lines(c.with) ? [] : ['with must be lines of SQL']),
 ];
+const BITS_AS = ['plain', 'signed', 'hex', 'letter', 'twig'];
+function bitErrors(value: number, width: number, as?: readonly string[], fields?: readonly BitField[]): string[] {
+  return [
+    ...(Number.isInteger(width) && width >= 1 && width <= 16 ? [] : ['width must be from 1 to 16']),
+    ...(Number.isInteger(value) && value >= 0 && value < 2 ** width ? [] : ['the number must fit in the bits']),
+    ...(as === undefined || as.every((a) => BITS_AS.includes(a)) ? [] : [`as must be some of ${BITS_AS.join(', ')}`]),
+    ...(fields === undefined || fields.reduce((n, f) => n + f[1], 0) === width ? [] : ['the fields must add up to the width']),
+  ];
+}
+const givenErrors = (g: TwigGiven | undefined): string[] => [
+  ...Object.entries(g?.regs ?? {}).flatMap(([r, v]) => (/^r[1-7]$/.test(r) && Number.isInteger(v) ? [] : [`given: ${r} must be a register with a number`])),
+  ...Object.entries(g?.mem ?? {}).flatMap(([at, vs]) => (/^\d+$/.test(at) && Array.isArray(vs) && vs.length && vs.every(Number.isInteger) ? [] : [`given: memory ${at} must be a list of numbers`])),
+];
 const sqlTable = (t: SqlTable | undefined): boolean => !!t && lines(t.columns) && Array.isArray(t.rows) && t.rows.every((r) => Array.isArray(r) && r.length === t.columns.length && r.every((c) => c === null || typeof c === 'number' || typeof c === 'string'));
 
 function checkBlock(b: LessonBlock, where: string): string[] {
@@ -163,6 +177,9 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every ask needs what it gives`];
     }
     const at = (e: string[]) => e.map((x) => `${where}: ${x}`);
+    if ('chip' in b) return at(lines(b.chip) ? [] : ['needs a chip']);
+    if ('twig' in b) return at([...(lines(b.twig) ? [] : ['needs a program']), ...givenErrors(b.given), ...((b.show ?? []).every(isPlace) ? [] : ['show must be places'])]);
+    if ('bits' in b) return at(bitErrors(b.bits, b.width, b.as, b.fields));
     if ('sql' in b) return at([...(lines(b.sql) ? [] : ['needs SQL']), ...dbErrors(b), ...((b.out ?? []).every(sqlTable) ? [] : ['out must be tables']), ...(b.error === undefined || text(b.error) ? [] : ['error must be text'])]);
     if ('database' in b) return at([...dbErrors({ db: b.database }), ...(b.show === undefined || lines(b.show) ? [] : ['show must be names of tables'])]);
     if ('net' in b) {
@@ -437,6 +454,38 @@ function checkCard(card: CardDef): string[] {
         for (const k of ['show', 'without', 'uses'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be a list of names`);
         if (card.checks !== undefined && (!Array.isArray(card.checks) || !card.checks.length || !card.checks.every((c) => text(c?.do)))) e.push('every check needs something to do');
         if (card.twin !== undefined && !text(card.twin.ask)) e.push('twin needs a question to ask');
+        break;
+      // Cards about chips and Twig. That the solutions pass, and what a program leaves, is proved by
+      // tests/computers-course.test.ts, which builds and runs them all.
+      case 'chip':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.solution) || !card.solution.some((l) => l.startsWith('chip '))) e.push('needs a solution that begins with `chip`');
+        if (!lines(card.parts)) e.push('needs parts: the chips it may be made of');
+        if (card.starter !== undefined && !lines(card.starter)) e.push('starter must be lines');
+        if (card.tries !== undefined && (!Array.isArray(card.tries) || !card.tries.every((t) => t && Object.values(t).every((v) => Number.isInteger(v) && v >= 0)))) e.push('tries must be lists of inputs with their numbers');
+        break;
+      case 'wires':
+        if (!lines(card.chip)) e.push('needs a chip');
+        if (!card.set || !Object.values(card.set).every((v) => v === 0 || v === 1)) e.push('needs set: a 0 or 1 for every input');
+        break;
+      case 'bits':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...bitErrors(card.value, card.width, card.as, card.fields));
+        if (card.gives !== undefined && !text(card.gives)) e.push('gives must be text');
+        break;
+      case 'asm':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.solution)) e.push('needs a solution');
+        if (!lines(card.look) || !card.look.every(isPlace)) e.push('needs look: places such as "r1", "20", "100..104", "text" or "screen"');
+        if (card.starter !== undefined && !lines(card.starter)) e.push('starter must be lines');
+        (card.given ?? []).forEach((g) => e.push(...givenErrors(g)));
+        break;
+      case 'trace':
+        if (!lines(card.program)) e.push('needs a program');
+        if (!text(card.ask) || !isPlace(card.ask) || card.ask === 'screen') e.push('needs ask: a place such as "r1" or "20"');
+        e.push(...givenErrors(card.given));
+        if (!text(card.answer)) e.push('needs an answer');
+        if (card.choices && (card.choices.length < 2 || !card.choices.every(text) || new Set(card.choices).size !== card.choices.length || !card.choices.includes(card.answer))) e.push('choices must differ and include the answer');
         break;
       case 'rows':
         if (!lines(card.sql)) e.push('needs SQL');

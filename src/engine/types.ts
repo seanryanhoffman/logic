@@ -28,7 +28,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -452,6 +452,89 @@ export interface RowsCard extends CardBase {
   explain?: string;
 }
 
+// Cards about chips and Twig, the computer of Course 8 (src/chips/). The answers are the simulator's own:
+// tests/computers-course.test.ts builds every chip and runs every program.
+
+/** Build a chip. Right when it does what the solution does, for every input or for very many. */
+export interface ChipCard extends CardBase {
+  kind: 'chip';
+  prompt: string;
+  /** The chips it may be made of. */
+  parts: string[];
+  /** Its first line is given to the learner, who writes the rest. */
+  solution: string[];
+  /** Lines that are there from the start, instead of only the first. */
+  starter?: string[];
+  /** The most NAND gates, and the most of them one after another. */
+  most?: number;
+  deep?: number;
+  /** Inputs that are always tried, before the random ones. For a chip that remembers, one tick after the other. */
+  tries?: Record<string, number>[];
+  hint?: string;
+  explain?: string;
+}
+
+/** Follow the values through a drawn chip: tap every part that gives a 1. */
+export interface WiresCard extends CardBase {
+  kind: 'wires';
+  prompt?: string;
+  chip: string[];
+  set: Record<string, number>;
+  explain?: string;
+}
+
+export type BitsAs = 'plain' | 'signed' | 'hex' | 'letter' | 'twig';
+/** A few neighbouring bits with a name, from the left. */
+export type BitField = [name: string, bits: number];
+
+/** Set the bits by hand, or (with `gives`) read them. */
+export interface BitsCard extends CardBase {
+  kind: 'bits';
+  prompt: string;
+  width: number;
+  /** The bits, as a number from 0. */
+  value: number;
+  /** What's to be typed when the bits are shown. */
+  gives?: string;
+  /** How the answer is explained afterwards: as which kinds of number. */
+  as?: BitsAs[];
+  fields?: BitField[];
+  explain?: string;
+}
+
+/** What Twig holds before a program starts: registers, memory from an address on, the key held down. */
+export interface TwigGiven { regs?: Record<string, number>; mem?: Record<string, number[]>; key?: number }
+
+/** Write a program for Twig. Right when it leaves what the solution leaves in the places that count. */
+export interface AsmCard extends CardBase {
+  kind: 'asm';
+  prompt: string;
+  /** Different starting points; the first is shown. */
+  given?: TwigGiven[];
+  /** Where to look at the end: "r1", "20", "100..104", "text" or "screen". */
+  look: string[];
+  starter?: string[];
+  solution: string[];
+  /** The most steps, and the most instructions. */
+  most?: number;
+  size?: number;
+  hint?: string;
+  explain?: string;
+}
+
+/** Say what a program for Twig leaves behind. */
+export interface TraceCard extends CardBase {
+  kind: 'trace';
+  prompt?: string;
+  program: string[];
+  given?: TwigGiven;
+  /** One of the places of `look` in AsmCard. */
+  ask: string;
+  answer: string;
+  choices?: string[];
+  explain?: string;
+}
+
 /** Say what a query gives (`resultOf` in sql/explain.ts), typed or picked. */
 export interface ResultCard extends CardBase {
   kind: 'result';
@@ -581,7 +664,12 @@ export type CardDef =
   | GrowthCard
   | SqlCard
   | RowsCard
-  | ResultCard;
+  | ResultCard
+  | ChipCard
+  | WiresCard
+  | BitsCard
+  | AsmCard
+  | TraceCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -607,6 +695,12 @@ export type LessonBlock =
   | { watch: Board; states: BoardState[]; by: string[]; note?: string }
   /** `folded`: code from earlier lessons that runs first, shown only when asked for. */
   | { python: string[]; folded?: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string }
+  /** A chip, drawn with its values; the learner can switch its inputs and change it. `set` gives the inputs at first. */
+  | { chip: string[]; set?: Record<string, number>; note?: string }
+  /** A program for Twig that can be run a step at a time. */
+  | { twig: string[]; given?: TwigGiven; show?: string[]; note?: string }
+  /** A row of bits to switch, with the numbers it stands for. */
+  | { bits: number; width: number; as?: BitsAs[]; fields?: BitField[]; note?: string }
   /** Some SQL with what it gives, or the error it stops with; the learner can change it and run it. */
   | { sql: string[]; db?: string | string[]; with?: string[]; out?: SqlTable[]; error?: string; note?: string }
   /** The tables of a database with their first rows, or only some of them. */

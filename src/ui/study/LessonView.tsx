@@ -14,6 +14,9 @@ import { ProofView } from './ProofView';
 import { Rich } from './Rich';
 
 const LessonSql = lazy(() => import('../sql/LessonSql').then((m) => ({ default: m.LessonSql })));
+const LessonChip = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonChip })));
+const LessonTwig = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonTwig })));
+const LessonBits = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonBits })));
 const Database = lazy(() => import('../sql/Table').then((m) => ({ default: m.Database })));
 const NetworkPanel = lazy(() => import('../prob/NetworkPanel').then((m) => ({ default: m.NetworkPanel })));
 const LessonModel = lazy(() => import('../prob/Models').then((m) => ({ default: m.LessonModel })));
@@ -89,6 +92,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}>{'sql' in b ? <LessonSql {...b} /> : <Database db={b.database} open={b.show} />}</Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('chip' in b || 'twig' in b || 'bits' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}>{'chip' in b ? <LessonChip {...b} /> : 'twig' in b ? <LessonTwig {...b} /> : <LessonBits {...b} />}</Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

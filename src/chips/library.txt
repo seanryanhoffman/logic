@@ -1,0 +1,144 @@
+# The chips of the course, each made of the ones before it.
+chip Not(in) -> out
+  out = Nand(in, in)
+
+chip And(a, b) -> out
+  out = Not(Nand(a, b))
+
+chip Or(a, b) -> out
+  out = Nand(Not(a), Not(b))
+
+chip Xor(a, b) -> out
+  x = Nand(a, b)
+  out = Nand(Nand(a, x), Nand(b, x))
+
+# sel = 0 lets a through, sel = 1 lets b through
+chip Mux(a, b, sel) -> out
+  out = Nand(Nand(a, Not(sel)), Nand(b, sel))
+
+chip DMux(in, sel) -> a, b
+  a = And(in, Not(sel))
+  b = And(in, sel)
+
+chip Mux4(a[16], b[16], c[16], d[16], sel[2]) -> out[16]
+  out = Mux(Mux(a, b, sel[0]), Mux(c, d, sel[0]), sel[1])
+
+chip Mux8(a[16], b[16], c[16], d[16], e[16], f[16], g[16], h[16], sel[3]) -> out[16]
+  out = Mux(Mux4(a, b, c, d, sel[0..1]), Mux4(e, f, g, h, sel[0..1]), sel[2])
+
+chip DMux4(in, sel[2]) -> a, b, c, d
+  x, y = DMux(in, sel[1])
+  a, b = DMux(x, sel[0])
+  c, d = DMux(y, sel[0])
+
+chip DMux8(in, sel[3]) -> a, b, c, d, e, f, g, h
+  x, y = DMux(in, sel[2])
+  a, b, c, d = DMux4(x, sel[0..1])
+  e, f, g, h = DMux4(y, sel[0..1])
+
+chip HalfAdder(a, b) -> sum, carry
+  sum = Xor(a, b)
+  carry = And(a, b)
+
+chip FullAdder(a, b, c) -> sum, carry
+  s, x = HalfAdder(a, b)
+  sum, y = HalfAdder(s, c)
+  carry = Or(x, y)
+
+chip Add(a[16], b[16]) -> out[16]
+  c[0] = 0
+  for i in 0..15:
+    out[i], c[i+1] = FullAdder(a[i], b[i], c[i])
+
+chip Inc(in[16]) -> out[16]
+  c[0] = 1
+  for i in 0..15:
+    out[i], c[i+1] = HalfAdder(in[i], c[i])
+
+chip IsZero(in[16]) -> out
+  any[0] = in[0]
+  for i in 1..15:
+    any[i] = Or(any[i-1], in[i])
+  out = Not(any[15])
+
+# op: 0 x+y, 1 x-y, 2 and, 3 or, 4 xor, 5 y, 6 x moved right by one, 7 is x < y?
+chip Alu(x[16], y[16], op[3]) -> out[16]
+  minus = And(op[0], Not(Xor(op[1], op[2])))
+  sum = Xor(Add(Xor(x, minus), y), minus)
+  right[0..14] = x[1..15]
+  right[15] = 0
+  less[0] = Mux(sum[15], x[15], Xor(x[15], y[15]))
+  less[1..15] = 0
+  out = Mux8(sum, sum, And(x, y), Or(x, y), Xor(x, y), y, right, less, op)
+
+chip Bit(in, load) -> out
+  out = Dff(Mux(out, in, load))
+
+chip Register(in[16], load) -> out[16]
+  out = Bit(in, load)
+
+chip Counter(in[16], load, reset) -> out[16]
+  out = Dff(Mux(Mux(Inc(out), in, load), 0, reset))
+
+chip Ram8(in[16], load, address[3]) -> out[16]
+  a, b, c, d, e, f, g, h = DMux8(load, address)
+  out = Mux8(Register(in, a), Register(in, b), Register(in, c), Register(in, d), Register(in, e), Register(in, f), Register(in, g), Register(in, h), address)
+
+# Eight registers, two of them read at once. r0 is always 0.
+chip Registers(in[16], d[3], write, a[3], b[3]) -> x[16], y[16]
+  _, w1, w2, w3, w4, w5, w6, w7 = DMux8(write, d)
+  r1 = Register(in, w1)
+  r2 = Register(in, w2)
+  r3 = Register(in, w3)
+  r4 = Register(in, w4)
+  r5 = Register(in, w5)
+  r6 = Register(in, w6)
+  r7 = Register(in, w7)
+  x = Mux8(0, r1, r2, r3, r4, r5, r6, r7, a)
+  y = Mux8(0, r1, r2, r3, r4, r5, r6, r7, b)
+
+# Which of the last eight kinds of instruction is it? None, for the first eight.
+chip Decode(op[4]) -> addi, load, store, set, high, jz, jnz, jump
+  addi, load, store, set, high, jz, jnz, jump = DMux8(op[3], op[0..2])
+
+# The number inside an instruction, made 16 wires wide.
+chip Number(ins[16]) -> out[16]
+  six[0..5] = ins[0..5]
+  six[6..15] = ins[5]
+  nine[0..8] = ins[0..8]
+  nine[9..15] = ins[8]
+  _, _, _, set, _, jz, jnz, _ = Decode(ins[12..15])
+  out = Mux(six, nine, Or(set, Or(jz, jnz)))
+
+chip Cpu(ins[16], memory[16], reset) -> address[16], data[16], write, pc[16]
+  addi, load, store, set, high, jz, jnz, jump = Decode(ins[12..15])
+  # read two registers
+  keep = Not(Or(store, Or(jz, jnz)))
+  x, y = Registers(result, ins[9..11], keep, ins[6..8], Mux(ins[0..2], ins[9..11], ins[15]))
+  # calculate
+  n = Number(ins)
+  up[0..7] = y[0..7]
+  up[8..15] = ins[0..7]
+  second = Mux(Mux(y, n, ins[15]), up, high)
+  copy = Or(set, high)
+  now[0] = copy
+  now[1] = 0
+  now[2] = copy
+  answer = Alu(x, second, Mux(ins[12..14], now, ins[15]))
+  # what goes back into a register
+  next = Inc(pc)
+  result = Mux(Mux(answer, memory, load), next, jump)
+  # memory
+  address = answer
+  data = y
+  write = store
+  # the next instruction
+  zero = IsZero(y)
+  go = Or(And(jz, zero), And(jnz, Not(zero)))
+  goal = Mux(Mux(next, Add(pc, n), go), answer, jump)
+  pc = Dff(Mux(goal, 0, reset))
+
+chip Computer(reset) -> pc[16]
+  ins = Rom(pc)
+  memory = Ram(data, write, address)
+  address, data, write, pc = Cpu(ins, memory, reset)

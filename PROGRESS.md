@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M15)
+## WHERE THINGS STAND (2026-12-26, after M16)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -36,6 +36,8 @@ M14, algorithms and data structures, is done. Course 6 is complete: 51 lessons a
 
 M15, databases and SQL, is done. Course 7 is complete: 41 lessons and 270 cards, from a table as a predicate to questions put to the whole Lojban dictionary. The real SQLite runs inside the app, offline once used. Three new card types: write a query or a design, tap the rows a query keeps, and say what a query gives. A query is judged by the table it gives, on the data you see and again on changed data, so a lucky guess doesn't pass; a design has to take the good facts and refuse the bad ones. Mistakes are explained in plain English. In the project, seven cards can put the same question to Prolog and compare. The Lab has an SQL tab with the course's databases, the dictionary, and your own reviews to ask about (a copy, so nothing there can harm them). A second AI pass read every lesson and card and found about 100 things, among them some 20 cards where a wrong answer would have passed; nearly all are fixed, and those wrong answers are now refused. Fixed on the way: suggestions for misspelled column names didn't show on cards.
 
+M16, how computers work, is done. Course 8 is complete: 55 lessons and 343 cards, from a wire that's on or off to a working processor made of nothing but NAND gates and one-bit memories, and an assembler for it in Python. One change of plan: the design named the course Nand2Tetris, but its authors ask that nobody posts solutions in public, and every card here carries one. So the course goes the same way with a small computer of its own, called Twig, and points to Nand2Tetris as a second round. Five new card types: build a chip, tap the gates that are on, set or read bits, write a program for the machine, and say what a program leaves behind. Chips are drawn as you write them and can be switched and ticked. The Lab has a Computer tab where programs run step by step, with a small game, and can be run a second time on the gates themselves. Tests build every chip, run every program, and check the processor made of gates against a separate emulator after every step. Three AI passes read every lesson and card and found about 110 things: no wrong answers, but one question with two right ones, some fifteen claims that were false or too strong, and about ten cards that refused a reasonable answer because they left something unsaid. Nearly all are fixed.
+
 ## OPEN ITEMS
 
 Waiting on Sean: switching sync on. The recommendation is to reuse his existing free Supabase project, which another of his apps uses, by adding two tables. That changes a live project of his, and two sign-in settings can only be changed in the Supabase dashboard, so it needs his go-ahead. The steps are in `docs/SYNC_SETUP.md`.
@@ -54,6 +56,8 @@ Known probability limits: the facts behind the claims are as good as Wikidata wa
 
 Known Lojprob limits: its sentences are AI-written and no fluent speaker has read them; the course page says so. The app can turn the course's patterns into claims, not all of Lojban, and says when a text is outside them. It checks that a change of mind adds up, not whether the numbers were sensible. Lojprob's trap checker in its own repository still flags a probability written digit by digit; the app's copy is corrected.
 
+Known computer-course limits: a chip with many inputs is tried on hundreds of cases, not proved. Twig's memory and its flip-flops are ready-made parts, not built from gates. A changed processor can be tried by hand in the Lab, but programs there always run on the course's own.
+
 Known algorithms limits: the step counter sees calls and loops, not the work inside Python's own functions, so `x in a_list` counts as nothing; a lesson says so. The concept map the planner reads is a copy from 26 December 2026 of the first six courses, with rough times (five minutes a lesson, one a card).
 
-Next: M16, how computers work (Course 8). Sean asked for milestones to follow one another without a pause (2026-12-26).
+Next: M17, JavaScript and the web (Course 9). Sean asked for milestones to follow one another without a pause (2026-12-26).

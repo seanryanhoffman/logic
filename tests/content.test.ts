@@ -88,7 +88,7 @@ describe('content validator', () => {
   const TREE = { tree: { id: '+', kids: [{ id: '2' }, { id: '3', on: 'b' }] } };
   const GRAPH = { graph: { at: { A: [0, 0], B: [1, 0] }, links: [['A', 'B', '7']] } };
   const SQL_ROWS = { kind: 'rows', db: ['CREATE TABLE a (x INTEGER);'], from: 'SELECT x FROM a', sql: ['SELECT x FROM a WHERE x > 1;'], data: { columns: ['x'], rows: [[1], [2]] }, answer: [1] };
-const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'], call: 'f(list(range(n)))', size: 'the length of the list', choices: ['log n', 'n', 'n²'], answer: 'n', measured: [[10, 11], [20, 21], [40, 41], [80, 81]] };
+  const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'], call: 'f(list(range(n)))', size: 'the length of the list', choices: ['log n', 'n', 'n²'], answer: 'n', measured: [[10, 11], [20, 21], [40, 41], [80, 81]] };
   it('accepts one good card of every checked kind', () => {
     const cards = [
       { kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 1 },
@@ -136,6 +136,11 @@ const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'
       { kind: 'sql', prompt: 'Make it.', solution: ['CREATE TABLE a (n INTEGER);'], checks: [{ do: 'INSERT INTO a VALUES (1)' }] },
       SQL_ROWS,
       { kind: 'result', sql: ['SELECT 1;'], answer: '1' },
+      { kind: 'chip', prompt: 'Build it.', parts: ['Nand'], most: 1, tries: [{ a: 1 }], solution: ['chip Not(a) -> out', '  out = Nand(a, a)'] },
+      { kind: 'wires', chip: ['chip A(a) -> out', '  out = Not(a)'], set: { a: 1 } },
+      { kind: 'bits', prompt: 'Set 5.', width: 4, value: 5, as: ['plain'], fields: [['a', 1], ['b', 3]] },
+      { kind: 'asm', prompt: 'Set r1.', given: [{ regs: { r2: 1 }, mem: { 20: [1] }, key: 32 }], look: ['r1', '20..22', 'text', 'screen'], solution: ['  set r1, 5'] },
+      { kind: 'trace', program: ['  set r1, 5'], ask: 'r1', answer: '5', choices: ['5', '6'] },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
@@ -144,6 +149,14 @@ const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'
     expect(withCard({ ...SQL_ROWS, answer: [2] })).toMatch(/places of rows/);
     expect(withCard({ ...SQL_ROWS, data: { columns: ['x'], rows: [[1], [1]] } })).toMatch(/tell the rows apart/);
     expect(withCard({ kind: 'result', sql: ['SELECT 1;'], answer: '1', choices: ['2', '3'] })).toMatch(/include the answer/);
+    expect(withCard({ kind: 'chip', prompt: 'x', parts: ['Nand'], solution: ['out = a'] })).toMatch(/begins with `chip`/);
+    expect(withCard({ kind: 'chip', prompt: 'x', solution: ['chip A(a) -> b'] })).toMatch(/needs parts/);
+    expect(withCard({ kind: 'wires', chip: ['chip A(a) -> out'], set: { a: 2 } })).toMatch(/a 0 or 1/);
+    expect(withCard({ kind: 'bits', prompt: 'x', width: 4, value: 16 })).not.toBe('');
+    expect(withCard({ kind: 'bits', prompt: 'x', width: 4, value: 1, fields: [['a', 1]] })).not.toBe('');
+    expect(withCard({ kind: 'asm', prompt: 'x', look: ['r9'], solution: ['set r1, 5'] })).toMatch(/needs look/);
+    expect(withCard({ kind: 'asm', prompt: 'x', look: ['r1'], given: [{ regs: { r0: 5 } }], solution: ['set r1, 5'] })).not.toBe('');
+    expect(withCard({ kind: 'trace', program: ['set r1, 5'], ask: 'r1', answer: '5', choices: ['1', '2'] })).toMatch(/include the answer/);
   });
 
   it('catches wrong answers and broken content in checked kinds', () => {

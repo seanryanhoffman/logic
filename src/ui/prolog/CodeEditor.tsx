@@ -11,6 +11,9 @@ const WEBPPL_KEYS = ['(', ')', '{', '}', '[', ']', ',', ';', ':', '=', '"', '?',
 
 const SQL_KEYS = ['SELECT ', 'FROM ', 'WHERE ', "'", ',', '*', '(', ')', '=', '<', '>', '%', '.', '_', ';'];
 
+const CHIP_KEYS = ['(', ')', ',', '=', '[', ']', '..', '->', ':'];
+const TWIG_KEYS = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r0', ', ', '[', ']', '+', '-', ':', '#'];
+
 interface Props {
   value: string;
   onChange: (v: string) => void;
@@ -20,11 +23,13 @@ interface Props {
   onEnter?: () => void;
   placeholder?: string;
   minRows?: number;
-  lang?: 'prolog' | 'python' | 'problog' | 'webppl' | 'sql';
+  /** Other keys than the language's own. */
+  keys?: string[];
+  lang?: 'prolog' | 'python' | 'problog' | 'webppl' | 'sql' | 'chip' | 'twig';
 }
 
 /** A plain code box with a row of the signs a phone keyboard hides. A new line keeps its indent. */
-export function CodeEditor({ value, onChange, label, testId, onEnter, placeholder, minRows = 4, lang = 'prolog' }: Props) {
+export function CodeEditor({ value, onChange, label, testId, onEnter, placeholder, minRows = 4, lang = 'prolog', keys }: Props) {
   const box = useRef<HTMLTextAreaElement>(null);
   const caret = useRef<number | null>(null);
   useLayoutEffect(() => {
@@ -68,6 +73,13 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
     }
     const line = value.slice(0, box.current!.selectionStart).split('\n').pop()!;
     if (lang === 'sql') return;
+    if (lang === 'chip' || lang === 'twig') {
+      const in0 = /^ */.exec(line)![0];
+      const deeper = lang === 'chip' && /^\s*(chip\b.*->.*|for\b.*:\s*)$/.test(line);
+      e.preventDefault();
+      insert(`\n${in0}${deeper ? '  ' : ''}`);
+      return;
+    }
     if (lang === 'webppl') {
       const in0 = /^ */.exec(line)![0];
       e.preventDefault();
@@ -91,7 +103,7 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
         />
       </label>
       <div className="sandbox-keys" role="toolbar" aria-label={`Signs for ${label.toLowerCase()}`}>
-        {(lang === 'sql' ? SQL_KEYS : lang === 'problog' ? PROBLOG_KEYS : lang === 'webppl' ? WEBPPL_KEYS : lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS).map((k) => (
+        {(keys ?? (lang === 'sql' ? SQL_KEYS : lang === 'chip' ? CHIP_KEYS : lang === 'twig' ? TWIG_KEYS : lang === 'problog' ? PROBLOG_KEYS : lang === 'webppl' ? WEBPPL_KEYS : lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS)).map((k) => (
           <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} aria-label={k === TAB ? 'Indent' : undefined} onClick={() => insert(k === TAB ? '    ' : k === ':-' || k === '-->' ? ` ${k} ` : k)}>{k.trim()}</button>
         ))}
       </div>
