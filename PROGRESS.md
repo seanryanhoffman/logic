@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M13)
+## WHERE THINGS STAND (2026-12-26, after M14)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -32,6 +32,8 @@ M12, probability, is done. Course 5 is complete: 57 lessons and 390 cards from t
 
 M13, Lojprob, is done. Course 5L is complete: 19 lessons and 249 cards on saying how sure you are in Lojban, how strong a clue is and how far two clues overlap, all in decibans, so that changing your mind becomes adding small numbers. It has the Lojprob repository's six lessons (split into shorter ones), all 25 of its drills, and a capstone: a belief of your own, moved by three or more clues. A new card type takes the whole passage, looks for traps, and shows where a sum goes wrong. The Lab's Lojban tab has a Lojprob side that does the same for anything you type. The app reads all 207 sentences of the repository with the same trees and meanings as the repository's own tools. Two AI passes read the course, one for the Lojban and the maths and one as a learner; what they found is fixed.
 
+M14, algorithms and data structures, is done. Course 6 is complete: 51 lessons and 378 cards, from counting steps to the problems nobody can solve fast, taught in Python after Erickson's Algorithms. The app counts a program's steps, so a program can be asked to be fast enough and not only right. Lessons have drawings to step through, and two new card types: do the algorithm yourself by tapping, and say how the work grows, then see it measured. The capstone is a study planner: name a concept, and it works out everything it needs, in order, split into days, from this app's own concept map. Tests make every step count, result and drawing again. Three AI passes read the course, two for mistakes and one as a learner. They found about 100 things, among them three wrong explanations, two questions with more than one right answer and about 15 programming cards whose tests a wrong program could pass; nearly all are fixed.
+
 ## OPEN ITEMS
 
 Waiting on Sean: switching sync on. The recommendation is to reuse his existing free Supabase project, which another of his apps uses, by adding two tables. That changes a live project of his, and two sign-in settings can only be changed in the Supabase dashboard, so it needs his go-ahead. The steps are in `docs/SYNC_SETUP.md`.
@@ -50,4 +52,6 @@ Known probability limits: the facts behind the claims are as good as Wikidata wa
 
 Known Lojprob limits: its sentences are AI-written and no fluent speaker has read them; the course page says so. The app can turn the course's patterns into claims, not all of Lojban, and says when a text is outside them. It checks that a change of mind adds up, not whether the numbers were sensible. Lojprob's trap checker in its own repository still flags a probability written digit by digit; the app's copy is corrected.
 
-Next: M14, algorithms and data structures (Course 6). Sean asked for milestones to follow one another without a pause (2026-12-26).
+Known algorithms limits: the step counter sees calls and loops, not the work inside Python's own functions, so `x in a_list` counts as nothing; a lesson says so. The concept map the planner reads is a copy from 26 December 2026 of the first six courses, with rough times (five minutes a lesson, one a card).
+
+Next: M15, databases and SQL (Course 7). Sean asked for milestones to follow one another without a pause (2026-12-26).

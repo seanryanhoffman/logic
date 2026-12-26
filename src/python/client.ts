@@ -75,7 +75,7 @@ export const stillRunning = (by: unknown): boolean => owner === by && worker !==
 
 /** One line typed after the program that ran last. */
 export const askPython = (ask: string, input?: string[]): Promise<AskResult> =>
-  send({ do: 'ask', ask, input }, { value: null, error: null, stopped: true, out: '', said: '', same: null });
+  send({ do: 'ask', ask, input }, { value: null, error: null, stopped: true, out: '', said: '', same: null, steps: 0 });
 
 /** Answers a ProbLog program's queries. The names of the Python program that ran last stay. */
 export const runProblog = (program: string): Promise<SolveResult> => send({ do: 'problog', program }, { stopped: true });
@@ -87,10 +87,10 @@ export interface Tried {
 }
 
 /** Runs a card's tests on the learner's program, up to the first that fails. */
-export async function tryPython(card: Pick<CodeCard, 'given' | 'files'> & { tests: PythonTest[] }, program: string): Promise<Tried> {
+export async function tryPython(card: Pick<CodeCard, 'given' | 'files' | 'without'> & { tests: PythonTest[] }, program: string): Promise<Tried> {
   let result: RunResult | null = null;
   for (const t of card.tests) {
-    result = await runPython(jobFor(t, card.given, card.files, program));
+    result = await runPython({ ...jobFor(t, card.given, card.files, program), without: card.without });
     const problem = judge(t, result);
     if (problem) return { problem, result };
   }

@@ -539,3 +539,52 @@ table.truth.grid tbody th { text-align: left; }
 .solution-line { margin: 6px 0; }
 .notice .plain { font-weight: 500; }
 textarea[data-testid='update-input'] { field-sizing: content; max-height: 60vh; }
+
+/* Algorithms: drawings to step through or tap */
+.board { margin: 12px 0 6px; }
+.board-row { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; }
+.board-row li { display: flex; flex-direction: column; align-items: center; min-width: 2.3rem; }
+.board-row li.end .cell { border-style: dashed; border-color: var(--line); }
+.board .cell { position: relative; display: flex; align-items: center; justify-content: center; min-width: 2.3rem; width: 100%; height: 2.5rem; min-height: 0; padding: 0 0.5rem; background: var(--panel2); border: 1px solid #4a4a4a; border-radius: 6px; font: 15px var(--sans); font-variant-numeric: tabular-nums; color: var(--ink); }
+.board .place { font-size: 11px; color: var(--muted2); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.board .mark { font-size: 12px; line-height: 1.35; color: var(--blue); }
+.board .hot { border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue); background: #16283a; }
+.board .done { border-color: var(--green); background: #17281e; }
+.board .off { opacity: 0.38; }
+.board .picked { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.board small.pick { position: absolute; top: -7px; left: -7px; min-width: 18px; padding: 0 4px; border-radius: 9px; background: var(--gold); color: #121212; font-size: 11px; line-height: 18px; text-align: center; font-weight: 600; }
+.board-cells { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.board-cells th { font-weight: 500; color: var(--muted); padding: 5px 8px; }
+.board-cells td { position: relative; min-width: 2.2rem; height: 2.2rem; padding: 3px 7px; text-align: center; border: 1px solid #4a4a4a; }
+.board-cells td button { position: absolute; inset: 0; width: 100%; min-height: 0; border: 0; border-radius: 0; background: none; padding: 0; }
+.board-svg { display: block; width: 100%; height: auto; margin: 0 auto; overflow: visible; }
+.board-svg text { font: 15px var(--sans); fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.board-svg text.note { font-size: 13px; fill: var(--gold); text-anchor: start; paint-order: stroke; stroke: var(--panel); stroke-width: 4px; }
+.board-svg text.note.mark { fill: var(--blue); text-anchor: middle; }
+.board-svg text.on-line { fill: var(--ink2); text-anchor: middle; paint-order: stroke; stroke: var(--panel); stroke-width: 6px; }
+.board-svg line { stroke: #6a6a6a; stroke-width: 1.5; }
+.board-svg line.on { stroke: var(--blue); stroke-width: 3; }
+.board-svg marker path { fill: #8a8a8a; }
+.board-svg marker path.on { fill: var(--blue); }
+.board-svg .dot { background: none; box-shadow: none; }
+.board-svg .dot rect { fill: var(--panel2); stroke: #6a6a6a; stroke-width: 1.5; }
+.board-svg .dot.tap { cursor: pointer; }
+.board-svg .dot.tap:focus { outline: none; }
+.board-svg .dot.tap:focus-visible rect { stroke: var(--ink); stroke-width: 3; }
+.board-svg .dot.hot rect { fill: #16283a; stroke: var(--blue); stroke-width: 2.5; }
+.board-svg .dot.done rect { fill: #17281e; stroke: var(--green); stroke-width: 2; }
+.board-svg .dot.picked rect { stroke: var(--gold); stroke-width: 2.5; }
+.board-svg circle.pick { fill: var(--gold); }
+.board-svg text.pick { font-size: 12px; font-weight: 600; fill: #121212; }
+.board-side { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 8px 0 0; }
+.watch { border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px 12px; background: var(--panel); }
+.watch-says { display: grid; margin-top: 8px; }
+.watch-says p { grid-area: 1 / 1; margin: 0; }
+.watch-says .away { visibility: hidden; }
+.watch-steps { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.measured { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; margin: 8px 0; }
+.measured th { text-align: left; font-weight: 500; color: var(--muted); font-size: 13px; padding: 3px 14px 3px 0; }
+.measured td { padding: 3px 14px 3px 0; white-space: nowrap; }
+.measured td:last-child { width: 100%; }
+.measure { display: inline-block; width: 45%; height: 8px; margin-right: 10px; vertical-align: middle; }
+.measure span { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--chart); }

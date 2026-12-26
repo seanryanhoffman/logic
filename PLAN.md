@@ -140,6 +140,16 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M14 DETAILS
+
+*Counting steps.* The Python runner counts one step for each call and each time a loop goes back to its top (`_steps` in `src/python/driver.py`), the same on every device. Lessons get at it with `from counting import steps`; a test of a `code` card can set a limit (`most`), and a card can forbid names (`without`).
+
+*Drawings.* `src/algo/board.ts` describes four kinds of drawing (a row of boxes, a tree, a graph, a table) and what one step of an algorithm highlights in it; `src/ui/algo/` draws them. Every drawing is made by a short Python program kept beside it (`by`), run after `src/algo/prelude.py`.
+
+*New card kinds.* `tap` (do the algorithm by hand: tap the boxes or dots in order) and `growth` (how does the work grow, then see the counted steps). Lessons have `watch` blocks to step through, and an example can fold away code from earlier lessons (`folded`).
+
+*The course.* `content/algorithms/course.json`: 51 lessons and 378 cards in ten units, ending with a study planner that works on this app's own concept map (`content/python/files/concepts.tsv`). `tests/algorithms-course-*.test.ts` run every program, step count, measurement and drawing again.
+
 ## M13 DETAILS
 
 *The pack.* `packs/lojprob/` extends the Lojban pack. `scripts/import-lojprob.mjs` copies the grammar, lexicon, corpus, test cases and course file from commit 007da8f of the Lojprob repository. Its parser reads every plain Lojban sentence exactly as camxes does, and gives the recorded tree for all 207 sentences of the repository.

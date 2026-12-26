@@ -22,6 +22,8 @@ A learning app for Lojban, logic, programming and the fields that connect them, 
 
 *Python.* Works like Prolog: type your program and press "Run the tests", and the app says which test failed and why. Some cards ask what a program prints; write exactly what the screen would show, line by line. On cards with shuffled lines, tap the lines in the order they should run. Lab, then Python, is an empty desk. "Then look at" shows the value of a name or a call after your program has run. If a program asks for input, type the answers beforehand in the box that appears, one to a line. The Lojban word list, `words.tsv`, is there for your programs, and "Save a copy" under it puts it on your computer.
 
+*Algorithms.* Lessons have drawings: press Next to go one step at a time, or use the arrow keys. Some cards ask you to do the steps yourself: tap the boxes or dots in order, and tap Undo if you slip. On program cards the app also counts the steps your program takes, and says so if the answer is right but too slow. In Lab, then Python, the number of steps is under each line you look at.
+
 *Probability.* Type a chance however you like: `1/6`, `0.25`, `30%`, or a sum such as `0.3 * 0.9`. Lab, then Probability, has a network builder: say what there is, what depends on what, and how likely each is, then ask, and tap a box to say what you know. ProbLog and WebPPL are there too.
 
 *Lojprob.* Lab, then Lojban, has a switch to Lojprob, your version of Lojban with words for certainty. Type a sentence and it says what you claimed in decibans, odds and percent. Type a whole change of mind and it adds up the clues and shows where the sum goes wrong. "Decibans, odds and chances" at the bottom is a slider for turning one into the other.

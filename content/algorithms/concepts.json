@@ -1,0 +1,630 @@
+[
+ {
+  "id": "algorithms/recipes",
+  "title": "Algorithm",
+  "summary": "Instructions exact enough to follow without understanding, right for every input they promise to handle.",
+  "decks": [
+   "recipes"
+  ],
+  "needs": [
+   "python/for",
+   "python/defining"
+  ]
+ },
+ {
+  "id": "algorithms/steps",
+  "title": "Counting steps",
+  "summary": "The work of a program, counted in calls and rounds of loops, for the worst input of size n.",
+  "decks": [
+   "steps"
+  ],
+  "needs": [
+   "algorithms/recipes"
+  ]
+ },
+ {
+  "id": "algorithms/growth",
+  "title": "Growth",
+  "summary": "What happens to the work when the problem doubles: constant, log n, n, n log n, n², 2ⁿ.",
+  "decks": [
+   "growth"
+  ],
+  "needs": [
+   "algorithms/steps",
+   "python/nested"
+  ]
+ },
+ {
+  "id": "algorithms/big-o",
+  "title": "Big O",
+  "summary": "How work grows, without the fixed factors and the smaller parts.",
+  "decks": [
+   "big-o"
+  ],
+  "needs": [
+   "algorithms/growth"
+  ]
+ },
+ {
+  "id": "algorithms/hidden",
+  "title": "Hidden loops",
+  "summary": "Short lines of Python with a loop inside, and the set that cures it.",
+  "decks": [
+   "hidden"
+  ],
+  "needs": [
+   "algorithms/big-o",
+   "python/sets"
+  ]
+ },
+ {
+  "id": "algorithms/halving",
+  "title": "Binary search",
+  "summary": "In a sorted list, each look throws away half of what is left.",
+  "decks": [
+   "halving"
+  ],
+  "needs": [
+   "algorithms/big-o",
+   "python/while"
+  ],
+  "same": [
+   "python/searching"
+  ]
+ },
+ {
+  "id": "algorithms/invariants",
+  "title": "Loop invariant",
+  "summary": "A statement that every round keeps true, and that says what you wanted at the end.",
+  "decks": [
+   "invariants"
+  ],
+  "needs": [
+   "algorithms/halving",
+   "fol/strategy"
+  ]
+ },
+ {
+  "id": "algorithms/edges",
+  "title": "Mistakes by one",
+  "summary": "Getting the edges of a search right by reasoning, and finding the first place where something fits.",
+  "decks": [
+   "edges"
+  ],
+  "needs": [
+   "algorithms/invariants"
+  ]
+ },
+ {
+  "id": "algorithms/insertion",
+  "title": "Insertion sort",
+  "summary": "Sliding each element into its place among those already sorted.",
+  "decks": [
+   "insertion"
+  ],
+  "needs": [
+   "algorithms/invariants"
+  ]
+ },
+ {
+  "id": "algorithms/merging",
+  "title": "Merging",
+  "summary": "Making one sorted list from two by always taking the smaller first element.",
+  "decks": [
+   "merging"
+  ],
+  "needs": [
+   "algorithms/big-o"
+  ]
+ },
+ {
+  "id": "algorithms/merge-sort",
+  "title": "Merge sort",
+  "summary": "Sorting each half the same way and merging them: divide and conquer.",
+  "decks": [
+   "merge-sort"
+  ],
+  "needs": [
+   "algorithms/merging",
+   "algorithms/insertion",
+   "python/recursion"
+  ]
+ },
+ {
+  "id": "algorithms/quicksort",
+  "title": "Quicksort",
+  "summary": "Splitting around a pivot picked by chance.",
+  "decks": [
+   "quicksort"
+  ],
+  "needs": [
+   "algorithms/merge-sort",
+   "probability/expectation"
+  ]
+ },
+ {
+  "id": "algorithms/sorting-limit",
+  "title": "The limit of sorting",
+  "summary": "Why comparing two at a time can never sort faster than n log n.",
+  "decks": [
+   "sorting-limit"
+  ],
+  "needs": [
+   "algorithms/merge-sort"
+  ]
+ },
+ {
+  "id": "algorithms/sort-first",
+  "title": "Sorting as a tool",
+  "summary": "After sorting, equal and close elements are neighbours.",
+  "decks": [
+   "sort-first"
+  ],
+  "needs": [
+   "algorithms/sorting-limit",
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "algorithms/stacks",
+  "title": "Stack",
+  "summary": "The last one in is the first one out: brackets, undo, calls.",
+  "decks": [
+   "stacks"
+  ],
+  "needs": [
+   "algorithms/hidden"
+  ]
+ },
+ {
+  "id": "algorithms/queues",
+  "title": "Queue",
+  "summary": "The first one in is the first one out.",
+  "decks": [
+   "queues"
+  ],
+  "needs": [
+   "algorithms/stacks"
+  ]
+ },
+ {
+  "id": "algorithms/linked",
+  "title": "Linked list",
+  "summary": "Nodes that each point to the next.",
+  "decks": [
+   "linked"
+  ],
+  "needs": [
+   "algorithms/hidden",
+   "python/classes"
+  ],
+  "same": [
+   "prolog/lists"
+  ]
+ },
+ {
+  "id": "algorithms/hashing",
+  "title": "Hash table",
+  "summary": "A function works out from the key where to look.",
+  "decks": [
+   "hashing"
+  ],
+  "needs": [
+   "algorithms/hidden",
+   "python/dictionaries"
+  ],
+  "same": [
+   "python/dictionaries"
+  ]
+ },
+ {
+  "id": "algorithms/growing",
+  "title": "Amortized cost",
+  "summary": "A rare large cost, spread over all the cheap steps between.",
+  "decks": [
+   "growing"
+  ],
+  "needs": [
+   "algorithms/hashing"
+  ]
+ },
+ {
+  "id": "algorithms/heaps",
+  "title": "Heap",
+  "summary": "A tree with the smallest at the top; adding and taking cost log n.",
+  "decks": [
+   "heaps"
+  ],
+  "needs": [
+   "algorithms/queues"
+  ]
+ },
+ {
+  "id": "algorithms/trees",
+  "title": "Tree",
+  "summary": "A node with smaller trees below it, and recursion to match.",
+  "decks": [
+   "trees"
+  ],
+  "needs": [
+   "algorithms/linked",
+   "python/recursion"
+  ],
+  "same": [
+   "prolog/trees"
+  ]
+ },
+ {
+  "id": "algorithms/walks",
+  "title": "Tree walks",
+  "summary": "Node first, in the middle, or last: preorder, inorder, postorder.",
+  "decks": [
+   "walks"
+  ],
+  "needs": [
+   "algorithms/trees",
+   "algorithms/stacks"
+  ],
+  "same": [
+   "python/formulas"
+  ]
+ },
+ {
+  "id": "algorithms/search-trees",
+  "title": "Binary search tree",
+  "summary": "Smaller on the left, larger on the right, at every node.",
+  "decks": [
+   "search-trees"
+  ],
+  "needs": [
+   "algorithms/walks",
+   "algorithms/halving"
+  ]
+ },
+ {
+  "id": "algorithms/balance",
+  "title": "Balanced tree",
+  "summary": "Rotations keep a search tree flat, so it stays fast.",
+  "decks": [
+   "balance"
+  ],
+  "needs": [
+   "algorithms/search-trees"
+  ]
+ },
+ {
+  "id": "algorithms/tries",
+  "title": "Trie",
+  "summary": "A tree with a letter on each branch, for words with the same beginning.",
+  "decks": [
+   "tries"
+  ],
+  "needs": [
+   "algorithms/trees",
+   "algorithms/edges"
+  ]
+ },
+ {
+  "id": "algorithms/hanoi",
+  "title": "Inventing a recursion",
+  "summary": "Let a helper solve the smaller problem, and work out only how to use it.",
+  "decks": [
+   "hanoi"
+  ],
+  "needs": [
+   "algorithms/growth",
+   "python/recursion"
+  ],
+  "same": [
+   "prolog/recursion"
+  ]
+ },
+ {
+  "id": "algorithms/choices",
+  "title": "Trying everything",
+  "summary": "Every selection (2ⁿ) and every order (n!).",
+  "decks": [
+   "choices"
+  ],
+  "needs": [
+   "algorithms/hanoi"
+  ],
+  "same": [
+   "probability/choosing"
+  ]
+ },
+ {
+  "id": "algorithms/backtracking",
+  "title": "Backtracking",
+  "summary": "Build step by step, and take back the last choice when it can’t work.",
+  "decks": [
+   "backtracking"
+  ],
+  "needs": [
+   "algorithms/choices"
+  ],
+  "same": [
+   "prolog/search"
+  ]
+ },
+ {
+  "id": "algorithms/sat",
+  "title": "Solving clauses",
+  "summary": "Finding values that make every clause true, and testing arguments with it.",
+  "decks": [
+   "sat"
+  ],
+  "needs": [
+   "algorithms/backtracking",
+   "fol/tfl-entailment"
+  ],
+  "same": [
+   "fol/truth-table"
+  ]
+ },
+ {
+  "id": "algorithms/memo",
+  "title": "Memoization",
+  "summary": "Write down each answer the first time.",
+  "decks": [
+   "memo"
+  ],
+  "needs": [
+   "algorithms/hanoi",
+   "algorithms/hashing"
+  ]
+ },
+ {
+  "id": "algorithms/tables",
+  "title": "Dynamic programming",
+  "summary": "Answer each question from smaller ones, each only once.",
+  "decks": [
+   "tables"
+  ],
+  "needs": [
+   "algorithms/memo"
+  ]
+ },
+ {
+  "id": "algorithms/splitting",
+  "title": "Splitting text into words",
+  "summary": "Can the rest of the text, from this place on, be split?",
+  "decks": [
+   "splitting"
+  ],
+  "needs": [
+   "algorithms/tables",
+   "python/reading-files"
+  ],
+  "same": [
+   "lojban/word-shapes"
+  ]
+ },
+ {
+  "id": "algorithms/edit-distance",
+  "title": "Edit distance",
+  "summary": "The smallest number of letters to change to get from one word to another.",
+  "decks": [
+   "edit-distance"
+  ],
+  "needs": [
+   "algorithms/tables"
+  ]
+ },
+ {
+  "id": "algorithms/knapsack",
+  "title": "Knapsack problem",
+  "summary": "The most value that fits in limited room.",
+  "decks": [
+   "knapsack"
+  ],
+  "needs": [
+   "algorithms/tables",
+   "algorithms/choices"
+  ]
+ },
+ {
+  "id": "algorithms/scheduling",
+  "title": "Greedy algorithm",
+  "summary": "Take the best next step and never go back, with an exchange argument to prove it.",
+  "decks": [
+   "scheduling"
+  ],
+  "needs": [
+   "algorithms/sort-first",
+   "algorithms/knapsack"
+  ]
+ },
+ {
+  "id": "algorithms/greedy-fails",
+  "title": "When greedy fails",
+  "summary": "Finding a small case where a tempting rule goes wrong.",
+  "decks": [
+   "greedy-fails"
+  ],
+  "needs": [
+   "algorithms/scheduling"
+  ]
+ },
+ {
+  "id": "algorithms/huffman",
+  "title": "Huffman code",
+  "summary": "Short codes for common letters, by joining the two rarest.",
+  "decks": [
+   "huffman"
+  ],
+  "needs": [
+   "algorithms/scheduling",
+   "algorithms/heaps",
+   "algorithms/walks"
+  ]
+ },
+ {
+  "id": "algorithms/graphs",
+  "title": "Graph",
+  "summary": "Dots with lines between some of them.",
+  "decks": [
+   "graphs"
+  ],
+  "needs": [
+   "algorithms/trees"
+  ],
+  "same": [
+   "fol/relations",
+   "probability/drawing"
+  ]
+ },
+ {
+  "id": "algorithms/bfs",
+  "title": "Breadth-first search",
+  "summary": "Everything one line away, then two, with a queue: the shortest ways.",
+  "decks": [
+   "bfs"
+  ],
+  "needs": [
+   "algorithms/graphs",
+   "algorithms/queues"
+  ]
+ },
+ {
+  "id": "algorithms/dfs",
+  "title": "Depth-first search",
+  "summary": "One way as far as it goes, then back. Finds separate parts and cycles.",
+  "decks": [
+   "dfs"
+  ],
+  "needs": [
+   "algorithms/graphs",
+   "algorithms/stacks"
+  ]
+ },
+ {
+  "id": "algorithms/order",
+  "title": "Topological order",
+  "summary": "Everything after what it needs, if there is no cycle.",
+  "decks": [
+   "order"
+  ],
+  "needs": [
+   "algorithms/dfs"
+  ]
+ },
+ {
+  "id": "algorithms/dijkstra",
+  "title": "Dijkstra’s algorithm",
+  "summary": "Shortest ways when lines have lengths: always go on from the closest place.",
+  "decks": [
+   "dijkstra"
+  ],
+  "needs": [
+   "algorithms/bfs",
+   "algorithms/heaps"
+  ]
+ },
+ {
+  "id": "algorithms/groups",
+  "title": "Union-find",
+  "summary": "Groups that merge, each with a leader.",
+  "decks": [
+   "groups"
+  ],
+  "needs": [
+   "algorithms/graphs"
+  ]
+ },
+ {
+  "id": "algorithms/spanning",
+  "title": "Minimum spanning tree",
+  "summary": "The cheapest lines that connect everything.",
+  "decks": [
+   "spanning"
+  ],
+  "needs": [
+   "algorithms/groups",
+   "algorithms/scheduling"
+  ]
+ },
+ {
+  "id": "algorithms/chance",
+  "title": "Randomized algorithm",
+  "summary": "Chance that costs only time, or errors made as rare as you like.",
+  "decks": [
+   "chance"
+  ],
+  "needs": [
+   "algorithms/quicksort",
+   "probability/independence"
+  ]
+ },
+ {
+  "id": "algorithms/hard",
+  "title": "P and NP",
+  "summary": "Is everything that is easy to check also easy to find?",
+  "decks": [
+   "hard"
+  ],
+  "needs": [
+   "algorithms/sat",
+   "algorithms/dijkstra"
+  ]
+ },
+ {
+  "id": "algorithms/reductions",
+  "title": "Reduction",
+  "summary": "Solving one problem by translating it into another.",
+  "decks": [
+   "reductions"
+  ],
+  "needs": [
+   "algorithms/hard"
+  ]
+ },
+ {
+  "id": "algorithms/living",
+  "title": "Living with hard problems",
+  "summary": "Small cases, special cases, solvers, and answers that are provably close to the best.",
+  "decks": [
+   "living"
+  ],
+  "needs": [
+   "algorithms/reductions",
+   "algorithms/spanning"
+  ]
+ },
+ {
+  "id": "algorithms/planner-map",
+  "title": "Reading a graph from a file",
+  "summary": "The concept map of this app as data, and a check that it is sound.",
+  "decks": [
+   "planner-map"
+  ],
+  "needs": [
+   "algorithms/order",
+   "python/tables"
+  ]
+ },
+ {
+  "id": "algorithms/planner-order",
+  "title": "What a goal needs",
+  "summary": "A search for everything needed, put in an order that works.",
+  "decks": [
+   "planner-order"
+  ],
+  "needs": [
+   "algorithms/planner-map"
+  ]
+ },
+ {
+  "id": "algorithms/planner",
+  "title": "Study planner",
+  "summary": "A goal, a map and an hour a day, turned into a plan.",
+  "decks": [
+   "planner"
+  ],
+  "needs": [
+   "algorithms/planner-order",
+   "algorithms/edit-distance",
+   "algorithms/scheduling"
+  ]
+ }
+]

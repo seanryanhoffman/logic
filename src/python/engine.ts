@@ -27,6 +27,8 @@ export interface AskResult {
   out: string;
   /** Only what was printed, without prompts and typing. */
   said: string;
+  /** Jumps and calls it took: about one for each time round a loop and each call. The same on every device. */
+  steps: number;
   /** Whether it's the value the test wants. */
   same: boolean | null;
 }
@@ -39,6 +41,8 @@ export interface RunResult {
   asks: AskResult[];
   /** The program's folder afterwards, when the job had files. */
   files?: Record<string, string>;
+  /** The first name the program uses that the job doesn't allow. */
+  banned?: { name: string; line: number } | null;
 }
 
 export interface RunJob {
@@ -50,6 +54,8 @@ export interface RunJob {
   files?: Record<string, string>;
   /** Looked at afterwards, each with the value it should have. */
   asks?: { ask: string; gives?: string }[];
+  /** Names the program may not use; `in` stands for asking whether something is in a list. */
+  without?: string[];
   /** Report the folder afterwards. */
   leaves?: boolean;
 }

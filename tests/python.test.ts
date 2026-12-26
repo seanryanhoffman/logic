@@ -85,6 +85,27 @@ describe('the Python runner', () => {
     expect(says('while True: pass', { prints: 'a' })).toMatch(/without end/);
   });
 
+  it('counts steps: one for each call and each round of a loop, the same every time', () => {
+    const steps = (program: string, ask: string) => py.run({ program, asks: [{ ask }] }).asks[0]!.steps;
+    expect(steps('def f(xs):\n    for x in xs: pass', 'f(range(100))')).toBe(101);
+    expect(steps('def f(xs):\n    for x in xs: pass', 'f(range(100))')).toBe(101);
+    expect(steps('def f(n):\n    return n and f(n - 1)', 'f(50)')).toBe(51);
+    expect(steps('def f(xs): return max(xs)', 'f(range(100))')).toBe(1);
+    expect(py.run({ program: 'from counting import steps\ndef f(xs):\n    for x in xs: pass\nprint(steps(lambda: f(range(10))))' }).out.trim()).toBe('11');
+  });
+
+  it('asks for a faster program, and for one without a given name', () => {
+    const slow = 'def has(xs, x):\n    for y in xs:\n        if y == x: return True\n    return False';
+    const t = { ask: 'has(range(1000), -1)', gives: 'False', most: 100 };
+    const says = (program: string, without?: string[]) => judge(t, py.run({ ...jobFor(t, undefined, undefined, program), without }));
+    expect(says(slow)).toMatch(/is right, but .* takes 1,00\d steps, and 100 should be enough/);
+    expect(says('def has(xs, x): return x in xs')).toBeNull();
+    expect(says('def has(xs, x): return x in xs', ['in'])).toMatch(/without `in` this time \(line 1\)/);
+    expect(says('def has(xs, x):\n    return bool(list(xs).count(x))', ['count'])).toMatch(/without `count` this time \(line 2\)/);
+    // The `in` of a loop is no membership test, and text doesn't count.
+    expect(says('def has(xs, x):\n    for y in range(0): pass\n    return "in" == "count"', ['in', 'count'])).toBeNull();
+  });
+
   it('compares a typed answer with the output', () => {
     expect(sameOutput("['a', 'b']", "['a', 'b']")).toBe(true);
     expect(sameOutput('[“a”, “b”]', "['a', 'b']")).toBe(true);

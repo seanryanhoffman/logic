@@ -228,6 +228,18 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *Reading Lojprob in the app.* The Lab's Lojban tab gets a Lojprob side, which shows what a text claims in decibans, odds and percent, points out traps, and adds up a change of mind. The rules for claims and traps are carried over from the repository's Python tools and held to its own records.
 
+## COURSE 6 SYLLABUS: ALGORITHMS AND DATA STRUCTURES
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It fills in the outline of Course 6 and changes nothing in it.
+
+*Where it starts and ends.* It starts from the Python you know and the question "how much work is this?". It ends with a study planner: a program that reads this app's own concept map and works out what to learn, in what order, to reach a goal you pick. 51 lessons. The order and many of the problems follow Erickson's Algorithms (CC BY 4.0), rewritten for someone meeting them for the first time.
+
+*Unit outline.* Unit 1, counting the work: what an algorithm is, counting steps, how work grows, big O, work that hides. Unit 2, searching, and being sure: halving, statements that stay true, mistakes by one. Unit 3, sorting: insertion sort, merge sort, how deep the halving goes, quicksort with a random pick, why sorting can't be faster, sorting by a key. Unit 4, holding things: stacks, queues, linked lists, hash tables, heaps. Unit 5, trees: walking them, search trees, keeping them flat, tries over the Lojban word list. Unit 6, trying everything: recursion from the end, backtracking, a solver for the sentences of Course 1. Unit 7, remembering answers: dynamic programming, splitting run-together Lojban into words, edit distance (how this app finds near matches). Unit 8, taking the best now: greedy choices, when they're right, Huffman codes. Unit 9, graphs: storing them, breadth first, depth first, putting things in order, shortest ways, joining everything cheaply. Unit 10, what can't be fast: chance as a tool, problems that are hard for everyone, living with them, and the study planner.
+
+*How you practise.* The app runs the same real Python as Course 4 and counts a program's steps, the same number on every device. So a program can be asked to be right *and* fast enough. New card types: say how the work grows, then see it measured; and do the algorithm yourself, by tapping the next box, branch or dot on a drawing. Lessons have drawings you step through one move at a time. Everything drawn is made by running the algorithm, and the tests run it again.
+
+*Why it works.* Every algorithm comes with the reason that it's right, usually a statement that stays true each time round the loop. That's the reasoning of Course 1, and Course 15 turns it into proofs.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

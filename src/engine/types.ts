@@ -1,3 +1,4 @@
+import type { Board, BoardState, Growth } from '../algo/board';
 import type { Network } from '../prob/network';
 
 // Core data types. The review log is the only source of truth for scheduling: every review is a
@@ -26,7 +27,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'number', 'chances', 'network', 'independent', 'model'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -311,6 +312,8 @@ export interface PythonTest {
   files?: Record<string, string>;
   /** Files the program should leave behind, with what's in them. */
   leaves?: Record<string, string>;
+  /** The most steps `ask` may take (a step is about one time round a loop, or one call). */
+  most?: number;
 }
 
 /** Write (or repair) a Python program; it passes when every test comes out right. */
@@ -321,6 +324,8 @@ export interface CodeCard extends CardBase {
   given?: string[];
   starter?: string[];
   files?: Record<string, string>;
+  /** Names the program may not use, such as `sorted` where sorting is the task; `in` stands for asking whether something is in a list. */
+  without?: string[];
   tests: PythonTest[];
   solution: string[];
   hint?: string;
@@ -350,6 +355,37 @@ export interface ArrangeCard extends CardBase {
   /** Lines that don't belong. */
   extra?: string[];
   tests: PythonTest[];
+  explain?: string;
+}
+
+/** Do an algorithm by hand: tap things on a drawing in the order it would touch them. */
+export interface TapCard extends CardBase {
+  kind: 'tap';
+  prompt: string;
+  board: Board;
+  state?: BoardState;
+  /** Shown beside the drawing. */
+  program?: string[];
+  /** Every order that's right, each as names of things in the drawing. */
+  answers: string[][];
+  /** Python that works the answers out, into `answers`. The tests run it. */
+  by: string[];
+  explain?: string;
+}
+
+/** Say how a program's work grows with n; the steps it really takes are shown afterwards. */
+export interface GrowthCard extends CardBase {
+  kind: 'growth';
+  prompt?: string;
+  program: string[];
+  /** The call that's measured, written with n. */
+  call: string;
+  /** What n stands for, in a few words. */
+  size: string;
+  choices: Growth[];
+  answer: Growth;
+  /** Steps at a few sizes, as the app counts them. */
+  measured: [n: number, steps: number][];
   explain?: string;
 }
 
@@ -464,7 +500,9 @@ export type CardDef =
   | PredictCard
   | CodeCard
   | OutputCard
-  | ArrangeCard;
+  | ArrangeCard
+  | TapCard
+  | GrowthCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -486,7 +524,10 @@ export type LessonBlock =
   /** A Prolog program and questions put to it, each with Prolog's reply; the learner can change both and run them. */
   | { prolog: string[]; asks?: { ask: string; gives: string }[]; note?: string }
   /** A Python program with what it prints, and lines typed after it with what they give. */
-  | { python: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string }
+  /** An algorithm at work, one step at a time. `by` is Python that makes the steps, into `states`. */
+  | { watch: Board; states: BoardState[]; by: string[]; note?: string }
+  /** `folded`: code from earlier lessons that runs first, shown only when asked for. */
+  | { python: string[]; folded?: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string }
   /** A network, drawn, with its tables, and questions put to it ("rain | wet"); the app works out the answers. */
   | { net: Network; asks?: string[]; tables?: boolean; note?: string }
   /** A small table; the first row is the headings. */

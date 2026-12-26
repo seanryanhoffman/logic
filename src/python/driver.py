@@ -42,6 +42,18 @@ for _e in (_M.events.PY_START, _M.events.JUMP):
     _M.register_callback(_TOOL, _e, _tick)
 
 
+def _steps(work):
+    """How many steps a piece of work takes: `steps(lambda: find(xs, 7))`. The app's own `counting` module."""
+    before = _left
+    work()
+    return before - _left - 1
+
+
+_counting = type(sys)('counting', "The app's step counter.")
+_counting.steps = _steps
+sys.modules['counting'] = _counting
+
+
 class _Out(io.TextIOBase):
     """What the program prints. `seen` is the screen, with what was typed; `said` is the printing alone."""
 
@@ -188,14 +200,20 @@ def _ask(text, gives, steps):
         try:
             tree = ast.parse(text, where, 'eval')
         except SyntaxError:
-            exec(compile(text, where, 'exec', dont_inherit=True), _ns)
+            code = compile(text, where, 'exec', dont_inherit=True)
+            box['from'] = _left
+            exec(code, _ns)
+            box['steps'] = box['from'] - _left - 1
             return None
-        v = eval(compile(tree, where, 'eval', dont_inherit=True), _ns)
+        code = compile(tree, where, 'eval', dont_inherit=True)
+        box['from'] = _left
+        v = eval(code, _ns)
+        box['steps'] = box['from'] - _left - 1  # the line itself isn't counted
         box['value'] = v
         return None if v is None else _show(v)
     shown, error, stopped = _do(work, where, steps)
     seen, said = _out.take()
-    r = {'value': shown, 'error': error, 'stopped': stopped, 'out': seen, 'said': said, 'same': None}
+    r = {'value': shown, 'error': error, 'stopped': stopped, 'out': seen, 'said': said, 'same': None, 'steps': box.get('steps', steps)}
     if gives is not None and not error and not stopped:
         r['same'] = _same(box.get('value'), eval(gives, dict(_ns)))
     return r
@@ -216,6 +234,26 @@ def _files():
     return found
 
 
+def _banned(program, names):
+    """The first of these names that the program uses, with its line. `in` stands for asking whether something is in a list, `**` for a power."""
+    nodes = list(ast.walk(ast.parse(program)))
+    # A name the program gives to something of its own isn't Python's.
+    own = {n.id for n in nodes if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)} | {n.arg for n in nodes if isinstance(n, ast.arg)}
+    for node in nodes:
+        name = getattr(node, 'id', None)
+        used = [None if name in own else name, getattr(node, 'attr', None)]
+        if isinstance(node, ast.Compare) and any(isinstance(o, (ast.In, ast.NotIn)) for o in node.ops):
+            used.append('in')
+        if isinstance(getattr(node, 'op', None), ast.Pow):
+            used.append('**')
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            used += [getattr(node, 'module', None), *(a.name for a in node.names)]
+        for name in names:
+            if name in used:
+                return {'name': name, 'line': getattr(node, 'lineno', 0)}
+    return None
+
+
 def run(job):
     job = json.loads(job)
     steps = job['steps']
@@ -230,6 +268,8 @@ def run(job):
     seen, said = _out.take()
     result = {'out': seen, 'said': said, 'error': error, 'stopped': stopped, 'asks': []}
     if not error and not stopped:
+        if job.get('without'):
+            result['banned'] = _banned(job['program'], job['without'])
         for a in job.get('asks') or []:
             result['asks'].append(_ask(a['ask'], a.get('gives'), steps))
     if job.get('files') is not None or job.get('leaves'):

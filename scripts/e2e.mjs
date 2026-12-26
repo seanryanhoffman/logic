@@ -438,7 +438,7 @@ section('model cards, Lojban and the map (phone)', async () => {
   await p.getByRole('button', { name: '← Map' }).click();
   check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
   await p.getByRole('button', { name: 'All subjects' }).click();
-  await p.getByRole('button', { name: /^6\. .*, not built yet/ }).click();
+  await p.getByRole('button', { name: /^\d+\. .*, not built yet/ }).first().click();
   check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
   if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
   await c.close();
@@ -884,6 +884,88 @@ section('Python (phone)', async () => {
   await run.click();
   await reply.getByText('42').waitFor({ timeout: 40_000 });
   check(true, 'Python works offline once it has been used');
+  await c.close();
+});
+
+section('Algorithms (phone)', async () => {
+  const { c, p } = await seededPhone('algorithms', ['recipes/trace-best', 'recipes/smallest', 'growth/square', 'hidden/pair-sum', 'walks/post'].map((x) => `algorithms/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const program = p.getByTestId('program-input');
+  const tests = p.getByRole('button', { name: 'Run the tests' });
+  const box = (id) => p.locator(`[data-id="${id}"]`);
+  const next = async (n) => { await p.getByRole('button', { name: /Good|Hard/ }).first().click(); await p.getByText(new RegExp(`^${n} done`)).waitFor(); };
+
+  // Do the algorithm by hand: take one tap back, then right.
+  const tap = async (ids) => { for (const id of ids) await box(id).first().click(); };
+  const inRow = async (ids) => { for (const id of ids) await box(id).getByRole('button').or(p.locator(`button[data-id="${id}"]`)).first().click(); };
+  await inRow(['0', '1']);
+  await p.getByRole('button', { name: 'Undo' }).click();
+  await inRow(['2', '4']);
+  await p.getByText('3 of 3 tapped: 3, 6, 8').waitFor();
+  await shot(p, '77-algorithms-tap-phone');
+  await p.getByRole('button', { name: 'Check' }).click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, 'boxes tapped in the order the algorithm visits them');
+  await next(1);
+
+  // A name that isn't allowed.
+  await program.fill('def smallest(xs):\n    return min(xs)');
+  await tests.click();
+  await p.getByTestId('test-problem').getByText(/without min this time/).waitFor({ timeout: 40_000 });
+  await program.fill('def smallest(xs):\n    best = xs[0]\n    for x in xs:\n        if x < best:\n            best = x\n    return best');
+  await tests.click();
+  await feedback.getByText('Every test passes.').waitFor();
+  check(true, 'a program that takes the shortcut is sent back');
+  await next(2);
+
+  // How does the work grow? Wrong, with the measurements to see why.
+  await p.getByRole('group', { name: 'Choices' }).getByRole('button').filter({ hasText: 'One more n, twice the work' }).click();
+  await p.getByTestId('measured').getByText('25,761').waitFor();
+  await shot(p, '78-algorithms-growth-phone');
+  check(true, 'a guess about growth is answered with counted steps');
+  await p.getByRole('button', { name: /Again/ }).click();
+
+  // Right, but slow; then fast enough.
+  await program.fill('def has_pair(xs, target):\n    for i in range(len(xs)):\n        for j in range(i):\n            if xs[i] + xs[j] == target:\n                return True\n    return False');
+  await tests.click();
+  await p.getByTestId('test-problem').getByText(/The answer is right, but/).waitFor({ timeout: 40_000 });
+  await shot(p, '79-algorithms-too-slow-phone');
+  await program.fill('def has_pair(xs, target):\n    seen = set()\n    for x in xs:\n        if target - x in seen:\n            return True\n        seen.add(x)\n    return False');
+  await tests.click();
+  await feedback.getByText('Every test passes.').waitFor();
+  check(true, 'a right but slow program is told how many steps it takes');
+  await p.getByRole('button', { name: /Good|Hard/ }).first().click();
+
+  // A tree, in the wrong order.
+  await tap(['F', 'B', 'A', 'D', 'G', 'I']);
+  await p.getByRole('button', { name: 'Check' }).click();
+  await feedback.getByText('The order is A, D, B, I, G, F.').waitFor();
+  await shot(p, '80-algorithms-tree-phone');
+  check(true, 'a wrong walk through a tree shows the right one');
+
+  // Lessons with drawings, and the study planner on the real concept map, without a network.
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('button', { name: /^Algorithms and data structures/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: The shortest way by road', exact: true }).click();
+  const drawing = p.getByTestId('watch').first();
+  for (let i = 0; i < 6; i++) await drawing.getByRole('button', { name: 'Next' }).click();
+  await drawing.getByText('7 of 7').waitFor();
+  await drawing.scrollIntoViewIfNeeded();
+  await shot(p, '81-algorithms-lesson-phone');
+  await drawing.getByRole('button', { name: 'Start again' }).click();
+  await drawing.getByText('1 of 7').waitFor();
+  check(true, 'a lesson’s drawing can be stepped through');
+  await p.getByRole('button', { name: '← Algorithms and data structures' }).click();
+  await p.getByRole('button', { name: 'Read the lesson: The project: the study planner', exact: true }).click();
+  await p.getByRole('button', { name: 'Try it' }).last().click();
+  await p.getByRole('button', { name: 'Run', exact: true }).last().click();
+  await p.getByTestId('reply').last().getByText(/Day 5/).waitFor({ timeout: 40_000 });
+  await shot(p, '82-algorithms-planner-phone');
+  check(true, 'the study planner runs on the real concept map, offline');
   await c.close();
 });
 

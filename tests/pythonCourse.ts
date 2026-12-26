@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import type { Board, BoardState } from '../src/algo/board';
 import type { CardDef, CourseDef, DeckDef, PythonTest } from '../src/engine/types';
 import { asked, jobFor, judge, outputJob, outputOf, screenOf } from '../src/python/explain';
 import { python } from './pyodide';
+import prelude from '../src/algo/prelude.py?raw';
 
-export const pythonCourse = JSON.parse(readFileSync('content/python/course.json', 'utf8')) as CourseDef;
+export const courseOf = (id: string) => JSON.parse(readFileSync(`content/${id}/course.json`, 'utf8')) as CourseDef;
+export const pythonCourse = courseOf('python');
 
 /** Files as the app hands them over, with the shared ones filled in. */
 const filled = (f?: Record<string, string>) =>
@@ -14,13 +17,28 @@ async function problem(c: Extract<CardDef, { kind: 'code' | 'arrange' }>, progra
   const py = await python();
   for (const t of c.tests as PythonTest[]) {
     const job = jobFor(t, c.given, c.files, program);
-    const p = judge(t, py.run({ ...job, files: filled(job.files) }));
+    const p = judge(t, py.run({ ...job, files: filled(job.files), without: 'without' in c ? c.without : undefined }));
     if (p) return p;
   }
   return null;
 }
 
+/** What the program of a drawing makes. */
+async function made(by: readonly string[]) {
+  const r = (await python()).run({ given: prelude, program: `${by.join('\n')}\nmade()`, files: {} });
+  if (r.error || r.stopped) throw new Error(`the drawing's program: ${r.error?.type ?? 'stopped'} ${r.error?.text ?? ''}`);
+  return JSON.parse(r.files!['made.json']!) as { board: Board; state: BoardState; states: BoardState[]; answers: string[][] };
+}
+
 export async function cardHolds(c: CardDef): Promise<void> {
+  if (c.kind === 'tap') {
+    const m = await made(c.by);
+    expect({ board: c.board, state: c.state ?? {}, answers: c.answers }, `${c.id}: what its program makes`).toEqual({ board: m.board, state: m.state, answers: m.answers });
+  } else if (c.kind === 'growth') {
+    const py = await python();
+    const r = py.run({ program: c.program.join('\n'), asks: c.measured.map(([n]) => ({ ask: c.call.replace(/\bn\b/g, String(n)) })) });
+    expect(c.measured, `${c.id}: the steps`).toEqual(r.asks.map((a, i) => [c.measured[i]![0], a.error || a.stopped ? null : a.steps]));
+  }
   if (c.kind === 'output') {
     const job = outputJob(c);
     const r = (await python()).run({ ...job, files: filled(job.files) });
@@ -44,16 +62,20 @@ export async function cardHolds(c: CardDef): Promise<void> {
 export async function lessonHolds(d: DeckDef): Promise<void> {
   const py = await python();
   for (const b of d.lesson ?? []) {
+    if (typeof b !== 'string' && 'watch' in b) {
+      const m = await made(b.by);
+      expect({ watch: b.watch, states: b.states }, `${d.id}: what the drawing shows`).toEqual({ watch: m.board, states: m.states });
+    }
     if (typeof b === 'string' || !('python' in b)) continue;
-    const r = py.run({ program: b.python.join('\n'), input: b.input, files: filled(b.files), asks: b.asks?.map((a) => ({ ask: a.ask })) });
+    const r = py.run({ program: [...(b.folded ?? []), ...b.python].join('\n'), input: b.input, files: filled(b.files), asks: b.asks?.map((a) => ({ ask: a.ask })) });
     expect(b.out ?? '', `${d.id}: what the program shows`).toBe(screenOf(r));
     (b.asks ?? []).forEach((a, i) => expect(a.gives, `${d.id}: >>> ${a.ask}`).toBe(asked(r.asks[i]!)));
   }
 }
 
 /** Runs every program of one part of the course in the real Python. The parts run side by side. */
-export function provePart(part: number, of: number): void {
-  for (const [i, d] of pythonCourse.decks.entries()) {
+export function provePart(part: number, of: number, course = pythonCourse): void {
+  for (const [i, d] of course.decks.entries()) {
     if (i % of !== part - 1) continue;
     it(`${d.id}: lesson and cards`, async () => {
       await lessonHolds(d);

@@ -28,7 +28,7 @@ export function Screen({ result, silent = true }: { result: Pick<RunResult, 'out
   );
 }
 
-interface Line { text: string; value: string | null; out: string; error: PyError | null; stopped: boolean }
+interface Line { text: string; value: string | null; out: string; error: PyError | null; stopped: boolean; steps: number }
 
 /** A program to change and run, and a line for looking at what it left behind. */
 export function PyPlayground({ program: first, onProgram, line: firstLine = '', input: firstInput, files }: { program: string; onProgram?: (p: string) => void; line?: string; input?: string[]; files?: Record<string, string> }) {
@@ -72,7 +72,7 @@ export function PyPlayground({ program: first, onProgram, line: firstLine = '', 
       if (r.error || r.stopped) return;
     }
     const a = await askPython(line, input());
-    setLines((ls) => [...ls.slice(-9), { text: line, value: a.value, out: a.out, error: a.error, stopped: a.stopped }]);
+    setLines((ls) => [...ls.slice(-9), { text: line, value: a.value, out: a.out, error: a.error, stopped: a.stopped, steps: a.steps }]);
   });
   const edit = (p: string) => { setProgram(p); onProgram?.(p); };
   return (
@@ -95,6 +95,7 @@ export function PyPlayground({ program: first, onProgram, line: firstLine = '', 
               <p><PyCode inline text={`>>> ${l.text}`} /></p>
               {l.out && <pre className="pl-out">{l.out.replace(/\n$/, '')}</pre>}
               {l.value !== null && <p className="pl-says"><PyCode inline text={l.value} /></p>}
+              {l.steps > 0 && !l.error && !l.stopped && <p className="muted small">{l.steps.toLocaleString('en')} {l.steps === 1 ? 'step' : 'steps'}</p>}
               {l.error && <ErrorNote error={l.error} />}
               {l.stopped && <p className="error small">It went on without end, so it was stopped.</p>}
             </div>

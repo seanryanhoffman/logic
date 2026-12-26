@@ -4,6 +4,7 @@ import { checkProof } from '../logic/proof';
 import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
 import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
+import { boardProblems, fitGrowth, GROWTHS, idsOf, stateProblems } from '../algo/board';
 import { ask as askNet, networkProblems, pathsBetween, query, type Network } from '../prob/network';
 import { evaluate } from '../prob/num';
 import { chancesProblem, numberAnswer } from '../prob/cards';
@@ -139,8 +140,18 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       if (!lines(b.prolog) && !(Array.isArray(b.prolog) && !b.prolog.length && b.asks?.length)) return [`${where}: a prolog block needs a program, or questions`];
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every question needs ask and gives`];
     }
+    if ('watch' in b) {
+      const e = boardProblems(b.watch);
+      if (!e.length) {
+        if (!Array.isArray(b.states) || b.states.length < 2) e.push('needs at least two steps');
+        else b.states.forEach((s, i) => e.push(...stateProblems(b.watch, s).map((x) => `step ${i + 1}: ${x}`), ...(text(s.say) ? [] : [`step ${i + 1} doesn’t say what happens`])));
+      }
+      if (!lines(b.by)) e.push('needs the Python that makes its steps (by)');
+      return e.map((x) => `${where}: ${x}`);
+    }
     if ('python' in b) {
       if (!lines(b.python) && !(Array.isArray(b.python) && !b.python.length && b.asks?.length)) return [`${where}: a python block needs a program, or lines to ask`];
+      if (b.folded !== undefined && !lines(b.folded)) return [`${where}: folded must be lines of program`];
       if (b.files && !fileList(b.files)) return [`${where}: files must be names with their text`];
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every ask needs what it gives`];
     }
@@ -316,6 +327,7 @@ function checkCard(card: CardDef): string[] {
         if (!lines(card.solution)) e.push('needs a solution');
         for (const k of ['given', 'starter'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be lines of program`);
         if (card.files !== undefined && !fileList(card.files)) e.push('files must be names with their text');
+        if (card.without !== undefined && !lines(card.without)) e.push('without must be names');
         e.push(...pythonTests(card.tests));
         break;
       case 'output':
@@ -330,6 +342,27 @@ function checkCard(card: CardDef): string[] {
         e.push(...pythonTests(card.tests));
         break;
       }
+      // Whether the answers and measurements are right is proved by tests/algorithms-course-*.test.ts.
+      case 'tap': {
+        if (!text(card.prompt)) e.push('needs a prompt');
+        const bad = boardProblems(card.board);
+        e.push(...bad);
+        if (bad.length) break;
+        e.push(...stateProblems(card.board, card.state ?? {}));
+        const ids = idsOf(card.board, card.state);
+        if (!Array.isArray(card.answers) || !card.answers.length || !card.answers.every((a) => Array.isArray(a) && a.length > 0 && a.length === card.answers[0]!.length)) e.push('needs answers, all of the same length');
+        else for (const a of card.answers) for (const x of a) if (!ids.includes(x)) e.push(`the answer ${x} isn’t in the drawing`);
+        if (!lines(card.by)) e.push('needs the Python that works its answers out (by)');
+        break;
+      }
+      case 'growth':
+        if (!lines(card.program)) e.push('needs a program');
+        if (!text(card.call) || !/\bn\b/.test(card.call)) e.push('call must use n');
+        if (!text(card.size)) e.push('must say what n is');
+        if (!Array.isArray(card.choices) || card.choices.length < 3 || new Set(card.choices).size !== card.choices.length || !card.choices.every((g) => GROWTHS.includes(g)) || !card.choices.includes(card.answer)) e.push('choices must be three or more different growths, with the answer among them');
+        if (!Array.isArray(card.measured) || card.measured.length < 4) e.push('needs measurements at four sizes or more');
+        else if (fitGrowth(card.measured) !== card.answer) e.push(`the measurements fit ${fitGrowth(card.measured)} better than ${card.answer}`);
+        break;
       // Probability cards. tests/probability-course.test.ts works out every network and every counted
       // answer again by another road, and runs the programs.
       case 'number': {

@@ -22,6 +22,12 @@ export function Given({ lines }: { lines?: string[] }) {
   return <details className="py-files"><summary>The code that runs first ({lines.length} lines)</summary><PyCode text={lines.join('\n')} /></details>;
 }
 
+/** Code from earlier lessons that an example builds on, named and folded away. */
+export function Folded({ lines }: { lines: string[] }) {
+  const names = lines.flatMap((l) => /^(?:def|class) (\w+)/.exec(l)?.[1] ?? []);
+  return <details className="py-files"><summary>As before: {names.map((n, i) => <Fragment key={n}>{i > 0 && ', '}<code>{n}</code></Fragment>)}</summary><PyCode text={lines.join('\n')} /></details>;
+}
+
 /** One file; a large shared one (`@words.tsv`) is only fetched when it's opened, and shown in part. */
 function FileView({ name, text }: { name: string; text: string }) {
   const shared = text.startsWith('@');

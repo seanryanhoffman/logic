@@ -84,6 +84,10 @@ describe('content validator', () => {
   };
 
   const NET = { vars: [{ id: 'rain', p: ['0.3'] }, { id: 'sprinkler', p: ['0.4'] }, { id: 'wet', parents: ['rain', 'sprinkler'], p: ['0.99', '0.9', '0.8', '0'] }] };
+  const ROW = { kind: 'tap', prompt: 'Which boxes?', board: { row: ['3', '8', '9'] }, state: { marks: { low: '0', high: '3' }, off: ['0'] }, answers: [['1', '2'], ['2', '1']], by: ["answers = [['1', '2'], ['2', '1']]"] };
+  const TREE = { tree: { id: '+', kids: [{ id: '2' }, { id: '3', on: 'b' }] } };
+  const GRAPH = { graph: { at: { A: [0, 0], B: [1, 0] }, links: [['A', 'B', '7']] } };
+  const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'], call: 'f(list(range(n)))', size: 'the length of the list', choices: ['log n', 'n', 'n²'], answer: 'n', measured: [[10, 11], [20, 21], [40, 41], [80, 81]] };
   it('accepts one good card of every checked kind', () => {
     const cards = [
       { kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 1 },
@@ -122,6 +126,11 @@ describe('content validator', () => {
       { kind: 'independent', net: NET, about: ['rain', 'sprinkler'], given: ['wet'] },
       { kind: 'model', lang: 'problog', prompt: 'A coin.', tests: [{ then: ['query(heads).'], gives: { heads: '1/2' } }], solution: ['0.5::heads.'] },
       { kind: 'think', show: '🐈 💤', ask: 'lo mlatu cu mo', answer: 'lo mlatu cu sipna', also: ['sipna'], en: 'The cat is asleep.' },
+      { kind: 'code', prompt: 'Find the smallest.', without: ['min'], tests: [{ ask: 'low([2, 1])', gives: '1', most: 10 }], solution: ['def low(xs):', '    return sorted(xs)[0]'] },
+      ROW,
+      { kind: 'tap', prompt: 'Preorder?', board: TREE, answers: [['+', '2', '3']], by: ["answers = [['+', '2', '3']]"] },
+      { kind: 'tap', prompt: 'Which box?', board: { cells: [['1', '2'], ['3', '4']] }, answers: [['1,0']], by: ["answers = [['1,0']]"] },
+      GROWTH,
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
   });
@@ -204,6 +213,26 @@ describe('content validator', () => {
     expect(withCard({ kind: 'think', show: 'cat 🐈', en: 'The cat is asleep.', answer: 'lo mlatu cu sipna' })).toMatch(/without words/);
     expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ jbo: 'mi prami do', en: 'I love you.' }])).toBe('');
     expect(withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ jbo: '«mi prami do»', en: 'I love you.' }])).toMatch(/plain jbo/);
+  });
+
+  it('checks drawings, and measured growth', () => {
+    expect(withCard({ ...ROW, answers: [['1', '5']] })).toMatch(/answer 5 isn’t in the drawing/);
+    expect(withCard({ ...ROW, answers: [['1'], ['1', '2']] })).toMatch(/same length/);
+    expect(withCard({ ...ROW, state: { hot: ['7'] } })).toMatch(/no 7 in the drawing/);
+    expect(withCard({ ...ROW, state: { marks: { high: '4' } } })).toMatch(/no 4 in the drawing/);
+    expect(withCard({ ...ROW, by: undefined })).toMatch(/works its answers out/);
+    expect(withCard({ ...ROW, board: { graph: { at: { A: [0, 0] }, links: [['A', 'B']] } } })).toMatch(/dot that isn’t there/);
+    expect(withCard({ ...ROW, board: { graph: { at: { A: [0, 0], B: [0, 0] }, links: [] } } })).toMatch(/same place/);
+    expect(withCard({ ...ROW, board: { tree: { id: 'a', kids: [{ id: 'a' }] } } })).toMatch(/share an id/);
+    expect(withCard({ ...ROW, board: { cells: [['1', '2'], ['3']] } })).toMatch(/same length/);
+    expect(withCard({ ...GROWTH, call: 'f([1, 2])' })).toMatch(/must use n/);
+    expect(withCard({ ...GROWTH, choices: ['log n', 'n²', '1'] })).toMatch(/answer among them/);
+    expect(withCard({ ...GROWTH, answer: 'n²' })).toMatch(/fit n better than n²/);
+    const watching = (watch: unknown, states: unknown[]) => withCard({ kind: 'basic', front: 'Q', back: 'A' }, [{ watch, states, by: ['show("x")'] }]);
+    expect(watching(GRAPH, [{ say: 'Start.', hot: ['A'] }, { say: 'Go to B.', lines: ['A-B'], notes: { B: '7' } }])).toBe('');
+    expect(watching(TREE, [{ say: 'Start.' }, { say: 'Down.', lines: ['+-3'] }])).toBe('');
+    expect(watching(GRAPH, [{ say: 'Start.' }, { say: 'Go.', lines: ['A-C'] }])).toMatch(/step 2: there’s no line A-C/);
+    expect(watching(GRAPH, [{ say: 'Start.' }, { hot: ['B'] }])).toMatch(/step 2 doesn’t say/);
   });
 
   it('checks lesson formulas and worked proofs', () => {

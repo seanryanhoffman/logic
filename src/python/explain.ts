@@ -127,6 +127,7 @@ export const jobFor = (t: PythonTest, given: string[] | undefined, files: Record
   leaves: t.leaves !== undefined,
 });
 
+const count = (n: number) => n.toLocaleString('en');
 const block = (s: string) => (!s ? 'nothing' : s.includes('\n') || s.length > 40 ? `\n\`${s}\`` : `\`${s}\``);
 
 /** What's wrong with a program according to one test, in lesson markup; null when it passes. */
@@ -135,6 +136,7 @@ export function judge(t: PythonTest, r: RunResult): string | null {
   const facts = t.with ? ` Tried with \`${t.with.join('; ')}\`.` : '';
   if (r.stopped) return `The program went on without end${typed}, so it was stopped.`;
   if (r.error) return t.raises === r.error.type && t.ask === undefined ? null : 'error';
+  if (r.banned) return `Do it without \`${r.banned.name}\` this time (line ${r.banned.line}).`;
   if (t.ask !== undefined) {
     const a = r.asks[0]!;
     if (a.stopped) return `\`${t.ask}\` went on without end, so it was stopped.${facts}`;
@@ -148,6 +150,7 @@ export function judge(t: PythonTest, r: RunResult): string | null {
       return `\`${t.ask}\` should give \`${t.gives}\`, but it gave \`${gave}\`.${why}${facts}`;
     }
     if (t.prints !== undefined && tidy(a.said) !== tidy(t.prints)) return `\`${t.ask}\` should print ${block(tidy(t.prints))}\nbut it printed ${block(tidy(a.said))}.${facts}`;
+    if (t.most !== undefined && a.steps > t.most) return `The answer is right, but \`${t.ask}\` takes ${count(a.steps)} steps, and ${count(t.most)} should be enough.${facts}`;
   } else if (t.raises) return `It should stop with \`${t.raises}\`, but it doesn’t.`;
   else if (t.prints !== undefined && tidy(r.said) !== tidy(t.prints)) {
     return `It should print ${block(tidy(t.prints))}\nbut it printed ${block(tidy(r.said))}${typed}.${facts}`;

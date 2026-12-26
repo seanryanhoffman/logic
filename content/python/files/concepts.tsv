@@ -1,0 +1,255 @@
+fol/argument	Argument	13	
+fol/validity	Validity	15	fol/argument
+fol/necessity	Necessity and consistency	15	fol/validity
+fol/sentence-letter	Sentence letters	9	fol/argument
+fol/and-not	Not, and	13	fol/sentence-letter
+fol/or	Or	11	fol/and-not
+fol/if	If	14	fol/and-not
+fol/iff	If and only if	12	fol/if fol/or
+fol/tfl-syntax	Sentences of TFL	14	fol/iff
+fol/use-mention	Use and mention	9	fol/tfl-syntax
+fol/truth-function	Truth functions	14	fol/tfl-syntax
+fol/truth-table	Truth tables	28	fol/truth-function
+fol/tautology	Tautology and equivalence	23	fol/truth-table fol/necessity
+fol/tfl-entailment	Entailment in TFL	17	fol/tautology fol/validity
+fol/tfl-limits	What TFL can't see	9	fol/tfl-entailment
+fol/proof	Formal proof	14	fol/tfl-syntax
+fol/subproof	Subproofs	31	fol/proof fol/if
+fol/cases	Proof by cases	14	fol/subproof fol/or
+fol/contradiction	Contradiction and indirect proof	21	fol/subproof
+fol/strategy	Proof strategy	14	fol/cases fol/contradiction
+fol/derived-rules	Derived rules	18	fol/strategy
+fol/provability	Provability	13	fol/strategy fol/tfl-entailment
+fol/predicate	Names and predicates	16	fol/tfl-limits
+fol/quantifier	Quantifiers	21	fol/predicate fol/if
+fol/multiple-generality	Multiple generality	16	fol/quantifier
+fol/identity	Identity	15	fol/multiple-generality
+fol/scope-binding	Scope and binding	12	fol/quantifier fol/tfl-syntax
+fol/description	Definite descriptions	12	fol/identity
+fol/model	Models	15	fol/predicate
+fol/truth-in-model	Truth in a model	22	fol/model fol/multiple-generality fol/identity fol/scope-binding
+fol/fol-validity	Validity in FOL	13	fol/truth-in-model fol/tfl-entailment
+fol/counter-model	Counter-models	15	fol/fol-validity
+fol/relations	Properties of relations	16	fol/truth-in-model
+fol/instantiation	Instances of quantified claims	17	fol/quantifier fol/strategy
+fol/arbitrary-object	The arbitrary object	14	fol/instantiation
+fol/witness	The unnamed witness	15	fol/instantiation
+fol/fol-strategy	Quantifier proof strategy	13	fol/arbitrary-object fol/witness
+fol/quantifier-duality	Quantifier duality	11	fol/fol-strategy fol/derived-rules
+fol/identity-rules	Reasoning with identity	14	fol/instantiation fol/identity
+fol/soundness-completeness	Soundness and completeness	9	fol/fol-strategy fol/counter-model fol/provability
+fol/jbo-place	Lojban place structure	15	fol/predicate
+fol/jbo-converse	Converse relations in Lojban	14	fol/jbo-place fol/relations
+fol/jbo-quantifier	Lojban quantifiers	20	fol/jbo-place fol/multiple-generality
+fol/jbo-connective	Lojban connectives	18	fol/jbo-place fol/truth-function
+fol/capstone	Capstone	110	fol/quantifier-duality fol/identity-rules fol/counter-model fol/relations fol/description fol/jbo-converse fol/jbo-quantifier fol/jbo-connective
+lojban/sounds	Sounds and spelling	48	
+lojban/word-shapes	Word shapes	19	lojban/sounds
+lojban/predication	Predicates and claims	31	lojban/word-shapes fol/predicate
+lojban/places	Place structure	30	lojban/predication
+lojban/descriptions	Descriptions	33	lojban/places
+lojban/names	Names	33	lojban/descriptions
+lojban/greetings	Greetings and address	32	lojban/names
+lojban/yes-no	Yes-or-no questions and not	33	lojban/descriptions
+lojban/questions	Fill-in-the-blank questions	34	lojban/yes-no
+lojban/pronouns	We, this, that, it	32	lojban/questions
+lojban/requests	Requests	35	lojban/pronouns
+lojban/attitudinals	Attitudinals	35	lojban/predication
+lojban/conversion	Swapping places	33	lojban/places lojban/descriptions
+lojban/place-tags	Tagging places	33	lojban/places
+lojban/tanru	Tanru	34	lojban/descriptions
+lojban/linked-places	Places inside a description	30	lojban/conversion lojban/tanru
+lojban/possession	Belonging	32	lojban/linked-places
+lojban/connectives	Joining	33	lojban/tanru
+lojban/numbers	Numbers	41	lojban/descriptions
+lojban/quantity	How many	32	lojban/numbers
+lojban/tense	When	35	lojban/questions
+lojban/events	Happenings	65	lojban/descriptions lojban/places
+lojban/facts	Facts and opinions	33	lojban/events
+lojban/relative-clauses	The one that …	34	lojban/events lojban/possession
+lojban/qualities	Qualities	35	lojban/events
+lojban/comparison	Comparing	30	lojban/qualities
+lojban/indirect-questions	Questions you don’t ask	27	lojban/facts lojban/questions
+lojban/contours	Stages of an event	33	lojban/tense
+lojban/time-clauses	When, then, how often	30	lojban/contours lojban/events
+lojban/calendar	Clock and calendar	36	lojban/time-clauses lojban/numbers
+lojban/space	Where	37	lojban/tense
+lojban/reasons	Four kinds of because	34	lojban/time-clauses
+lojban/roles	Extra roles	32	lojban/reasons lojban/place-tags
+lojban/evidentials	How you know	32	lojban/attitudinals
+lojban/feeling-scales	Feelings on a scale	37	lojban/attitudinals
+lojban/discourse	Fitting into the conversation	32	lojban/connectives
+lojban/scalar-negation	Shades of not	35	lojban/yes-no
+lojban/masses	Together	30	lojban/connectives lojban/quantity
+lojban/subjective-numbers	Enough and too many	32	lojban/quantity
+lojban/quotation	Quoting	34	lojban/facts
+lojban/lojban-variables	Letters and short names	29	lojban/pronouns
+lojban/lujvo	Compound words	29	lojban/tanru lojban/word-shapes
+lojban/repair	Getting unstuck	34	lojban/requests lojban/quotation
+lojban/thinking	Thinking in Lojban	59	lojban/repair lojban/indirect-questions
+prolog/programs	Facts	14	fol/predicate
+prolog/questions	Questions	14	prolog/programs fol/validity
+prolog/variables	Variables in questions	16	prolog/questions fol/quantifier
+prolog/and	Joining goals	15	prolog/variables fol/and-not
+prolog/errors	Reading errors	14	prolog/programs prolog/questions
+prolog/rules	Rules	15	prolog/and fol/if fol/quantifier
+prolog/more-rules	Several clauses	14	prolog/rules fol/or
+prolog/different	dif	15	prolog/more-rules fol/identity
+prolog/modelling	Modelling	14	prolog/more-rules lojban/places
+prolog/terms	Terms	14	prolog/modelling fol/predicate
+prolog/matching	Unification	17	prolog/terms fol/identity
+prolog/search	Search and backtracking	14	prolog/matching prolog/more-rules
+prolog/order	Order of goals	13	prolog/search
+prolog/recursion	Recursion	13	prolog/order fol/relations
+prolog/stopping	Termination	13	prolog/recursion
+prolog/numbers-from-nothing	Recursive structures	14	prolog/stopping prolog/terms
+prolog/trees	Trees	12	prolog/numbers-from-nothing
+prolog/lists	Lists	15	prolog/numbers-from-nothing prolog/matching
+prolog/member	Going through a list	14	prolog/lists prolog/recursion
+prolog/append	append	15	prolog/member
+prolog/building	Building lists	14	prolog/append prolog/trees
+prolog/accumulators	Accumulators	12	prolog/building
+prolog/list-library	The list library	14	prolog/accumulators
+prolog/arithmetic	Arithmetic	16	prolog/matching prolog/errors
+prolog/counting	Recursion with numbers	14	prolog/arithmetic prolog/member
+prolog/constraints	Constraints	14	prolog/arithmetic
+prolog/puzzles	Solving puzzles	13	prolog/constraints prolog/member
+prolog/not	Negation as failure	14	prolog/questions prolog/different fol/and-not
+prolog/choosing	Choosing	14	prolog/not prolog/arithmetic
+prolog/all-answers	All solutions	16	prolog/not prolog/member
+prolog/output	Output	11	prolog/all-answers
+prolog/remembering	Changing facts	12	prolog/output
+prolog/text	Text as lists	14	prolog/list-library
+prolog/grammars	DCGs	14	prolog/text prolog/more-rules
+prolog/grammar-inside	Inside a DCG	13	prolog/grammars prolog/accumulators
+prolog/agreement	Features	11	prolog/grammar-inside
+prolog/parse-trees	Parse trees	12	prolog/agreement prolog/trees
+prolog/letter-grammars	Letter-level grammars	11	prolog/grammar-inside prolog/text lojban/word-shapes
+prolog/family-project	A small database	11	prolog/different prolog/recursion prolog/all-answers
+prolog/word-relations	Word relations	13	prolog/family-project prolog/stopping lojban/places
+prolog/lojban-grammar	A grammar for Lojban	10	prolog/parse-trees lojban/predication lojban/names
+prolog/sentence-meaning	Building meanings	12	prolog/lojban-grammar fol/jbo-place
+prolog/lojban-quantifiers	Quantifiers in a grammar	12	prolog/sentence-meaning fol/jbo-quantifier fol/multiple-generality
+prolog/lojban-to-logic	Lojban-to-logic translator	13	prolog/lojban-quantifiers prolog/word-relations fol/capstone
+python/orders	Running a program	14	prolog/programs
+python/arithmetic	Arithmetic	14	python/orders
+python/names	Variables	14	python/arithmetic
+python/text	Strings	14	python/names
+python/mistakes	Error messages	14	python/text
+python/input	Input	12	python/text
+python/calling	Function calls	13	python/input
+python/defining	Defining functions	14	python/calling
+python/returning	Return values	12	python/defining
+python/inside	Local names	12	python/returning
+python/checking	Testing	13	python/inside
+python/truth	Boolean values	14	python/checking fol/truth-function
+python/if	Conditions	13	python/truth
+python/cases	Chained conditions	13	python/if
+python/recursion	Recursion in Python	13	python/cases prolog/recursion
+python/for	For loops	14	python/cases
+python/accumulate	Accumulating	14	python/for
+python/while	While loops	13	python/accumulate
+python/nested	Nested loops	13	python/while
+python/searching	Searching	13	python/nested
+python/positions	Indexing and slicing	15	python/searching
+python/text-tools	String methods	15	python/positions
+python/lists	Lists in Python	15	python/text-tools
+python/same-list	Aliasing	13	python/lists
+python/list-tools	List functions	15	python/same-list
+python/comprehensions	Comprehensions	15	python/list-tools
+python/dictionaries	Dictionaries	13	python/comprehensions
+python/counting	Counting with dictionaries	13	python/dictionaries
+python/tuples	Tuples	14	python/counting
+python/sets	Sets in Python	14	python/tuples
+python/choosing-data	Data structures	14	python/sets
+python/reading-files	Reading files	13	python/choosing-data
+python/writing-files	Writing files	12	python/reading-files
+python/tables	CSV and JSON	13	python/writing-files
+python/exceptions	Exceptions	14	python/tables
+python/debugging	Debugging	13	python/exceptions
+python/classes	Classes	13	python/debugging
+python/dataclasses	Data classes	12	python/classes
+python/formulas	Trees in Python	12	python/dataclasses python/recursion fol/tfl-syntax fol/truth-table
+python/functions-as-values	Higher-order functions	13	python/formulas python/list-tools
+python/generators	Generators	12	python/functions-as-values
+python/type-hints	Type hints	11	python/generators
+python/patterns	Regular expressions	13	python/type-hints
+python/library	The standard library	12	python/patterns
+python/modules	Modules	11	python/library
+python/laptop	Python outside the app	11	python/modules
+python/glosser-data	Loading real data	11	python/laptop
+python/glosser-shapes	Word shapes	11	python/glosser-data python/patterns
+python/glosser	A glosser	12	python/glosser-shapes
+python/quiz-places	Reading place structures	11	python/glosser
+python/quiz-questions	Generating questions	10	python/quiz-places
+python/quiz	A complete program	10	python/quiz-questions python/exceptions
+probability/outcomes	Outcomes and events	12	python/lists
+probability/not-or	Complement and union	12	probability/outcomes
+probability/counting-steps	The multiplication rule	12	probability/not-or
+probability/choosing	Combinations	12	probability/counting-steps
+probability/simulating	Simulation	11	probability/outcomes python/for python/calling
+probability/enumerating	Enumeration	12	probability/choosing probability/simulating python/comprehensions
+probability/two-way	Two-way tables	12	probability/not-or
+probability/given	Conditional probability	13	probability/two-way
+probability/and	The chain rule	12	probability/given probability/counting-steps
+probability/independence	Independence	13	probability/and
+probability/base-rates	Base rates	11	probability/and probability/given
+probability/traps	Conditioning on how you found out	13	probability/base-rates probability/enumerating
+probability/turning	Bayes' rule	12	probability/base-rates
+probability/odds	Odds	12	probability/turning
+probability/strength	Likelihood ratio	13	probability/odds
+probability/clues	Sequential updating	13	probability/strength probability/independence
+probability/many-hypotheses	Bayes with many hypotheses	11	probability/turning probability/clues python/dictionaries
+probability/fooled	Bad evidence	11	probability/clues probability/traps
+probability/distributions	Distributions	11	probability/many-hypotheses probability/enumerating
+probability/expectation	Expected value	12	probability/distributions
+probability/adding-averages	Linearity of expectation	12	probability/expectation
+probability/spread	Variance and standard deviation	12	probability/expectation
+probability/patterns	Common distributions	13	probability/spread probability/choosing probability/independence
+probability/large-numbers	The law of large numbers	12	probability/patterns probability/simulating
+probability/degrees	Degrees of belief and calibration	12	probability/large-numbers probability/turning
+probability/brier	The Brier score	12	probability/degrees probability/expectation
+probability/log-score	The logarithmic score	12	probability/brier
+probability/forecasts	Forecasting	12	probability/brier probability/base-rates probability/fooled
+probability/drawing	Bayesian networks	11	probability/and probability/independence
+probability/tables	Conditional probability tables	12	probability/drawing
+probability/asking	Inference in a network	13	probability/tables probability/given
+probability/separation	d-separation	14	probability/asking
+probability/explaining-away	Explaining away	12	probability/separation
+probability/building	Modelling with networks	11	probability/explaining-away probability/forecasts
+probability/causes	Causation and intervention	12	probability/separation probability/building
+probability/sentences	Probability of a sentence	12	probability/two-way fol/truth-table
+probability/worlds	Building a joint distribution	12	probability/sentences probability/independence
+probability/following	Uncertain premises	12	probability/worlds fol/validity
+probability/dutch-book	Coherence and the Dutch book	12	probability/worlds probability/expectation
+probability/quantifiers	Probability and quantifiers	12	probability/sentences fol/quantifier probability/counting-steps
+probability/if-given	Conditionals and conditional probability	11	probability/sentences probability/given fol/if
+probability/fuzzy	Fuzzy and many-valued logic	12	probability/sentences fol/truth-function
+probability/chancy-facts	Probabilistic facts	12	probability/sentences prolog/rules prolog/programs
+probability/chancy-rules	Probabilistic rules	11	probability/chancy-facts
+probability/evidence	Evidence in ProbLog	11	probability/chancy-rules probability/given
+probability/choices	Annotated disjunctions	11	probability/evidence probability/many-hypotheses prolog/arithmetic
+probability/people	Relational models	11	probability/choices probability/quantifiers prolog/recursion
+probability/bridge-model	A ProbLog model from start to end	11	probability/people probability/building
+probability/webppl	Generative models	12	probability/distributions probability/chancy-facts python/functions-as-values
+probability/conditioning	Conditioning a program	12	probability/webppl probability/evidence
+probability/repeating	Models with lists	11	probability/conditioning probability/patterns python/recursion
+probability/learning	Bayesian learning	12	probability/repeating probability/many-hypotheses probability/degrees
+probability/own-language	Enumerating the runs of a program	11	probability/conditioning python/recursion python/functions-as-values
+probability/own-language-2	Conditioning your own language	11	probability/own-language python/exceptions
+probability/lojban	Certainty in Lojban	12	probability/degrees lojban/evidentials lojban/attitudinals
+probability/capstone-build	Building a model of a real question	11	probability/building probability/bridge-model probability/forecasts
+probability/capstone-test	Testing a model	11	probability/capstone-build probability/brier probability/causes
+lojprob/decibans	Decibans	19	probability/odds probability/strength
+lojprob/rough-words	Rough words for belief	26	lojprob/decibans lojban/feeling-scales lojban/evidentials
+lojprob/exact	Your belief as a number	22	lojprob/decibans lojban/numbers lojban/evidentials
+lojprob/ranges	Loose numbers and ranges	21	lojprob/exact lojban/questions
+lojprob/claims	Belief as a claim	55	lojprob/exact lojban/events probability/given
+lojprob/weight	The weight of a clue	22	lojprob/claims probability/strength
+lojprob/updating	Updating by adding	17	lojprob/weight probability/turning
+lojprob/overlap	Overlapping clues	39	lojprob/updating probability/clues probability/independence
+lojprob/background	Weighed after the others	15	lojprob/overlap probability/given
+lojprob/chains	Three clues and more	13	lojprob/background lojban/connectives
+lojprob/counts	Counts and beliefs	37	lojprob/updating lojban/quantity probability/base-rates
+lojprob/traps	Grammatical and wrong	30	lojprob/chains lojprob/counts lojban/linked-places
+lojprob/aloud	Changing your mind aloud	28	lojprob/traps lojban/thinking

@@ -3,6 +3,7 @@ import { parseBarProof } from '../../logic/barproof';
 import { parse } from '../../logic/parse';
 import { print } from '../../logic/print';
 import type { DeckDef, LessonBlock } from '../../engine/types';
+import { Watch } from '../algo/Watch';
 import { PlayButtons } from '../audio/Speak';
 import { TruthTable } from '../logic/TruthTable';
 import { LessonProgram } from '../prolog/LessonProgram';
@@ -58,6 +59,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <pre className="commands">{b.code.join('\n')}</pre>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('watch' in b)
+          return (
+            <div key={i} className="code-block">
+              <Watch board={b.watch} states={b.states} />
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

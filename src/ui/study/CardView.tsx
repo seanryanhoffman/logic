@@ -34,6 +34,8 @@ const CodeView = lazy(() => python().then((m) => ({ default: m.CodeView })));
 const OutputView = lazy(() => python().then((m) => ({ default: m.OutputView })));
 const ArrangeView = lazy(() => python().then((m) => ({ default: m.ArrangeView })));
 const prob = () => import('./ProbCards');
+const TapView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.TapView })));
+const GrowthView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.GrowthView })));
 const NumberView = lazy(() => prob().then((m) => ({ default: m.NumberView })));
 const ChancesView = lazy(() => prob().then((m) => ({ default: m.ChancesView })));
 const NetworkView = lazy(() => prob().then((m) => ({ default: m.NetworkView })));
@@ -142,6 +144,10 @@ function Body(props: Props) {
       return <Suspense fallback={null}><OutputView {...props} card={card} /></Suspense>;
     case 'arrange':
       return <Suspense fallback={null}><ArrangeView {...props} card={card} /></Suspense>;
+    case 'tap':
+      return <Suspense fallback={null}><TapView {...props} card={card} /></Suspense>;
+    case 'growth':
+      return <Suspense fallback={null}><GrowthView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

@@ -1,10 +1,10 @@
 # What isn't done, weak spots, and what I'd do next
 
-Written at the end of M9 (2026-12-26), when everything on the brief's v1 list was built, and updated after M12. This is the honest list: what's missing, what could be wrong without a test noticing, and what I suggest for version 2.
+Written at the end of M9 (2026-12-26), when everything on the brief's v1 list was built, and updated after M14. This is the honest list: what's missing, what could be wrong without a test noticing, and what I suggest for version 2.
 
 ## NOT BUILT YET
 
-*The other courses.* Six courses are complete, first-order logic, Lojban, Prolog, Python, probability and Lojprob, plus the whole computer-skills lane. The design has 20 more, and each is its own milestone: algorithms and data structures come next (`PLAN.md`).
+*The other courses.* Seven courses are complete, first-order logic, Lojban, Prolog, Python, probability, Lojprob and algorithms, plus the whole computer-skills lane. The design has 19 more, and each is its own milestone: databases and SQL come next (`PLAN.md`).
 
 *Sync.* The code is finished and tested against a stand-in server, but it's switched off, because switching it on means adding two tables to your Supabase project. Until then each device has its own history. Move it by hand with Settings, Export backup on one device and Import backup on the other.
 
@@ -26,7 +26,7 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 *The learning settings.* Twenty new cards a day and an hour a session are the design's best guess from the research, not measured on you. After a month, look at the Progress page: if "recalled" is well under 85%, lower the new cards in Settings.
 
-*The Prolog, Python and probability lessons.* Every program and every result in them has been run in the real languages, and every chance was worked out by the tests, so those are right. The explanations around them were written by AI and checked by a second AI, not by a teacher. The Lojban translator at the end of Prolog covers a small piece of the language and says so.
+*The Prolog, Python, probability and algorithms lessons.* Every program and every result in them has been run in the real languages, and every chance was worked out by the tests, so those are right. The explanations around them were written by AI and checked by a second AI, not by a teacher. The Lojban translator at the end of Prolog covers a small piece of the language and says so.
 
 *The place quiz in Python.* It gets each place's description by cutting the dictionary's definition at the place numbers. That works for most words. A few definitions are written in another order, and the quiz leaves out only the ones where a piece is empty.
 
