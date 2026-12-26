@@ -24,6 +24,8 @@ A learning app for Lojban, logic, programming and the fields that connect them, 
 
 *Algorithms.* Lessons have drawings: press Next to go one step at a time, or use the arrow keys. Some cards ask you to do the steps yourself: tap the boxes or dots in order, and tap Undo if you slip. On program cards the app also counts the steps your program takes, and says so if the answer is right but too slow. In Lab, then Python, the number of steps is under each line you look at.
 
+*Databases.* On SQL cards, tap a table's name to see its rows, write your query and press Run and check. If it's wrong you see your table beside the right one. In Lab, then SQL, pick a database at the top: the library from the lessons, the Lojban dictionary, or your own reviews from this app. Every run works on a fresh copy, so you can delete anything there without harm. "How SQLite did it" shows how the search was done.
+
 *Probability.* Type a chance however you like: `1/6`, `0.25`, `30%`, or a sum such as `0.3 * 0.9`. Lab, then Probability, has a network builder: say what there is, what depends on what, and how likely each is, then ask, and tap a box to say what you know. ProbLog and WebPPL are there too.
 
 *Lojprob.* Lab, then Lojban, has a switch to Lojprob, your version of Lojban with words for certainty. Type a sentence and it says what you claimed in decibans, odds and percent. Type a whole change of mind and it adds up the clues and shows where the sum goes wrong. "Decibans, odds and chances" at the bottom is a slider for turning one into the other.

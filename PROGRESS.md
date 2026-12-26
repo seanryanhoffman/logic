@@ -1,6 +1,6 @@
 # Progress
 
-## WHERE THINGS STAND (2026-12-26, after M14)
+## WHERE THINGS STAND (2026-12-26, after M15)
 
 The design is approved (fourth draft, with an hour-long daily session; `BRIEF.md` Addendum 8). On 2026-12-19 Sean asked Claude to work on its own, take the recommended option wherever the plan says "needs Sean", and merge checked milestones to main (`BRIEF.md` Addendum 9). Those choices are marked "Claude (delegated)" in `docs/DESIGN.md`. `PLAN.md` holds the milestones. The app is live at https://seanryanhoffman.github.io/logic/ and Pages deploys from main.
 
@@ -34,6 +34,8 @@ M13, Lojprob, is done. Course 5L is complete: 19 lessons and 249 cards on saying
 
 M14, algorithms and data structures, is done. Course 6 is complete: 51 lessons and 378 cards, from counting steps to the problems nobody can solve fast, taught in Python after Erickson's Algorithms. The app counts a program's steps, so a program can be asked to be fast enough and not only right. Lessons have drawings to step through, and two new card types: do the algorithm yourself by tapping, and say how the work grows, then see it measured. The capstone is a study planner: name a concept, and it works out everything it needs, in order, split into days, from this app's own concept map. Tests make every step count, result and drawing again. Three AI passes read the course, two for mistakes and one as a learner. They found about 100 things, among them three wrong explanations, two questions with more than one right answer and about 15 programming cards whose tests a wrong program could pass; nearly all are fixed.
 
+M15, databases and SQL, is done. Course 7 is complete: 41 lessons and 270 cards, from a table as a predicate to questions put to the whole Lojban dictionary. The real SQLite runs inside the app, offline once used. Three new card types: write a query or a design, tap the rows a query keeps, and say what a query gives. A query is judged by the table it gives, on the data you see and again on changed data, so a lucky guess doesn't pass; a design has to take the good facts and refuse the bad ones. Mistakes are explained in plain English. In the project, seven cards can put the same question to Prolog and compare. The Lab has an SQL tab with the course's databases, the dictionary, and your own reviews to ask about (a copy, so nothing there can harm them). A second AI pass read every lesson and card and found about 100 things, among them some 20 cards where a wrong answer would have passed; nearly all are fixed, and those wrong answers are now refused. Fixed on the way: suggestions for misspelled column names didn't show on cards.
+
 ## OPEN ITEMS
 
 Waiting on Sean: switching sync on. The recommendation is to reuse his existing free Supabase project, which another of his apps uses, by adding two tables. That changes a live project of his, and two sign-in settings can only be changed in the Supabase dashboard, so it needs his go-ahead. The steps are in `docs/SYNC_SETUP.md`.
@@ -54,4 +56,4 @@ Known Lojprob limits: its sentences are AI-written and no fluent speaker has rea
 
 Known algorithms limits: the step counter sees calls and loops, not the work inside Python's own functions, so `x in a_list` counts as nothing; a lesson says so. The concept map the planner reads is a copy from 26 December 2026 of the first six courses, with rough times (five minutes a lesson, one a card).
 
-Next: M15, databases and SQL (Course 7). Sean asked for milestones to follow one another without a pause (2026-12-26).
+Next: M16, how computers work (Course 8). Sean asked for milestones to follow one another without a pause (2026-12-26).

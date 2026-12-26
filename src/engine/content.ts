@@ -9,6 +9,7 @@ import { ask as askNet, networkProblems, pathsBetween, query, type Network } fro
 import { evaluate } from '../prob/num';
 import { chancesProblem, numberAnswer } from '../prob/cards';
 import { splitCondition } from '../prob/worlds';
+import type { SqlTable } from '../sql/engine';
 import { clipName } from '../lang/audio';
 import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard, type PythonTest } from './types';
 
@@ -122,6 +123,12 @@ function givesErrors(g: unknown, what: string): string[] {
   });
 }
 
+const dbErrors = (c: { db?: unknown; with?: unknown }): string[] => [
+  ...(c.db === undefined || text(c.db) || lines(c.db) ? [] : ['db must be a name, or lines of SQL']),
+  ...(c.with === undefined || lines(c.with) ? [] : ['with must be lines of SQL']),
+];
+const sqlTable = (t: SqlTable | undefined): boolean => !!t && lines(t.columns) && Array.isArray(t.rows) && t.rows.every((r) => Array.isArray(r) && r.length === t.columns.length && r.every((c) => c === null || typeof c === 'number' || typeof c === 'string'));
+
 function checkBlock(b: LessonBlock, where: string): string[] {
   if (typeof b === 'string') return b.trim() ? [] : [`${where}: empty paragraph`];
   if (b && typeof b === 'object') {
@@ -156,6 +163,8 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every ask needs what it gives`];
     }
     const at = (e: string[]) => e.map((x) => `${where}: ${x}`);
+    if ('sql' in b) return at([...(lines(b.sql) ? [] : ['needs SQL']), ...dbErrors(b), ...((b.out ?? []).every(sqlTable) ? [] : ['out must be tables']), ...(b.error === undefined || text(b.error) ? [] : ['error must be text'])]);
+    if ('database' in b) return at([...dbErrors({ db: b.database }), ...(b.show === undefined || lines(b.show) ? [] : ['show must be names of tables'])]);
     if ('net' in b) {
       const e = netErrors(b.net);
       return at(e.length ? e : (b.asks ?? []).flatMap((q) => { try { return askNet(b.net, q) ? [] : [`${q}: what’s given can’t happen`]; } catch (x) { return [`${q}: ${(x as Error).message}`]; } }));
@@ -416,6 +425,32 @@ function checkCard(card: CardDef): string[] {
           e.push(...givesErrors(t?.gives, `test ${i + 1}`));
           for (const k of ['with', 'then'] as const) if (t?.[k] !== undefined && !lines(t[k])) e.push(`test ${i + 1}: ${k} must be lines of program`);
         });
+        break;
+      // SQL cards. Whether the solutions pass and the tables are what SQLite gives is proved by
+      // tests/sql-course.test.ts, which runs them all.
+      case 'sql':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.solution)) e.push('needs a solution');
+        e.push(...dbErrors(card));
+        if (card.starter !== undefined && !lines(card.starter)) e.push('starter must be lines of SQL');
+        if (card.others !== undefined && (!Array.isArray(card.others) || !card.others.length || !card.others.every(lines))) e.push('others must be lists of lines of SQL');
+        for (const k of ['show', 'without', 'uses'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be a list of names`);
+        if (card.checks !== undefined && (!Array.isArray(card.checks) || !card.checks.length || !card.checks.every((c) => text(c?.do)))) e.push('every check needs something to do');
+        if (card.twin !== undefined && !text(card.twin.ask)) e.push('twin needs a question to ask');
+        break;
+      case 'rows':
+        if (!lines(card.sql)) e.push('needs SQL');
+        if (!text(card.from)) e.push('needs from: the query that gives the rows to tap');
+        e.push(...dbErrors(card));
+        if (!sqlTable(card.data) || !card.data.rows.length) { e.push('needs data: the rows to tap'); break; }
+        if (new Set(card.data.rows.map((r) => r[0])).size !== card.data.rows.length) e.push('the first column has to tell the rows apart');
+        if (!Array.isArray(card.answer) || !card.answer.every((i) => Number.isInteger(i) && card.data.rows[i])) e.push('answer must be places of rows');
+        break;
+      case 'result':
+        if (!lines(card.sql)) e.push('needs SQL');
+        e.push(...dbErrors(card));
+        if (!text(card.answer)) e.push('needs an answer');
+        if (card.choices && (card.choices.length < 2 || !card.choices.every(text) || new Set(card.choices).size !== card.choices.length || !card.choices.includes(card.answer))) e.push('choices must differ and include the answer');
         break;
       // Language cards. Whether the Lojban parses, is in the dictionary and has audio is proved by
       // tests/lojban-course.test.ts, because the parser and dictionary are too large to load here.

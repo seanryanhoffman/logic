@@ -5,22 +5,25 @@ import { print } from '../logic/print';
 import type { Problem, ProofLineInput } from '../logic/proof';
 import { isTFL, signatureOf, type Formula } from '../logic/syntax';
 import { classify, entailsTFL, lettersOf } from '../logic/truth';
+import type { CourseDef, ReviewRecord } from '../engine/types';
+import type { SqlDraft } from './sql/SqlLab';
 import { KeyboardProvider, LogicInput } from './logic/keyboard';
 import { ProofEditor } from './logic/ProofEditor';
 import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
 
-type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'probability' | 'linux';
-const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['probability', 'Probability'], ['linux', 'Linux']];
+type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'sql' | 'probability' | 'linux';
+const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['sql', 'SQL'], ['probability', 'Probability'], ['linux', 'Linux']];
 
 // The sandbox (v86 and xterm) is large, so it loads only when the Linux tab is opened.
 const SandboxTerminal = lazy(() => import('../sandbox/SandboxTerminal').then((m) => ({ default: m.SandboxTerminal })));
 const PythonLab = lazy(() => import('./python/PythonLab').then((m) => ({ default: m.PythonLab })));
 const ProbLab = lazy(() => import('./prob/ProbLab').then((m) => ({ default: m.ProbLab })));
+const SqlLab = lazy(() => import('./sql/SqlLab').then((m) => ({ default: m.SqlLab })));
 const PrologLab = lazy(() => import('./prolog/PrologLab').then((m) => ({ default: m.PrologLab })));
 const LojbanLab = lazy(() => import('./lojban/LojbanLab').then((m) => ({ default: m.LojbanLab })));
 
 /** A workbench: check a sentence, test an argument, write a proof, write Lojban, or practise in the Linux sandbox. */
-export function LogicLab() {
+export function LogicLab({ records, courses }: { records: readonly ReviewRecord[]; courses: readonly CourseDef[] }) {
   const [tab, setTab] = useState<Tab>('sentence');
   const [sentence, setSentence] = useState('');
   const [premises, setPremises] = useState<string[]>(['']);
@@ -29,6 +32,7 @@ export function LogicLab() {
   const [lojban, setLojban] = useState('');
   const [program, setProgram] = useState<string | null>(null);
   const [script, setScript] = useState<string | null>(null);
+  const [query, setQuery] = useState<SqlDraft | null>(null);
   const [problem, setProblem] = useState<Problem | undefined>(undefined);
 
   const startProof = (p: Problem) => {
@@ -41,7 +45,7 @@ export function LogicLab() {
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog or Python, work with chances, or try things on the practice Linux computer.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python or SQL, work with chances, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {TABS.map(([t, name]) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
@@ -80,6 +84,11 @@ export function LogicLab() {
         {tab === 'python' && (
           <Suspense fallback={<p className="muted small">Loading…</p>}>
             <PythonLab value={script} onChange={setScript} />
+          </Suspense>
+        )}
+        {tab === 'sql' && (
+          <Suspense fallback={<p className="muted small">Loading…</p>}>
+            <SqlLab value={query} onChange={setQuery} records={records} courses={courses} />
           </Suspense>
         )}
         {tab === 'probability' && <Suspense fallback={<p className="muted small">Loading…</p>}><ProbLab /></Suspense>}

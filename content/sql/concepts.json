@@ -1,0 +1,541 @@
+[
+ {
+  "id": "sql/tables",
+  "title": "Table",
+  "summary": "A predicate as columns and rows: each row is one filling that makes it true.",
+  "decks": [
+   "tables"
+  ],
+  "needs": [
+   "fol/predicate",
+   "prolog/questions"
+  ]
+ },
+ {
+  "id": "sql/columns",
+  "title": "Choosing columns",
+  "summary": "What a query shows, taken from the rows or worked out from them.",
+  "decks": [
+   "columns"
+  ],
+  "needs": [
+   "sql/tables"
+  ]
+ },
+ {
+  "id": "sql/rows",
+  "title": "Choosing rows",
+  "summary": "WHERE keeps the rows that make a condition true.",
+  "decks": [
+   "rows"
+  ],
+  "needs": [
+   "sql/columns",
+   "fol/truth-function"
+  ],
+  "same": [
+   "prolog/questions"
+  ]
+ },
+ {
+  "id": "sql/text",
+  "title": "Matching text",
+  "summary": "LIKE with % and _, and functions that take text apart.",
+  "decks": [
+   "text"
+  ],
+  "needs": [
+   "sql/rows"
+  ]
+ },
+ {
+  "id": "sql/sorting",
+  "title": "Order",
+  "summary": "A table has no order of its own. ORDER BY gives one, and LIMIT cuts it.",
+  "decks": [
+   "sorting"
+  ],
+  "needs": [
+   "sql/rows"
+  ],
+  "same": [
+   "algorithms/sort-first"
+  ]
+ },
+ {
+  "id": "sql/null",
+  "title": "NULL",
+  "summary": "A gap. Comparing with it gives a third truth value, unknown.",
+  "decks": [
+   "null"
+  ],
+  "needs": [
+   "sql/rows"
+  ]
+ },
+ {
+  "id": "sql/join",
+  "title": "Join",
+  "summary": "The pairs of rows from two tables that satisfy a condition: a shared variable.",
+  "decks": [
+   "join"
+  ],
+  "needs": [
+   "sql/rows",
+   "prolog/variables"
+  ],
+  "same": [
+   "prolog/and"
+  ]
+ },
+ {
+  "id": "sql/keys",
+  "title": "Keys",
+  "summary": "A primary key says which row. A foreign key points at a row elsewhere.",
+  "decks": [
+   "keys"
+  ],
+  "needs": [
+   "sql/join"
+  ]
+ },
+ {
+  "id": "sql/three-tables",
+  "title": "Joining several tables",
+  "summary": "One more table for each arrow you follow.",
+  "decks": [
+   "three-tables"
+  ],
+  "needs": [
+   "sql/keys"
+  ]
+ },
+ {
+  "id": "sql/self-join",
+  "title": "A table with itself",
+  "summary": "Two names for one table: two variables over the same things.",
+  "decks": [
+   "self-join"
+  ],
+  "needs": [
+   "sql/join",
+   "fol/multiple-generality"
+  ],
+  "same": [
+   "prolog/different"
+  ]
+ },
+ {
+  "id": "sql/left-join",
+  "title": "Outer join",
+  "summary": "Keeps rows without a partner, with NULL in the empty places.",
+  "decks": [
+   "left-join"
+  ],
+  "needs": [
+   "sql/join",
+   "sql/null"
+  ]
+ },
+ {
+  "id": "sql/totals",
+  "title": "Aggregates",
+  "summary": "One value out of many rows: how many, the sum, the average, the smallest, the largest.",
+  "decks": [
+   "totals"
+  ],
+  "needs": [
+   "sql/rows",
+   "sql/null"
+  ],
+  "same": [
+   "prolog/counting"
+  ]
+ },
+ {
+  "id": "sql/groups",
+  "title": "Groups",
+  "summary": "One heap for each value, and one row for each heap.",
+  "decks": [
+   "groups"
+  ],
+  "needs": [
+   "sql/totals",
+   "sql/join"
+  ],
+  "same": [
+   "python/counting"
+  ]
+ },
+ {
+  "id": "sql/having",
+  "title": "Choosing groups",
+  "summary": "HAVING keeps heaps, as WHERE keeps rows.",
+  "decks": [
+   "having"
+  ],
+  "needs": [
+   "sql/groups"
+  ]
+ },
+ {
+  "id": "sql/case",
+  "title": "CASE",
+  "summary": "A value picked by conditions. Adding up a condition counts how often it holds.",
+  "decks": [
+   "case"
+  ],
+  "needs": [
+   "sql/groups"
+  ],
+  "same": [
+   "python/cases"
+  ]
+ },
+ {
+  "id": "sql/counting-traps",
+  "title": "Counting traps",
+  "summary": "Missing zeros, doubled rows, and averages of averages.",
+  "decks": [
+   "counting-traps"
+  ],
+  "needs": [
+   "sql/groups",
+   "sql/left-join"
+  ]
+ },
+ {
+  "id": "sql/subqueries",
+  "title": "Subquery",
+  "summary": "A question in brackets, standing where its answer is needed.",
+  "decks": [
+   "subqueries"
+  ],
+  "needs": [
+   "sql/totals"
+  ]
+ },
+ {
+  "id": "sql/exists",
+  "title": "EXISTS",
+  "summary": "There is, and there isn’t, as conditions in a query.",
+  "decks": [
+   "exists"
+  ],
+  "needs": [
+   "sql/subqueries",
+   "fol/quantifier"
+  ],
+  "same": [
+   "prolog/not"
+  ]
+ },
+ {
+  "id": "sql/all",
+  "title": "All, in SQL",
+  "summary": "There is none that isn’t: two negations around a “there is”.",
+  "decks": [
+   "all"
+  ],
+  "needs": [
+   "sql/exists",
+   "fol/quantifier-duality"
+  ]
+ },
+ {
+  "id": "sql/sets",
+  "title": "Set operations",
+  "summary": "UNION, INTERSECT and EXCEPT: or, and, and not, on whole answers.",
+  "decks": [
+   "sets"
+  ],
+  "needs": [
+   "sql/rows"
+  ],
+  "same": [
+   "python/sets"
+  ]
+ },
+ {
+  "id": "sql/with",
+  "title": "Naming the steps",
+  "summary": "WITH gives a step a name, so that a long query reads like a program.",
+  "decks": [
+   "with"
+  ],
+  "needs": [
+   "sql/subqueries"
+  ],
+  "same": [
+   "python/defining"
+  ]
+ },
+ {
+  "id": "sql/recursion",
+  "title": "Recursive queries",
+  "summary": "A start, and how to go on from what was found, until nothing new comes.",
+  "decks": [
+   "recursion"
+  ],
+  "needs": [
+   "sql/with",
+   "sql/sets"
+  ],
+  "same": [
+   "prolog/recursion"
+  ]
+ },
+ {
+  "id": "sql/windows",
+  "title": "Window functions",
+  "summary": "A rank, a running total or a neighbour’s value for every row, without squeezing the heap.",
+  "decks": [
+   "windows"
+  ],
+  "needs": [
+   "sql/groups",
+   "sql/with"
+  ]
+ },
+ {
+  "id": "sql/create",
+  "title": "Making tables",
+  "summary": "Columns with types, and rows put in by hand or by a query.",
+  "decks": [
+   "create"
+  ],
+  "needs": [
+   "sql/columns"
+  ],
+  "same": [
+   "prolog/remembering"
+  ]
+ },
+ {
+  "id": "sql/update",
+  "title": "Changing and deleting",
+  "summary": "Every row for which WHERE is true, without a question and without undo.",
+  "decks": [
+   "update"
+  ],
+  "needs": [
+   "sql/create",
+   "sql/rows"
+  ]
+ },
+ {
+  "id": "sql/constraints",
+  "title": "Constraints",
+  "summary": "Sentences the database keeps true, by refusing whatever would break them.",
+  "decks": [
+   "constraints"
+  ],
+  "needs": [
+   "sql/create",
+   "sql/keys",
+   "sql/null"
+  ]
+ },
+ {
+  "id": "sql/transactions",
+  "title": "Transaction",
+  "summary": "Several changes that count all together or not at all.",
+  "decks": [
+   "transactions"
+  ],
+  "needs": [
+   "sql/update"
+  ]
+ },
+ {
+  "id": "sql/one-place",
+  "title": "One fact in one place",
+  "summary": "A fact written down twice will one day contradict itself.",
+  "decks": [
+   "one-place"
+  ],
+  "needs": [
+   "sql/keys",
+   "sql/create"
+  ],
+  "same": [
+   "prolog/family-project"
+  ]
+ },
+ {
+  "id": "sql/many-to-many",
+  "title": "Many to many",
+  "summary": "A table in between, with one row for each pair.",
+  "decks": [
+   "many-to-many"
+  ],
+  "needs": [
+   "sql/constraints",
+   "sql/three-tables"
+  ],
+  "same": [
+   "fol/relations"
+  ]
+ },
+ {
+  "id": "sql/dependencies",
+  "title": "Functional dependency",
+  "summary": "A decides B if rows with the same A always have the same B. What decides should be a key.",
+  "decks": [
+   "dependencies"
+  ],
+  "needs": [
+   "sql/one-place"
+  ]
+ },
+ {
+  "id": "sql/story",
+  "title": "From a story to tables",
+  "summary": "Things, what decides what, how they relate, which rules, and then trying it on facts.",
+  "decks": [
+   "story"
+  ],
+  "needs": [
+   "sql/many-to-many",
+   "sql/dependencies"
+  ],
+  "same": [
+   "prolog/modelling"
+  ]
+ },
+ {
+  "id": "sql/changing-design",
+  "title": "Views and migrations",
+  "summary": "A query kept under a name, and moving full tables to a new design.",
+  "decks": [
+   "changing-design"
+  ],
+  "needs": [
+   "sql/story",
+   "sql/transactions"
+  ],
+  "same": [
+   "prolog/rules"
+  ]
+ },
+ {
+  "id": "sql/searching",
+  "title": "Scan and search",
+  "summary": "Reading every row, or going straight there through a sorted tree.",
+  "decks": [
+   "searching"
+  ],
+  "needs": [
+   "sql/keys",
+   "algorithms/big-o"
+  ],
+  "same": [
+   "algorithms/search-trees",
+   "algorithms/halving"
+  ]
+ },
+ {
+  "id": "sql/indexes",
+  "title": "Index",
+  "summary": "A sorted tree beside a table, for any column you search by.",
+  "decks": [
+   "indexes"
+  ],
+  "needs": [
+   "sql/searching",
+   "sql/exists"
+  ]
+ },
+ {
+  "id": "sql/from-python",
+  "title": "SQL from a program",
+  "summary": "A program sends the question and gets rows back as tuples.",
+  "decks": [
+   "from-python"
+  ],
+  "needs": [
+   "sql/update",
+   "python/tuples"
+  ]
+ },
+ {
+  "id": "sql/injection",
+  "title": "SQL injection",
+  "summary": "A value glued into a query turns into an order. Pass it separately.",
+  "decks": [
+   "injection"
+  ],
+  "needs": [
+   "sql/from-python"
+  ]
+ },
+ {
+  "id": "sql/dictionary",
+  "title": "The dictionary as tables",
+  "summary": "Words, places, short forms and parts, each fact once.",
+  "decks": [
+   "dictionary"
+  ],
+  "needs": [
+   "sql/dependencies",
+   "sql/text"
+  ],
+  "same": [
+   "prolog/word-relations"
+  ]
+ },
+ {
+  "id": "sql/families",
+  "title": "Word families",
+  "summary": "All compounds of a root, and what a compound is a kind of.",
+  "decks": [
+   "families"
+  ],
+  "needs": [
+   "sql/dictionary",
+   "sql/self-join",
+   "sql/with"
+  ]
+ },
+ {
+  "id": "sql/places",
+  "title": "Places, counted",
+  "summary": "How many places words have, and what leads to them.",
+  "decks": [
+   "places"
+  ],
+  "needs": [
+   "sql/dictionary",
+   "sql/groups"
+  ],
+  "same": [
+   "fol/jbo-place"
+  ]
+ },
+ {
+  "id": "sql/two-ways",
+  "title": "SQL and logic",
+  "summary": "Joins are shared variables, views are rules, and recursion goes beyond first-order logic.",
+  "decks": [
+   "two-ways"
+  ],
+  "needs": [
+   "sql/families",
+   "sql/recursion",
+   "sql/all"
+  ]
+ },
+ {
+  "id": "sql/dictionary-project",
+  "title": "Capstone: asking the dictionary",
+  "summary": "Larger questions, built step by step, and then your own.",
+  "decks": [
+   "dictionary-project"
+  ],
+  "needs": [
+   "sql/families",
+   "sql/places",
+   "sql/counting-traps"
+  ]
+ }
+]

@@ -1,5 +1,6 @@
 import type { Board, BoardState, Growth } from '../algo/board';
 import type { Network } from '../prob/network';
+import type { SqlTable } from '../sql/engine';
 
 // Core data types. The review log is the only source of truth for scheduling: every review is a
 // permanent record, and card schedules are recomputed from those records.
@@ -27,7 +28,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -389,6 +390,81 @@ export interface GrowthCard extends CardBase {
   explain?: string;
 }
 
+// SQL cards. The queries run in the real SQLite, in the app and in the tests (tests/sql-course.test.ts).
+// A database is named (a file in content/sql/files/) or given as the lines of SQL that build it.
+
+/** Something tried on the tables a learner made, after their SQL has run. */
+export interface SqlCheck {
+  /** A statement: facts to put in, or a question whose answer has to be the one the solution gives. */
+  do: string;
+  /** It has to be refused by a rule of the tables. */
+  refused?: true;
+  /** The most steps (SQLite's own count) it may take. */
+  most?: number;
+  /** What's behind it, said when it goes wrong. */
+  why?: string;
+}
+
+/** Write a query, or statements that make or change tables. Right when the tables come out as the solution's do. */
+export interface SqlCard extends CardBase {
+  kind: 'sql';
+  prompt: string;
+  db?: string | string[];
+  /** SQL that changes the data before it's shown. */
+  with?: string[];
+  /** Other data to try the answer on: lines that change the database further. Without them a lucky guess could pass. */
+  others?: string[][];
+  /** Tables whose rows are shown from the start. */
+  show?: string[];
+  starter?: string[];
+  solution: string[];
+  /** The rows have to come in this order. */
+  ordered?: true;
+  /** The columns have to be called what the solution calls them. */
+  headings?: true;
+  /** For SQL that changes things: a question that shows whether it did. */
+  after?: string;
+  checks?: SqlCheck[];
+  /** Words that may not, or have to, be used. */
+  without?: string[];
+  uses?: string[];
+  hint?: string;
+  explain?: string;
+  /** The same question for Prolog, over the same facts. The tests compare the two answers. */
+  twin?: { rules?: string[]; ask: string; /** Its variables in the order of the SQL's columns, if that isn't the order in which they first come. */ show?: string[] };
+}
+
+/** Tap the rows of a table that a query keeps. */
+export interface RowsCard extends CardBase {
+  kind: 'rows';
+  prompt?: string;
+  db?: string | string[];
+  with?: string[];
+  /** The query that gives the rows to tap; its first column tells them apart. */
+  from: string;
+  /** The query to read. Its first column says which rows it keeps. */
+  sql: string[];
+  /** What `from` gives, and the places of the rows that are kept, as SQLite says. */
+  data: SqlTable;
+  answer: number[];
+  /** Other tables the query looks at, shown beside it. */
+  show?: string[];
+  explain?: string;
+}
+
+/** Say what a query gives (`resultOf` in sql/explain.ts), typed or picked. */
+export interface ResultCard extends CardBase {
+  kind: 'result';
+  prompt?: string;
+  db?: string | string[];
+  with?: string[];
+  sql: string[];
+  answer: string;
+  choices?: string[];
+  show?: string[];
+  explain?: string;
+}
+
 // Probability cards. The sums are worked out exactly by the app (src/prob/), and every network is
 // worked out again in ProbLog and WebPPL by tests/probability-course.test.ts.
 
@@ -502,7 +578,10 @@ export type CardDef =
   | OutputCard
   | ArrangeCard
   | TapCard
-  | GrowthCard;
+  | GrowthCard
+  | SqlCard
+  | RowsCard
+  | ResultCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -528,6 +607,10 @@ export type LessonBlock =
   | { watch: Board; states: BoardState[]; by: string[]; note?: string }
   /** `folded`: code from earlier lessons that runs first, shown only when asked for. */
   | { python: string[]; folded?: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string }
+  /** Some SQL with what it gives, or the error it stops with; the learner can change it and run it. */
+  | { sql: string[]; db?: string | string[]; with?: string[]; out?: SqlTable[]; error?: string; note?: string }
+  /** The tables of a database with their first rows, or only some of them. */
+  | { database: string | string[]; show?: string[]; note?: string }
   /** A network, drawn, with its tables, and questions put to it ("rain | wet"); the app works out the answers. */
   | { net: Network; asks?: string[]; tables?: boolean; note?: string }
   /** A small table; the first row is the headings. */

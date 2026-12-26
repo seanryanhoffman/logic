@@ -132,7 +132,7 @@ export function App() {
       return <>{bar('home')}<UnitCheck course={course} unit={screen.unit} onExit={back} onSkip={async () => { await skipUnit(course.id, screen.unit, true); back(); void sync.syncNow(); }} /></>;
     }
     case 'lab':
-      return <>{bar('lab')}<LogicLab /></>;
+      return <>{bar('lab')}<LogicLab records={data.records} courses={COURSES} /></>;
     case 'map':
       return <>{bar('map')}<MapScreen data={data} courses={COURSES} /></>;
     case 'progress':

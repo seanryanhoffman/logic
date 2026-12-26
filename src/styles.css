@@ -406,6 +406,7 @@ a.button { text-decoration: none; }
 /* Prolog */
 .source, .source code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .logic-input textarea.source { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; line-height: 1.5; tab-size: 4; white-space: pre; overflow-x: auto; }
+.logic-input textarea.source.wrap { white-space: pre-wrap; field-sizing: content; max-height: 60vh; }
 code.source { font-size: 14.5px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .front code.source { font-size: 17px; }
 .c-var { color: var(--accent); }
@@ -588,3 +589,36 @@ textarea[data-testid='update-input'] { field-sizing: content; max-height: 60vh; 
 .measured td:last-child { width: 100%; }
 .measure { display: inline-block; width: 45%; height: 8px; margin-right: 10px; vertical-align: middle; }
 .measure span { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--chart); }
+
+/* SQL */
+table.data { border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+table.data th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); white-space: nowrap; }
+table.data th, table.data td { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data td { min-width: 1.5rem; max-width: 17rem; overflow-wrap: break-word; }
+table.data .n { text-align: right; }
+table.data .null { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; }
+table.data.tapped { width: 100%; }
+table.data.tapped tbody tr { cursor: pointer; }
+table.data.tapped td { padding-top: 9px; padding-bottom: 9px; }
+table.data tr > :first-child { padding-left: 10px; }
+table.data .row-pick { min-height: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; }
+table.data tr.on td { background: rgba(90, 170, 232, 0.16); }
+table.data tr.on td:first-child { box-shadow: inset 3px 0 0 var(--blue); }
+table.data tr.kept td { background: rgba(124, 201, 154, 0.13); }
+table.data tr.kept td:first-child { box-shadow: inset 3px 0 0 var(--green); }
+table.data tr.kept.missed td { border-top: 1px dashed var(--green); border-bottom: 1px dashed var(--green); }
+table.data tr.wrongly td { color: var(--warm); }
+table.data tr.wrongly td:first-child { box-shadow: inset 3px 0 0 var(--warm); }
+table.data tr.left td { color: var(--muted); }
+.db { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; }
+.db-table { padding: 0 12px; margin: 0; }
+.db-table + .db-table { border-top: 1px solid var(--line); }
+.db-table summary { padding: 9px 0; font-size: 14.5px; line-height: 1.45; }
+.db-table[open] { padding-bottom: 10px; }
+.db-table .cols { color: var(--ink2); overflow-wrap: anywhere; }
+.db-table .key-col { text-decoration: underline; text-underline-offset: 3px; }
+.db-table .table-wrap { margin-top: 0; }
+.two-tables { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+.two-tables > div { min-width: 0; max-width: 100%; }
+.logic-input select { font: 16px var(--sans); min-height: 2.5rem; padding: 0.3rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); max-width: 100%; }
+pre.commands.sql { white-space: pre-wrap; overflow-wrap: anywhere; }

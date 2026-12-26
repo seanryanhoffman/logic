@@ -33,6 +33,10 @@ const python = () => import('./PythonCards');
 const CodeView = lazy(() => python().then((m) => ({ default: m.CodeView })));
 const OutputView = lazy(() => python().then((m) => ({ default: m.OutputView })));
 const ArrangeView = lazy(() => python().then((m) => ({ default: m.ArrangeView })));
+const sql = () => import('./SqlCards');
+const SqlView = lazy(() => sql().then((m) => ({ default: m.SqlView })));
+const RowsView = lazy(() => sql().then((m) => ({ default: m.RowsView })));
+const ResultView = lazy(() => sql().then((m) => ({ default: m.ResultView })));
 const prob = () => import('./ProbCards');
 const TapView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.TapView })));
 const GrowthView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.GrowthView })));
@@ -148,6 +152,12 @@ function Body(props: Props) {
       return <Suspense fallback={null}><TapView {...props} card={card} /></Suspense>;
     case 'growth':
       return <Suspense fallback={null}><GrowthView {...props} card={card} /></Suspense>;
+    case 'sql':
+      return <Suspense fallback={null}><SqlView {...props} card={card} /></Suspense>;
+    case 'rows':
+      return <Suspense fallback={null}><RowsView {...props} card={card} /></Suspense>;
+    case 'result':
+      return <Suspense fallback={null}><ResultView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

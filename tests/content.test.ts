@@ -87,7 +87,8 @@ describe('content validator', () => {
   const ROW = { kind: 'tap', prompt: 'Which boxes?', board: { row: ['3', '8', '9'] }, state: { marks: { low: '0', high: '3' }, off: ['0'] }, answers: [['1', '2'], ['2', '1']], by: ["answers = [['1', '2'], ['2', '1']]"] };
   const TREE = { tree: { id: '+', kids: [{ id: '2' }, { id: '3', on: 'b' }] } };
   const GRAPH = { graph: { at: { A: [0, 0], B: [1, 0] }, links: [['A', 'B', '7']] } };
-  const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'], call: 'f(list(range(n)))', size: 'the length of the list', choices: ['log n', 'n', 'n²'], answer: 'n', measured: [[10, 11], [20, 21], [40, 41], [80, 81]] };
+  const SQL_ROWS = { kind: 'rows', db: ['CREATE TABLE a (x INTEGER);'], from: 'SELECT x FROM a', sql: ['SELECT x FROM a WHERE x > 1;'], data: { columns: ['x'], rows: [[1], [2]] }, answer: [1] };
+const GROWTH = { kind: 'growth', program: ['def f(xs):', '    for x in xs: pass'], call: 'f(list(range(n)))', size: 'the length of the list', choices: ['log n', 'n', 'n²'], answer: 'n', measured: [[10, 11], [20, 21], [40, 41], [80, 81]] };
   it('accepts one good card of every checked kind', () => {
     const cards = [
       { kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 1 },
@@ -131,8 +132,18 @@ describe('content validator', () => {
       { kind: 'tap', prompt: 'Preorder?', board: TREE, answers: [['+', '2', '3']], by: ["answers = [['+', '2', '3']]"] },
       { kind: 'tap', prompt: 'Which box?', board: { cells: [['1', '2'], ['3', '4']] }, answers: [['1,0']], by: ["answers = [['1,0']]"] },
       GROWTH,
+      { kind: 'sql', prompt: 'Who?', db: 'library', others: [['DELETE FROM loan;']], solution: ['SELECT name FROM person;'] },
+      { kind: 'sql', prompt: 'Make it.', solution: ['CREATE TABLE a (n INTEGER);'], checks: [{ do: 'INSERT INTO a VALUES (1)' }] },
+      SQL_ROWS,
+      { kind: 'result', sql: ['SELECT 1;'], answer: '1' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
+    expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
+    expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], others: ['DELETE FROM a'] })).toMatch(/lists of lines/);
+    expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], checks: [{}] })).toMatch(/something to do/);
+    expect(withCard({ ...SQL_ROWS, answer: [2] })).toMatch(/places of rows/);
+    expect(withCard({ ...SQL_ROWS, data: { columns: ['x'], rows: [[1], [1]] } })).toMatch(/tell the rows apart/);
+    expect(withCard({ kind: 'result', sql: ['SELECT 1;'], answer: '1', choices: ['2', '3'] })).toMatch(/include the answer/);
   });
 
   it('catches wrong answers and broken content in checked kinds', () => {
@@ -201,6 +212,9 @@ describe('content validator', () => {
     expect(withCard({ kind: 'independent', net: { vars: [{ id: 'a', p: ['0.5'] }, { id: 'b', parents: ['a'], p: ['0.5', '0.5'] }] }, about: ['a', 'b'] })).toMatch(/numbers don’t move/);
     expect(withCard({ kind: 'model', lang: 'problog', prompt: 'x', tests: [{ gives: { a: '2' } }], solution: ['a.'] })).toMatch(/has chance 2/);
     const ask = { kind: 'basic', front: 'Q', back: 'A' };
+    expect(withCard(ask, [{ sql: ['SELECT 1;'], out: [{ columns: ['1'], rows: [[1]] }] }, { database: 'library', show: ['book'] }])).toBe('');
+    expect(withCard(ask, [{ sql: ['SELECT 1;'], out: [{ columns: ['1'], rows: [[1, 2]] }] }])).toMatch(/must be tables/);
+    expect(withCard(ask, [{ sql: [] }])).toMatch(/needs SQL/);
     expect(withCard(ask, [{ net: NET, asks: ['rain | wet'] }, { grid: [['a'], ['1']] }, { sum: '1/2 + 1/4' }, { problog: ['0.5::a.'], gives: { a: '1/2' } }])).toBe('');
     expect(withCard(ask, [{ net: NET, asks: ['rain | snow'] }])).toMatch(/nothing called/);
     expect(withCard(ask, [{ sum: '1/0' }])).toMatch(/divides by zero/);

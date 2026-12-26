@@ -969,6 +969,118 @@ section('Algorithms (phone)', async () => {
   await c.close();
 });
 
+section('SQL (phone)', async () => {
+  const { c, p } = await seededPhone('sql', ['rows/mixed', 'text/substr', 'null/and-false', 'left-join/never', 'constraints/make-room', 'indexes/index-rafsi', 'families/both'].map((x) => `sql/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const sql = p.getByTestId('sql-input');
+  const go = p.getByRole('button', { name: 'Run and check' });
+  const next = async (n) => { await p.getByRole('button', { name: /Good|Hard/ }).first().click(); await p.getByText(new RegExp(`^${n} done`)).waitFor(); };
+
+  // Tap the rows a query keeps: one too many, then taken back.
+  const row = (name) => p.locator('table.tapped tbody tr').filter({ hasText: name });
+  for (const n of ['Ann', 'Cleo', 'Ben', 'Eva', 'Ben']) await row(n).click();
+  await shot(p, '83-sql-rows-phone');
+  await p.getByRole('button', { name: 'Check 3 rows' }).click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, 'the rows a query keeps can be tapped');
+  await next(1);
+
+  // What does it give: typed, and picked wrong.
+  await p.getByTestId('result-input').fill('lam');
+  await p.getByRole('button', { name: 'Check' }).click();
+  await feedback.getByText('Right.').waitFor();
+  await next(2);
+  await p.getByRole('group', { name: 'Choices' }).getByRole('button').filter({ hasText: 'NULL' }).click();
+  await feedback.getByText('Not quite.').waitFor();
+  check(true, '"what does it give" cards are graded, typed and picked');
+  await p.getByRole('button', { name: /Again/ }).click();
+
+  // A query: a slip that SQLite points out, a wrong table, one that only fits these rows, then right.
+  await sql.fill('SELECT nam FROM person');
+  await go.click();
+  await p.getByText(/Do you mean name\?/).waitFor({ timeout: 30_000 });
+  check(true, 'a mistake in SQL is explained in plain English');
+  await sql.fill('SELECT name FROM person');
+  await go.click();
+  await problem.getByText('5 rows too many.').waitFor();
+  await shot(p, '84-sql-wrong-phone');
+  await sql.fill("SELECT name FROM person WHERE name = 'Eva'");
+  await go.click();
+  await problem.getByText(/1 row missing/).waitFor();
+  check(true, 'an answer that only fits the rows shown is caught by other data');
+  await sql.fill('SELECT name FROM person\nWHERE NOT EXISTS (SELECT 1 FROM loan WHERE loan.person = person.id)');
+  await go.click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, 'a query is judged by its table, not by its wording');
+  await p.getByRole('button', { name: /Good|Hard/ }).first().click();
+
+  // A design that lets a bad fact in.
+  await sql.fill('CREATE TABLE room (name TEXT UNIQUE NOT NULL, seats INTEGER)');
+  await go.click();
+  await problem.getByText(/should be refused/).waitFor();
+  await shot(p, '85-sql-design-phone');
+  await sql.fill('CREATE TABLE room (name TEXT UNIQUE NOT NULL, seats INTEGER CHECK (seats > 0))');
+  await go.click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, 'a design is tried on facts that should and shouldn’t go in');
+  await p.getByRole('button', { name: /Good|Hard/ }).first().click();
+
+  // An index on the wrong column, then on the right one.
+  await sql.fill('CREATE INDEX i ON rafsi (rafsi)');
+  await go.click();
+  await problem.getByText(/still takes/).waitFor({ timeout: 30_000 });
+  await sql.fill('CREATE INDEX i ON rafsi (word)');
+  await go.click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, 'an index has to make the search faster');
+  await p.getByRole('button', { name: /Good|Hard/ }).first().click();
+
+  // The dictionary, and the same question put to Prolog.
+  await sql.fill("SELECT word, gloss FROM word\nWHERE word IN (SELECT compound FROM part WHERE word = 'djacu')\n  AND word IN (SELECT compound FROM part WHERE word = 'pluta')");
+  await go.click();
+  await feedback.getByText('Right.').waitFor();
+  await p.getByRole('button', { name: 'Ask Prolog too' }).click();
+  await p.getByTestId('twin').getByText(/same/).waitFor({ timeout: 60_000 });
+  await shot(p, '86-sql-prolog-phone');
+  check(true, 'Prolog gives the same answer over the same facts');
+  await p.getByRole('button', { name: /Good|Hard|Easy/ }).first().click();
+
+  // A lesson, and a lesson’s query changed; then the Lab with the learner’s own reviews, offline.
+  await p.reload();
+  await p.getByRole('button', { name: /^Databases and SQL/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: Joining two tables', exact: true }).click();
+  await p.getByRole('cell', { name: 'Frankenstein' }).first().waitFor();
+  await shot(p, '87-sql-lesson-phone');
+  await p.getByRole('button', { name: 'Try it' }).first().click();
+  await sql.fill('SELECT count(*) AS pairs FROM book JOIN author');
+  await p.getByRole('button', { name: 'Run', exact: true }).click();
+  await p.getByTestId('reply').getByRole('cell', { name: '120', exact: true }).waitFor();
+  check(true, '"Try it" runs a lesson’s query, changed or not');
+
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'SQL' }).click();
+  await p.getByTestId('database-pick').selectOption('reviews');
+  await sql.fill("SELECT lesson, rating FROM review JOIN card ON card.id = review.card WHERE card.id = 'sql/null/and-false'");
+  await p.getByRole('button', { name: 'Run', exact: true }).click();
+  await p.getByRole('cell', { name: 'When it isn’t known' }).waitFor({ timeout: 30_000 });
+  check((await p.getByRole('row').filter({ hasText: 'When it isn’t known' }).getByRole('cell').last().textContent()) === '1', 'the Lab can ask about your own reviews, offline');
+  await sql.fill('DELETE FROM review;\nSELECT count(*) AS left FROM review');
+  await p.getByRole('button', { name: 'Run', exact: true }).click();
+  await p.getByRole('cell', { name: '0', exact: true }).waitFor();
+  await sql.fill('SELECT course, count(*) AS reviews\nFROM review JOIN card ON card.id = review.card\nGROUP BY course\nORDER BY reviews DESC');
+  await p.getByRole('button', { name: 'Run', exact: true }).click();
+  await p.getByRole('cell', { name: 'First-order logic' }).waitFor();
+  await shot(p, '88-sql-lab-phone');
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'deleting in the Lab touches only a copy, and it fits a phone');
+  await c.close();
+});
+
 section('Probability (phone)', async () => {
   const { c, p } = await seededPhone('probability', ['base-rates/burglar', 'separation/two-paths', 'building/plant', 'sentences/first-table', 'evidence/test', 'conditioning/repair'].map((x) => `probability/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

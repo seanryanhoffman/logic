@@ -240,6 +240,18 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *Why it works.* Every algorithm comes with the reason that it's right, usually a statement that stays true each time round the loop. That's the reasoning of Course 1, and Course 15 turns it into proofs.
 
+## COURSE 7 SYLLABUS: DATABASES AND SQL
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9. It fills in the outline of Course 7 and changes nothing in it.
+
+*Where it starts and ends.* It starts from the idea you already have: a predicate with places is a table with columns, and each fact is a row. It ends with the Lojban dictionary in a database of its own, asked about word families and place structures, with every answer checked against Prolog. 41 lessons. The lessons and exercises are ours; the course page links to Select Star SQL and to SQLite's own documentation for more.
+
+*Unit outline.* Unit 1, asking a table: tables as predicates, choosing columns, choosing rows, text, putting in order, what NULL means. Unit 2, several tables: joining, keys, three tables at once, a table with itself, rows without a partner. Unit 3, counting: adding up, groups, choosing groups, cases, counting traps. Unit 4, questions inside questions: a query in a query, "there is" and "there isn't", "all", putting results together, naming the steps, rules that use themselves, rows compared with their neighbours. Unit 5, making and changing: making tables, putting in and changing rows, rules the database keeps, all or nothing. Unit 6, designing: one fact in one place, many to many, what decides what, from a story to tables, changing a design later. Unit 7, in real use: how a search is done, indexes, a database from Python, text that turns into orders (SQL injection). Unit 8, the project: the dictionary as tables, word families, places, and the same questions put to Prolog.
+
+*How you practise.* The app runs the real SQLite, offline. You write queries, tap the rows a query keeps, and say what a query gives before seeing it. A query is judged by its table, not by its wording: the app runs yours and a model answer on the same data, then again on other data, so a lucky guess doesn't pass. When you design tables, the app tries to put facts in them: the good ones must go in and the bad ones must be refused. The first unit's idea returns all the way through: `EXISTS` is "there is", `NOT EXISTS` twice is "all", a join is a shared variable, and NULL gives a third truth value.
+
+*In the Lab.* An SQL tab with the course's databases, the Lojban dictionary, and your own reviews from this app, as tables you can ask. It works on a copy, so nothing you do there can touch the review log.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

@@ -140,6 +140,18 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M15 DETAILS
+
+*The engine.* The real SQLite (`@sqlite.org/sqlite-wasm`, 3.55) runs in a worker (`src/sql/`), offline once used. Every run starts on a fresh copy of its database, with foreign keys on. A query stops after 30 million of SQLite's own steps, and the step count is shown and can be limited by a card.
+
+*New card kinds.* `sql` (write a query, or statements that make or change tables), `rows` (tap the rows a query keeps) and `result` (say what a query gives). A query is judged by its table, on the data shown and again on changed data. A design is judged by facts it must take and facts it must refuse. Some `sql` cards have a `twin`, the same question for Prolog over the same facts. Lessons have `sql` and `database` blocks.
+
+*The databases.* `content/sql/files/`: a small library, a family, and the Lojban dictionary as four tables, made by `scripts/build-sql-files.mjs`, with 7,395 compounds taken apart into their parts.
+
+*The course.* `content/sql/course.json`: 41 lessons and 270 cards in eight units, ending with questions to the dictionary. `tests/sql-course-*.test.ts` run every query, every Python card and every Prolog twin again.
+
+*The Lab.* An SQL tab with those databases and your own reviews (`src/sql/reviews.ts` makes a copy as SQL; the log is never touched).
+
 ## M14 DETAILS
 
 *Counting steps.* The Python runner counts one step for each call and each time a loop goes back to its top (`_steps` in `src/python/driver.py`), the same on every device. Lessons get at it with `from counting import steps`; a test of a `code` card can set a limit (`most`), and a card can forbid names (`without`).
