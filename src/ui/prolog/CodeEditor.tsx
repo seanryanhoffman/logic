@@ -2,6 +2,9 @@ import { useLayoutEffect, useRef } from 'react';
 
 const PROGRAM_KEYS = [':-', ',', '.', '(', ')', '[', '|', ']', '_', '=', '\\+', '-->'];
 const QUESTION_KEYS = ['(', ')', ',', '[', '|', ']', '_', '=', '\\+'];
+const TAB = '⇥';
+const PYTHON_KEYS = [TAB, ':', '=', '(', ')', '[', ']', "'", '"', '_', '#', '{', '}', '+', '-', '*', '/', '%', '<', '>'];
+const PYTHON_LINE_KEYS = ['(', ')', '[', ']', "'", '"', '_', '.', '=', '{', '}', ':'];
 
 interface Props {
   value: string;
@@ -12,10 +15,11 @@ interface Props {
   onEnter?: () => void;
   placeholder?: string;
   minRows?: number;
+  lang?: 'prolog' | 'python';
 }
 
 /** A plain code box with a row of the signs a phone keyboard hides. A new line keeps its indent. */
-export function CodeEditor({ value, onChange, label, testId, onEnter, placeholder, minRows = 4 }: Props) {
+export function CodeEditor({ value, onChange, label, testId, onEnter, placeholder, minRows = 4, lang = 'prolog' }: Props) {
   const box = useRef<HTMLTextAreaElement>(null);
   const caret = useRef<number | null>(null);
   useLayoutEffect(() => {
@@ -32,7 +36,25 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
     caret.current = at + text.length;
     onChange(value.slice(0, at) + text + value.slice(el.selectionEnd));
   };
+  /** Python's lines begin where they belong: Tab goes in a step, Backspace at the start of a line comes out one. */
+  const pythonKey = (e: React.KeyboardEvent): boolean => {
+    const el = box.current!;
+    const before = value.slice(0, el.selectionStart).split('\n').pop()!;
+    if (e.key === 'Tab' && !e.shiftKey && !onEnter) insert(' '.repeat(4 - (before.length % 4)));
+    else if (e.key === 'Backspace' && el.selectionStart === el.selectionEnd && before && !before.trim()) {
+      const n = before.length % 4 || 4;
+      caret.current = el.selectionStart - n;
+      onChange(value.slice(0, el.selectionStart - n) + value.slice(el.selectionStart));
+    } else if (e.key === 'Enter' && !onEnter) {
+      const indent = /^ */.exec(before)![0];
+      const text = before.replace(/#.*$/, '').trimEnd();
+      insert(`\n${/[:([{]$/.test(text) ? `${indent}    ` : /^\s*(return|break|continue|pass|raise)\b/.test(text) ? indent.slice(4) : indent}`);
+    } else return false;
+    e.preventDefault();
+    return true;
+  };
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (lang === 'python' && !e.nativeEvent.isComposing && pythonKey(e)) return;
     if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
     if (onEnter) {
       e.preventDefault();
@@ -50,20 +72,20 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
       <label className="logic-input">
         <span>{label}</span>
         <textarea
-          ref={box} data-testid={testId} className="prolog" value={value} placeholder={placeholder}
+          ref={box} data-testid={testId} className="source" value={value} placeholder={placeholder}
           rows={onEnter ? 1 : Math.max(minRows, value.split('\n').length + 1)}
           autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
           onChange={(e) => onChange(tidyQuotes(e.target.value))} onKeyDown={onKeyDown}
         />
       </label>
       <div className="sandbox-keys" role="toolbar" aria-label={`Signs for ${label.toLowerCase()}`}>
-        {(onEnter ? QUESTION_KEYS : PROGRAM_KEYS).map((k) => (
-          <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => insert(k === ':-' || k === '-->' ? ` ${k} ` : k)}>{k}</button>
+        {(lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS).map((k) => (
+          <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} aria-label={k === TAB ? 'Indent' : undefined} onClick={() => insert(k === TAB ? '    ' : k === ':-' || k === '-->' ? ` ${k} ` : k)}>{k}</button>
         ))}
       </div>
     </div>
   );
 }
 
-/** Phones turn straight quotes into curly ones, which Prolog can't read. */
+/** Phones turn straight quotes into curly ones, which neither language can read. */
 const tidyQuotes = (s: string) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/—/g, '--');

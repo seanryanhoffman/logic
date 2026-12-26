@@ -5,6 +5,7 @@ import { makeBackup, parseBackup } from '../engine/backup';
 import type { SyncController } from '../sync/useSync';
 import type { AppData } from './App';
 import { SyncPanel } from './SyncPanel';
+import { saveFile } from './saveFile';
 
 interface Props {
   data: AppData;
@@ -36,14 +37,7 @@ export function SettingsScreen({ data, store, onChanged, sync }: Props) {
 
   function exportBackup() {
     const backup = makeBackup(data.records, data.practice, data.settings);
-    const blob = new Blob([JSON.stringify(backup, null, 1)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `logic-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+    saveFile(`logic-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(backup, null, 1), 'application/json');
     setMessage({ kind: 'ok', text: `Exported ${backup.reviews.length} reviews${backup.practice.length ? ` and ${backup.practice.length} practice entries` : ''}.` });
   }
 

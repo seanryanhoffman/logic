@@ -27,7 +27,7 @@ function check(cond, what) {
 }
 
 async function waitForServer() {
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 300; i++) {
     try {
       if ((await fetch(URL)).ok) return;
     } catch {}
@@ -435,7 +435,7 @@ section('model cards, Lojban and the map (phone)', async () => {
   await p.getByRole('button', { name: '← Map' }).click();
   check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
   await p.getByRole('button', { name: 'All subjects' }).click();
-  await p.getByRole('button', { name: /^4\. Python, not built yet/ }).click();
+  await p.getByRole('button', { name: /^5\. Probability.*, not built yet/ }).click();
   check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
   if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
   await c.close();
@@ -770,6 +770,120 @@ section('Prolog (phone)', async () => {
   await c.close();
 });
 
+section('Python (phone)', async () => {
+  const { c, p } = await seededPhone('python', ['python/text/fstring', 'python/mistakes/stops-at', 'python/returning/fix-return', 'python/if/arrange-if', 'python/glosser-data/find-english'], scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const program = p.getByTestId('program-input');
+  const problem = p.getByTestId('test-problem');
+  const feedback = p.getByTestId('feedback');
+  const tests = p.getByRole('button', { name: 'Run the tests' });
+  const next = async (n) => { await p.getByRole('button', { name: /Good|Hard/ }).first().click(); await p.getByText(new RegExp(`^${n} done`)).waitFor(); };
+
+  // What does it print: typed, and picked.
+  await p.getByTestId('output-input').fill('3 plus 1 is 4');
+  await p.getByRole('button', { name: 'Check' }).click();
+  await feedback.getByText('Right.').waitFor();
+  await next(1);
+  await p.getByRole('group', { name: 'Choices' }).getByRole('button').filter({ hasText: /^aNameError$|^a\s*NameError$/ }).click();
+  await feedback.getByText('Right.').waitFor();
+  check(true, '"what does it print" cards are graded, typed and picked');
+  await shot(p, '53-python-output-phone');
+  await next(2);
+
+  // A program: unreadable, printing instead of returning, then right.
+  await program.fill('def cube(n)\n    return n ** 3');
+  await tests.click();
+  await p.getByTestId('program-notes').getByText(/colon/).waitFor({ timeout: 40_000 });
+  check(true, 'a missing colon is explained in plain English');
+  await program.fill('def cube(n):\n    print(n ** 3)');
+  await tests.click();
+  await problem.getByText(/prints its answer but/).waitFor({ timeout: 10_000 });
+  await shot(p, '54-python-code-phone');
+  await program.fill('');
+  await program.pressSequentially('def cube(n):');
+  await program.press('Enter');
+  await program.pressSequentially('return n ** 3');
+  check((await program.inputValue()) === 'def cube(n):\n    return n ** 3', 'the editor indents after a colon');
+  await tests.click();
+  await feedback.getByText('Every test passes.').waitFor();
+  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'a program is run on its tests in the real Python');
+  await next(3);
+
+  // Shuffled lines: wrong order, then right.
+  const pool = p.getByTestId('pool');
+  const tap = async (list) => { for (const l of list) await pool.getByRole('button').filter({ hasText: l }).first().click(); };
+  await tap(['def larger', 'return b', 'if a > b', 'return a']);
+  await tests.click();
+  await p.getByTestId('program-notes').or(problem).first().waitFor();
+  for (let i = 0; i < 4; i++) await p.getByTestId('arranged').getByRole('button').first().click();
+  await tap(['def larger', 'if a > b', 'return a', 'return b']);
+  await shot(p, '55-python-arrange-phone');
+  await tests.click();
+  await feedback.getByText('Every test passes.').waitFor();
+  check(true, 'shuffled lines are run in the order chosen');
+  await next(4);
+
+  // A program on the real word list.
+  await p.getByText('words.tsv').first().click();
+  await p.getByText(/The first 6 of 1,866 lines/).waitFor();
+  await program.fill('def find(english):\n    return sorted(w for w in words if words[w][0] == "gismu" and words[w][1] == english)');
+  await tests.click();
+  await feedback.getByText('Every test passes.').waitFor();
+  check(true, 'a program works on the real word list');
+  await p.getByRole('button', { name: /Good/ }).click();
+  await p.getByRole('button', { name: 'Back to Today' }).first().click();
+
+  // The Lab: running, typed input, looking at names, an endless loop, and offline.
+  const lab = async () => {
+    await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+    await p.getByRole('tab', { name: 'Python' }).click();
+  };
+  await lab();
+  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'every Lab tab fits the width of a phone');
+  const run = p.getByRole('button', { name: 'Run', exact: true });
+  const reply = p.getByTestId('reply');
+  const line = p.getByTestId('question-input');
+  await program.fill('name = input("Name? ")\nprint(f"coi la {name}")\nn = len(name)');
+  await p.getByTestId('typed-input').fill('alis');
+  await run.click();
+  await reply.getByText('coi la alis').waitFor();
+  await line.fill('n * 2');
+  await line.press('Enter');
+  await p.getByTestId('looked').getByText('8', { exact: true }).waitFor();
+  check(true, 'the Lab runs a program with typed input, and looks at its names');
+  await shot(p, '56-python-lab-phone');
+  await program.fill('print(len(open("words.tsv").readlines()), "lines")');
+  await run.click();
+  await reply.getByText('1866 lines').waitFor();
+  await p.getByText('words.tsv').first().click();
+  const [saved] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Save a copy' }).click()]);
+  check(saved.suggestedFilename() === 'words.tsv' && readFileSync(await saved.path(), 'utf8').split('\n').length === 1867, 'the word list is in the Lab, and can be saved');
+  await program.fill('n = 0\nwhile True:\n    n += 1');
+  await run.click();
+  await reply.getByText(/went on without end/).waitFor({ timeout: 30_000 });
+  check(true, 'a loop that never ends is stopped');
+
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Today' }).click();
+  await p.getByRole('button', { name: /^Python/ }).click();
+  await p.getByRole('button', { name: 'Read the lesson: Making your own', exact: true }).click();
+  await shot(p, '57-python-lesson-phone');
+  await p.getByRole('button', { name: 'Try it' }).first().click();
+  await run.click();
+  await reply.getByText('16').waitFor();
+  check(true, '"Try it" runs a lesson’s example');
+
+  await c.setOffline(true);
+  await p.reload();
+  await lab();
+  await program.fill('print(6 * 7)');
+  await run.click();
+  await reply.getByText('42').waitFor({ timeout: 40_000 });
+  check(true, 'Python works offline once it has been used');
+  await c.close();
+});
+
 section('nano, and skipping a unit (phone)', async () => {
   const { c, p } = await seededPhone('skip', ['skills/editing/do-new', 'skills/wsl/'], scale);
   // The page itself pastes the command the moment "ready" first shows: a program started at once must
@@ -803,9 +917,10 @@ section('nano, and skipping a unit (phone)', async () => {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForFunction((was) => document.querySelector('.xterm-screen').style.width === was, before.split(',')[1]);
   check((await size()) === before, 'the terminal follows a turned phone and keeps its height');
-  await shot(p, '38-nano-phone');
+  // Not a full-page shot: that resizes the page for a moment, and nano would be redrawing when Enter comes.
+  if (shots) await p.screenshot({ path: join(shots, '38-nano-phone.png') });
   await p.keyboard.press('Enter');
-  await p.locator('.xterm-rows').getByText(/Wrote 2 lines/).waitFor();
+  await p.locator('.xterm-rows').getByText(/Wrote 2 lines/).waitFor().catch(async (e) => { throw new Error(`${e.message}\nThe terminal shows:\n${await p.locator('.xterm-rows').innerText()}\nFocus: ${await p.evaluate(() => document.activeElement?.outerHTML.slice(0, 120))}`); });
   await ctrl('x');
   await p.locator('.xterm-rows').getByText(/GNU nano/).waitFor({ state: 'detached' });
   await p.getByRole('button', { name: 'Check' }).click();

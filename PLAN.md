@@ -131,3 +131,11 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *The course.* `content/prolog/course.json`: 44 lessons and 375 cards in nine units, ending in a Lojban-to-logic translator written as a grammar. `tests/prolog-course-*.test.ts` run every program and prove every reply shown; `tests/prolog.test.ts` puts every Lojban sentence a grammar accepts or makes through camxes.
 
 *Side lane part 3.* Unit 5 of `content/skills/course.json`: git, in 7 lessons and 49 cards, 18 of them sandbox tasks. The sandbox image now has git 2.53 (6.9 MB, was 4.8); a second folder stands in for GitHub, since the sandbox has no network.
+
+## M11 DETAILS
+
+*The engine.* Python 3.14 as WebAssembly (Pyodide, MPL 2.0, 14 MB, fetched when first needed and then kept). `src/python/driver.py` runs a program inside Python with fresh names and a fresh folder; `engine.ts` wraps it, `worker.ts` runs it away from the page, `client.ts` is the page's side. A program stops after three million steps (jumps and calls, counted by Python's own monitoring), so the limit is the same on every device; a 20-second clock is the backstop and restarts Python. `explain.ts` turns errors into plain English and grades answers.
+
+*New card kinds.* `code` (write or repair a program; tests look at values, printed text, errors raised and files left behind, some with other data so the answer can't just be written down), `output` (say exactly what a program prints; typed, or picked when it ends in an error) and `arrange` (put shuffled lines in order, sometimes with one that doesn't belong). Lessons have a `python` block with a "Try it" button, typed input and files.
+
+*The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.

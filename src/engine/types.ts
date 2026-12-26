@@ -24,7 +24,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'program', 'query', 'predict'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'program', 'query', 'predict', 'code', 'output', 'arrange'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -273,6 +273,69 @@ export interface PredictCard extends CardBase {
   explain?: string;
 }
 
+// Python cards. The programs run in the real Python (Pyodide), in the app and in the tests
+// (tests/python-course-*.test.ts), which prove every answer and output written here.
+
+/** One thing a program is tried on: something to ask it, or what it prints when it's run. */
+export interface PythonTest {
+  /** An expression (or statement) looked at after the program has run. Without it, the running itself counts. */
+  ask?: string;
+  /** The value `ask` should have, written as Python writes it. */
+  gives?: string;
+  /** What should be printed, by `ask` or by the program. Prompts of input() don't count. */
+  prints?: string;
+  /** The error it should stop with. */
+  raises?: string;
+  /** Lines typed at input(). */
+  input?: string[];
+  /** Code to use in place of the card's `given`, so a program can't just write out the answer. */
+  with?: string[];
+  /** Files to use in place of the card's. */
+  files?: Record<string, string>;
+  /** Files the program should leave behind, with what's in them. */
+  leaves?: Record<string, string>;
+}
+
+/** Write (or repair) a Python program; it passes when every test comes out right. */
+export interface CodeCard extends CardBase {
+  kind: 'code';
+  prompt: string;
+  /** Lines that run first and can't be changed. */
+  given?: string[];
+  starter?: string[];
+  files?: Record<string, string>;
+  tests: PythonTest[];
+  solution: string[];
+  hint?: string;
+}
+
+/** Say what a program prints, or what a line typed after it gives. Typed, or picked when there are choices. */
+export interface OutputCard extends CardBase {
+  kind: 'output';
+  program: string[];
+  ask?: string;
+  input?: string[];
+  files?: Record<string, string>;
+  /** Exactly what comes out (`outputOf` in python/explain.ts). An error is written as its name. */
+  answer: string;
+  choices?: string[];
+  explain?: string;
+}
+
+/** Put shuffled lines in order. Any order that passes the tests is right. */
+export interface ArrangeCard extends CardBase {
+  kind: 'arrange';
+  prompt: string;
+  given?: string[];
+  files?: Record<string, string>;
+  /** One right order. */
+  lines: string[];
+  /** Lines that don't belong. */
+  extra?: string[];
+  tests: PythonTest[];
+  explain?: string;
+}
+
 export type CardDef =
   | BasicCard
   | ChoiceCard
@@ -293,7 +356,10 @@ export type CardDef =
   | ThinkCard
   | ProgramCard
   | QueryCard
-  | PredictCard;
+  | PredictCard
+  | CodeCard
+  | OutputCard
+  | ArrangeCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -313,7 +379,9 @@ export type LessonBlock =
   /** Lines typed at a terminal, shown in a terminal-style box. A line starting `$ ` is a command. */
   | { code: string[]; note?: string }
   /** A Prolog program and questions put to it, each with Prolog's reply; the learner can change both and run them. */
-  | { prolog: string[]; asks?: { ask: string; gives: string }[]; note?: string };
+  | { prolog: string[]; asks?: { ask: string; gives: string }[]; note?: string }
+  /** A Python program with what it prints, and lines typed after it with what they give. */
+  | { python: string[]; out?: string; asks?: { ask: string; gives: string }[]; input?: string[]; files?: Record<string, string>; note?: string };
 
 export interface DeckDef {
   id: string;

@@ -190,6 +190,18 @@ BRIEF.md's v1 done list still applies, to the Lojban course. Because first-order
 
 *Side lane part 3, git.* One unit in the Linux sandbox, from Pro Git (CC BY-NC-SA, so in our own words with links): saving versions, looking back, undoing, branches, merging and conflicts, working with a remote copy, and a lesson on GitHub itself. The sandbox has no network, so the remote is a second folder, which works the same way. Git is added to the sandbox image, which grows by about 2 MB.
 
+## COURSE 4 SYLLABUS: PYTHON
+
+*Status: Claude (delegated), 2026-12-26.* Chosen under BRIEF.md Addendum 9, since Sean asked for milestones to follow one another without waiting.
+
+*Where it starts and ends.* It starts from what you know after Prolog and ends with two programs of your own that work on the real Lojban dictionary: one that writes the meaning under every word of a sentence, and one that quizzes you on the places of words. 52 lessons and 412 cards, roughly 40 hours. The order is roughly that of Think Python, 3rd edition. Its licence (CC BY-NC-SA) puts conditions on anything copied from it, so the lessons and exercises are ours and the course page links to it.
+
+*How you practise.* The app runs the real Python 3.14 (Pyodide), offline. You write and repair programs that must pass tests, say exactly what a program prints before seeing it, and put shuffled lines in order. Saying what a program does before running it is the skill most beginners lack, so it's the most common card. Errors are put in plain English. Every example in a lesson has a "Try it" button. A program that never ends is stopped after a fixed number of steps, the same on every device.
+
+*What it leans on.* Truth values and `and`, `or`, `not` are taught as the truth tables you know, `any` and `all` as the quantifiers, recursion and accumulators as the ones from Prolog, and names inside functions as bound variables. Where Python differs from Prolog (orders instead of truths, names that can change, functions that only go one way), the lesson says so.
+
+*Unit outline.* Unit 1, first steps: orders, numbers, names, text, reading errors, input. Unit 2, functions: calling, defining, `return` against `print`, local names, testing. Unit 3, deciding: truth values, `if`, several cases, recursion. Unit 4, repeating: `for`, accumulating, `while`, nested loops, searching. Unit 5, text and lists: slices, text tools, lists, two names for one list, ready-made tools, comprehensions. Unit 6, dictionaries, counting and grouping, tuples, sets, choosing a structure. Unit 7, files and things going wrong: reading, writing, CSV and JSON, exceptions, finding a mistake. Unit 8, your own kinds of things: classes, data classes, formulas as trees with a tautology checker, functions as values, generators, type hints. Unit 9, building something real: patterns, the standard library, several files, Python on the laptop, then the bridge project in six lessons, three for the glosser and three for the quiz.
+
 ## BRIDGE PROJECTS
 
 Each one is placed in the course that unlocks it, so it uses only what you've learned.

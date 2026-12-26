@@ -27,6 +27,10 @@ const WriteView = lazy(() => lang().then((m) => ({ default: m.WriteView })));
 const prolog = () => import('./PrologCards');
 const ProgramView = lazy(() => prolog().then((m) => ({ default: m.ProgramView })));
 const QueryView = lazy(() => prolog().then((m) => ({ default: m.QueryView })));
+const python = () => import('./PythonCards');
+const CodeView = lazy(() => python().then((m) => ({ default: m.CodeView })));
+const OutputView = lazy(() => python().then((m) => ({ default: m.OutputView })));
+const ArrangeView = lazy(() => python().then((m) => ({ default: m.ArrangeView })));
 const PredictView = lazy(() => prolog().then((m) => ({ default: m.PredictView })));
 
 /** Kinds whose answer is revealed by a button and rated by the learner. */
@@ -122,6 +126,12 @@ function Body(props: Props) {
       return <Suspense fallback={null}><QueryView {...props} card={card} /></Suspense>;
     case 'predict':
       return <Suspense fallback={null}><PredictView {...props} card={card} /></Suspense>;
+    case 'code':
+      return <Suspense fallback={null}><CodeView {...props} card={card} /></Suspense>;
+    case 'output':
+      return <Suspense fallback={null}><OutputView {...props} card={card} /></Suspense>;
+    case 'arrange':
+      return <Suspense fallback={null}><ArrangeView {...props} card={card} /></Suspense>;
     case 'write':
     case 'think':
       return <Suspense fallback={null}><WriteView card={card} outcome={props.outcome} onAnswer={props.onAnswer} /></Suspense>;

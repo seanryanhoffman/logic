@@ -9,5 +9,5 @@ export function Code({ text, inline = false }: { text: string; inline?: boolean 
     const cls = p.startsWith('%') ? 'c-note' : p.startsWith('"') || p.startsWith("'") ? 'c-text' : p === ':-' || p === '-->' ? 'c-if' : 'c-var';
     return <span key={i} className={cls}>{p}</span>;
   });
-  return inline ? <code className="prolog">{inner}</code> : <pre className="commands prolog">{inner}</pre>;
+  return inline ? <code className="source">{inner}</code> : <pre className="commands source">{inner}</pre>;
 }

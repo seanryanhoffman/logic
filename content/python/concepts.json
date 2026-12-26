@@ -1,0 +1,655 @@
+[
+  {
+    "id": "python/orders",
+    "title": "Running a program",
+    "summary": "Python does what each line says, from top to bottom.",
+    "decks": [
+      "orders"
+    ],
+    "needs": [
+      "prolog/programs"
+    ]
+  },
+  {
+    "id": "python/arithmetic",
+    "title": "Arithmetic",
+    "summary": "Whole numbers, decimals, and the order in which a sum is worked out.",
+    "decks": [
+      "arithmetic"
+    ],
+    "needs": [
+      "python/orders"
+    ],
+    "same": [
+      "prolog/arithmetic"
+    ]
+  },
+  {
+    "id": "python/names",
+    "title": "Variables",
+    "summary": "A name is given a value with =, and can be given another later.",
+    "decks": [
+      "names"
+    ],
+    "needs": [
+      "python/arithmetic"
+    ]
+  },
+  {
+    "id": "python/text",
+    "title": "Strings",
+    "summary": "Text in quotes, joined, repeated and filled in.",
+    "decks": [
+      "text"
+    ],
+    "needs": [
+      "python/names"
+    ],
+    "same": [
+      "prolog/text"
+    ]
+  },
+  {
+    "id": "python/mistakes",
+    "title": "Error messages",
+    "summary": "The last line says what went wrong, and the line number where.",
+    "decks": [
+      "mistakes"
+    ],
+    "needs": [
+      "python/text"
+    ],
+    "same": [
+      "prolog/errors"
+    ]
+  },
+  {
+    "id": "python/input",
+    "title": "Input",
+    "summary": "input() waits for a line of typing and gives it back as text.",
+    "decks": [
+      "input"
+    ],
+    "needs": [
+      "python/text"
+    ]
+  },
+  {
+    "id": "python/calling",
+    "title": "Function calls",
+    "summary": "A function takes values and gives one back.",
+    "decks": [
+      "calling"
+    ],
+    "needs": [
+      "python/input"
+    ]
+  },
+  {
+    "id": "python/defining",
+    "title": "Defining functions",
+    "summary": "def gives a name to a piece of program.",
+    "decks": [
+      "defining"
+    ],
+    "needs": [
+      "python/calling"
+    ],
+    "same": [
+      "prolog/rules"
+    ]
+  },
+  {
+    "id": "python/returning",
+    "title": "Return values",
+    "summary": "return hands a value to the program; print shows it to a person.",
+    "decks": [
+      "returning"
+    ],
+    "needs": [
+      "python/defining"
+    ]
+  },
+  {
+    "id": "python/inside",
+    "title": "Local names",
+    "summary": "Names made in a function exist only during the call.",
+    "decks": [
+      "inside"
+    ],
+    "needs": [
+      "python/returning"
+    ],
+    "same": [
+      "fol/scope-binding"
+    ]
+  },
+  {
+    "id": "python/checking",
+    "title": "Testing",
+    "summary": "Write down examples with their right answers, and let the computer check them.",
+    "decks": [
+      "checking"
+    ],
+    "needs": [
+      "python/inside"
+    ]
+  },
+  {
+    "id": "python/truth",
+    "title": "Boolean values",
+    "summary": "Comparisons give True or False, and and, or, not combine them.",
+    "decks": [
+      "truth"
+    ],
+    "needs": [
+      "python/checking",
+      "fol/truth-function"
+    ],
+    "same": [
+      "fol/truth-table"
+    ]
+  },
+  {
+    "id": "python/if",
+    "title": "Conditions",
+    "summary": "Lines that run only when something is true.",
+    "decks": [
+      "if"
+    ],
+    "needs": [
+      "python/truth"
+    ],
+    "same": [
+      "prolog/choosing"
+    ]
+  },
+  {
+    "id": "python/cases",
+    "title": "Chained conditions",
+    "summary": "if, elif, else: the first condition that holds wins.",
+    "decks": [
+      "cases"
+    ],
+    "needs": [
+      "python/if"
+    ]
+  },
+  {
+    "id": "python/recursion",
+    "title": "Recursion in Python",
+    "summary": "The same idea as in Prolog, with an if in place of two clauses.",
+    "decks": [
+      "recursion"
+    ],
+    "needs": [
+      "python/cases",
+      "prolog/recursion"
+    ],
+    "same": [
+      "prolog/recursion"
+    ]
+  },
+  {
+    "id": "python/for",
+    "title": "For loops",
+    "summary": "Lines that run once for every element.",
+    "decks": [
+      "for"
+    ],
+    "needs": [
+      "python/cases"
+    ],
+    "same": [
+      "prolog/building"
+    ]
+  },
+  {
+    "id": "python/accumulate",
+    "title": "Accumulating",
+    "summary": "Start with nothing, and add something in every round.",
+    "decks": [
+      "accumulate"
+    ],
+    "needs": [
+      "python/for"
+    ],
+    "same": [
+      "prolog/accumulators"
+    ]
+  },
+  {
+    "id": "python/while",
+    "title": "While loops",
+    "summary": "Repeat while a condition is true, for when you don't know how often.",
+    "decks": [
+      "while"
+    ],
+    "needs": [
+      "python/accumulate"
+    ]
+  },
+  {
+    "id": "python/nested",
+    "title": "Nested loops",
+    "summary": "For every one of these, go through all of those.",
+    "decks": [
+      "nested"
+    ],
+    "needs": [
+      "python/while"
+    ],
+    "same": [
+      "fol/multiple-generality"
+    ]
+  },
+  {
+    "id": "python/searching",
+    "title": "Searching",
+    "summary": "Some and every, as loops that stop early.",
+    "decks": [
+      "searching"
+    ],
+    "needs": [
+      "python/nested"
+    ],
+    "same": [
+      "fol/quantifier"
+    ]
+  },
+  {
+    "id": "python/positions",
+    "title": "Indexing and slicing",
+    "summary": "Taking one character or a stretch out of a text.",
+    "decks": [
+      "positions"
+    ],
+    "needs": [
+      "python/searching"
+    ]
+  },
+  {
+    "id": "python/text-tools",
+    "title": "String methods",
+    "summary": "Functions that belong to a value and are called with a dot.",
+    "decks": [
+      "text-tools"
+    ],
+    "needs": [
+      "python/positions"
+    ]
+  },
+  {
+    "id": "python/lists",
+    "title": "Lists in Python",
+    "summary": "A row of values that can grow and change.",
+    "decks": [
+      "lists"
+    ],
+    "needs": [
+      "python/text-tools"
+    ],
+    "same": [
+      "prolog/lists"
+    ]
+  },
+  {
+    "id": "python/same-list",
+    "title": "Aliasing",
+    "summary": "b = a makes a second name, not a second list.",
+    "decks": [
+      "same-list"
+    ],
+    "needs": [
+      "python/lists"
+    ],
+    "same": [
+      "fol/identity"
+    ]
+  },
+  {
+    "id": "python/list-tools",
+    "title": "List functions",
+    "summary": "sorted, sum, min, max, any, all and enumerate.",
+    "decks": [
+      "list-tools"
+    ],
+    "needs": [
+      "python/same-list"
+    ],
+    "same": [
+      "prolog/list-library"
+    ]
+  },
+  {
+    "id": "python/comprehensions",
+    "title": "Comprehensions",
+    "summary": "A list described by what is in it, like a set in mathematics.",
+    "decks": [
+      "comprehensions"
+    ],
+    "needs": [
+      "python/list-tools"
+    ],
+    "same": [
+      "prolog/all-answers"
+    ]
+  },
+  {
+    "id": "python/dictionaries",
+    "title": "Dictionaries",
+    "summary": "Look a value up by its key instead of its position.",
+    "decks": [
+      "dictionaries"
+    ],
+    "needs": [
+      "python/comprehensions"
+    ]
+  },
+  {
+    "id": "python/counting",
+    "title": "Counting with dictionaries",
+    "summary": "A dictionary that is built up in a loop.",
+    "decks": [
+      "counting"
+    ],
+    "needs": [
+      "python/dictionaries"
+    ]
+  },
+  {
+    "id": "python/tuples",
+    "title": "Tuples",
+    "summary": "A fixed group of values, taken apart into names.",
+    "decks": [
+      "tuples"
+    ],
+    "needs": [
+      "python/counting"
+    ],
+    "same": [
+      "prolog/terms"
+    ]
+  },
+  {
+    "id": "python/sets",
+    "title": "Sets in Python",
+    "summary": "Each thing once, in no order, with and, or and without.",
+    "decks": [
+      "sets"
+    ],
+    "needs": [
+      "python/tuples"
+    ],
+    "same": [
+      "fol/and-not",
+      "fol/or"
+    ]
+  },
+  {
+    "id": "python/choosing-data",
+    "title": "Data structures",
+    "summary": "List, tuple, dictionary or set: ask what you will do with it.",
+    "decks": [
+      "choosing-data"
+    ],
+    "needs": [
+      "python/sets"
+    ],
+    "same": [
+      "prolog/modelling"
+    ]
+  },
+  {
+    "id": "python/reading-files",
+    "title": "Reading files",
+    "summary": "with open(...) gives you a file, line by line.",
+    "decks": [
+      "reading-files"
+    ],
+    "needs": [
+      "python/choosing-data"
+    ]
+  },
+  {
+    "id": "python/writing-files",
+    "title": "Writing files",
+    "summary": "\"w\" starts the file anew, \"a\" adds to its end.",
+    "decks": [
+      "writing-files"
+    ],
+    "needs": [
+      "python/reading-files"
+    ]
+  },
+  {
+    "id": "python/tables",
+    "title": "CSV and JSON",
+    "summary": "Two common ways to store data in a text file.",
+    "decks": [
+      "tables"
+    ],
+    "needs": [
+      "python/writing-files"
+    ]
+  },
+  {
+    "id": "python/exceptions",
+    "title": "Exceptions",
+    "summary": "try does it, except says what to do if it fails.",
+    "decks": [
+      "exceptions"
+    ],
+    "needs": [
+      "python/tables"
+    ]
+  },
+  {
+    "id": "python/debugging",
+    "title": "Debugging",
+    "summary": "Make it small, guess, and test the guess.",
+    "decks": [
+      "debugging"
+    ],
+    "needs": [
+      "python/exceptions"
+    ],
+    "same": [
+      "fol/counter-model"
+    ]
+  },
+  {
+    "id": "python/classes",
+    "title": "Classes",
+    "summary": "A class says what a kind of thing has and can do.",
+    "decks": [
+      "classes"
+    ],
+    "needs": [
+      "python/debugging"
+    ]
+  },
+  {
+    "id": "python/dataclasses",
+    "title": "Data classes",
+    "summary": "Name the parts, and Python writes the rest.",
+    "decks": [
+      "dataclasses"
+    ],
+    "needs": [
+      "python/classes"
+    ],
+    "same": [
+      "prolog/modelling"
+    ]
+  },
+  {
+    "id": "python/formulas",
+    "title": "Trees in Python",
+    "summary": "Truth-functional logic, evaluated by a recursive function.",
+    "decks": [
+      "formulas"
+    ],
+    "needs": [
+      "python/dataclasses",
+      "python/recursion",
+      "fol/tfl-syntax",
+      "fol/truth-table"
+    ],
+    "same": [
+      "prolog/trees"
+    ]
+  },
+  {
+    "id": "python/functions-as-values",
+    "title": "Higher-order functions",
+    "summary": "A function can be handed to another function.",
+    "decks": [
+      "functions-as-values"
+    ],
+    "needs": [
+      "python/formulas",
+      "python/list-tools"
+    ]
+  },
+  {
+    "id": "python/generators",
+    "title": "Generators",
+    "summary": "yield gives a value and waits there until the next one is wanted.",
+    "decks": [
+      "generators"
+    ],
+    "needs": [
+      "python/functions-as-values"
+    ]
+  },
+  {
+    "id": "python/type-hints",
+    "title": "Type hints",
+    "summary": "Notes on types for readers and tools; Python itself ignores them.",
+    "decks": [
+      "type-hints"
+    ],
+    "needs": [
+      "python/generators"
+    ]
+  },
+  {
+    "id": "python/patterns",
+    "title": "Regular expressions",
+    "summary": "A small language that describes what a piece of text looks like.",
+    "decks": [
+      "patterns"
+    ],
+    "needs": [
+      "python/type-hints"
+    ],
+    "same": [
+      "prolog/letter-grammars"
+    ]
+  },
+  {
+    "id": "python/library",
+    "title": "The standard library",
+    "summary": "Dates, chance, combinations: look before you write it yourself.",
+    "decks": [
+      "library"
+    ],
+    "needs": [
+      "python/patterns"
+    ]
+  },
+  {
+    "id": "python/modules",
+    "title": "Modules",
+    "summary": "A file of your own can be imported like any other.",
+    "decks": [
+      "modules"
+    ],
+    "needs": [
+      "python/library"
+    ]
+  },
+  {
+    "id": "python/laptop",
+    "title": "Python outside the app",
+    "summary": "Run files from the command line, and keep each project to itself.",
+    "decks": [
+      "laptop"
+    ],
+    "needs": [
+      "python/modules"
+    ]
+  },
+  {
+    "id": "python/glosser-data",
+    "title": "Loading real data",
+    "summary": "From a file of 1,866 lines to a dictionary you can use.",
+    "decks": [
+      "glosser-data"
+    ],
+    "needs": [
+      "python/laptop"
+    ]
+  },
+  {
+    "id": "python/glosser-shapes",
+    "title": "Word shapes",
+    "summary": "What kind of Lojban word it is shows in its letters.",
+    "decks": [
+      "glosser-shapes"
+    ],
+    "needs": [
+      "python/glosser-data",
+      "python/patterns"
+    ]
+  },
+  {
+    "id": "python/glosser",
+    "title": "A glosser",
+    "summary": "Each word with its meaning underneath, neatly in columns.",
+    "decks": [
+      "glosser"
+    ],
+    "needs": [
+      "python/glosser-shapes"
+    ]
+  },
+  {
+    "id": "python/quiz-places",
+    "title": "Reading place structures",
+    "summary": "Cutting a definition up at its place numbers.",
+    "decks": [
+      "quiz-places"
+    ],
+    "needs": [
+      "python/glosser"
+    ],
+    "same": [
+      "fol/jbo-place"
+    ]
+  },
+  {
+    "id": "python/quiz-questions",
+    "title": "Generating questions",
+    "summary": "A question is data: a prompt, its choices, and the right one.",
+    "decks": [
+      "quiz-questions"
+    ],
+    "needs": [
+      "python/quiz-places"
+    ]
+  },
+  {
+    "id": "python/quiz",
+    "title": "A complete program",
+    "summary": "Reading, asking, scoring: small functions put together.",
+    "decks": [
+      "quiz"
+    ],
+    "needs": [
+      "python/quiz-questions",
+      "python/exceptions"
+    ]
+  }
+]

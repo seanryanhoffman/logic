@@ -102,6 +102,11 @@ describe('content validator', () => {
       { kind: 'program', prompt: 'Say that Tom is a cat.', tests: [{ ask: 'cat(X)', gives: ['X = tom'] }], solution: ['cat(tom).'] },
       { kind: 'query', prompt: 'Who is a cat? Call it `X`.', program: ['cat(tom).'], answer: 'cat(X)', about: ['X'] },
       { kind: 'predict', program: ['cat(tom).'], ask: 'cat(rex)', choices: ['true', 'false'], answer: 1 },
+      { kind: 'code', prompt: 'Write `double(n)`.', tests: [{ ask: 'double(2)', gives: '4' }], solution: ['def double(n):', '    return n * 2'] },
+      { kind: 'code', prompt: 'Read `a.txt` and print it.', files: { 'a.txt': 'coi' }, tests: [{ prints: 'coi' }, { prints: 'mi', files: { 'a.txt': 'mi' } }], solution: ["print(open('a.txt').read())"] },
+      { kind: 'output', program: ['print(1 + 1)'], answer: '2' },
+      { kind: 'output', program: ['print(x)'], answer: 'NameError', choices: ['NameError', 'x'] },
+      { kind: 'arrange', prompt: 'Count.', lines: ['print(1)', 'print(2)', 'print(3)'], extra: ['print(0)'], tests: [{ prints: '1\n2\n3' }] },
       { kind: 'think', show: '🐈 💤', ask: 'lo mlatu cu mo', answer: 'lo mlatu cu sipna', also: ['sipna'], en: 'The cat is asleep.' },
     ];
     for (const c of cards) expect(withCard(c)).toBe('');
@@ -150,6 +155,17 @@ describe('content validator', () => {
     expect(withCard({ kind: 'query', prompt: 'x', program: ['a.'], answer: 'a', about: ['N'] })).toMatch(/about must name/);
     expect(withCard({ kind: 'predict', ask: 'a', choices: ['true', 'true'], answer: 0 })).toMatch(/choices repeat/);
     expect(withCard({ kind: 'predict', ask: 'a', choices: ['true', 'false'], answer: 2 })).toMatch(/number of a choice/);
+    expect(withCard({ kind: 'code', prompt: 'x', tests: [], solution: ['x = 1'] })).toMatch(/needs tests/);
+    expect(withCard({ kind: 'code', prompt: 'x', tests: [{ ask: 'x' }], solution: ['x = 1'] })).toMatch(/needs gives, prints, raises or leaves/);
+    expect(withCard({ kind: 'code', prompt: 'x', tests: [{ gives: '1' }], solution: ['x = 1'] })).toMatch(/needs something to ask/);
+    expect(withCard({ kind: 'code', prompt: 'x', tests: [{ prints: '1' }], solution: ['x = 1'], files: { '../a': 'x' } })).toMatch(/files must be names/);
+    expect(withCard({ kind: 'output', program: ['print(1)'], answer: '1', choices: ['2', '3'] })).toMatch(/include the answer/);
+    expect(withCard({ kind: 'arrange', prompt: 'x', lines: ['a = 1', 'b = 2'], tests: [{ prints: '' }] })).toMatch(/at least three lines/);
+    expect(withCard({ kind: 'arrange', prompt: 'x', lines: ['a = 1', 'b = 2', 'c = 3'], extra: ['a = 1'], tests: [{ ask: 'c', gives: '3' }] })).toMatch(/extra must be/);
+    const ask = { kind: 'basic', front: 'Q', back: 'A' };
+    expect(withCard(ask, [{ python: ['x = 1'], asks: [{ ask: 'x', gives: '1' }] }])).toBe('');
+    expect(withCard(ask, [{ python: [] }])).toMatch(/needs a program/);
+    expect(withCard(ask, [{ python: ['x = 1'], asks: [{ ask: 'x' }] }])).toMatch(/what it gives/);
     expect(withCard({ kind: 'write', en: 'I love you.', answer: 'mi prami do', also: 'x' })).toMatch(/also must be a list/);
     expect(withCard({ kind: 'think', en: 'The cat is asleep.', answer: 'lo mlatu cu sipna' })).toMatch(/needs a picture or a question/);
     expect(withCard({ kind: 'think', show: 'cat 🐈', en: 'The cat is asleep.', answer: 'lo mlatu cu sipna' })).toMatch(/without words/);

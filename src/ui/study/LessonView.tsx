@@ -6,6 +6,7 @@ import type { DeckDef, LessonBlock } from '../../engine/types';
 import { PlayButtons } from '../audio/Speak';
 import { TruthTable } from '../logic/TruthTable';
 import { LessonProgram } from '../prolog/LessonProgram';
+import { LessonPython } from '../python/LessonPython';
 import { ProofView } from './ProofView';
 import { Rich } from './Rich';
 
@@ -52,6 +53,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <pre className="commands">{b.code.join('\n')}</pre>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('python' in b)
+          return (
+            <div key={i} className="code-block">
+              <LessonPython {...b} />
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

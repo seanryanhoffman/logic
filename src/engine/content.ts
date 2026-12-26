@@ -5,7 +5,7 @@ import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
 import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
 import { clipName } from '../lang/audio';
-import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard } from './types';
+import { CARD_KINDS, type CardDef, type CourseDef, type LessonBlock, type PlacedCard, type PythonTest } from './types';
 
 // Course content lives as JSON under content/. This checks it before anything ships.
 
@@ -64,6 +64,7 @@ export function validateCourses(courses: readonly unknown[]): string[] {
 }
 
 const text = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
+const fileList = (f: unknown) => !!f && typeof f === 'object' && Object.entries(f).every(([k, v]) => /^[\w.-]+$/.test(k) && typeof v === 'string');
 const lines = (l: unknown) => Array.isArray(l) && l.length > 0 && l.every((x) => typeof x === 'string');
 const MAX_TABLE_LETTERS = 3;
 const noGuillemets = (s: unknown) => typeof s === 'string' && !/[«»]/.test(s);
@@ -87,6 +88,18 @@ function proofErrors(lines: unknown, what: string): string[] {
   }
 }
 
+function pythonTests(tests: unknown): string[] {
+  if (!Array.isArray(tests) || !tests.length) return ['needs tests'];
+  return (tests as PythonTest[]).flatMap((t, i) => {
+    const e: string[] = [];
+    if (!t || (t.gives === undefined && t.prints === undefined && t.raises === undefined && t.leaves === undefined)) e.push(`test ${i + 1} needs gives, prints, raises or leaves`);
+    else if (t.gives !== undefined && !text(t.ask)) e.push(`test ${i + 1}: gives needs something to ask`);
+    if (t?.with !== undefined && !lines(t.with)) e.push(`test ${i + 1}: with must be lines of program`);
+    for (const k of ['files', 'leaves'] as const) if (t?.[k] !== undefined && !fileList(t[k])) e.push(`test ${i + 1}: ${k} must be names with their text`);
+    return e;
+  });
+}
+
 function checkBlock(b: LessonBlock, where: string): string[] {
   if (typeof b === 'string') return b.trim() ? [] : [`${where}: empty paragraph`];
   if (b && typeof b === 'object') {
@@ -104,6 +117,11 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('prolog' in b) {
       if (!lines(b.prolog) && !(Array.isArray(b.prolog) && !b.prolog.length && b.asks?.length)) return [`${where}: a prolog block needs a program, or questions`];
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every question needs ask and gives`];
+    }
+    if ('python' in b) {
+      if (!lines(b.python) && !(Array.isArray(b.python) && !b.python.length && b.asks?.length)) return [`${where}: a python block needs a program, or lines to ask`];
+      if (b.files && !fileList(b.files)) return [`${where}: files must be names with their text`];
+      return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every ask needs what it gives`];
     }
     if ('proof' in b) {
       const e = proofErrors(b.proof, `${where}: proof`);
@@ -261,6 +279,27 @@ function checkCard(card: CardDef): string[] {
         else if (new Set(card.choices).size !== card.choices.length) e.push('choices repeat');
         else if (!Number.isInteger(card.answer) || !card.choices[card.answer]) e.push('answer must be the number of a choice');
         break;
+      // Python cards. Whether the programs pass and print what's written is proved by
+      // tests/python-course-*.test.ts, which run them all.
+      case 'code':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.solution)) e.push('needs a solution');
+        for (const k of ['given', 'starter'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be lines of program`);
+        if (card.files !== undefined && !fileList(card.files)) e.push('files must be names with their text');
+        e.push(...pythonTests(card.tests));
+        break;
+      case 'output':
+        if (!lines(card.program)) e.push('needs a program');
+        if (!text(card.answer)) e.push('needs an answer');
+        if (card.choices && (card.choices.length < 2 || !card.choices.every(text) || new Set(card.choices).size !== card.choices.length || !card.choices.includes(card.answer))) e.push('choices must differ and include the answer');
+        break;
+      case 'arrange': {
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.lines) || card.lines.length < 3) e.push('needs at least three lines');
+        else if (card.extra !== undefined && (!lines(card.extra) || card.extra.some((l) => card.lines.includes(l)))) e.push('extra must be lines that aren’t in the program');
+        e.push(...pythonTests(card.tests));
+        break;
+      }
       // Language cards. Whether the Lojban parses, is in the dictionary and has audio is proved by
       // tests/lojban-course.test.ts, because the parser and dictionary are too large to load here.
       case 'word':
