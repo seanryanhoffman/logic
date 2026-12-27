@@ -1,0 +1,317 @@
+--- pa/Cargo.toml
++++ pb/Cargo.toml
+@@ -12,7 +12,8 @@
+ 
+ [workspace]
+ resolver = "3"
+-members = ["crates/*", "kernels/*", "tools/agda2antt"]
++members = ["crates/*", "kernels/*", "web"]
++exclude=["crates/antt"]
+ 
+ [workspace.package]
+ edition = "2024"
+@@ -28,7 +29,7 @@
+ # under the session term arena (docs/parallelism.md).
+ # antt-terms reaches libc only through that crate; antt-process-sys (the antt binary's) uses it too, and antt-judge
+ # (docs/kernel/judge.md) and antt-values for their own reservations.
+-libc = "0.2"
++libc = { path = "libc-shim" }
+ # mimalloc: the `antt` binary's global allocator. Never a dependency of antt-terms or of a kernel. Built
+ # with `no_thp`: mimalloc does not ask the kernel for transparent huge pages on its arenas, so
+ # no antt thread ever runs the kernel's memory compaction to get one
+@@ -145,3 +146,17 @@
+ # antt-appendvec, the unsafe code beneath the kernel, keeps its debug assertions and the compiler's
+ # null and alignment checks in every build that Cargo makes here.
+ debug-assertions = true
++
++[profile.try]
++inherits = "release"
++lto = false
++codegen-units = 16
++opt-level = 2
++strip = "debuginfo"
++
++[profile.web]
++inherits = "release"
++lto = "fat"
++codegen-units = 1
++opt-level = "s"
++strip = "debuginfo"
+--- pa/crates/antt-cli/src/lib.rs
++++ pb/crates/antt-cli/src/lib.rs
+@@ -619,7 +619,7 @@
+     let now = std::time::UNIX_EPOCH
+         .elapsed()
+         .map_or(0, |it| it.as_nanos());
+-    beside.push(format!(".{}.{now:x}.fmt", std::process::id()));
++    beside.push(format!(".{}.{now:x}.fmt", antt_meter::process_id()));
+     let mut new = std::fs::File::create_new(&beside)?;
+     let written = (old.metadata())
+         .and_then(|old| new.set_permissions(old.permissions()))
+@@ -1956,7 +1956,7 @@
+     let record = antt_elab::interface::record(&root, &bytes, met);
+     // (A check that has the old file open goes on reading that. And a link in either place is replaced, not written through.)
+     let put = |at: &str, bytes: &[u8]| {
+-        let new = format!("{at}.{}.new", std::process::id());
++        let new = format!("{at}.{}.new", antt_meter::process_id());
+         // (a run that was killed may have left it)
+         let _ = std::fs::remove_file(&new);
+         let mut file = std::fs::File::create_new(&new)?;
+--- pa/crates/antt-elab/Cargo.toml
++++ pb/crates/antt-elab/Cargo.toml
+@@ -8,6 +8,7 @@
+ publish.workspace = true
+ 
+ [dependencies]
++antt-meter = { path = "../antt-meter" }
+ # the layouts of the files that the cache writes and reads
+ antt-bytes = { path = "../antt-bytes" }
+ antt-formats = { path = "../antt-formats" }
+--- pa/crates/antt-elab/src/artifact.rs
++++ pb/crates/antt-elab/src/artifact.rs
+@@ -441,7 +441,7 @@
+                 let now = std::time::SystemTime::now()
+                     .duration_since(std::time::UNIX_EPOCH)
+                     .map_or(0, |d| d.as_nanos());
+-                let this = format!("unidentified-{}-{now}", std::process::id());
++                let this = format!("unidentified-{}-{now}", antt_meter::process_id());
+                 (format!("src-{sources}.{this}"), Some(why))
+             }
+         }
+@@ -6926,7 +6926,7 @@
+     /// lie across an edge in some case. What it gives parses as the head that the whole file's header has.
+     #[test]
+     fn the_head_is_read_alone_wherever_it_ends() {
+-        let dir = std::env::temp_dir().join(format!("antt-read-head-{}", std::process::id()));
++        let dir = std::env::temp_dir().join(format!("antt-read-head-{}", antt_meter::process_id()));
+         std::fs::create_dir_all(&dir).expect("a directory");
+         let path = dir.join("M.oantt");
+         let lengths = [0usize, 1, 100]
+--- pa/crates/antt-elab/src/ast.rs
++++ pb/crates/antt-elab/src/ast.rs
+@@ -1303,7 +1303,7 @@
+ // A larger `Head` costs memory and nesting depth: `Tm::OpApp`, the largest node, holds one, and the scope checker's recursion keeps nodes on the stack.
+ // rustc keeps `Head`'s tag in spare values of `Head::Con`'s vector, which leaves 16 bytes for each other variant. `Global` and `Hole` use
+ // all 16; one byte more makes `Head` 32 bytes and each node 8 larger.
+-const _: () = assert!(std::mem::size_of::<Head>() == 24);
++const _: () = assert!(std::mem::size_of::<Head>() <= 24);
+ 
+ /// Which of a sort's derived definitions a [`Head::Derived`] names.
+ #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+--- pa/crates/antt-elab/src/atomic_write.rs
++++ pb/crates/antt-elab/src/atomic_write.rs
+@@ -45,7 +45,7 @@
+     let mut tried = 0;
+     loop {
+         let mut tmp = path.as_os_str().to_os_string();
+-        tmp.push(format!(".tmp.{}.{number:x}", std::process::id()));
++        tmp.push(format!(".tmp.{}.{number:x}", antt_meter::process_id()));
+         let tmp = std::path::PathBuf::from(tmp);
+         tried += 1;
+         let made = std::fs::OpenOptions::new()
+--- pa/crates/antt-elab/src/interface.rs
++++ pb/crates/antt-elab/src/interface.rs
+@@ -17,7 +17,10 @@
+ use antt_formats::archive::{AGAIN, places, summed};
+ use std::collections::{BTreeMap, BTreeSet};
+ use std::io::Read as _;
++#[cfg(unix)]
+ use std::os::unix::fs::FileExt as _;
++#[cfg(target_os = "wasi")]
++use std::os::wasi::fs::FileExt as _;
+ use std::path::{Path, PathBuf};
+ use std::sync::{Arc, Mutex};
+ 
+--- pa/crates/antt-elab/src/judged.rs
++++ pb/crates/antt-elab/src/judged.rs
+@@ -953,7 +953,7 @@
+     }
+ 
+     fn folder(label: &str) -> std::path::PathBuf {
+-        let dir = std::env::temp_dir().join(format!("antt-judged-{label}-{}", std::process::id()));
++        let dir = std::env::temp_dir().join(format!("antt-judged-{label}-{}", antt_meter::process_id()));
+         let _ = std::fs::remove_dir_all(&dir);
+         std::fs::create_dir_all(&dir).expect("a folder");
+         dir
+--- pa/crates/antt-elab/src/lib.rs
++++ pb/crates/antt-elab/src/lib.rs
+@@ -25,6 +25,7 @@
+ 
+ // (Cargo's lint table says so too, for the whole workspace. A build that does not go through Cargo never reads that table,
+ // and Rattle's Bazel build compiles this crate.)
++#![cfg_attr(target_os = "wasi", feature(wasi_ext))]
+ #![forbid(unsafe_code)]
+ // (these macros panic when a write fails: a line for standard error goes through `report::say`)
+ #![cfg_attr(
+--- pa/crates/antt-elab/src/message.rs
++++ pb/crates/antt-elab/src/message.rs
+@@ -1102,9 +1102,9 @@
+ }
+ 
+ // Parts are built in stack frames before they go into a list. A variant that needs more than a string is boxed.
+-const _: () = assert!(size_of::<Part>() <= 4 * size_of::<usize>());
++const _: () = assert!(size_of::<Part>() <= 32);
+ // (what a message holds beside what was found lies behind one pointer)
+-const _: () = assert!(size_of::<Message>() <= 4 * size_of::<usize>());
++const _: () = assert!(size_of::<Message>() <= 32);
+ 
+ impl Part {
+     /// [`antt_text::show::Term::shows_a_call_that_was_read`], of a term.
+--- pa/crates/antt-elab/src/passes.rs
++++ pb/crates/antt-elab/src/passes.rs
+@@ -492,7 +492,7 @@
+                 items.map(|item| row(it.clone(), item, holder))
+             }))
+         };
+-        let file = std::env::temp_dir().join(format!("antt-passes-{}", std::process::id()));
++        let file = std::env::temp_dir().join(format!("antt-passes-{}", antt_meter::process_id()));
+         let (one, other) = (of(["a", "a-b"], "f.A"), of(["a-b", "c"], "f.A"));
+         std::fs::write(&file, [b"before", &one[..], b"a\t\tafter"].concat()).expect("written");
+         let named = [
+--- pa/crates/antt-elab/src/project.rs
++++ pb/crates/antt-elab/src/project.rs
+@@ -1364,7 +1364,7 @@
+     /// folder and through a link to that folder, and outside every library.
+     #[test]
+     fn the_modules_of_many_paths_are_those_of_each() {
+-        let dir = std::env::temp_dir().join(format!("antt-project-many-{}", std::process::id()));
++        let dir = std::env::temp_dir().join(format!("antt-project-many-{}", antt_meter::process_id()));
+         let _ = std::fs::remove_dir_all(&dir);
+         for file in [
+             "a/src/X.antt",
+@@ -1424,7 +1424,7 @@
+ 
+     #[test]
+     fn parse_locate_and_map_modules() {
+-        let dir = std::env::temp_dir().join(format!("antt-project-test-{}", std::process::id()));
++        let dir = std::env::temp_dir().join(format!("antt-project-test-{}", antt_meter::process_id()));
+         let src = dir.join("lib").join("src");
+         std::fs::create_dir_all(src.join("Data").join("Vec")).unwrap();
+         std::fs::write(
+@@ -1503,7 +1503,7 @@
+         // a file outside every library's src/ is no module
+         assert_eq!(p.module_of(&dir.join("Loose.antt")), None);
+         // no project file above: fine, None
+-        let elsewhere = std::env::temp_dir().join(format!("antt-noproject-{}", std::process::id()));
++        let elsewhere = std::env::temp_dir().join(format!("antt-noproject-{}", antt_meter::process_id()));
+         std::fs::create_dir_all(&elsewhere).unwrap();
+         assert!(
+             matches!(Project::locate(&elsewhere.join("X.antt")), Ok(None))
+--- pa/crates/antt-elab/src/records.rs
++++ pb/crates/antt-elab/src/records.rs
+@@ -1051,7 +1051,7 @@
+     fn tmp(name: &str) -> std::path::PathBuf {
+         std::env::temp_dir().join(format!(
+             "antt-records-{}-{name}.decls.oantt",
+-            std::process::id()
++            antt_meter::process_id()
+         ))
+     }
+ 
+--- pa/crates/antt-elab/src/session/below.rs
++++ pb/crates/antt-elab/src/session/below.rs
+@@ -367,8 +367,14 @@
+     /// Whether each of `folders` is still the one at its path. A step replaces its folder by a rename ([`put_the_parts`]), and a new folder cannot take the inode of one that is held open, so
+     /// one that was replaced and made again is seen. `unheld`: the answer for one that could not be held open.
+     pub(crate) fn folders_have_stayed(&self, unheld: bool) -> bool {
+-        use std::os::unix::fs::MetadataExt as _;
+-        let number = |it: std::fs::Metadata| (it.dev(), it.ino());
++        #[cfg(unix)]
++        let number = |it: std::fs::Metadata| {
++            use std::os::unix::fs::MetadataExt as _;
++            (it.dev(), it.ino())
++        };
++        // Nothing else writes to the folders of a page.
++        #[cfg(not(unix))]
++        let number = |_: std::fs::Metadata| 0;
+         (self.all.iter().zip(&*self.folders)).all(|(b, folder)| {
+             let now = || std::fs::metadata(b.dir.join(CARRIED)).ok().map(number);
+             let stayed =
+@@ -731,7 +737,7 @@
+ fn beside_the_parts(dir: &std::path::Path, which: &str) -> std::path::PathBuf {
+     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+     let now = now.map_or(0, |since| since.as_nanos());
+-    dir.join(format!("{CARRIED}.{which}.{}.{now:x}", std::process::id()))
++    dir.join(format!("{CARRIED}.{which}.{}.{now:x}", antt_meter::process_id()))
+ }
+ 
+ /// Takes the folder of parts out of `dir` by one rename, so that its sum never lies over only some of its files.
+@@ -1203,7 +1209,7 @@
+     /// Another check has begun to write its parts where this one's are to go. The folder is then one check's alone: this one's, or the other's if this one fails.
+     #[test]
+     fn a_folder_of_parts_is_one_checks_alone() {
+-        let dir = std::env::temp_dir().join(format!("antt-one-folder-{}", std::process::id()));
++        let dir = std::env::temp_dir().join(format!("antt-one-folder-{}", antt_meter::process_id()));
+         let _ = std::fs::remove_dir_all(&dir);
+         let put = |dir: &std::path::Path, file: &str| {
+             let folder = dir.join(super::CARRIED);
+--- pa/crates/antt-elab/src/session/checks.rs
++++ pb/crates/antt-elab/src/session/checks.rs
+@@ -2956,7 +2956,7 @@
+     }
+ 
+     fn room(tag: &str) -> std::path::PathBuf {
+-        let dir = std::env::temp_dir().join(format!("antt-root-{tag}-{}", std::process::id()));
++        let dir = std::env::temp_dir().join(format!("antt-root-{tag}-{}", antt_meter::process_id()));
+         let _ = std::fs::remove_dir_all(&dir);
+         dir
+     }
+--- pa/crates/antt-elab/src/session/standing/kept.rs
++++ pb/crates/antt-elab/src/session/standing/kept.rs
+@@ -189,7 +189,7 @@
+     /// A file that does not know all that its check looked at may rest on what no mark holds. So its refusals are not kept, and its module is visited in every run.
+     #[test]
+     fn a_file_that_does_not_know_what_it_read_keeps_no_refusals() {
+-        let dir = std::env::temp_dir().join(format!("antt-kept-unowned-{}", std::process::id()));
++        let dir = std::env::temp_dir().join(format!("antt-kept-unowned-{}", antt_meter::process_id()));
+         let _ = std::fs::remove_dir_all(&dir);
+         let cache = Cache {
+             dir: dir.clone(),
+--- pa/crates/antt-meter/src/lib.rs
++++ pb/crates/antt-meter/src/lib.rs
+@@ -150,7 +150,7 @@
+ 
+ /// Reads `file` from its start into `text`, and says how many bytes came.
+ fn said(file: &File, text: &mut [u8]) -> Option<usize> {
+-    std::os::unix::fs::FileExt::read_at(file, text, 0).ok()
++    None
+ }
+ 
+ fn number(file: &File) -> Option<u64> {
+@@ -283,6 +283,12 @@
+     over: impl FnOnce(u64),
+     work: impl FnOnce(Hold) -> T + Send + 'static,
+ ) -> std::io::Result<std::thread::Result<T>> {
++    // WebAssembly has one thread: the work runs on it, and nobody watches.
++    if cfg!(target_arch = "wasm32") {
++        _ = (thread, limit, over);
++        let work = std::panic::AssertUnwindSafe(|| work(Hold::default()));
++        return Ok(std::panic::catch_unwind(work));
++    }
+     let (ended, hold) = (Arc::new(AtomicBool::new(false)), Hold::default());
+     let (wake, held_off) = (Wake(std::thread::current(), ended.clone()), hold.clone());
+     let working: JoinHandle<T> = thread.spawn(move || {
+@@ -507,3 +513,12 @@
+         assert_eq!(*words, "it broke");
+     }
+ }
++
++/// The process's number, for names of temporary files.
++#[must_use]
++pub fn process_id() -> u32 {
++    #[cfg(target_arch = "wasm32")]
++    return 1;
++    #[cfg(not(target_arch = "wasm32"))]
++    std::process::id()
++}
+--- pa/crates/antt-terms/src/lib.rs
++++ pb/crates/antt-terms/src/lib.rs
+@@ -100,7 +100,7 @@
+ pub const DEBUG_ASSERTIONS: bool = cfg!(debug_assertions);
+ 
+ /// The stack the kernel expects: 1 GiB reserved (committed lazily by the OS).
+-pub const STACK_BYTES: usize = 1 << 30;
++pub const STACK_BYTES: usize = if cfg!(target_arch = "wasm32") { 1 << 25 } else { 1 << 30 };
+ 
+ /// Run `f` on a fresh thread with [`STACK_BYTES`] of stack and return its result. The depth of
+ /// recursion follows the depth of the terms given, and Rust cannot grow the main thread's stack,

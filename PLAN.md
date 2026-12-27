@@ -22,7 +22,7 @@ M8, Lojban part 1. Sounds lessons, the audio pipeline, record-and-compare and sh
 
 M9, Lojban part 2. The rest of la karda's coverage, reading and listening with tap-to-gloss, "think in it" and timed drills, the Claude copy-and-paste bridge, Sean's README, and the list of what isn't done. This completes BRIEF.md's v1 done list.
 
-M10 onward. One milestone per course, in the design's order, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus (Claude's choice while Sean has delegated approvals, BRIEF.md Addendum 9) and ends with its capstone. Course 5's milestone adds ProbLog, WebPPL, the Bayesian-network engine and the calibration track. Course 13's milestone builds the Codespace runner and the one-time Rattle and AnTT build. Lojprob (Course 5L) gets its own milestone right after Course 5's: import the lojprob repo's lexicon, corpus, course and grammar from a pinned commit as the second language pack (extending Lojban), build its parser, port its trap checker, and generate its cards (see the design's Lojprob paragraph, decided 2026-12-19 under BRIEF.md Addendum 9).
+M10 onward. One milestone per course, in the design's order, plus side lane part 3 (git) alongside Prolog. Each starts with a syllabus (Claude's choice while Sean has delegated approvals, BRIEF.md Addendum 9) and ends with its capstone. Course 5's milestone adds ProbLog, WebPPL, the Bayesian-network engine and the calibration track. Course 15's milestone builds the Codespace runner and the one-time Rattle build (AnTT runs inside the app since M21, so Course 13 didn't need them). Lojprob (Course 5L) gets its own milestone right after Course 5's: import the lojprob repo's lexicon, corpus, course and grammar from a pinned commit as the second language pack (extending Lojban), build its parser, port its trap checker, and generate its cards (see the design's Lojprob paragraph, decided 2026-12-19 under BRIEF.md Addendum 9).
 
 ## M1 DETAILS
 
@@ -139,6 +139,18 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 *New card kinds.* `code` (write or repair a program; tests look at values, printed text, errors raised and files left behind, some with other data so the answer can't just be written down), `output` (say exactly what a program prints; typed, or picked when it ends in an error) and `arrange` (put shuffled lines in order, sometimes with one that doesn't belong). Lessons have a `python` block with a "Try it" button, typed input and files.
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
+
+## M21 DETAILS
+
+*The language.* `src/lambda/` is one language for λ-terms, types and the sentences of higher-order logic, written as AnTT writes them: `parse.ts`, `terms.ts` (with printing), `reduce.ts` (steps, outermost or inside first), `types.ts` (finding a type), `models.ts` (a search through small standard models), `proof.ts` (the Fitch checker for properties, with β, Ext and naming what's put in) and `cards.ts` (judging the new cards).
+
+*AnTT.* `antt/` says how the proof assistant inside Rattle is compiled for the browser and packed into `public/antt/`; `src/antt/` runs it in a worker over files in memory and turns what it prints into goals, mistakes and hints. An answer has to check without holes, axioms or anything the card rules out, and has to contain each thing that was asked for with its type, which AnTT itself judges.
+
+*New card kinds.* `reduce` (tap the part of a term to work out next), `lambda` (write a term, tried by tests, by its type, or by what it comes to), `typeof` (say a term's type, or that it has none), `hol` (put a sentence into higher-order signs), `holproof` (a Fitch proof about properties) and `antt` (fill the holes in an AnTT file). Lessons have `lambda`, `term`, `hol`, `holproof` and `antt` blocks.
+
+*The course.* `content/hol/course.json`: 68 lessons and 396 cards in ten units. The projects are an interpreter and a type checker in Python (`content/python/files/lam.py` reads and writes the terms) and, in AnTT, a sort that can't be out of order and an interpreter that can't go wrong. `tests/hol-course-*.test.ts` run every AnTT file in the shipped AnTT, solutions and starting points both; `tests/hol-python.test.ts` runs the Python; `tests/lambda.test.ts` and `tests/antt.test.ts` check the engines, with proofs in `tests/proofs/hol-good.txt` and `hol-bad.txt`.
+
+*The Lab.* A Types tab with four sides: terms, sentences, proofs and AnTT.
 
 ## M20 DETAILS
 

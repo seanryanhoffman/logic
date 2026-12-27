@@ -1,16 +1,18 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { tryParse, prettifyInput, type Tongue } from '../../logic/parse';
 import { print } from '../../logic/print';
-import { ALL_RULES, MODAL_RULES } from '../../logic/proof';
+import { ALL_RULES, HOL_ONLY, MODAL_RULES, TFL_BASIC, TFL_DERIVED } from '../../logic/proof';
 
 // A tap keyboard for logic symbols. It sits above the phone's own keyboard while a formula or rule
 // field has focus, and its keys insert at the cursor without taking focus away from the field.
 
 /** `numbers`: a formula of arithmetic. `sets`: a set, or something said about sets. `modal`, `time`, `agents`:
- *  the languages of Course 12. `boxrule`: a rule, those for □ and ◇ included. */
-export type Mode = 'formula' | 'rule' | 'boxrule' | 'numbers' | 'sets' | 'modal' | 'time' | 'agents';
+ *  the languages of Course 12. `boxrule`: a rule, those for □ and ◇ included. `term`, `type`, `hol`, `holrule`: a λ-term,
+ *  its type, a sentence of higher-order logic, and a rule in a proof of one. */
+export type Mode = 'formula' | 'rule' | 'boxrule' | 'holrule' | 'term' | 'type' | 'hol' | 'numbers' | 'sets' | 'modal' | 'time' | 'agents';
 export const modeFor = (t: Tongue): Mode => (t === true ? 'numbers' : t || 'formula');
-const isRule = (m: Mode) => m === 'rule' || m === 'boxrule';
+const isRule = (m: Mode) => m === 'rule' || m === 'boxrule' || m === 'holrule';
+const isHol = (m: Mode) => m === 'term' || m === 'type' || m === 'hol' || m === 'holrule';
 const tongueFor = (m: Mode): Tongue => (m === 'numbers' ? true : m === 'modal' || m === 'time' || m === 'agents' ? m : false);
 interface Target {
   el: HTMLInputElement;
@@ -32,15 +34,20 @@ export function KeyboardProvider({ children }: { children: ReactNode }) {
 }
 
 const FORMULA_KEYS = ['¬', '∧', '∨', '→', '↔', '⊥', '∀', '∃', '=', '(', ')', ','];
-const KEYS: Record<Exclude<Mode, 'rule' | 'boxrule'>, string[]> = {
+const KEYS: Record<Exclude<Mode, 'rule' | 'boxrule' | 'holrule'>, string[]> = {
   modal: ['□', '◇', '¬', '∧', '∨', '→', '↔', '(', ')', '⊥', '□→', '◇→', '∀', '∃', '='],
   time: ['F ', 'G ', 'P ', 'H ', '¬', '∧', '∨', '→', '↔', '(', ')', ' U ', 'X ', 'AG ', 'AF ', 'EG ', 'EF '],
   agents: ['Ka ', 'Kb ', 'Kc ', '¬', '∧', '∨', '→', '↔', '(', ')', 'E ', 'C ', '[', ']', 'Ba '],
   formula: FORMULA_KEYS,
+  term: ['λ', '. ', '(', ')', ',', '.0', '.1', 'elim ', '[', '|', ']', '↦', 'inl ', 'inr ', 'absurd '],
+  type: ['→', '×', '⊎', '(', ')', 'Unit', '⊥', 'A', 'B', 'C'],
+  hol: ['∀', '∃', 'λ', '. ', '(', ')', ',', '¬', '∧', '∨', '→', '↔', '=', '⊥', ':'],
   numbers: ['0', '′', '+', '×', '=', '<', '(', ')', '¬', '∧', '∨', '→', '↔', '∀', '∃'],
   sets: ['{', '}', ',', '⟨', '⟩', '∅', '(', ')', '∪', '∩', '\\', '×', '𝒫(', '∈', '⊆', '='],
 };
 const RULE_KEYS = ['PR', 'AS', ...ALL_RULES];
+/** ∀E, ∃I and =E may name a term, after a colon. */
+const TERM_KEYS = ['–', ', ', ': ', 'λ', '. ', '(', ')', '¬', '∧', '∨', '→', '=', '∀', '∃'];
 
 /** Space hidden at the bottom of the window by the phone's keyboard (iOS keeps fixed bars behind it). */
 function useKeyboardInset(): number {
@@ -75,7 +82,7 @@ function SymbolBar({ target }: { target: Target }) {
     const v = rule === 'PR' || rule === 'AS' ? rule : `${rule} ${cites}`;
     target.set(v, v.length);
   };
-  const keys = target.mode === 'rule' ? RULE_KEYS : target.mode === 'boxrule' ? ['PR', 'AS', ...MODAL_RULES, ...ALL_RULES] : KEYS[target.mode];
+  const keys = target.mode === 'rule' ? RULE_KEYS : target.mode === 'boxrule' ? ['PR', 'AS', ...MODAL_RULES, ...ALL_RULES] : target.mode === 'holrule' ? ['PR', 'AS', ...HOL_ONLY, ...TFL_BASIC, ...TFL_DERIVED] : KEYS[target.mode];
   return (
     <div className={`symbol-bar ${isRule(target.mode) ? 'rule' : target.mode}`} style={{ bottom: inset }} role="toolbar" aria-label={isRule(target.mode) ? 'Rules' : target.mode === 'sets' ? 'Set symbols' : 'Logic symbols'}>
       <div className="keys">
@@ -92,12 +99,9 @@ function SymbolBar({ target }: { target: Target }) {
             {k}
           </button>
         ))}
-        {isRule(target.mode) && (
-          <>
-            <button type="button" tabIndex={-1} onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} onClick={() => insert('–')}>–</button>
-            <button type="button" tabIndex={-1} onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} onClick={() => insert(', ')}>,</button>
-          </>
-        )}
+        {isRule(target.mode) && (target.mode === 'holrule' ? TERM_KEYS : ['–', ', ']).map((k) => (
+          <button key={`+${k}`} type="button" tabIndex={-1} onPointerDown={(e) => e.preventDefault()} onMouseDown={(e) => e.preventDefault()} onClick={() => insert(k)}>{k.trim()}</button>
+        ))}
       </div>
     </div>
   );
@@ -118,7 +122,14 @@ interface InputProps {
   testId?: string;
 }
 
-const prettify = (s: string, mode: Mode) => (mode === 'sets' ? s.replace(/</g, '⟨').replace(/>/g, '⟩').replace(/\bP\(/g, '𝒫(') : prettifyInput(s, tongueFor(mode)));
+/** `\\A` and `\\E` are ∀ and ∃, so a `\\` becomes λ once something else follows it. */
+function prettifyHol(s: string, mode: Mode): string {
+  s = s.replace(/<->/g, '↔').replace(/\|->/g, '↦').replace(/->/g, '→').replace(/['’]/g, '′').replace(/\*/g, '×');
+  if (mode === 'type') return s;
+  if (mode === 'term') return s.replace(/\\/g, 'λ');
+  return s.replace(/\\A/g, '∀').replace(/\\E/g, '∃').replace(/\\(?=[^AE])/g, 'λ').replace(/~/g, '¬').replace(/&/g, '∧').replace(/\|/g, '∨').replace(/#/g, '⊥');
+}
+const prettify = (s: string, mode: Mode) => (mode === 'sets' ? s.replace(/</g, '⟨').replace(/>/g, '⟩').replace(/\bP\(/g, '𝒫(') : isHol(mode) ? prettifyHol(s, mode) : prettifyInput(s, tongueFor(mode)));
 
 /** A text field that turns typed shortcuts (->, &, ~, \A ...) into symbols and works with the symbol bar. */
 export function LogicInput({ value, onChange, mode = 'formula', label, placeholder, feedback, className, inputRef, onFocus, onEnter, testId }: InputProps) {
@@ -139,7 +150,7 @@ export function LogicInput({ value, onChange, mode = 'formula', label, placehold
     pendingCaret.current = caret;
     latest.current(v);
   };
-  const parsed = feedback && value.trim() ? tryParse(value, tongueFor(mode)) : null;
+  const parsed = feedback && value.trim() && !isHol(mode) ? tryParse(value, tongueFor(mode)) : null;
   const setRef = (el: HTMLInputElement | null) => {
     own.current = el;
     if (typeof inputRef === 'function') inputRef(el);

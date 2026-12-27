@@ -56,14 +56,14 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest,woff2}'],
         // Only the basic Latin font files; the others are fetched if a page ever needs them.
-        globIgnores: ['**/*-vietnamese-*', '**/*-latin-ext-*', 'pyodide/**', 'webppl/**'],
+        globIgnores: ['**/*-vietnamese-*', '**/*-latin-ext-*', 'pyodide/**', 'webppl/**', 'antt/**'],
         // The Lojban parser and dictionary are 2 to 3 MB each before compression (about 760 KB together after).
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: '/logic/index.html',
-        // The practice Linux computer (~9 MB), Prolog (~4 MB) and Python (~14 MB), ProbLog and WebPPL are only fetched once they're needed, then kept.
+        // The practice Linux computer (~9 MB), Prolog (~4 MB) and Python (~14 MB), ProbLog, WebPPL and AnTT (~13 MB) are only fetched once they're needed, then kept.
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => /^\/logic\/(sandbox|pyodide|problog|webppl)\//.test(url.pathname) || /\.(wasm|data)$/.test(url.pathname),
+            urlPattern: ({ url }) => /^\/logic\/(sandbox|pyodide|problog|webppl|antt)\//.test(url.pathname) || /\.(wasm|data)$/.test(url.pathname),
             handler: 'CacheFirst',
             options: { cacheName: 'sandbox', expiration: { maxEntries: 40 } },
           },

@@ -33,7 +33,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -884,6 +884,89 @@ export interface ValuesCard extends CardBase {
   explain?: string;
 }
 
+// Cards of the course on higher-order logic and type theory (src/lambda/, src/antt/).
+
+/** Work a λ-term out by tapping the part that can be done next, until nothing can. */
+export interface ReduceCard extends CardBase {
+  kind: 'reduce';
+  prompt?: string;
+  term: string;
+  /** Names from the library (src/lambda/library.ts) that the term uses; they're written out before it starts. */
+  uses?: string[];
+  /** `outer`: always the leftmost outermost part. `inner`: an argument before the function gets it. Otherwise any order. */
+  order?: 'outer' | 'inner';
+  explain?: string;
+}
+
+/** Write a λ-term. What counts is what it does (`tests`) and which type it has (`type`); with neither, it has to work out to the same as the solution. */
+export interface LambdaCard extends CardBase {
+  kind: 'lambda';
+  prompt: string;
+  /** Library names that may be used. */
+  uses?: string[];
+  /** Sums in which M is the learner's term, such as "M 2 3 = 5"; numbers are Church's. */
+  tests?: string[];
+  type?: string;
+  /** Names that are there, with their types. */
+  env?: Record<string, string>;
+  /** Names or signs it has to do without. */
+  without?: string[];
+  solution: string;
+  hint?: string;
+  explain?: string;
+}
+
+/** Say which type a term has, or that it has none. */
+export interface TypeofCard extends CardBase {
+  kind: 'typeof';
+  prompt?: string;
+  term: string;
+  env?: Record<string, string>;
+  explain?: string;
+}
+
+/** Put a sentence into higher-order logic. `types` says what the names in the key are, where that isn't plain. */
+export interface HolCard extends CardBase {
+  kind: 'hol';
+  prompt: string;
+  key: Record<string, string>;
+  types?: Record<string, string>;
+  answer: string;
+  /** It has to be said with a variable for a property or relation, though something shorter may mean the same. */
+  property?: true;
+  /** It has to be said without `=` and `≠`. */
+  noEquals?: true;
+  hint?: string;
+  explain?: string;
+}
+
+/** Write a proof in higher-order logic. */
+export interface HolProofCard extends CardBase {
+  kind: 'holproof';
+  prompt?: string;
+  premises: string[];
+  conclusion: string;
+  types?: Record<string, string>;
+  solution: string[];
+  hint?: string;
+}
+
+/** Fill the holes of an AnTT file. AnTT checks it, and then that each of `wants` is there with its type. */
+export interface AnttCard extends CardBase {
+  kind: 'antt';
+  prompt: string;
+  /** What stands above the learner's part and can't be changed. */
+  given?: string[];
+  start: string[];
+  solution: string[];
+  /** "name : type", in the words of the file. */
+  wants: string[];
+  /** Words that may not be used, such as a tactic that would do it all. */
+  without?: string[];
+  hint?: string;
+  explain?: string;
+}
+
 /** Write a web page, or part of one; every test opens it afresh and tries it. */
 export interface PageCard extends CardBase {
   kind: 'page';
@@ -957,7 +1040,13 @@ export type CardDef =
   | WorldsCard
   | KripkeCard
   | TreeCard
-  | ValuesCard;
+  | ValuesCard
+  | ReduceCard
+  | LambdaCard
+  | TypeofCard
+  | HolCard
+  | HolProofCard
+  | AnttCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -1017,6 +1106,16 @@ export type LessonBlock =
   | { tree: string[]; system?: TreeSystem; note?: string }
   /** Tables with more than two values, for sentences that can be changed. */
   | { values: string[]; logic: Values; only?: string[]; note?: string }
+  /** A λ-term worked out step by step; the learner can change it. `only`: just these many steps. `order` as on a `reduce` card. */
+  | { lambda: string; uses?: string[]; order?: 'outer' | 'inner'; only?: number; fixed?: true; note?: string }
+  /** A term with the type of each of its parts, or why it has none. */
+  | { term: string; env?: Record<string, string>; note?: string }
+  /** A sentence of higher-order logic, and how to read it. */
+  | { hol: string; reads?: string; types?: Record<string, string>; note?: string }
+  /** A worked proof in higher-order logic. */
+  | { holproof: string[]; types?: Record<string, string>; note?: string }
+  /** An AnTT file, which the learner can change and check. `folded` runs above it. `says`: what AnTT answers, or a part of it. */
+  | { antt: string[]; folded?: string[]; says?: string[]; note?: string }
   /** A small table; the first row is the headings. */
   | { grid: string[][]; note?: string }
   /** A sum with what it comes to, worked out by the app. */

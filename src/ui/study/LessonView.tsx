@@ -33,6 +33,12 @@ const LessonTwig = lazy(() => import('../chips/LessonChips').then((m) => ({ defa
 const LessonBits = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonBits })));
 const Database = lazy(() => import('../sql/Table').then((m) => ({ default: m.Database })));
 const NetworkPanel = lazy(() => import('../prob/NetworkPanel').then((m) => ({ default: m.NetworkPanel })));
+const hol = () => import('../hol/Lesson');
+const LessonLambda = lazy(() => hol().then((m) => ({ default: m.LessonLambda })));
+const LessonTerm = lazy(() => hol().then((m) => ({ default: m.LessonTerm })));
+const LessonHol = lazy(() => hol().then((m) => ({ default: m.LessonHol })));
+const LessonHolProof = lazy(() => hol().then((m) => ({ default: m.LessonHolProof })));
+const LessonAntt = lazy(() => hol().then((m) => ({ default: m.LessonAntt })));
 const LessonModel = lazy(() => import('../prob/Models').then((m) => ({ default: m.LessonModel })));
 
 /** A deck's lesson: short explanation and worked examples, read before its cards. */
@@ -155,6 +161,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}>{'worlds' in b ? <LessonWorlds {...b} /> : 'tree' in b ? <LessonTree {...b} /> : <LessonValues {...b} />}</Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('lambda' in b || 'term' in b || 'hol' in b || 'holproof' in b || 'antt' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}>{'lambda' in b ? <LessonLambda {...b} /> : 'term' in b ? <LessonTerm {...b} /> : 'hol' in b ? <LessonHol {...b} /> : 'holproof' in b ? <LessonHolProof {...b} /> : <LessonAntt {...b} />}</Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

@@ -1,0 +1,102 @@
+# Known-good proofs in higher-order logic (src/lambda/proof.ts). The same form as good.txt; after a colon in the rule
+# stands what is put in, where it isn't a plain name.
+
+## Leibniz: the same things have the same properties
+| a = b : PR
+|| F(a) : AS
+|| F(b) : =E 1, 2
+| F(a) → F(b) : →I 2–3
+| ∀X (X(a) → X(b)) : ∀I 4
+
+## Leibniz the other way
+| ∀X (X(a) → X(b)) : PR
+| (λx. a = x)(a) → (λx. a = x)(b) : ∀E 1: λx. a = x
+| a = a → a = b : β 2
+| a = a : =I
+| a = b : →E 3, 4
+
+## the same in one step less
+| ∀X (X(a) → X(b)) : PR
+| a = a → a = b : ∀E 1: λx. a = x
+| a = a : =I
+| a = b : →E 2, 3
+
+## Leibniz sameness goes both ways
+| ∀X (X(a) → X(b)) : PR
+| (F(a) → F(a)) → (F(b) → F(a)) : ∀E 1: λx. F(x) → F(a)
+|| F(a) : AS
+|| F(a) : R 3
+| F(a) → F(a) : →I 3–4
+| F(b) → F(a) : →E 2, 5
+| ∀X (X(b) → X(a)) : ∀I 6
+
+## comprehension: the property of not being F
+|| ¬F(a) : AS
+|| ¬F(a) : R 1
+| ¬F(a) ↔ ¬F(a) : ↔I 1–2, 1–2
+| ∀x (¬F(x) ↔ ¬F(x)) : ∀I 3
+| ∃X ∀x (X(x) ↔ ¬F(x)) : ∃I 4: λx. ¬F(x)
+
+## something is true of a
+| F(a) : PR
+| ∃X X(a) : ∃I 1
+
+## sets with the same members are one
+| ∀x (F(x) ↔ G(x)) : PR
+| R(F) : PR
+| F = G : Ext 1
+| R(G) : =E 3, 2
+
+## sentences that are both true are one
+| A ↔ B : PR
+| A = B : Ext 1
+
+## functions with the same values are one
+| ∀x f(x) = g(x) : PR
+| f = g : Ext 1
+
+## Cantor: no function reaches every property
+|| ∃g ∀X ∃x g(x) = X : AS
+||| ∀X ∃x f(x) = X : AS
+||| ∃x f(x) = (λy. ¬f(y, y)) : ∀E 2: λy. ¬f(y, y)
+|||| f(a) = (λy. ¬f(y, y)) : AS
+||||| f(a, a) : AS
+||||| (λy. ¬f(y, y))(a) : =E 4, 5
+||||| ¬f(a, a) : β 6
+||||| ⊥ : ¬E 7, 5
+|||| ¬f(a, a) : ¬I 5–8
+|||| (λy. ¬f(y, y))(a) : β 9
+|||| f(a, a) : =E 4, 10
+|||| ⊥ : ¬E 9, 11
+||| ⊥ : ∃E 3, 4–12
+|| ⊥ : ∃E 1, 2–13
+| ¬∃g ∀X : e → t. ∃x g(x) = X : ¬I 1–14
+
+## induction as one sentence
+| ∀X ((X(0) ∧ ∀x (X(x) → X(suc(x)))) → ∀x X(x)) : PR
+| F(0) : PR
+| ∀x (F(x) → F(suc(x))) : PR
+| (F(0) ∧ ∀x (F(x) → F(suc(x)))) → ∀x F(x) : ∀E 1
+| F(0) ∧ ∀x (F(x) → F(suc(x))) : ∧I 2, 3
+| ∀x F(x) : →E 4, 5
+
+## false says that everything is true
+| ∀p p : PR
+| ⊥ : ∀E 1: ⊥
+
+## not both ways round: a connective from a quantifier over sentences
+| A ∧ B : PR
+|| A → (B → C) : AS
+|| A : ∧E 1
+|| B : ∧E 1
+|| B → C : →E 2, 3
+|| C : →E 5, 4
+| (A → (B → C)) → C : →I 2–6
+| ∀p ((A → (B → p)) → p) : ∀I 7
+
+## something with a property has a property that something has
+| ∃x F(x) : PR
+|| F(a) : AS
+|| ∃X X(a) : ∃I 2
+|| ∃y ∃X X(y) : ∃I 3
+| ∃y ∃X X(y) : ∃E 1, 2–4

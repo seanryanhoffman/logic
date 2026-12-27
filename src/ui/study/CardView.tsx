@@ -63,6 +63,13 @@ const BitsView = lazy(() => chips().then((m) => ({ default: m.BitsView })));
 const AsmView = lazy(() => chips().then((m) => ({ default: m.AsmView })));
 const TraceView = lazy(() => chips().then((m) => ({ default: m.TraceView })));
 const ResultView = lazy(() => sql().then((m) => ({ default: m.ResultView })));
+const hol = () => import('./HolCards');
+const ReduceView = lazy(() => hol().then((m) => ({ default: m.ReduceView })));
+const LambdaView = lazy(() => hol().then((m) => ({ default: m.LambdaView })));
+const TypeofView = lazy(() => hol().then((m) => ({ default: m.TypeofView })));
+const HolView = lazy(() => hol().then((m) => ({ default: m.HolView })));
+const HolProofView = lazy(() => hol().then((m) => ({ default: m.HolProofView })));
+const AnttView = lazy(() => hol().then((m) => ({ default: m.AnttView })));
 const prob = () => import('./ProbCards');
 const TapView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.TapView })));
 const GrowthView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.GrowthView })));
@@ -226,6 +233,18 @@ function Body(props: Props) {
       return <Suspense fallback={null}><TreeCardView {...props} card={card} /></Suspense>;
     case 'values':
       return <Suspense fallback={null}><ValuesView {...props} card={card} /></Suspense>;
+    case 'reduce':
+      return <Suspense fallback={null}><ReduceView {...props} card={card} /></Suspense>;
+    case 'lambda':
+      return <Suspense fallback={null}><LambdaView {...props} card={card} /></Suspense>;
+    case 'typeof':
+      return <Suspense fallback={null}><TypeofView {...props} card={card} /></Suspense>;
+    case 'hol':
+      return <Suspense fallback={null}><HolView {...props} card={card} /></Suspense>;
+    case 'holproof':
+      return <Suspense fallback={null}><HolProofView {...props} card={card} /></Suspense>;
+    case 'antt':
+      return <Suspense fallback={null}><AnttView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

@@ -1,10 +1,10 @@
 # What isn't done, weak spots, and what I'd do next
 
-Written at the end of M9 (2026-12-26), when everything on the brief's v1 list was built, and updated after M20. This is the honest list: what's missing, what could be wrong without a test noticing, and what I suggest for version 2.
+Written at the end of M9 (2026-12-26), when everything on the brief's v1 list was built, and updated after M21. This is the honest list: what's missing, what could be wrong without a test noticing, and what I suggest for version 2.
 
 ## NOT BUILT YET
 
-*The other courses.* Thirteen courses are complete, first-order logic, Lojban, Prolog, Python, probability, Lojprob, algorithms, databases, how computers work, JavaScript and the web, automata, metalogic, and modal and non-classical logic, plus the whole computer-skills lane. The design has 13 more, and each is its own milestone: higher-order logic comes next (`PLAN.md`).
+*The other courses.* Fourteen courses are complete, first-order logic, Lojban, Prolog, Python, probability, Lojprob, algorithms, databases, how computers work, JavaScript and the web, automata, metalogic, modal and non-classical logic, and higher-order logic with types, plus the whole computer-skills lane. The design has 12 more, and each is its own milestone: operating systems come next (`PLAN.md`).
 
 *Sync.* The code is finished and tested against a stand-in server, but it's switched off, because switching it on means adding two tables to your Supabase project. Until then each device has its own history. Move it by hand with Settings, Export backup on one device and Import backup on the other.
 
@@ -26,7 +26,7 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 *The learning settings.* Twenty new cards a day and an hour a session are the design's best guess from the research, not measured on you. After a month, look at the Progress page: if "recalled" is well under 85%, lower the new cards in Settings.
 
-*The Prolog, Python, probability, algorithms, SQL, computer, JavaScript, automata, metalogic and modal logic lessons.* Every program, every chip, every machine and grammar and every result in them has been run, in the real languages or in the app's simulator, and every chance was worked out by the tests, so those are right. The explanations around them were written by AI and checked by a second AI, not by a teacher. The Lojban translator at the end of Prolog covers a small piece of the language and says so.
+*The Prolog, Python, probability, algorithms, SQL, computer, JavaScript, automata, metalogic, modal logic and type theory lessons.* Every program, every chip, every machine and grammar and every result in them has been run, in the real languages or in the app's simulator, and every chance was worked out by the tests, so those are right. The explanations around them were written by AI and checked by a second AI, not by a teacher. The Lojban translator at the end of Prolog covers a small piece of the language and says so.
 
 *The place quiz in Python.* It gets each place's description by cutting the dictionary's definition at the place numbers. That works for most words. A few definitions are written in another order, and the quiz leaves out only the ones where a piece is empty.
 
@@ -34,11 +34,13 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 *Not tried on your devices.* Everything was tested in Chrome at phone size, with a stand-in microphone. The iPhone's Safari can differ, most likely in recording, sound that plays by itself, and the sandbox's speed. If something misbehaves there, tell me what you tapped and what you saw.
 
+*The proof assistant on your phone.* AnTT, in the last units of Course 13, runs inside the app, but I could only try it in Chrome. It needs far more memory than anything else here. If it stops on the iPhone, do those cards on the laptop and tell me.
+
 *First-order logic search.* "No counter-model found" means none in small worlds. It's evidence, not proof, and the app says so.
 
 ## SMALL THINGS
 
-The app downloads about 26 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. Prolog (4 MB), Python (14 MB) and the practice Linux computer (9 MB) are fetched the first time you use them, and work offline after that. ProbLog uses Python too; WebPPL is under 1 MB. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
+The app downloads about 26 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. Prolog (4 MB), Python (14 MB) and the practice Linux computer (9 MB) and the proof assistant AnTT (13 MB) are fetched the first time you use them, and work offline after that. ProbLog uses Python too; WebPPL is under 1 MB. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
 
 ## WHAT I'D DO FOR VERSION 2
 

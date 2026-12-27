@@ -1658,6 +1658,138 @@ section('Modal logic (phone)', async () => {
   await c.close();
 });
 
+section('Higher-order logic and types (phone)', async () => {
+  const { c, p } = await seededPhone('hol', ['putting-in/twice', 'more-inputs/swap', 'find-type/flip', 'find-type/dup', 'property-variables/no-cat-has', 'put-in/everything-true', 'antt-holes/hole-three'].map((x) => `hol/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).click();
+  const right = () => feedback.getByText(/Right\./).first().waitFor();
+  const next = async () => { await p.getByRole('button', { name: /Good|Hard|Again/ }).first().click(); await feedback.waitFor({ state: 'detached' }); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+
+  // Work a term out by tapping the λ that takes what stands after it.
+  const lam = (n) => p.locator('button.lam.tap').nth(n).click();
+  await lam(1);
+  await problem.waitFor();
+  await lam(0);
+  await shot(p, '134-reduce-phone');
+  await lam(0);
+  await lam(0);
+  await right();
+  await fits('a term being worked out');
+  check(true, 'a λ-term is worked out by tapping, and a λ with nothing to take says so');
+  await next();
+
+  // Write a term.
+  const term = p.getByTestId('lambda-input');
+  await term.fill('\\f x y. f x y');
+  await press('Check');
+  await problem.waitFor();
+  await term.fill('\\g a b. g b a');
+  await press('Check');
+  await right();
+  check(true, 'a function is written, whatever its inputs are called');
+  await next();
+
+  // Say a type, with letters of one's own.
+  const type = p.getByTestId('type-input');
+  await type.fill('(A -> B -> C) -> A -> B -> C');
+  await press('Check');
+  await problem.waitFor();
+  await type.fill('(P -> Q -> R) -> Q -> P -> R');
+  await press('Check');
+  await right();
+  await next();
+  await type.fill('(A -> A -> B) -> A -> B');
+  await press('Check');
+  await right();
+  await shot(p, '135-type-phone');
+  await fits('a type');
+  check(true, 'the type of a term is said with any letters');
+  await next();
+
+  // Write a sentence that quantifies over properties; a wrong one is shown a case that tells it apart.
+  const sentence = p.getByTestId('hol-input');
+  await sentence.fill('∃X (X(a) & ∃x (C(x) & X(x)))');
+  await press('Check');
+  await problem.waitFor();
+  await shot(p, '136-hol-phone');
+  await sentence.fill('¬C(a)');
+  await press('Check');
+  await problem.getByText(/with a variable for a property/).waitFor();
+  await sentence.fill('∃X (X(a) ∧ ∀x (C(x) → ¬X(x)))');
+  await press('Check');
+  await right();
+  check(true, 'a sentence about properties is judged by what it means');
+  await next();
+
+  // A proof that puts a property in.
+  await press('+ Line');
+  await p.getByLabel('Line 3 formula').fill('L(a, c) → L(b, c)');
+  await p.getByLabel('Line 3 rule').fill('∀E 1: \\x. L(x, c)');
+  await press('+ Line');
+  await p.getByLabel('Line 4 formula').fill('L(b, c)');
+  await p.getByLabel('Line 4 rule').fill('→E 3, 2');
+  await press('Check proof');
+  await right();
+  await shot(p, '137-hol-proof-phone');
+  await fits('a proof of higher order');
+  check(true, 'a proof puts a property in for X');
+  await next();
+
+  // AnTT itself: a hole shows its goal, a wrong answer its place, a right one passes.
+  const antt = p.getByTestId('antt-input');
+  const out = p.getByTestId('antt-out');
+  await press('Check');
+  await out.waitFor({ timeout: 90_000 });
+  await out.getByText(/⊢ B/).first().waitFor();
+  await shot(p, '138-antt-hole-phone');
+  const sig = 'spread : {A B C : Type 0} → (A → B) × (A → C) → A → B × C\n';
+  await antt.fill(`${sig}spread p a = (p.1 a, p.0 a)`);
+  await press('Check');
+  await out.getByText(/Line 2/).first().waitFor({ timeout: 90_000 });
+  await antt.fill(`${sig}spread p a = (p.0 a, p.1 a)`);
+  await press('Check');
+  await right();
+  await fits('an AnTT file');
+  check(true, 'AnTT runs on the phone: it shows a goal, refuses a wrong proof and accepts a right one');
+  await next();
+
+  // Offline, after it has been used once: a lesson, and every side of the Lab.
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('button', { name: /^Higher-order/ }).click();
+  await press('Read the lesson: Working out is putting in');
+  await p.getByTestId('steps-said').first().waitFor();
+  await shot(p, '139-lambda-lesson-phone');
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Types' }).first().click();
+  await p.getByTestId('lab-term').fill('\\f x. f (f x)');
+  await p.getByTestId('typed-said').waitFor();
+  await shot(p, '140-terms-lab-phone');
+  await fits('the Lab with terms');
+  await p.getByRole('tab', { name: 'Sentences', exact: true }).click();
+  await p.getByTestId('lab-hol').fill('∀X (X(a) → X(b)) → a = b');
+  await p.getByTestId('lab-hol-said').getByText(/True in every model/).waitFor();
+  await p.getByRole('tab', { name: 'Proofs', exact: true }).last().click();
+  await press('Check proof');
+  await p.getByTestId('proof-status').getByText(/Every line is correct/).waitFor();
+  await p.getByRole('tab', { name: 'AnTT', exact: true }).click();
+  await press('Check');
+  await out.waitFor({ timeout: 90_000 });
+  await shot(p, '141-antt-lab-phone');
+  await antt.fill('from std.Path use ◌≡◌, refl\nfrom std.Nat use ℕ, ◌+◌, add_comm\n\nswap : (n m : ℕ) → n + m ≡ m + n\nswap = add_comm');
+  await press('Check');
+  await out.getByText(/AnTT accepts all of it/).waitFor({ timeout: 90_000 });
+  await fits('the Lab with AnTT');
+  check(true, 'the Lab works terms out, tries sentences, checks proofs and runs AnTT with its library, offline');
+  await c.close();
+});
+
 section('Metalogic (phone)', async () => {
   const { c, p } = await seededPhone('metalogic', ['members/write-odd', 'parts/both', 'combining/dist-proof', 'structure/build-1', 'expressing/last-two', 'resolution/all-four', 'about-numbers/odd', 'theory-q/x-plus-1'].map((x) => `metalogic/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

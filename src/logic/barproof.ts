@@ -3,11 +3,11 @@ import type { ProofLineInput } from './proof';
 // Proofs in content and tests are written one line per string: "<bars> formula : rule".
 // One bar is the main proof, two bars a subproof, and so on, e.g. "|| P : AS".
 
-const LINE = /^(\|+)\s*(.*?)\s+:\s+(.*)$/;
+const LINE = /^(\|+)\s*(.*)\s+:\s+(.*)$/;
 
 export function parseBarLine(s: string): ProofLineInput | null {
   const m = LINE.exec(s.trim());
-  return m ? { depth: m[1].length - 1, formula: m[2], rule: m[3] } : null;
+  return m ? { depth: m[1].length - 1, formula: m[2].trim(), rule: m[3] } : null;
 }
 
 /** Parses bar-format proof lines; throws on a malformed line. */

@@ -14,9 +14,9 @@ export interface ProofLineInput {
   rule: string;
 }
 
-export interface Problem {
-  premises: Formula[];
-  conclusion: Formula;
+export interface Problem<F = Formula> {
+  premises: F[];
+  conclusion: F;
 }
 
 export interface LineResult {
@@ -39,9 +39,10 @@ export const TFL_DERIVED = ['DS', 'MT', 'DNE', 'LEM', 'DeM'] as const;
 export const FOL_BASIC = ['∀E', '∀I', '∃I', '∃E', '=I', '=E'] as const;
 export const FOL_DERIVED = ['CQ'] as const;
 export const ALL_RULES = [...TFL_BASIC, ...TFL_DERIVED, ...FOL_BASIC, ...FOL_DERIVED] as const;
+/** The rules of higher-order logic besides those of TFL (src/lambda/proof.ts). */
+export const HOL_ONLY = ['∀E', '∀I', '∃I', '∃E', '=I', '=E', 'β', 'Ext'] as const;
 /** The rules for □ and ◇: K has the first four, T adds RT, S4 adds R4 and S5 adds R5. */
 export const MODAL_RULES = ['□I', '□E', 'Def◇', 'MC', 'RT', 'R4', 'R5'] as const;
-const KNOWN: readonly string[] = [...ALL_RULES, ...MODAL_RULES];
 export type RuleName = (typeof ALL_RULES)[number] | (typeof MODAL_RULES)[number];
 
 // Ways of typing the rule names on a keyboard without the symbols.
@@ -58,6 +59,8 @@ const RULE_ALIASES: [RegExp, string][] = [
 export function normalizeRuleName(raw: string): string {
   let s = raw.trim();
   if (/^def/i.test(s)) return 'Def◇';
+  if (/^(β|beta)$/i.test(s)) return 'β';
+  if (/^ext$/i.test(s)) return 'Ext';
   s = s.replace(/^\[\]/, '□');
   for (const [re, sym] of RULE_ALIASES) {
     if (re.test(s)) {
@@ -160,12 +163,49 @@ const show = (f: Formula) => `“${print(f)}”`;
 
 // ---------- the checker ----------
 
+/** What the checker has to know about the language of the lines. First-order logic's is below; Course 13's is in lambda/proof.ts. */
+export interface Speech<F> {
+  read: (text: string, line: number) => { ok: true; formula: F } | { ok: false; error: string };
+  /** The variables that nothing binds. */
+  loose: (f: F) => string[];
+  names: (f: F, out: Set<string>) => void;
+  equal: (a: F, b: F) => boolean;
+  print: (f: F) => string;
+  /** How many lines and subproofs each rule cites. */
+  shapes: Record<string, [number, number]>;
+  rule: (rule: string, f: F, lines: F[], subs: { a: F; z: F }[], openNames: () => Set<string>, extra: string, line: number) => string | null;
+  /** Splits off what a rule says after its lines, as in “∀E 1: λx. F(x)”. */
+  split?: (rule: string) => [string, string];
+  /** Whether a line may be just “□”, to open a strict subproof. */
+  boxes?: boolean;
+}
+
+const firstOrder = (tongue: Tongue): Speech<Formula> => ({
+  read: (text) => tryParse(text, tongue),
+  loose: (f) => [...freeVars(f)],
+  names: namesIn,
+  equal,
+  print,
+  shapes: SHAPES,
+  rule: (rule, f, lines, subs, open) => checkRule(rule as RuleName, f, lines, subs, open),
+  boxes: tongue === 'modal',
+});
+
 /**
  * `tongue` is the language of the lines. In arithmetic (`true`) a closed term such as 0′ does what a name does in
  * ∀E, ∃I, =I and =E. With `modal`, an assumption that's just “□” starts a strict subproof: lines from outside it
  * can only be used in it through □E, R4 and R5, and only one such subproof deep.
  */
 export function checkProof(input: readonly ProofLineInput[], problem?: Problem, allowed: readonly string[] = ALL_RULES, tongue: Tongue = false): ProofResult {
+  return checkLines(input, firstOrder(tongue), problem, allowed);
+}
+
+export function checkLines<F extends object>(input: readonly ProofLineInput[], speech: Speech<F>, problem?: Problem<F>, allowed: readonly string[] = ALL_RULES): ProofResult {
+  const { equal, shapes } = speech;
+  const show = (f: F) => `“${speech.print(f)}”`;
+  const split = speech.split ?? ((r: string): [string, string] => [r, '']);
+  const needsSubs = (r: string) => (shapes[r]?.[1] ?? 0) > 0;
+  const needsLines = (r: string) => (shapes[r]?.[0] ?? 0) > 0;
   const n = input.length;
   const results: LineResult[] = input.map(() => ({ ok: true, messages: [] }));
   const fail = (line: number, msg: string) => {
@@ -174,21 +214,20 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
   };
 
   // Parse formulas.
-  const strict = input.map((l) => tongue === 'modal' && /^\s*(□|\[\])\s*$/.test(l.formula));
-  const formulas: (Formula | null)[] = input.map((l, idx) => {
+  const strict = input.map((l) => !!speech.boxes && /^\s*(□|\[\])\s*$/.test(l.formula));
+  const formulas: (F | null)[] = input.map((l, idx) => {
     if (strict[idx]) {
-      const j = parseJustification(l.rule);
+      const j = parseJustification(split(l.rule)[0]);
       if (!('rule' in j) || j.rule !== 'AS') fail(idx, 'A box on its own opens a strict subproof: indent it and give AS as the rule.');
       return null;
     }
-    const r = tryParse(l.formula, tongue);
+    const r = speech.read(l.formula, idx);
     if (!r.ok) {
       fail(idx, l.formula.trim() ? `The formula has a mistake: ${r.error}` : 'This line has no formula.');
       return null;
     }
-    if (freeVars(r.formula).size > 0) {
-      fail(idx, `Every line must be a sentence, but ${[...freeVars(r.formula)].join(', ')} ${freeVars(r.formula).size === 1 ? 'is' : 'are'} free here.`);
-    }
+    const loose = speech.loose(r.formula);
+    if (loose.length) fail(idx, `Every line must be a sentence, but ${loose.join(', ')} ${loose.length === 1 ? 'is' : 'are'} free here.`);
     return r.formula;
   });
 
@@ -198,7 +237,7 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
   const stack: number[] = [];
   let seenNonPremise = false;
   input.forEach((l, idx) => {
-    const just = parseJustification(l.rule);
+    const just = parseJustification(split(l.rule)[0]);
     const isAS = 'rule' in just && just.rule === 'AS';
     const isPR = 'rule' in just && just.rule === 'PR';
     const d = Math.max(0, Math.floor(l.depth));
@@ -258,15 +297,16 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
     const out = new Set<string>();
     input.forEach((l, idx) => {
       const isPR = /^\s*(pr|premise)\b/i.test(l.rule);
-      if (idx < at && isPR && formulas[idx]) namesIn(formulas[idx]!, out);
+      if (idx < at && isPR && formulas[idx]) speech.names(formulas[idx]!, out);
     });
-    for (const s of scope[at]) if (formulas[subs[s].start]) namesIn(formulas[subs[s].start]!, out);
+    for (const s of scope[at]) if (formulas[subs[s].start]) speech.names(formulas[subs[s].start]!, out);
     return out;
   };
 
   input.forEach((l, idx) => {
     const f = formulas[idx];
-    const just = parseJustification(l.rule);
+    const [cited, extra] = split(l.rule);
+    const just = parseJustification(cited);
     if ('error' in just) return fail(idx, just.error);
     const { rule, cites } = just;
     if (rule === 'PR') {
@@ -278,12 +318,12 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
       if (cites.length) fail(idx, 'An assumption cites no lines.');
       return;
     }
-    if (!KNOWN.includes(rule)) return fail(idx, `"${l.rule.trim().split(/\s/)[0]}" isn't a rule of this proof system.`);
+    if (!Object.hasOwn(shapes, rule)) return fail(idx, `"${l.rule.trim().split(/\s/)[0]}" isn't a rule of this proof system.`);
     if (!allowed.includes(rule)) return fail(idx, `${rule} isn't allowed in this exercise.`);
     if (!f) return;
 
-    const lines: Formula[] = [];
-    const sps: { a: Formula; z: Formula }[] = [];
+    const lines: F[] = [];
+    const sps: { a: F; z: F }[] = [];
     const wrongKind = (at: number) => (strict[at] === (rule === '□I') ? null : rule === '□I' ? `□I needs a strict subproof, one that opens with □. The one at line ${at + 1} assumes something.` : `The subproof at line ${at + 1} is strict; only □I can use it.`);
     for (const c of cites) {
       if (c.kind === 'line') {
@@ -302,12 +342,12 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
         const r = subAvailable(c.i - 1, c.j - 1, idx);
         if ('error' in r) return fail(idx, r.error);
         if (needsSubs(rule)) { const kind = wrongKind(c.i - 1); if (kind) return fail(idx, kind); }
-        sps.push({ a: formulas[c.i - 1] ?? { k: 'bot' }, z: formulas[c.j - 1]! });
+        sps.push({ a: formulas[c.i - 1] ?? formulas[c.j - 1]!, z: formulas[c.j - 1]! });
       }
     }
-    const shape = SHAPES[rule as RuleName];
+    const shape = shapes[rule];
     if (lines.length !== shape[0] || sps.length !== shape[1]) return fail(idx, `${rule} cites ${describeShape(shape)}.`);
-    const msg = checkRule(rule as RuleName, f, lines, sps, () => openAssumptionNames(idx));
+    const msg = speech.rule(rule, f, lines, sps, () => openAssumptionNames(idx), extra, idx);
     if (msg) fail(idx, msg);
   });
 
@@ -323,15 +363,13 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
 }
 
 // [single lines, subproofs] each rule cites.
-const SHAPES: Record<RuleName, [number, number]> = {
+export const SHAPES: Record<RuleName, [number, number]> = {
   R: [1, 0], '∧I': [2, 0], '∧E': [1, 0], '∨I': [1, 0], '∨E': [1, 2], '→I': [0, 1], '→E': [2, 0],
   '↔I': [0, 2], '↔E': [2, 0], '¬I': [0, 1], '¬E': [2, 0], IP: [0, 1], X: [1, 0],
   DS: [2, 0], MT: [2, 0], DNE: [1, 0], LEM: [0, 2], DeM: [1, 0],
   '∀E': [1, 0], '∀I': [1, 0], '∃I': [1, 0], '∃E': [1, 1], '=I': [0, 0], '=E': [2, 0], CQ: [1, 0],
   '□I': [0, 1], '□E': [1, 0], 'Def◇': [1, 0], MC: [1, 0], RT: [1, 0], R4: [1, 0], R5: [1, 0],
 };
-const needsSubs = (r: string) => (SHAPES[r as RuleName]?.[1] ?? 0) > 0;
-const needsLines = (r: string) => (SHAPES[r as RuleName]?.[0] ?? 0) > 0;
 
 function describeShape([l, s]: [number, number]): string {
   const parts: string[] = [];
@@ -346,7 +384,8 @@ const box = (a: Formula): Formula => ({ k: 'mod', op: '□', a });
 const dia = (a: Formula): Formula => ({ k: 'mod', op: '◇', a });
 const isBox = (f: Formula): f is Formula & { k: 'mod' } => f.k === 'mod' && f.op === '□';
 
-function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z: Formula }[], openNames: () => Set<string>): string | null {
+/** The rules for the connectives, for any language that builds its sentences with not, and, or, imp, iff and bot. */
+export function connectiveRule(rule: string, f: Formula, L: Formula[], S: { a: Formula; z: Formula }[], equal: (a: Formula, b: Formula) => boolean, show: (f: Formula) => string): string | null | undefined {
   const [m, k] = L;
   switch (rule) {
     case 'R':
@@ -423,6 +462,15 @@ function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z:
         (isK(x, 'not') && isK(x.a, 'and') && isK(y, 'or') && equal(y.a, neg(x.a.a)) && equal(y.b, neg(x.a.b)));
       return ok(m, f) || ok(f, m) ? null : 'DeM turns ¬(A ∨ B) into ¬A ∧ ¬B, or ¬(A ∧ B) into ¬A ∨ ¬B, and back.';
     }
+  }
+  return undefined;
+}
+
+function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z: Formula }[], openNames: () => Set<string>): string | null {
+  const done = connectiveRule(rule, f, L, S, equal, show);
+  if (done !== undefined) return done;
+  const [m, k] = L;
+  switch (rule) {
     case '∀E': {
       if (!isK(m, 'all')) return `∀E needs a universal, but the cited line is ${show(m)}.`;
       const r = instanceTerm(m.a, m.v, f);
@@ -493,6 +541,6 @@ function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z:
         (isK(x, 'ex') && isK(x.a, 'not') && isK(y, 'not') && isK(y.a, 'all') && x.v === y.a.v && equal(x.a.a, y.a.a));
       return ok(m, f) || ok(f, m) ? null : 'CQ swaps ∀x¬A with ¬∃xA, or ∃x¬A with ¬∀xA.';
     }
+    default: return `“${rule}” isn't a rule of this proof system.`;
   }
 }
-

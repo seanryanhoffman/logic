@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Tongue } from '../../logic/parse';
 import { print } from '../../logic/print';
 import { ALL_RULES, checkProof, type Problem, type ProofLineInput, type ProofResult } from '../../logic/proof';
-import { LogicInput, modeFor } from './keyboard';
+import { LogicInput, modeFor, type Mode } from './keyboard';
 
 interface Props {
   lines: ProofLineInput[];
@@ -15,10 +15,12 @@ interface Props {
   tongue?: Tongue;
   /** Read-only once the proof is done. */
   locked?: boolean;
+  /** Another language, with a checker of its own. `goal`: what's to be proved, as it's written. */
+  speech?: { check: (lines: ProofLineInput[]) => ProofResult; formula: Mode; rule: Mode; goal?: string };
 }
 
 /** A line-by-line Fitch proof editor, built for a phone first. */
-export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onCheck, tongue = false, locked }: Props) {
+export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onCheck, tongue = false, locked, speech }: Props) {
   const [focus, setFocus] = useState(0);
   const [checked, setChecked] = useState<{ lines: ProofLineInput[]; result: ProofResult } | null>(null);
   const formulaRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -58,7 +60,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
                 </span>
                 <LogicInput
                   className={`formula${hyp ? ' hyp' : ''}`}
-                  mode={modeFor(tongue)}
+                  mode={speech?.formula ?? modeFor(tongue)}
                   label={`Line ${i + 1} formula`}
                   value={l.formula}
                   onChange={(v) => update(i, { formula: v })}
@@ -67,7 +69,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
                 />
                 <LogicInput
                   className="rule"
-                  mode={tongue === 'modal' ? 'boxrule' : 'rule'}
+                  mode={speech?.rule ?? (tongue === 'modal' ? 'boxrule' : 'rule')}
                   label={`Line ${i + 1} rule`}
                   placeholder="rule"
                   value={l.rule}
@@ -109,7 +111,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
           type="button"
           className="primary"
           onClick={() => {
-            const result = checkProof(lines, problem, allowed, tongue);
+            const result = speech ? speech.check(lines) : checkProof(lines, problem, allowed, tongue);
             setChecked({ lines, result });
             onCheck?.(result);
           }}
@@ -121,7 +123,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
       {result && (
         <p className={`proof-status ${result.complete ? 'ok' : ''}`} role="status" data-testid="proof-status">
           {result.complete
-            ? problem ? `Proof complete: ${print(problem.conclusion)} follows.` : 'Every line is correct and every subproof is closed.'
+            ? problem || speech?.goal ? `Proof complete: ${problem ? print(problem.conclusion) : speech!.goal} follows.` : 'Every line is correct and every subproof is closed.'
             : result.status || 'Every line so far is correct.'}
         </p>
       )}

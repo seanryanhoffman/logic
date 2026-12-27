@@ -1,0 +1,9 @@
+[package]
+name = "libc"
+version = "0.2.999"
+edition = "2024"
+[features]
+default = ["std"]
+std = []
+extra_traits = []
+align = []

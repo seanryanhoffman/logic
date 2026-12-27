@@ -3,6 +3,10 @@ import { parse, tryParse, type Tongue } from '../logic/parse';
 import { checkProof } from '../logic/proof';
 import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
+import { envOf, holErrors, holProofErrors, lambdaErrors, reduceErrors, startOf, typeofAnswer } from '../lambda/cards';
+import { prepare } from '../lambda/models';
+import { parseTerm } from '../lambda/parse';
+import { reduce } from '../lambda/reduce';
 import { kripkeErrors, read, treeErrors, valuesErrors, valueTable, worldsCardErrors } from '../modal/cards';
 import { TREE_SYSTEMS } from '../modal/tree';
 import { tongueOf, trueAt, worldsErrors } from '../modal/worlds';
@@ -164,6 +168,11 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('worlds' in b) return at([...worldsErrors(b.worlds), ...(b.ask === undefined ? [] : tried(() => trueAt(read(b.ask!, b.tongue), b.worlds)))]);
     if ('tree' in b) return at(!lines(b.tree) || !TREE_SYSTEMS.includes(b.system ?? 'K') ? ['needs an argument and a system that has trees'] : tried(() => treeErrors({ id: '', kind: 'tree', argument: b.tree, system: b.system }).filter((x) => !x.startsWith('there’s too little')).forEach((x) => { throw new Error(x); })));
     if ('values' in b) return at(!lines(b.values) ? ['needs sentences'] : tried(() => valueTable({ logic: b.logic, formulas: b.values, only: b.only })));
+    if ('lambda' in b) return at(!text(b.lambda) ? ['needs a term'] : tried(() => { const r = reduce(startOf({ term: b.lambda, uses: b.uses }), b.order === 'inner' ? 'value' : 'normal', b.only ?? 400); if (!r.done && !b.only) throw new Error('it never comes to an end: say how many steps to show with only'); }));
+    if ('term' in b) return at(tried(() => { parseTerm(b.term); envOf(b.env); }));
+    if ('holproof' in b) return at(!lines(b.holproof) ? ['needs a proof'] : tried(() => { for (const x of holProofErrors(b.holproof, undefined, b.types)) throw new Error(x); }));
+    if ('hol' in b) return at(tried(() => { prepare([parseTerm(b.hol, true)], envOf(b.types)); }));
+    if ('antt' in b) return at([...(lines(b.antt) ? [] : ['needs lines of AnTT']), ...(b.folded === undefined || lines(b.folded) ? [] : ['folded must be lines of AnTT']), ...(b.says === undefined || lines(b.says) ? [] : ['says must be a list'])]);
     if ('table' in b) {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;
@@ -563,6 +572,25 @@ function checkCard(card: CardDef): string[] {
         e.push(...expressErrors(card));
         break;
       case 'resolve': e.push(...resolveErrors(card)); break;
+      // Course 13: terms, types and proofs are judged here; what AnTT says is tried in tests/hol-course-*.test.ts.
+      case 'reduce': e.push(...tried(() => { for (const x of reduceErrors(card)) throw new Error(x); })); break;
+      case 'lambda':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...tried(() => { for (const x of lambdaErrors(card)) throw new Error(x); }));
+        break;
+      case 'typeof': e.push(...tried(() => { typeofAnswer(card); })); break;
+      case 'hol':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...tried(() => { for (const x of holErrors(card)) throw new Error(x); }));
+        break;
+      case 'holproof': e.push(...tried(() => { for (const x of holProofErrors(card.solution, card)) throw new Error(x); })); break;
+      case 'antt':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        for (const k of ['start', 'solution'] as const) if (!lines(card[k])) e.push(`${k} must be lines of AnTT`);
+        if (card.given !== undefined && !lines(card.given)) e.push('given must be lines of AnTT');
+        if (!lines(card.wants) || !card.wants.every((w) => /^\S+ : \S/.test(w))) e.push('wants must be names with their types, such as "f : ℕ → ℕ"');
+        if (card.without !== undefined && !lines(card.without)) e.push('without must be words');
+        break;
       case 'worlds':
         e.push(...worldsCardErrors(card));
         break;

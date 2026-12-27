@@ -1,0 +1,837 @@
+[
+ {
+  "id": "hol/no-name",
+  "title": "Writing a function with λ",
+  "summary": "`λx. M` is the function that takes x and gives M. It needs no name.",
+  "decks": [
+   "no-name"
+  ],
+  "needs": [
+   "fol/predicate",
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "hol/putting-in",
+  "title": "Reduction",
+  "summary": "To work out `(λx. M) N`, put N in M wherever x stands. This one rule is all of computing here.",
+  "decks": [
+   "putting-in"
+  ],
+  "needs": [
+   "hol/no-name",
+   "metalogic/prolog-inside"
+  ]
+ },
+ {
+  "id": "hol/more-inputs",
+  "title": "One input at a time",
+  "summary": "A function of two inputs is a function that takes the first and gives a function that takes the second: `λx. λy. M`, or `λx y. M`.",
+  "decks": [
+   "more-inputs"
+  ],
+  "needs": [
+   "hol/putting-in",
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "hol/belongs",
+  "title": "Bound and free names",
+  "summary": "A name belongs to the nearest λ around it that has the same name; with no such λ it is free. Bound names may be renamed.",
+  "decks": [
+   "belongs"
+  ],
+  "needs": [
+   "hol/more-inputs",
+   "fol/scope-binding"
+  ]
+ },
+ {
+  "id": "hol/caught",
+  "title": "Capture",
+  "summary": "If a name that’s put in would land inside a λ with that name, the λ is renamed first.",
+  "decks": [
+   "caught"
+  ],
+  "needs": [
+   "hol/belongs",
+   "fol/instantiation"
+  ]
+ },
+ {
+  "id": "hol/which-first",
+  "title": "The order doesn’t matter for the answer",
+  "summary": "Different orders of steps can never end in different normal forms (Church and Rosser); but one may be shorter.",
+  "decks": [
+   "which-first"
+  ],
+  "needs": [
+   "hol/caught",
+   "python/calling"
+  ]
+ },
+ {
+  "id": "hol/for-ever",
+  "title": "Terms without an end",
+  "summary": "`(λx. x x) (λx. x x)` becomes itself for ever. If a term has a normal form, working from outside finds it.",
+  "decks": [
+   "for-ever"
+  ],
+  "needs": [
+   "hol/which-first",
+   "automata/halting",
+   "python/while"
+  ]
+ },
+ {
+  "id": "hol/truth",
+  "title": "Truth values as functions",
+  "summary": "`true` takes two things and gives the first, `false` gives the second; so a truth value is a choice.",
+  "decks": [
+   "truth"
+  ],
+  "needs": [
+   "hol/more-inputs",
+   "python/truth",
+   "fol/truth-table"
+  ]
+ },
+ {
+  "id": "hol/pairs",
+  "title": "A pair waits for a choice",
+  "summary": "`pair a b` is `λs. s a b`: a function that hands both things to whoever asks.",
+  "decks": [
+   "pairs"
+  ],
+  "needs": [
+   "hol/truth",
+   "metalogic/pairs"
+  ]
+ },
+ {
+  "id": "hol/numbers",
+  "title": "Church numerals",
+  "summary": "The number n is “do it n times”: `λf x. f (f (… x))` with n f’s.",
+  "decks": [
+   "numbers"
+  ],
+  "needs": [
+   "hol/truth",
+   "metalogic/from-nothing"
+  ]
+ },
+ {
+  "id": "hol/plus-times",
+  "title": "Arithmetic on numerals",
+  "summary": "m + n: do f n times, then m times more. m · n: do “f n times” m times.",
+  "decks": [
+   "plus-times"
+  ],
+  "needs": [
+   "hol/numbers"
+  ]
+ },
+ {
+  "id": "hol/one-less",
+  "title": "The predecessor",
+  "summary": "Count up with pairs (what it was, what it is), starting at (0, 0); after n rounds the first is n − 1.",
+  "decks": [
+   "one-less"
+  ],
+  "needs": [
+   "hol/plus-times",
+   "hol/pairs",
+   "python/accumulate"
+  ]
+ },
+ {
+  "id": "hol/uses-itself",
+  "title": "The fixed-point combinator",
+  "summary": "`Y g` comes to `g (Y g)`: so a function can be given itself, without any names.",
+  "decks": [
+   "uses-itself"
+  ],
+  "needs": [
+   "hol/for-ever",
+   "hol/plus-times",
+   "python/recursion"
+  ]
+ },
+ {
+  "id": "hol/all-computing",
+  "title": "The Church–Turing thesis",
+  "summary": "λ-terms, Turing machines and recursive functions compute exactly the same functions.",
+  "decks": [
+   "all-computing"
+  ],
+  "needs": [
+   "hol/uses-itself",
+   "automata/universal",
+   "metalogic/no-method"
+  ]
+ },
+ {
+  "id": "hol/why-types",
+  "title": "What a type is for",
+  "summary": "A type says what a term can be used on and what comes out; terms that make no sense get none.",
+  "decks": [
+   "why-types"
+  ],
+  "needs": [
+   "hol/all-computing",
+   "python/type-hints"
+  ]
+ },
+ {
+  "id": "hol/writing-types",
+  "title": "Function types",
+  "summary": "`A → B → C` is `A → (B → C)`: arrows group to the right, as using groups to the left.",
+  "decks": [
+   "writing-types"
+  ],
+  "needs": [
+   "hol/why-types"
+  ]
+ },
+ {
+  "id": "hol/three-rules",
+  "title": "Typing rules",
+  "summary": "A name has the type it was given; `λx. M : A → B` if M : B with x : A; `M N : B` if M : A → B and N : A.",
+  "decks": [
+   "three-rules"
+  ],
+  "needs": [
+   "hol/writing-types",
+   "fol/subproof"
+  ]
+ },
+ {
+  "id": "hol/find-type",
+  "title": "Type inference",
+  "summary": "Give every part an unknown type, collect what has to be equal, and solve: the way ML and Haskell do it.",
+  "decks": [
+   "find-type"
+  ],
+  "needs": [
+   "hol/three-rules",
+   "prolog/matching",
+   "metalogic/matching-terms"
+  ]
+ },
+ {
+  "id": "hol/fill-type",
+  "title": "Inhabiting a type",
+  "summary": "Read the type as an order: the inputs are what you have, the type at the end is what you owe.",
+  "decks": [
+   "fill-type"
+  ],
+  "needs": [
+   "hol/find-type",
+   "fol/strategy"
+  ]
+ },
+ {
+  "id": "hol/pairs-choices",
+  "title": "Product and sum types",
+  "summary": "`A × B`: both an A and a B, `(a, b)`, taken apart with `.0` and `.1`. `A ⊎ B`: an A or a B, made with inl or inr, used by `elim`.",
+  "decks": [
+   "pairs-choices"
+  ],
+  "needs": [
+   "hol/fill-type",
+   "hol/pairs",
+   "fol/cases"
+  ]
+ },
+ {
+  "id": "hol/gives-costs",
+  "title": "Every typed term ends",
+  "summary": "In the simply typed lambda calculus every term has a normal form; so it can’t compute everything.",
+  "decks": [
+   "gives-costs"
+  ],
+  "needs": [
+   "hol/pairs-choices",
+   "hol/for-ever",
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "hol/sentences",
+  "title": "The types e and t",
+  "summary": "e is the type of things, t the type of sentences. A property is an e → t, a relation an e → e → t, and ¬, ∧ and ∀ are functions too.",
+  "decks": [
+   "sentences"
+  ],
+  "needs": [
+   "hol/gives-costs",
+   "fol/predicate",
+   "fol/quantifier"
+  ]
+ },
+ {
+  "id": "hol/property-variables",
+  "title": "Second-order quantifiers",
+  "summary": "`∀X` and `∃X` speak about all properties; X may stand where a predicate stands.",
+  "decks": [
+   "property-variables"
+  ],
+  "needs": [
+   "hol/sentences",
+   "fol/multiple-generality"
+  ]
+ },
+ {
+  "id": "hol/the-same",
+  "title": "Leibniz’s law",
+  "summary": "a is b just if every property of a is a property of b: `a = b` can be defined.",
+  "decks": [
+   "the-same"
+  ],
+  "needs": [
+   "hol/property-variables",
+   "fol/identity"
+  ]
+ },
+ {
+  "id": "hol/sets",
+  "title": "Sets as e → t",
+  "summary": "The set {x : F(x)} is `λx. F(x)`; being a member is using. “And”, “not” and “part of” for sets are functions of higher type.",
+  "decks": [
+   "sets"
+  ],
+  "needs": [
+   "hol/the-same",
+   "metalogic/members",
+   "metalogic/combining"
+  ]
+ },
+ {
+  "id": "hol/quantities",
+  "title": "Generalized quantifiers",
+  "summary": "“Every”, “some” and “most” take two properties: type (e → t) → (e → t) → t. “Most” can’t be said in first-order logic.",
+  "decks": [
+   "quantities"
+  ],
+  "needs": [
+   "hol/sets",
+   "fol/quantifier",
+   "lojban/quantity"
+  ]
+ },
+ {
+  "id": "hol/only-here",
+  "title": "Beyond first-order logic",
+  "summary": "“Ancestor”, “finite” and “only one another” can be said in second-order logic and not in first-order logic.",
+  "decks": [
+   "only-here"
+  ],
+  "needs": [
+   "hol/quantities",
+   "metalogic/cannot-say",
+   "algorithms/walks"
+  ]
+ },
+ {
+  "id": "hol/jbo-properties",
+  "title": "«ka», «ce'u» and «bu'a»",
+  "summary": "«lo ka ce'u broda» is λx. broda(x), a thing you can talk about; «bu'a» is a variable that stands for a predicate.",
+  "decks": [
+   "jbo-properties"
+  ],
+  "needs": [
+   "hol/only-here",
+   "lojban/qualities",
+   "lojban/lojban-variables"
+  ]
+ },
+ {
+  "id": "hol/put-in",
+  "title": "∀E for properties",
+  "summary": "From ∀X … you may go to any instance: put in a name of the right type, or a λ-term.",
+  "decks": [
+   "put-in"
+  ],
+  "needs": [
+   "hol/property-variables",
+   "fol/instantiation"
+  ]
+ },
+ {
+  "id": "hol/beta-line",
+  "title": "The rule β",
+  "summary": "A line may be replaced by one that comes to the same by putting in.",
+  "decks": [
+   "beta-line"
+  ],
+  "needs": [
+   "hol/put-in",
+   "hol/putting-in"
+  ]
+ },
+ {
+  "id": "hol/there-is-property",
+  "title": "Comprehension",
+  "summary": "Every condition you can write makes a property: ∃X ∀x (X(x) ↔ …). It follows from λ and ∃I.",
+  "decks": [
+   "there-is-property"
+  ],
+  "needs": [
+   "hol/beta-line",
+   "fol/witness"
+  ]
+ },
+ {
+  "id": "hol/same-members",
+  "title": "The rule Ext",
+  "summary": "From ∀x (F(x) ↔ G(x)) to F = G, and from ∀x f(x) = g(x) to f = g.",
+  "decks": [
+   "same-members"
+  ],
+  "needs": [
+   "hol/there-is-property",
+   "hol/sets"
+  ]
+ },
+ {
+  "id": "hol/leibniz-proofs",
+  "title": "Identity from properties",
+  "summary": "a = b gives ∀X (X(a) → X(b)) by =E, and back by putting in λx. a = x.",
+  "decks": [
+   "leibniz-proofs"
+  ],
+  "needs": [
+   "hol/same-members",
+   "hol/the-same"
+  ]
+ },
+ {
+  "id": "hol/cantor",
+  "title": "More properties than things",
+  "summary": "No function from things to properties reaches every property: λx. ¬f(x)(x) is always missed.",
+  "decks": [
+   "cantor"
+  ],
+  "needs": [
+   "hol/leibniz-proofs",
+   "metalogic/diagonal",
+   "metalogic/russell"
+  ]
+ },
+ {
+  "id": "hol/induction-one",
+  "title": "Second-order induction",
+  "summary": "∀X ((X(0) ∧ ∀x (X(x) → X(suc(x)))) → ∀x X(x)): one axiom instead of infinitely many.",
+  "decks": [
+   "induction-one"
+  ],
+  "needs": [
+   "hol/cantor",
+   "metalogic/induction",
+   "metalogic/with-induction"
+  ]
+ },
+ {
+  "id": "hol/standard",
+  "title": "Standard models",
+  "summary": "In a standard model X runs over every set of things there is, and functions over every function.",
+  "decks": [
+   "standard"
+  ],
+  "needs": [
+   "hol/induction-one",
+   "metalogic/truth"
+  ]
+ },
+ {
+  "id": "hol/pinned",
+  "title": "Categorical theories",
+  "summary": "Second-order arithmetic has just one model, up to renaming; first-order arithmetic can’t have that.",
+  "decks": [
+   "pinned"
+  ],
+  "needs": [
+   "hol/standard",
+   "metalogic/beyond-numbers",
+   "metalogic/same-shape"
+  ]
+ },
+ {
+  "id": "hol/no-system",
+  "title": "Second-order validity can’t be listed",
+  "summary": "No proof system proves all sentences that are true in every standard model, by Gödel’s theorem.",
+  "decks": [
+   "no-system"
+  ],
+  "needs": [
+   "hol/pinned",
+   "metalogic/first-theorem",
+   "metalogic/listable-sets"
+  ]
+ },
+ {
+  "id": "hol/henkin",
+  "title": "Henkin models",
+  "summary": "If X may run over just some of the properties, enough for λ, the rules are complete again, and strange models are back.",
+  "decks": [
+   "henkin"
+  ],
+  "needs": [
+   "hol/no-system",
+   "metalogic/model-of-names"
+  ]
+ },
+ {
+  "id": "hol/still-logic",
+  "title": "The dispute over second-order logic",
+  "summary": "Quine: it’s set theory in disguise. Boolos: it speaks about things in the plural. Type theorists: keep the rules and build with them.",
+  "decks": [
+   "still-logic"
+  ],
+  "needs": [
+   "hol/henkin",
+   "hol/only-here"
+  ]
+ },
+ {
+  "id": "hol/sentences-types",
+  "title": "The Curry–Howard correspondence",
+  "summary": "Read a type as a sentence and a term as its proof: → is “if … then”, λ is →I, and using a function is →E.",
+  "decks": [
+   "sentences-types"
+  ],
+  "needs": [
+   "hol/three-rules",
+   "hol/fill-type",
+   "modal/proofs-programs"
+  ]
+ },
+ {
+  "id": "hol/and-or",
+  "title": "× is “and”, ⊎ is “or”",
+  "summary": "A proof of A and B is a pair of proofs; a proof of A or B is a proof of one, with a label saying which.",
+  "decks": [
+   "and-or"
+  ],
+  "needs": [
+   "hol/sentences-types",
+   "hol/pairs-choices",
+   "fol/cases"
+  ]
+ },
+ {
+  "id": "hol/not",
+  "title": "¬A is A → ⊥",
+  "summary": "A proof of “not A” turns any proof of A into something of the empty type.",
+  "decks": [
+   "not"
+  ],
+  "needs": [
+   "hol/and-or",
+   "fol/contradiction"
+  ]
+ },
+ {
+  "id": "hol/running",
+  "title": "Normalizing proofs",
+  "summary": "A detour (→I followed by →E) is a λ with its input; removing it is a step of β. A consistent logic falls out.",
+  "decks": [
+   "running"
+  ],
+  "needs": [
+   "hol/not",
+   "metalogic/what-soundness-gives"
+  ]
+ },
+ {
+  "id": "hol/classical",
+  "title": "Excluded middle has no term",
+  "summary": "A ⊎ ¬A and ¬¬A → A have no terms; their double negations do.",
+  "decks": [
+   "classical"
+  ],
+  "needs": [
+   "hol/running",
+   "modal/no-third",
+   "modal/back-forth"
+  ]
+ },
+ {
+  "id": "hol/all-exists",
+  "title": "Dependent functions and pairs",
+  "summary": "∀x P(x) is a function that gives for each x a proof of P(x); ∃x P(x) is a pair of an x and a proof of P(x).",
+  "decks": [
+   "all-exists"
+  ],
+  "needs": [
+   "hol/classical",
+   "fol/witness"
+  ]
+ },
+ {
+  "id": "hol/types-mention",
+  "title": "Types that mention values",
+  "summary": "A type may have a term in it, as in Vec A 3, the lists of exactly three. Then types can state facts.",
+  "decks": [
+   "types-mention"
+  ],
+  "needs": [
+   "hol/all-exists"
+  ]
+ },
+ {
+  "id": "hol/dep-functions",
+  "title": "Π and Σ",
+  "summary": "(x : A) → B x: the type of the result depends on the input. (x : A) × B x: the type of the second depends on the first.",
+  "decks": [
+   "dep-functions"
+  ],
+  "needs": [
+   "hol/types-mention"
+  ]
+ },
+ {
+  "id": "hol/type-of-types",
+  "title": "Universes",
+  "summary": "Types have a type too, Type 0; it has type Type 1, and so on. One type of all types would bring a paradox back.",
+  "decks": [
+   "type-of-types"
+  ],
+  "needs": [
+   "hol/dep-functions",
+   "metalogic/russell"
+  ]
+ },
+ {
+  "id": "hol/equality-type",
+  "title": "a ≡ b",
+  "summary": "The type of proofs that a and b are the same. refl proves a ≡ a, and anything that computes to it.",
+  "decks": [
+   "equality-type"
+  ],
+  "needs": [
+   "hol/type-of-types",
+   "hol/the-same"
+  ]
+ },
+ {
+  "id": "hol/antt-first",
+  "title": "AnTT files",
+  "summary": "A name, a colon and its type; then the name again, an equals sign and what it is.",
+  "decks": [
+   "antt-first"
+  ],
+  "needs": [
+   "hol/equality-type",
+   "hol/sentences-types"
+  ]
+ },
+ {
+  "id": "hol/antt-holes",
+  "title": "Holes",
+  "summary": "Write ? where you don’t know yet: AnTT shows what you have, and after ⊢ the type of what’s needed.",
+  "decks": [
+   "antt-holes"
+  ],
+  "needs": [
+   "hol/antt-first",
+   "hol/fill-type"
+  ]
+ },
+ {
+  "id": "hol/antt-cases",
+  "title": "data and clauses",
+  "summary": "data lists the ways to make something; a function on it, or a proof, gives a line for each.",
+  "decks": [
+   "antt-cases"
+  ],
+  "needs": [
+   "hol/antt-holes",
+   "hol/and-or"
+  ]
+ },
+ {
+  "id": "hol/antt-down",
+  "title": "Structural recursion",
+  "summary": "A function on ℕ may use itself on the smaller number inside suc n, and on nothing else; so it always ends.",
+  "decks": [
+   "antt-down"
+  ],
+  "needs": [
+   "hol/antt-cases",
+   "hol/numbers",
+   "hol/uses-itself"
+  ]
+ },
+ {
+  "id": "hol/antt-induction",
+  "title": "Induction as recursion",
+  "summary": "A proof of (n : ℕ) → P n is a function with a line for zero and one for suc n that may use itself on n.",
+  "decks": [
+   "antt-induction"
+  ],
+  "needs": [
+   "hol/antt-down",
+   "hol/equality-type",
+   "hol/induction-one"
+  ]
+ },
+ {
+  "id": "hol/antt-chains",
+  "title": "sym, ∙ and rw",
+  "summary": "sym turns an equation round, ∙ joins two, and rw replaces one side of an equation by the other in the goal.",
+  "decks": [
+   "antt-chains"
+  ],
+  "needs": [
+   "hol/antt-induction"
+  ]
+ },
+ {
+  "id": "hol/antt-lists",
+  "title": "Induction on lists",
+  "summary": "A list is [] or x ∷ xs; functions and proofs go down it just as they go down a number.",
+  "decks": [
+   "antt-lists"
+  ],
+  "needs": [
+   "hol/antt-chains"
+  ]
+ },
+ {
+  "id": "hol/antt-spec",
+  "title": "Specifications",
+  "summary": "A sentence about a program that would be false if it were wrong; a data type can define a property by its proofs.",
+  "decks": [
+   "antt-spec"
+  ],
+  "needs": [
+   "hol/antt-lists",
+   "hol/dep-functions"
+  ]
+ },
+ {
+  "id": "hol/antt-search",
+  "title": "Tactics: simp, cc, search",
+  "summary": "simp rewrites with a list of equations, cc closes goals from equations you have, search puts together what you have.",
+  "decks": [
+   "antt-search"
+  ],
+  "needs": [
+   "hol/antt-chains",
+   "hol/antt-holes"
+  ]
+ },
+ {
+  "id": "hol/antt-funext",
+  "title": "Function extensionality",
+  "summary": "If f x ≡ g x for every x, then f ≡ g; in AnTT that’s a proof of one line.",
+  "decks": [
+   "antt-funext"
+  ],
+  "needs": [
+   "hol/antt-search",
+   "hol/same-members"
+  ]
+ },
+ {
+  "id": "hol/antt-paths",
+  "title": "Paths",
+  "summary": "p : a ≡ b is a function from the interval: at 0 it’s a, at 1 it’s b. So one thing can equal another in more than one way.",
+  "decks": [
+   "antt-paths"
+  ],
+  "needs": [
+   "hol/antt-funext"
+  ]
+ },
+ {
+  "id": "hol/antt-trust",
+  "title": "The kernel, axioms and the statement",
+  "summary": "A small program checks every proof; what you must check yourself is the statement and the axioms.",
+  "decks": [
+   "antt-trust"
+  ],
+  "needs": [
+   "hol/antt-paths",
+   "hol/antt-spec"
+  ]
+ },
+ {
+  "id": "hol/py-terms",
+  "title": "Free names and putting in, in Python",
+  "summary": "A term is a nested tuple; free names and capture-avoiding substitution are functions with one case for each kind of term.",
+  "decks": [
+   "py-terms"
+  ],
+  "needs": [
+   "hol/putting-in",
+   "hol/caught",
+   "python/recursion"
+  ]
+ },
+ {
+  "id": "hol/py-run",
+  "title": "Normal order, in Python",
+  "summary": "step does the outermost step, or says there is none; normal repeats it, up to a limit.",
+  "decks": [
+   "py-run"
+  ],
+  "needs": [
+   "hol/py-terms",
+   "hol/which-first",
+   "hol/for-ever"
+  ]
+ },
+ {
+  "id": "hol/py-types",
+  "title": "Checking types, in Python",
+  "summary": "One case for each of the three rules; read types as sentences, and it checks proofs.",
+  "decks": [
+   "py-types"
+  ],
+  "needs": [
+   "hol/py-run",
+   "hol/three-rules",
+   "hol/sentences-types"
+  ]
+ },
+ {
+  "id": "hol/sorted",
+  "title": "Correct by construction",
+  "summary": "Up lo is the type of rising lists of numbers from lo on; a sort into this type can only give lists in order.",
+  "decks": [
+   "sorted"
+  ],
+  "needs": [
+   "hol/antt-spec",
+   "hol/antt-lists",
+   "algorithms/insertion"
+  ]
+ },
+ {
+  "id": "hol/sorted-all",
+  "title": "Proving the rest",
+  "summary": "What the type leaves open is a sentence of its own, proved by the same case split as the program.",
+  "decks": [
+   "sorted-all"
+  ],
+  "needs": [
+   "hol/sorted",
+   "hol/antt-search"
+  ]
+ },
+ {
+  "id": "hol/meaning",
+  "title": "Well-typed terms as a data type",
+  "summary": "If only well-typed programs can be written down, their interpreter needs no error cases.",
+  "decks": [
+   "meaning"
+  ],
+  "needs": [
+   "hol/sorted-all",
+   "hol/py-types"
+  ]
+ }
+]

@@ -99,6 +99,8 @@ For a free, personal, non-commercial app, there are three kinds of license. CC B
 
 *JavaScript: Eloquent JavaScript, 4th edition (Haverbeke).* Text CC BY-NC, code MIT (checked on the site). Good as a second language after Python, and it covers the browser, which is where the app runs. javascript.info (CC BY-NC-SA, checked) is the reference.
 
+*Higher-order logic and type theory (checked 2026-12-27, M21).* No free textbook takes this path at this level, so the lessons are the app's own, after the standard presentations: Church's "A Formulation of the Simple Theory of Types" (1940), Henkin's completeness proof (1950), and the articles on type theory and higher-order logic in the Stanford Encyclopedia of Philosophy (cited, not copied). AnTT and its library are Apache 2.0, from commit 3237c1496 of Anthropic's Rattle repository. One thing the review caught: "A or not A" for *all* types is false in AnTT, because it contradicts univalence; it has to be limited to types with at most one proof.
+
 *Modal and non-classical logic (checked 2026-12-26, M20).* All CC BY 4.0: the modal part of forall x: Calgary (its rules are the app's), Richard Zach's "Boxes and Diamonds" from the Open Logic Project (frames, trees, time, knowledge, conditionals, intuitionistic logic), and the Open Logic Project's part on many-valued logic, still a draft. The text and the exercises are the app's own.
 
 *Automata and formal languages (checked 2026-12-26, M18).* Erickson's "Models of Computation" notes: CC BY-NC-SA 4.0 (his textbook Algorithms is CC BY 4.0, the other notes aren't). Maheshwari and Smid, "Introduction to Theory of Computation": CC BY-SA 4.0. Russ Cox, "Regular Expression Matching Can Be Simple And Fast" (2007, all rights reserved, link only): engines that try one way after another need about 2^n steps for `a?` n times, then `a` n times, on n letters a, while following all ways at once needs about n². Ford's page on parsing expression grammars: ordered choice instead of free choice, so there's never a second tree, and any such grammar has a parser that takes linear time.
@@ -180,7 +182,9 @@ The demos (a verified compiler, zlib and a ray tracer) are impressive, but far b
 
 Built with `cargo build --release -p antt -p antt-core` on this 4-core, 15 GB machine: 15 minutes 39 seconds (the docs say about 15 minutes and 9 GiB). Checking the primer's worked project (5 modules, 155 declarations, 38 library modules) took 1.2 seconds cold. A small beginner file (swapping "and" and "or," modus ponens, commutativity of addition, plus one deliberate hole) checked in 0.04 seconds warm. For the hole, it printed a clear goal (the hypotheses `f : A → B`, `g : B → C`, `a : A`, and the target `⊢ C`), exactly the feedback a learner needs.
 
-Offline in the browser: no. I tried compiling AnTT to WebAssembly (`wasm32-wasip1`), and it fails on Linux-only system calls (`mmap`, `getrlimit`, `mprotect`). Porting it is possible in principle, but that would mean maintaining a fork of unmaintained code. It runs on Linux only (WSL or a remote machine), but it's light: a prebuilt binary (56 MB) checks small files in well under a second.
+Offline in the browser: not as it comes. (Update, 2026-12-27, M21: it does now, see below.) I tried compiling AnTT to WebAssembly (`wasm32-wasip1`), and it fails on Linux-only system calls (`mmap`, `getrlimit`, `mprotect`). Porting it is possible in principle, but that would mean maintaining a fork of unmaintained code. It runs on Linux only (WSL or a remote machine), but it's light: a prebuilt binary (56 MB) checks small files in well under a second.
+
+*In the browser after all (2026-12-27, M21).* The system calls turned out to be few: AnTT asks for memory in one place, for threads in a few, and for its own process number in one. A patch of about 300 lines, a small stand-in for the memory calls and a build with nightly Rust's own standard library give a WebAssembly program of 35 MB, 13 MB packed. None of the logic's rules are touched, and overflow checks stay on. The first check in a session takes 1 to 2 seconds on this machine, later ones a fraction of one; it plans with about 720 MB of addresses and touches about 135 MB. Run in Chrome and Node; not tried on an iPhone, where memory is the thing to watch. `antt/README.md` says how it's built.
 
 ## RUNNING RATTLE EXERCISES
 
@@ -196,9 +200,9 @@ The app's own small checker: runs offline in the browser and on the phone, with 
 
 Lean 4: mature and widely used, with the best beginner material (the Natural Number Game, Theorem Proving in Lean 4). Runs natively on Windows and in an online editor. Not offline in the browser. A different syntax from the one Rattle uses.
 
-AnTT: the same checker Rattle uses, so everything learned transfers directly. Fast, with clear goals (tested above). But: a research preview, unmaintained, with author-listed soundness holes; docs written for AI agents; cubical equality; Linux only; not offline in the app.
+AnTT: the same checker Rattle uses, so everything learned transfers directly. Fast, with clear goals (tested above). But: a research preview, unmaintained, with author-listed soundness holes; docs written for AI agents; cubical equality; Linux only as it comes, though it now also runs inside the app (M21).
 
-Recommendation: the app's own checker for the lambda calculus, simple types and higher-order logic (offline, on the phone), and AnTT, not Lean, for the dependent-types unit, because that unit is then also the on-ramp to Rattle. Lean is optional reading. AnTT exercises run on the same machine as Rattle's, but they're light and don't need the 16 GiB.
+Recommendation: the app's own checker for the lambda calculus, simple types and higher-order logic (offline, on the phone), and AnTT, not Lean, for the dependent-types unit, because that unit is then also the on-ramp to Rattle. Lean is optional reading. AnTT exercises run in the app itself since M21.
 
 # COMPUTERS, LINUX AND EVERYDAY SKILLS (2026-12-18)
 

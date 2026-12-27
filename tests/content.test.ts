@@ -93,6 +93,10 @@ describe('content validator', () => {
     const SET = { kind: 'set', prompt: 'Write it out.', given: { A: '{1, 2}' }, answer: 'A ∪ {3}' };
     const BUILD = { kind: 'build', truths: ['∃x F(x)'], falses: ['∀x F(x)'], solution: { domain: ['1', '2'], preds: { F: ['1'] } } };
     const STEPS = { kind: 'steps', prompt: 'B.', steps: [{ say: 'A.' }, { say: 'If A, then B.', needs: [] }, { say: 'So B.', needs: [1, 2] }], decoys: [{ say: 'So C.', why: 'Nothing says so.' }] };
+    const LAMBDA = { kind: 'lambda', prompt: 'Swap.', type: 'A × B → B × A', solution: 'λp. (p.1, p.0)' };
+    const HOL = { kind: 'hol', prompt: 'Whatever is true of Ann is true of Bo.', key: { a: 'Ann', b: 'Bo' }, answer: '∀X (X(a) → X(b))' };
+    const HOLPROOF = { kind: 'holproof', premises: ['∀X X(a)'], conclusion: 'F(a)', solution: ['| ∀X X(a) : PR', '| F(a) : ∀E 1'] };
+    const ANTT = { kind: 'antt', prompt: 'Swap.', start: ['swap : {A B : Type 0} → A × B → B × A', 'swap p = ?'], solution: ['swap : {A B : Type 0} → A × B → B × A', 'swap p = (p.1, p.0)'], wants: ['swap : {A B : Type 0} → A × B → B × A'] };
     const cards = [
       { kind: 'choice', prompt: 'Pick', choices: ['a', 'b'], answer: 1 },
       { kind: 'symbolize', prompt: 'It rains and it pours.', key: { R: 'it rains', P: 'it pours' }, answer: 'R ∧ P' },
@@ -167,6 +171,13 @@ describe('content validator', () => {
       { kind: 'tree', argument: ['□(A → B)', '□A', '□B'] },
       { kind: 'values', logic: 'K3', formulas: ['A ∨ ¬A'] },
       { kind: 'proof', premises: ['□(A ∧ B)'], conclusion: '□A', rules: 'K', solution: ['| □(A ∧ B) : PR', '|| □ : AS', '|| A ∧ B : □E 1', '|| A : ∧E 3', '| □A : □I 2–4'] },
+      { kind: 'reduce', term: '(λx. x) a' },
+      LAMBDA,
+      { kind: 'lambda', prompt: 'Not.', uses: ['true', 'false'], tests: ['M true = false', 'M false = true'], solution: 'λb. b false true' },
+      { kind: 'typeof', term: 'λx. f x', env: { f: 'e → t' } },
+      HOL,
+      HOLPROOF,
+      ANTT,
       STEPS,
       { kind: 'proof', premises: ['∀x x + 0 = x'], conclusion: '1 + 0 = 1', rules: 'all', numbers: true, solution: ['| ∀x x + 0 = x : PR', '| 1 + 0 = 1 : ∀E 1'] },
     ];
@@ -185,10 +196,19 @@ describe('content validator', () => {
     expect(withCard({ kind: 'values', logic: 'K4', formulas: ['A'] })).toMatch(/no such logic/);
     expect(withCard({ kind: 'values', logic: 'FDE', formulas: ['A ∧ B'] })).toMatch(/too many to fill in/);
     expect(withCard({ kind: 'proof', premises: ['□A'], conclusion: 'A', rules: 'K', solution: ['| □A : PR', '| A : RT 1'] })).not.toBe('');
+    expect(withCard({ kind: 'reduce', term: 'λx. x' })).not.toBe('');
+    expect(withCard({ kind: 'reduce', term: '(λx. x x) (λx. x x)' })).not.toBe('');
+    expect(withCard({ ...LAMBDA, solution: 'λp. p' })).not.toBe('');
+    expect(withCard({ kind: 'typeof', term: 'λx. (x' })).not.toBe('');
+    expect(withCard({ ...HOL, answer: '∀X (X(a) → X(a))' })).not.toBe('');
+    expect(withCard({ ...HOL, answer: 'X(a) → ' })).not.toBe('');
+    expect(withCard({ ...HOLPROOF, solution: ['| ∀X X(a) : PR', '| F(b) : ∀E 1'] })).not.toBe('');
+    expect(withCard({ ...ANTT, wants: ['swap'] })).not.toBe('');
+    expect(withCard({ ...ANTT, start: [] })).not.toBe('');
     expect(withCard({ ...STEPS, steps: [{ say: 'a', needs: [2] }, { say: 'b' }] })).not.toBe('');
     const block = (b: unknown) => withCard({ kind: 'basic', front: 'Q', back: 'A' }, [b]);
-    for (const good of [{ sets: ['{1, 2} ∩ {2}', '1 ∈ {1}'] }, { about: '∃y x = y + y', upto: 20 }, { about: '0 = 0', coded: true }, { refute: ['A', 'A → B', 'B'] }, { model: { domain: ['1'], preds: { F: ['1'] } }, asks: ['∀x F(x)'] }, { worlds: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, ask: '◇A' }, { tree: ['□A', 'A'], system: 'T' }, { values: ['A → B'], logic: 'L3' }]) expect(block(good), JSON.stringify(good)).toBe('');
-    for (const bad of [{ sets: ['{1, 2'] }, { sets: [] }, { about: 'x = = y' }, { refute: ['A', 'B'] }, { model: { domain: ['1'], preds: {} }, asks: ['∀x (F(x)'] }, { worlds: { worlds: { 1: '' }, arrows: '1>2' } }, { worlds: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, ask: '□' }, { tree: ['A', 'B'], system: 'GL' }, { values: ['A →'], logic: 'L3' }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
+    for (const good of [{ lambda: '(λx. x) a' }, { lambda: '(λx. x x) (λx. x x)', only: 3 }, { term: 'λx. x x' }, { hol: '∀X (X(a) → X(b))' }, { holproof: ['| F(a) : PR', '| ∃X X(a) : ∃I 1'] }, { antt: ['a : Type 0'], says: ['x'] }, { sets: ['{1, 2} ∩ {2}', '1 ∈ {1}'] }, { about: '∃y x = y + y', upto: 20 }, { about: '0 = 0', coded: true }, { refute: ['A', 'A → B', 'B'] }, { model: { domain: ['1'], preds: { F: ['1'] } }, asks: ['∀x F(x)'] }, { worlds: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, ask: '◇A' }, { tree: ['□A', 'A'], system: 'T' }, { values: ['A → B'], logic: 'L3' }]) expect(block(good), JSON.stringify(good)).toBe('');
+    for (const bad of [{ lambda: '(λx. x x) (λx. x x)' }, { lambda: 'λ. x' }, { term: '(x' }, { hol: '∀X (X(a)' }, { hol: 'F(F)' }, { holproof: ['| F(a) : PR', '| F(b) : R 1'] }, { antt: [] }, { sets: ['{1, 2'] }, { sets: [] }, { about: 'x = = y' }, { refute: ['A', 'B'] }, { model: { domain: ['1'], preds: {} }, asks: ['∀x (F(x)'] }, { worlds: { worlds: { 1: '' }, arrows: '1>2' } }, { worlds: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, ask: '□' }, { tree: ['A', 'B'], system: 'GL' }, { values: ['A →'], logic: 'L3' }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], others: ['DELETE FROM a'] })).toMatch(/lists of lines/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], checks: [{}] })).toMatch(/something to do/);

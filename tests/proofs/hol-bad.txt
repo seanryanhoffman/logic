@@ -1,0 +1,69 @@
+# Proofs in higher-order logic with one wrong step. "expect: LINE /words/" says which line is refused and why.
+
+
+## what is put in has to be of the right type
+| ∀X (X(a) → X(b)) : PR
+| a = a → a = b : ∀E 1: a
+expect: 2 /is of type/
+
+## a set of sets isn't a set of things
+| F(F) : PR
+expect: 1 /contains itself/
+
+## a line has to be a sentence
+| λx. F(x) : PR
+expect: 1 /has to be a sentence/
+
+## R doesn't work anything out
+| (λx. F(x))(a) : PR
+| F(a) : R 1
+expect: 2 /use β/
+
+## β changes nothing else
+| (λx. F(x))(a) : PR
+| F(b) : β 1
+expect: 2 /F\(a\)/
+
+## generalizing on a property that a premise is about
+| F(a) : PR
+| ∀X X(a) : ∀I 1
+expect: 2 /still open/
+
+## the property for ∃E has to be new
+| F(b) : PR
+| ∃X X(a) : PR
+|| F(a) : AS
+|| F(a) ∧ F(b) : ∧I 3, 1
+|| ∃x (F(a) ∧ F(x)) : ∃I 4
+| ∃x (F(a) ∧ F(x)) : ∃E 2, 3–5
+expect: 6 /must/
+
+## a name has one type throughout
+| F(a) : PR
+| F(b, c) : PR
+expect: 2 /is of type/
+
+## Ext needs every thing
+| F(a) ↔ G(a) : PR
+| F = G : Ext 1
+expect: 2 /Ext needs/
+
+## the wrong thing after the colon
+| ∀X (X(a) → X(b)) : PR
+| a = a → a = b : ∀E 1: λx. x = b
+expect: 2 /gives/
+
+## nothing after the colon where it can't be told
+| ∀X (X(a) → X(b)) : PR
+| a = a → a = b : ∀E 1
+expect: 2 /Name it after a colon/
+
+## a variable that nothing binds
+| ∀X X(a) : PR
+| F(x) : PR
+expect: 2 /x is free/
+
+## putting in a term with a free variable
+| ∀y ∃x R(x, y) : PR
+| ∃x R(x, x) : ∀E 1: x
+expect: 2 /./
