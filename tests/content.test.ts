@@ -160,6 +160,13 @@ describe('content validator', () => {
       BUILD,
       { kind: 'express', prompt: 'Even.', free: ['x'], numbers: 20, answer: '∃y x = y + y', without: ['×'] },
       { kind: 'resolve', clauses: ['A ∨ B', '¬A', '¬B'] },
+      { kind: 'worlds', model: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, formula: '□A' },
+      { kind: 'worlds', model: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, formula: 'F A', tongue: 'time' },
+      { kind: 'kripke', truths: ['□A', '◇A'], falses: ['A'], solution: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' } },
+      { kind: 'kripke', falses: ['A ∨ ¬A'], grows: true, solution: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' } },
+      { kind: 'tree', argument: ['□(A → B)', '□A', '□B'] },
+      { kind: 'values', logic: 'K3', formulas: ['A ∨ ¬A'] },
+      { kind: 'proof', premises: ['□(A ∧ B)'], conclusion: '□A', rules: 'K', solution: ['| □(A ∧ B) : PR', '|| □ : AS', '|| A ∧ B : □E 1', '|| A : ∧E 3', '| □A : □I 2–4'] },
       STEPS,
       { kind: 'proof', premises: ['∀x x + 0 = x'], conclusion: '1 + 0 = 1', rules: 'all', numbers: true, solution: ['| ∀x x + 0 = x : PR', '| 1 + 0 = 1 : ∀E 1'] },
     ];
@@ -170,10 +177,18 @@ describe('content validator', () => {
     expect(withCard({ kind: 'express', prompt: 'x', free: ['x'], numbers: 20, answer: '∃y y = y' })).not.toBe('');
     expect(withCard({ kind: 'express', prompt: 'x', free: ['x'], numbers: 20, answer: '∃y x = 2 × y', without: ['×'] })).not.toBe('');
     expect(withCard({ kind: 'resolve', clauses: ['A ∨ B', '¬A'] })).not.toBe('');
+    expect(withCard({ kind: 'worlds', model: { worlds: { 1: '' }, arrows: '1>3' }, formula: 'A' })).not.toBe('');
+    expect(withCard({ kind: 'worlds', model: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, formula: 'Ka A', tongue: 'agents' })).not.toBe('');
+    expect(withCard({ kind: 'kripke', truths: ['A'], solution: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' } })).toMatch(/solution doesn't do it/);
+    expect(withCard({ kind: 'kripke', truths: ['□A'], solution: { worlds: { 1: '' }, arrows: '' } })).toMatch(/lone|single empty world/);
+    expect(withCard({ kind: 'tree', argument: ['A', '◇A'] })).toMatch(/too little/);
+    expect(withCard({ kind: 'values', logic: 'K4', formulas: ['A'] })).toMatch(/no such logic/);
+    expect(withCard({ kind: 'values', logic: 'FDE', formulas: ['A ∧ B'] })).toMatch(/too many to fill in/);
+    expect(withCard({ kind: 'proof', premises: ['□A'], conclusion: 'A', rules: 'K', solution: ['| □A : PR', '| A : RT 1'] })).not.toBe('');
     expect(withCard({ ...STEPS, steps: [{ say: 'a', needs: [2] }, { say: 'b' }] })).not.toBe('');
     const block = (b: unknown) => withCard({ kind: 'basic', front: 'Q', back: 'A' }, [b]);
-    for (const good of [{ sets: ['{1, 2} ∩ {2}', '1 ∈ {1}'] }, { about: '∃y x = y + y', upto: 20 }, { about: '0 = 0', coded: true }, { refute: ['A', 'A → B', 'B'] }, { model: { domain: ['1'], preds: { F: ['1'] } }, asks: ['∀x F(x)'] }]) expect(block(good), JSON.stringify(good)).toBe('');
-    for (const bad of [{ sets: ['{1, 2'] }, { sets: [] }, { about: 'x = = y' }, { refute: ['A', 'B'] }, { model: { domain: ['1'], preds: {} }, asks: ['∀x (F(x)'] }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
+    for (const good of [{ sets: ['{1, 2} ∩ {2}', '1 ∈ {1}'] }, { about: '∃y x = y + y', upto: 20 }, { about: '0 = 0', coded: true }, { refute: ['A', 'A → B', 'B'] }, { model: { domain: ['1'], preds: { F: ['1'] } }, asks: ['∀x F(x)'] }, { worlds: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, ask: '◇A' }, { tree: ['□A', 'A'], system: 'T' }, { values: ['A → B'], logic: 'L3' }]) expect(block(good), JSON.stringify(good)).toBe('');
+    for (const bad of [{ sets: ['{1, 2'] }, { sets: [] }, { about: 'x = = y' }, { refute: ['A', 'B'] }, { model: { domain: ['1'], preds: {} }, asks: ['∀x (F(x)'] }, { worlds: { worlds: { 1: '' }, arrows: '1>2' } }, { worlds: { worlds: { 1: '', 2: 'A' }, arrows: '1>2' }, ask: '□' }, { tree: ['A', 'B'], system: 'GL' }, { values: ['A →'], logic: 'L3' }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], others: ['DELETE FROM a'] })).toMatch(/lists of lines/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], checks: [{}] })).toMatch(/something to do/);

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Tongue } from '../../logic/parse';
 import { print } from '../../logic/print';
 import { ALL_RULES, checkProof, type Problem, type ProofLineInput, type ProofResult } from '../../logic/proof';
-import { LogicInput } from './keyboard';
+import { LogicInput, modeFor } from './keyboard';
 
 interface Props {
   lines: ProofLineInput[];
@@ -10,14 +11,14 @@ interface Props {
   allowed?: readonly string[];
   /** Called with each check's result. */
   onCheck?: (result: ProofResult) => void;
-  /** The lines are about numbers. */
-  numbers?: boolean;
+  /** The language of the lines: arithmetic, or □ and ◇ (then strict subproofs are offered too). */
+  tongue?: Tongue;
   /** Read-only once the proof is done. */
   locked?: boolean;
 }
 
 /** A line-by-line Fitch proof editor, built for a phone first. */
-export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onCheck, numbers, locked }: Props) {
+export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onCheck, tongue = false, locked }: Props) {
   const [focus, setFocus] = useState(0);
   const [checked, setChecked] = useState<{ lines: ProofLineInput[]; result: ProofResult } | null>(null);
   const formulaRefs = useRef<(HTMLInputElement | null)[]>([]);
@@ -57,7 +58,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
                 </span>
                 <LogicInput
                   className={`formula${hyp ? ' hyp' : ''}`}
-                  mode={numbers ? 'numbers' : 'formula'}
+                  mode={modeFor(tongue)}
                   label={`Line ${i + 1} formula`}
                   value={l.formula}
                   onChange={(v) => update(i, { formula: v })}
@@ -66,7 +67,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
                 />
                 <LogicInput
                   className="rule"
-                  mode="rule"
+                  mode={tongue === 'modal' ? 'boxrule' : 'rule'}
                   label={`Line ${i + 1} rule`}
                   placeholder="rule"
                   value={l.rule}
@@ -89,6 +90,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
       <div className="proof-tools" role="group" aria-label={`Edit around line ${at + 1}`}>
         <button type="button" onClick={() => insertAfter(at, { depth: cur.depth, formula: '', rule: '' })}>+ Line</button>
         <button type="button" onClick={() => insertAfter(at, { depth: cur.depth + 1, formula: '', rule: 'AS' })}>+ Subproof</button>
+        {tongue === 'modal' && <button type="button" onClick={() => insertAfter(at, { depth: cur.depth + 1, formula: '□', rule: 'AS' })}>+ Strict subproof</button>}
         <button type="button" disabled={cur.depth === 0} onClick={() => insertAfter(at, { depth: cur.depth - 1, formula: '', rule: '' })}>End subproof</button>
         <button
           type="button"
@@ -107,7 +109,7 @@ export function ProofEditor({ lines, onChange, problem, allowed = ALL_RULES, onC
           type="button"
           className="primary"
           onClick={() => {
-            const result = checkProof(lines, problem, allowed, numbers);
+            const result = checkProof(lines, problem, allowed, tongue);
             setChecked({ lines, result });
             onCheck?.(result);
           }}

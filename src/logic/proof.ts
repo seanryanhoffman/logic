@@ -1,9 +1,9 @@
-import { tryParse } from './parse';
+import { tryParse, type Tongue } from './parse';
 import { print } from './print';
 import { equal, freeVars, isClosed, namesIn, termEq, type Formula, type Term } from './syntax';
 
 // A Fitch-style proof checker for the natural deduction system of forall x: Calgary
-// (chapters 17–21 and 34–36, rules as listed in appendix C). It reports every problem line by line
+// (chapters 17–21, 34–36 and, for □ and ◇, 43; rules as listed in appendix C). It reports every problem line by line
 // in plain language.
 
 export interface ProofLineInput {
@@ -39,7 +39,10 @@ export const TFL_DERIVED = ['DS', 'MT', 'DNE', 'LEM', 'DeM'] as const;
 export const FOL_BASIC = ['∀E', '∀I', '∃I', '∃E', '=I', '=E'] as const;
 export const FOL_DERIVED = ['CQ'] as const;
 export const ALL_RULES = [...TFL_BASIC, ...TFL_DERIVED, ...FOL_BASIC, ...FOL_DERIVED] as const;
-export type RuleName = (typeof ALL_RULES)[number];
+/** The rules for □ and ◇: K has the first four, T adds RT, S4 adds R4 and S5 adds R5. */
+export const MODAL_RULES = ['□I', '□E', 'Def◇', 'MC', 'RT', 'R4', 'R5'] as const;
+const KNOWN: readonly string[] = [...ALL_RULES, ...MODAL_RULES];
+export type RuleName = (typeof ALL_RULES)[number] | (typeof MODAL_RULES)[number];
 
 // Ways of typing the rule names on a keyboard without the symbols.
 const RULE_ALIASES: [RegExp, string][] = [
@@ -54,6 +57,8 @@ const RULE_ALIASES: [RegExp, string][] = [
 
 export function normalizeRuleName(raw: string): string {
   let s = raw.trim();
+  if (/^def/i.test(s)) return 'Def◇';
+  s = s.replace(/^\[\]/, '□');
   for (const [re, sym] of RULE_ALIASES) {
     if (re.test(s)) {
       s = s.replace(re, sym);
@@ -65,14 +70,16 @@ export function normalizeRuleName(raw: string): string {
   if (/^(pr|premise)$/i.test(s)) return 'PR';
   if (/^(as|assumption|hyp)$/i.test(s)) return 'AS';
   if (/^(r|reit)$/i.test(s)) return 'R';
-  if (/^(ip|dne|ds|mt|lem|cq|x)$/i.test(s)) return s.toUpperCase();
+  if (/^(ip|dne|ds|mt|lem|cq|x|mc|rt|r4|r5)$/i.test(s)) return s.toUpperCase();
   return upper;
 }
 
 type Citation = { kind: 'line'; n: number } | { kind: 'sub'; i: number; j: number };
 
 export function parseJustification(text: string): { rule: string; cites: Citation[] } | { error: string } {
-  const m = /^\s*(\S+?)\s*((?:\d|$).*)$/.exec(text.replace(/\s+/g, ' '));
+  // “R4 1” is the rule R4 with line 1; “R4” alone, or “R 4”, repeats line 4.
+  const flat = text.replace(/\s+/g, ' ');
+  const m = /^\s*(R[45]) (\d.*)$/i.exec(flat) ?? /^\s*(\S+?)\s*((?:\d|$).*)$/.exec(flat);
   if (!m) return { error: 'Write the rule, then the lines it cites, like "→E 1, 2".' };
   const rule = normalizeRuleName(m[1]);
   const rest = m[2].trim();
@@ -120,6 +127,8 @@ export function instanceTerm(body: Formula, x: string, inst: Formula): { ok: tru
       case 'eq': { const o = b as typeof a; return term(a.l, o.l, bound) && term(a.r, o.r, bound); }
       case 'bot': return true;
       case 'not': return walk(a.a, (b as typeof a).a, bound);
+      case 'mod': return a.op === (b as typeof a).op && walk(a.a, (b as typeof a).a, bound);
+      case 'two': { const o = b as typeof a; return a.op === o.op && walk(a.a, o.a, bound) && walk(a.b, o.b, bound); }
       case 'all': case 'ex': { const o = b as typeof a; return a.v === o.v && walk(a.a, o.a, bound || a.v === x); }
       default: { const o = b as typeof a; return walk(a.a, o.a, bound) && walk(a.b, o.b, bound); }
     }
@@ -138,6 +147,8 @@ function replacesSome(from: Formula, to: Formula, a: Term, b: Term): boolean {
       case 'eq': { const o = y as typeof x; return term(x.l, o.l) && term(x.r, o.r); }
       case 'bot': return true;
       case 'not': return walk(x.a, (y as typeof x).a);
+      case 'mod': return x.op === (y as typeof x).op && walk(x.a, (y as typeof x).a);
+      case 'two': { const o = y as typeof x; return x.op === o.op && walk(x.a, o.a) && walk(x.b, o.b); }
       case 'all': case 'ex': { const o = y as typeof x; return x.v === o.v && walk(x.a, o.a); }
       default: { const o = y as typeof x; return walk(x.a, o.a) && walk(x.b, o.b); }
     }
@@ -149,8 +160,12 @@ const show = (f: Formula) => `“${print(f)}”`;
 
 // ---------- the checker ----------
 
-/** `numbers` lets the lines talk about numbers (0, ′, +, ×, <); a closed term such as 0′ then does what a name does in ∀E, ∃I, =I and =E. */
-export function checkProof(input: readonly ProofLineInput[], problem?: Problem, allowed: readonly string[] = ALL_RULES, numbers = false): ProofResult {
+/**
+ * `tongue` is the language of the lines. In arithmetic (`true`) a closed term such as 0′ does what a name does in
+ * ∀E, ∃I, =I and =E. With `modal`, an assumption that's just “□” starts a strict subproof: lines from outside it
+ * can only be used in it through □E, R4 and R5, and only one such subproof deep.
+ */
+export function checkProof(input: readonly ProofLineInput[], problem?: Problem, allowed: readonly string[] = ALL_RULES, tongue: Tongue = false): ProofResult {
   const n = input.length;
   const results: LineResult[] = input.map(() => ({ ok: true, messages: [] }));
   const fail = (line: number, msg: string) => {
@@ -159,8 +174,14 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
   };
 
   // Parse formulas.
+  const strict = input.map((l) => tongue === 'modal' && /^\s*(□|\[\])\s*$/.test(l.formula));
   const formulas: (Formula | null)[] = input.map((l, idx) => {
-    const r = tryParse(l.formula, numbers);
+    if (strict[idx]) {
+      const j = parseJustification(l.rule);
+      if (!('rule' in j) || j.rule !== 'AS') fail(idx, 'A box on its own opens a strict subproof: indent it and give AS as the rule.');
+      return null;
+    }
+    const r = tryParse(l.formula, tongue);
     if (!r.ok) {
       fail(idx, l.formula.trim() ? `The formula has a mistake: ${r.error}` : 'This line has no formula.');
       return null;
@@ -200,11 +221,20 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
   while (stack.length) subs[stack.pop()!].end = n - 1;
   const depthOf = (idx: number) => scope[idx].length;
 
-  const lineAvailable = (m: number, at: number): string | null => {
+  /** How many strict subproofs hold line `at`, but not everything in `outside` that is cited there. */
+  const boxesBetween = (outside: readonly number[], at: number) => scope[at].filter((s) => strict[subs[s].start] && !outside.includes(s)).length;
+
+  const lineAvailable = (m: number, at: number, rule: string): string | null => {
     if (m < 0 || m >= n) return `There is no line ${m + 1}.`;
     if (m >= at) return `Line ${m + 1} comes after this one; you can only cite earlier lines.`;
     if (!scope[m].every((s) => scope[at].includes(s))) return `Line ${m + 1} is inside a subproof that has already closed, so it can't be cited here.`;
+    if (strict[m]) return `Line ${m + 1} only opens a strict subproof; there's nothing on it to use.`;
     if (!formulas[m]) return `Line ${m + 1} has a formula mistake, so it can't be used yet.`;
+    const boxes = boxesBetween(scope[m], at);
+    if (['□E', 'R4', 'R5'].includes(rule)) {
+      if (!boxes) return `${rule} only works inside a strict subproof (one that opens with □), and line ${m + 1} has to be outside it.`;
+      if (boxes > 1) return `${rule} only reaches into the first strict subproof, but this line is ${boxes} strict subproofs deeper than line ${m + 1}.`;
+    } else if (boxes) return `Line ${m + 1} is outside this strict subproof, so it can't be used here. Only □E, R4 and R5 may cite it.`;
     return null;
   };
 
@@ -217,7 +247,9 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
     if (j >= at) return { error: `Subproof ${label} must be finished before this line.` };
     if (scope[at].includes(subs.indexOf(s))) return { error: `Subproof ${label} is still open here; close it (go back a level) before using it.` };
     if (s.parent !== null && !scope[at].includes(s.parent)) return { error: `Subproof ${label} is inside a subproof that has already closed.` };
-    if (!formulas[i] || !formulas[j]) return { error: `Subproof ${label} has a formula mistake, so it can't be used yet.` };
+    if (boxesBetween(s.parent === null ? [] : scope[subs[s.parent].start], at)) return { error: `Subproof ${label} is outside this strict subproof, so it can't be used here.` };
+    if (i === j && strict[i]) return { error: 'A strict subproof needs at least one line below its □.' };
+    if ((!formulas[i] && !strict[i]) || !formulas[j]) return { error: `Subproof ${label} has a formula mistake, so it can't be used yet.` };
     return { sub: s };
   };
 
@@ -246,12 +278,13 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
       if (cites.length) fail(idx, 'An assumption cites no lines.');
       return;
     }
-    if (!(ALL_RULES as readonly string[]).includes(rule)) return fail(idx, `"${l.rule.trim().split(/\s/)[0]}" isn't a rule of this proof system.`);
+    if (!KNOWN.includes(rule)) return fail(idx, `"${l.rule.trim().split(/\s/)[0]}" isn't a rule of this proof system.`);
     if (!allowed.includes(rule)) return fail(idx, `${rule} isn't allowed in this exercise.`);
     if (!f) return;
 
     const lines: Formula[] = [];
     const sps: { a: Formula; z: Formula }[] = [];
+    const wrongKind = (at: number) => (strict[at] === (rule === '□I') ? null : rule === '□I' ? `□I needs a strict subproof, one that opens with □. The one at line ${at + 1} assumes something.` : `The subproof at line ${at + 1} is strict; only □I can use it.`);
     for (const c of cites) {
       if (c.kind === 'line') {
         // A one-line subproof may be cited by its single line number.
@@ -262,13 +295,14 @@ export function checkProof(input: readonly ProofLineInput[], problem?: Problem, 
           sps.push({ a: formulas[c.n - 1]!, z: formulas[c.n - 1]! });
           continue;
         }
-        const err = lineAvailable(c.n - 1, idx);
+        const err = lineAvailable(c.n - 1, idx, rule);
         if (err) return fail(idx, err);
         lines.push(formulas[c.n - 1]!);
       } else {
         const r = subAvailable(c.i - 1, c.j - 1, idx);
         if ('error' in r) return fail(idx, r.error);
-        sps.push({ a: formulas[c.i - 1]!, z: formulas[c.j - 1]! });
+        if (needsSubs(rule)) { const kind = wrongKind(c.i - 1); if (kind) return fail(idx, kind); }
+        sps.push({ a: formulas[c.i - 1] ?? { k: 'bot' }, z: formulas[c.j - 1]! });
       }
     }
     const shape = SHAPES[rule as RuleName];
@@ -294,6 +328,7 @@ const SHAPES: Record<RuleName, [number, number]> = {
   '↔I': [0, 2], '↔E': [2, 0], '¬I': [0, 1], '¬E': [2, 0], IP: [0, 1], X: [1, 0],
   DS: [2, 0], MT: [2, 0], DNE: [1, 0], LEM: [0, 2], DeM: [1, 0],
   '∀E': [1, 0], '∀I': [1, 0], '∃I': [1, 0], '∃E': [1, 1], '=I': [0, 0], '=E': [2, 0], CQ: [1, 0],
+  '□I': [0, 1], '□E': [1, 0], 'Def◇': [1, 0], MC: [1, 0], RT: [1, 0], R4: [1, 0], R5: [1, 0],
 };
 const needsSubs = (r: string) => (SHAPES[r as RuleName]?.[1] ?? 0) > 0;
 const needsLines = (r: string) => (SHAPES[r as RuleName]?.[0] ?? 0) > 0;
@@ -307,6 +342,9 @@ function describeShape([l, s]: [number, number]): string {
 
 const isK = <K extends Formula['k']>(f: Formula, k: K): f is Formula & { k: K } => f.k === k;
 const neg = (a: Formula): Formula => ({ k: 'not', a });
+const box = (a: Formula): Formula => ({ k: 'mod', op: '□', a });
+const dia = (a: Formula): Formula => ({ k: 'mod', op: '◇', a });
+const isBox = (f: Formula): f is Formula & { k: 'mod' } => f.k === 'mod' && f.op === '□';
 
 function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z: Formula }[], openNames: () => Set<string>): string | null {
   const [m, k] = L;
@@ -428,6 +466,26 @@ function checkRule(rule: RuleName, f: Formula, L: Formula[], S: { a: Formula; z:
       };
       if (!isK(m, 'eq') && !isK(k, 'eq')) return '=E needs an identity, like a = b, among the cited lines.';
       return tryOrder(m, k) || tryOrder(k, m) ? null : '=E replaces some occurrences of one name with the other, using the identity.';
+    }
+    case '□I':
+      return equal(f, box(S[0].z)) ? null : `□I puts a box in front of the strict subproof's last line: ${show(box(S[0].z))}.`;
+    case '□E':
+    case 'RT':
+      if (!isBox(m)) return `${rule} needs a line that begins with □ for the whole of it, but the cited line is ${show(m)}.`;
+      return equal(f, m.a) ? null : `${rule} takes the box off: from ${show(m)} you get ${show(m.a)}.`;
+    case 'R4':
+      if (!isBox(m)) return `R4 needs a line that begins with □ for the whole of it, but the cited line is ${show(m)}.`;
+      return equal(f, m) ? null : `R4 brings ${show(m)} into the strict subproof just as it is, box and all.`;
+    case 'R5':
+      if (!isK(m, 'not') || !isBox(m.a)) return `R5 needs a line that begins with ¬□ for the whole of it, but the cited line is ${show(m)}.`;
+      return equal(f, m) ? null : `R5 brings ${show(m)} into the strict subproof just as it is.`;
+    case 'Def◇': {
+      const ok = (x: Formula, y: Formula) => x.k === 'mod' && x.op === '◇' && equal(y, neg(box(neg(x.a))));
+      return ok(m, f) || ok(f, m) ? null : 'Def◇ turns ◇A into ¬□¬A, and back, for a whole line.';
+    }
+    case 'MC': {
+      const ok = (x: Formula, y: Formula) => isK(x, 'not') && x.a.k === 'mod' && equal(y, x.a.op === '□' ? dia(neg(x.a.a)) : box(neg(x.a.a))) && /^[□◇]$/.test(x.a.op);
+      return ok(m, f) || ok(f, m) ? null : 'MC turns ¬□A into ◇¬A, or ¬◇A into □¬A, and back, for a whole line.';
     }
     case 'CQ': {
       const ok = (x: Formula, y: Formula) =>

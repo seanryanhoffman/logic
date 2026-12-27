@@ -24,10 +24,19 @@ export function print(f: Formula, outer = true): string {
       return '⊥';
     case 'not':
       return `¬${print(f.a, false)}`;
+    case 'mod':
+      // □A, but F A and Ka A: a letter needs room after it.
+      return /^[□◇]$/.test(f.op) ? `${f.op}${print(f.a, false)}` : `${f.op} ${print(f.a, false)}`;
+    case 'two': {
+      if (f.op === '[]') return `[${print(f.a)}]${print(f.b, false)}`;
+      if (f.op === 'AU' || f.op === 'EU') return `${f.op[0]}(${print(f.a, false)} U ${print(f.b, false)})`;
+      const s = `${print(f.a, false)} ${f.op} ${print(f.b, false)}`;
+      return outer ? s : `(${s})`;
+    }
     case 'all':
     case 'ex': {
       const body = print(f.a, false);
-      const tight = f.a.k === 'not' || f.a.k === 'all' || f.a.k === 'ex';
+      const tight = f.a.k === 'not' || f.a.k === 'mod' || f.a.k === 'all' || f.a.k === 'ex';
       return `${SYMBOL[f.k]}${f.v}${tight ? '' : ' '}${body}`;
     }
     default: {

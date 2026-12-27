@@ -2,6 +2,7 @@
 // Sentence letters are predicates with no arguments. Names are a–r, variables s–z, each with
 // optional digit subscripts. The language of arithmetic (Course 11, following Open Logic) adds terms
 // made with 0, ′ (the next number), + and ×, and the predicate <; the parser reads them only when asked.
+// The same goes for the operators of Course 12: □ ◇, tenses, knowledge, runs of a machine, and □→.
 
 export type FnSymbol = '0' | '′' | '+' | '×';
 export type Term = { k: 'name'; s: string } | { k: 'var'; s: string } | { k: 'fn'; s: FnSymbol; args: Term[] };
@@ -12,6 +13,10 @@ export type Formula =
   | { k: 'bot' }
   | { k: 'not'; a: Formula }
   | { k: 'and' | 'or' | 'imp' | 'iff'; a: Formula; b: Formula }
+  /** An operator on one sentence: `□`, `◇`, `P`, `H`, `F`, `G`, `X`, `Ka` (a knows), `Ba` (a believes), `E`, `C`, `AG` … */
+  | { k: 'mod'; op: string; a: Formula }
+  /** An operator on two: `U` (until), `S` (since), `AU`, `EU`, `□→`, `◇→`, and `[]` (once a has been announced, b). */
+  | { k: 'two'; op: string; a: Formula; b: Formula }
   | { k: 'all' | 'ex'; v: string; a: Formula };
 
 export type BinaryKind = 'and' | 'or' | 'imp' | 'iff';
@@ -73,6 +78,8 @@ export function equal(x: Formula, y: Formula): boolean {
       return true;
     case 'not':
       return equal(x.a, (y as typeof x).a);
+    case 'mod':
+      return x.op === (y as typeof x).op && equal(x.a, (y as typeof x).a);
     case 'all':
     case 'ex': {
       const o = y as typeof x;
@@ -80,6 +87,7 @@ export function equal(x: Formula, y: Formula): boolean {
     }
     default: {
       const o = y as typeof x;
+      if (x.k === 'two' && x.op !== (o as typeof x).op) return false;
       return equal(x.a, o.a) && equal(x.b, o.b);
     }
   }
@@ -92,7 +100,7 @@ export function namesIn(f: Formula, out = new Set<string>()): Set<string> {
     case 'pred': f.args.forEach(t); break;
     case 'eq': t(f.l); t(f.r); break;
     case 'bot': break;
-    case 'not': case 'all': case 'ex': namesIn(f.a, out); break;
+    case 'not': case 'mod': case 'all': case 'ex': namesIn(f.a, out); break;
     default: namesIn(f.a, out); namesIn(f.b, out);
   }
   return out;
@@ -105,7 +113,7 @@ export function freeVars(f: Formula, bound: ReadonlySet<string> = new Set(), out
     case 'pred': f.args.forEach(t); break;
     case 'eq': t(f.l); t(f.r); break;
     case 'bot': break;
-    case 'not': freeVars(f.a, bound, out); break;
+    case 'not': case 'mod': freeVars(f.a, bound, out); break;
     case 'all': case 'ex': freeVars(f.a, new Set([...bound, f.v]), out); break;
     default: freeVars(f.a, bound, out); freeVars(f.b, bound, out);
   }
@@ -123,7 +131,7 @@ export function substitute(f: Formula, v: string, t: Term): Formula {
     case 'pred': return { ...f, args: f.args.map(s) };
     case 'eq': return { k: 'eq', l: s(f.l), r: s(f.r) };
     case 'bot': return f;
-    case 'not': return { k: 'not', a: substitute(f.a, v, t) };
+    case 'not': case 'mod': return { ...f, a: substitute(f.a, v, t) };
     case 'all': case 'ex': return f.v === v ? f : { ...f, a: substitute(f.a, v, t) };
     default: return { ...f, a: substitute(f.a, v, t), b: substitute(f.b, v, t) };
   }
@@ -139,7 +147,7 @@ export function signatureOf(fs: readonly Formula[]): { preds: Map<string, number
       case 'pred': preds.set(f.p, f.args.length); f.args.forEach(named); break;
       case 'eq': named(f.l); named(f.r); break;
       case 'bot': break;
-      case 'not': case 'all': case 'ex': walk(f.a); break;
+      case 'not': case 'mod': case 'all': case 'ex': walk(f.a); break;
       default: walk(f.a); walk(f.b);
     }
   };
@@ -151,7 +159,7 @@ export function signatureOf(fs: readonly Formula[]): { preds: Map<string, number
 export function isTFL(f: Formula): boolean {
   switch (f.k) {
     case 'pred': return f.args.length === 0;
-    case 'eq': case 'all': case 'ex': return false;
+    case 'eq': case 'all': case 'ex': case 'mod': case 'two': return false;
     case 'bot': return true;
     case 'not': return isTFL(f.a);
     default: return isTFL(f.a) && isTFL(f.b);

@@ -4,6 +4,15 @@ import { isNameSymbol, isVariableSymbol, type BinaryKind, type FnSymbol, type Fo
 // brackets may be dropped, square brackets work like round ones, and a chain of only ∧ or only ∨
 // may drop inner brackets (read left to right). ASCII shortcuts are accepted for typing.
 
+/**
+ * Which signs and operators may be used besides those of first-order logic. `true` is the language of
+ * arithmetic (0, ′, +, ×, <). `modal` has □, ◇ and the "if it were so" arrows □→ and ◇→. `time` has the
+ * tenses F G P H, U (until) and S (since), X (next), and for branching AG AF AX EG EF EX, A(B U C) and E(B U C);
+ * those letters can't be sentence letters then. `agents` has Ka (a knows), Ba (a believes), E (everybody knows),
+ * C (it's common knowledge) and [A]B (once A has been announced, B).
+ */
+export type Tongue = boolean | 'modal' | 'time' | 'agents';
+
 export class ParseError extends Error {
   constructor(message: string, readonly at: number) {
     super(message);
@@ -13,6 +22,7 @@ export class ParseError extends Error {
 type Tok =
   | { t: 'not' | 'bot' | 'all' | 'ex' | 'eq' | 'lp' | 'rp' | 'comma'; at: number; text: string }
   | { t: 'bin'; op: BinaryKind; at: number; text: string }
+  | { t: 'mod' | 'two'; s: string; at: number; text: string }
   | { t: 'pred'; s: string; at: number; text: string }
   | { t: 'term'; s: string; at: number; text: string }
   | { t: 'num'; s: string; at: number; text: string }
@@ -47,13 +57,17 @@ const NUMBER_SYMBOLS: [string, { t: Tok['t'] }][] = [
   ['′', { t: 'next' }], ["'", { t: 'next' }], ['’', { t: 'next' }],
   ['+', { t: 'plus' }], ['×', { t: 'times' }], ['*', { t: 'times' }], ['·', { t: 'times' }], ['<', { t: 'less' }],
 ];
+const MODAL_SYMBOLS: [string, { t: Tok['t']; s: string }][] = [
+  ['□→', { t: 'two', s: '□→' }], ['◇→', { t: 'two', s: '◇→' }], ['□', { t: 'mod', s: '□' }], ['◇', { t: 'mod', s: '◇' }],
+];
 /** The biggest numeral that may be typed as digits: 12 is short for 0 with twelve strokes. */
 const MAX_NUMERAL = 200;
 
 const CLOSE_FOR: Record<string, string> = { '(': ')', '[': ']' };
 
-function tokenize(src: string, numbers: boolean): Tok[] {
-  const symbols = numbers ? [...SYMBOLS, ...NUMBER_SYMBOLS] : SYMBOLS;
+function tokenize(src: string, tongue: Tongue): Tok[] {
+  const numbers = tongue === true;
+  const symbols: [string, { t: Tok['t'] }][] = numbers ? [...SYMBOLS, ...NUMBER_SYMBOLS] : tongue === 'modal' ? [...MODAL_SYMBOLS, ...SYMBOLS] : SYMBOLS;
   const out: Tok[] = [];
   let i = 0;
   while (i < src.length) {
@@ -91,7 +105,8 @@ const OP_NAME: Record<BinaryKind, string> = { and: '∧', or: '∨', imp: '→',
 class Parser {
   i = 0;
   arity = new Map<string, number>();
-  constructor(readonly toks: Tok[], readonly numbers = false) {}
+  readonly numbers: boolean;
+  constructor(readonly toks: Tok[], readonly tongue: Tongue = false) { this.numbers = tongue === true; }
 
   peek(): Tok { return this.toks[this.i]; }
   next(): Tok { return this.toks[this.i++]; }
@@ -100,6 +115,14 @@ class Parser {
     const first = this.unary();
     const ops: BinaryKind[] = [];
     const parts = [first];
+    const two = this.between();
+    if (two) {
+      this.next();
+      const f: Formula = { k: 'two', op: two, a: first, b: this.unary() };
+      const after = this.peek();
+      if (after.t === 'bin' || this.between()) throw new ParseError(`Add brackets: "${two}" and "${after.text}" can't be mixed without them.`, after.at);
+      return f;
+    }
     while (this.peek().t === 'bin') {
       const tok = this.next() as Extract<Tok, { t: 'bin' }>;
       if (ops.length > 0 && tok.op !== ops[0]) {
@@ -110,13 +133,61 @@ class Parser {
       }
       ops.push(tok.op);
       parts.push(this.unary());
+      if (this.between()) throw new ParseError(`Add brackets: "${OP_NAME[tok.op]}" and "${this.peek().text}" can't be mixed without them.`, this.peek().at);
     }
     let f = parts[0];
     for (let k = 1; k < parts.length; k++) f = { k: ops[0], a: f, b: parts[k] };
     return f;
   }
 
+  /** An operator of Course 12 that stands between two sentences, if one comes next. */
+  between(): string | null {
+    const tok = this.peek();
+    if (tok.t === 'two') return tok.s;
+    return this.tongue === 'time' && tok.t === 'pred' && /^[US]$/.test(tok.s) ? tok.s : null;
+  }
+
+  /** An operator of Course 12 in front of a sentence, if one comes next. */
+  operator(): Formula | null {
+    const tok = this.peek();
+    if (tok.t === 'mod') { this.next(); return { k: 'mod', op: tok.s, a: this.unary() }; }
+    if (this.tongue === 'agents') {
+      if (tok.t === 'lp' && tok.text === '[') {
+        this.next();
+        const a = this.formula();
+        const close = this.next();
+        if (close.t !== 'rp' || close.text !== ']') throw new ParseError('Expected "]" after what is announced.', close.at);
+        return { k: 'two', op: '[]', a, b: this.unary() };
+      }
+      if (tok.t !== 'pred' || !/^[KBEC]$/.test(tok.s)) return null;
+      // Ba is what a believes; B without a name after it is a letter like any other.
+      if (tok.s === 'B' && this.toks[this.i + 1]?.t !== 'term') return null;
+      this.next();
+      if (tok.s === 'E' || tok.s === 'C') return { k: 'mod', op: tok.s, a: this.unary() };
+      const who = this.next();
+      if (who.t !== 'term' || !isNameSymbol(who.s)) throw new ParseError(`After "${tok.s}" comes who knows it: a name, as in Ka.`, who.at);
+      return { k: 'mod', op: tok.s + who.s, a: this.unary() };
+    }
+    if (this.tongue !== 'time' || tok.t !== 'pred') return null;
+    if (/^[FGPHX]$/.test(tok.s)) { this.next(); return { k: 'mod', op: tok.s, a: this.unary() }; }
+    if (/^[US]$/.test(tok.s)) throw new ParseError(`"${tok.s}" stands between two sentences.`, tok.at);
+    if (!/^[AE]$/.test(tok.s)) return null;
+    // On its own, or with a connective after it, A or E is a letter like any other.
+    const after = this.toks[this.i + 1]!;
+    if (after.t === 'end' || after.t === 'rp' || after.t === 'bin' || (after.t === 'pred' && /^[US]$/.test(after.s))) return null;
+    this.next();
+    const then = this.peek();
+    if (then.t === 'pred' && /^[FGX]$/.test(then.s)) { this.next(); return { k: 'mod', op: tok.s + then.s, a: this.unary() }; }
+    if (then.t === 'lp') {
+      const f = this.unary();
+      if (f.k === 'two' && f.op === 'U') return { ...f, op: `${tok.s}U` };
+    }
+    throw new ParseError(`After "${tok.s}" (on ${tok.s === 'A' ? 'every' : 'some'} path) comes G, F, X, or something like (B U C).`, then.at);
+  }
+
   unary(): Formula {
+    const op = this.operator();
+    if (op) return op;
     const tok = this.peek();
     switch (tok.t) {
       case 'not':
@@ -258,10 +329,10 @@ export function numeral(n: number): Term {
   return t;
 }
 
-/** Parses one formula. Throws ParseError with a plain-language message and the position. With `numbers`,
- *  it may talk about numbers: 0, ′, +, × and <, and digits as short for strokes. */
-export function parse(src: string, numbers = false): Formula {
-  const p = new Parser(tokenize(src, numbers), numbers);
+/** Parses one formula. Throws ParseError with a plain-language message and the position. `tongue` says which
+ *  signs it may use besides those of first-order logic; in arithmetic, digits are short for strokes. */
+export function parse(src: string, tongue: Tongue = false): Formula {
+  const p = new Parser(tokenize(src, tongue), tongue);
   const f = p.formula();
   const rest = p.peek();
   if (rest.t !== 'end') {
@@ -272,9 +343,9 @@ export function parse(src: string, numbers = false): Formula {
 
 export type ParseResult = { ok: true; formula: Formula } | { ok: false; error: string; at: number };
 
-export function tryParse(src: string, numbers = false): ParseResult {
+export function tryParse(src: string, tongue: Tongue = false): ParseResult {
   try {
-    return { ok: true, formula: parse(src, numbers) };
+    return { ok: true, formula: parse(src, tongue) };
   } catch (e) {
     if (e instanceof ParseError) return { ok: false, error: e.message, at: e.at };
     throw e;
@@ -282,8 +353,9 @@ export function tryParse(src: string, numbers = false): ParseResult {
 }
 
 /** Replaces ASCII shortcuts with logic symbols while typing; anything else is left alone. */
-export function prettifyInput(src: string, numbers = false): string {
-  if (numbers) src = src.replace(/['’]/g, '′').replace(/[*·]/g, '×');
+export function prettifyInput(src: string, tongue: Tongue = false): string {
+  if (tongue === true) src = src.replace(/['’]/g, '′').replace(/[*·]/g, '×');
+  if (tongue === 'modal') src = src.replace(/\[\]/g, '□').replace(/<>/g, '◇');
   return src
     .replace(/<->|<>/g, '↔')
     .replace(/->/g, '→')

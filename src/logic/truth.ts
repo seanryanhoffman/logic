@@ -19,7 +19,7 @@ export function lettersOf(fs: readonly Formula[]): string[] {
     switch (f.k) {
       case 'pred': if (f.args.length === 0) out.add(f.p); break;
       case 'eq': case 'bot': break;
-      case 'not': case 'all': case 'ex': walk(f.a); break;
+      case 'not': case 'mod': case 'all': case 'ex': walk(f.a); break;
       default: walk(f.a); walk(f.b);
     }
   };

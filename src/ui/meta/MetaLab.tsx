@@ -82,7 +82,7 @@ function Numbers({ d, set }: { d: MetaDraft; set: (p: Partial<MetaDraft>) => voi
         : (
           <>
             <LogicInput mode="numbers" label="What to prove" feedback value={d.proof.goal} onChange={(g) => set({ proof: { ...d.proof!, goal: g } })} />
-            <ProofEditor numbers lines={d.proof.lines} onChange={(lines) => set({ proof: { ...d.proof!, lines } })} problem={goal?.ok ? { premises: Q_AXIOMS.map((s) => parse(s, true)), conclusion: goal.formula } : undefined} />
+            <ProofEditor tongue lines={d.proof.lines} onChange={(lines) => set({ proof: { ...d.proof!, lines } })} problem={goal?.ok ? { premises: Q_AXIOMS.map((s) => parse(s, true)), conclusion: goal.formula } : undefined} />
             <button type="button" className="link small" onClick={() => set({ proof: undefined })}>Put the proof away</button>
           </>
         )}

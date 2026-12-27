@@ -1,9 +1,12 @@
 import { parseBarProof } from '../logic/barproof';
-import { parse, tryParse } from '../logic/parse';
+import { parse, tryParse, type Tongue } from '../logic/parse';
 import { checkProof } from '../logic/proof';
 import { isTFL, signatureOf } from '../logic/syntax';
 import { lettersOf } from '../logic/truth';
-import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, modelToInterpretation, outsideKey, proofProblem, ruleQuestion, tflQuestion } from './cards';
+import { kripkeErrors, read, treeErrors, valuesErrors, valueTable, worldsCardErrors } from '../modal/cards';
+import { TREE_SYSTEMS } from '../modal/tree';
+import { tongueOf, trueAt, worldsErrors } from '../modal/worlds';
+import { allowedRules, counterModelProblem, evaluateAnswer, fixProofAnswer, modelToInterpretation, outsideKey, proofProblem, proofTongue, ruleQuestion, symbolizeTongue, tflQuestion } from './cards';
 import { boardProblems, fitGrowth, GROWTHS, idsOf, stateProblems } from '../algo/board';
 import { ask as askNet, networkProblems, pathsBetween, query, type Network } from '../prob/network';
 import { evaluate } from '../prob/num';
@@ -81,9 +84,9 @@ const MAX_TABLE_LETTERS = 3;
 const noGuillemets = (s: unknown) => typeof s === 'string' && !/[«»]/.test(s);
 const bareLojban = (s: unknown, what: string): string[] => (!text(s) ? [`${what} is missing`] : noGuillemets(s) ? [] : [`${what} is written without «»`]);
 
-function formulaErrors(s: unknown, what: string, opts: { tfl?: boolean; numbers?: boolean } = {}): string[] {
+function formulaErrors(s: unknown, what: string, opts: { tfl?: boolean; numbers?: boolean; tongue?: Tongue } = {}): string[] {
   if (typeof s !== 'string') return [`${what} is missing`];
-  const r = tryParse(s, opts.numbers);
+  const r = tryParse(s, opts.numbers ?? opts.tongue);
   if (!r.ok) return [`${what} "${s}" doesn't parse: ${r.error}`];
   if (opts.tfl && !isTFL(r.formula)) return [`${what} "${s}" must be a TFL sentence`];
   return [];
@@ -149,14 +152,18 @@ const givenErrors = (g: TwigGiven | undefined): string[] => [
 const sqlTable = (t: SqlTable | undefined): boolean => !!t && lines(t.columns) && Array.isArray(t.rows) && t.rows.every((r) => Array.isArray(r) && r.length === t.columns.length && r.every((c) => c === null || typeof c === 'number' || typeof c === 'string'));
 
 function checkBlock(b: LessonBlock, where: string): string[] {
+  const at = (e: string[]) => e.map((x) => `${where}: ${x}`);
   if (typeof b === 'string') return b.trim() ? [] : [`${where}: empty paragraph`];
   if (b && typeof b === 'object') {
     if ('h' in b) return text(b.h) ? [] : [`${where}: empty heading`];
     if ('list' in b) return Array.isArray(b.list) && b.list.length && b.list.every(text) ? [] : [`${where}: bad list`];
     if ('jbo' in b) return text(b.jbo) && text(b.en) && noGuillemets(b.jbo) ? [] : [`${where}: a Lojban example needs plain jbo and en`];
     if ('code' in b) return Array.isArray(b.code) && b.code.length && b.code.every((l) => typeof l === 'string') ? [] : [`${where}: a code block needs lines`];
-    if ('example' in b) return [...(text(b.example) ? [] : [`${where}: empty example`]), ...formulaErrors(b.formula, `${where}: formula`)];
-    if ('formula' in b) return formulaErrors(b.formula, `${where}: formula`, { numbers: b.numbers });
+    if ('example' in b) return [...(text(b.example) ? [] : [`${where}: empty example`]), ...formulaErrors(b.formula, `${where}: formula`, { tongue: b.tongue ?? tongueOf([b.formula]) })];
+    if ('formula' in b) return formulaErrors(b.formula, `${where}: formula`, { numbers: b.numbers, tongue: b.tongue ?? tongueOf([b.formula]) });
+    if ('worlds' in b) return at([...worldsErrors(b.worlds), ...(b.ask === undefined ? [] : tried(() => trueAt(read(b.ask!, b.tongue), b.worlds)))]);
+    if ('tree' in b) return at(!lines(b.tree) || !TREE_SYSTEMS.includes(b.system ?? 'K') ? ['needs an argument and a system that has trees'] : tried(() => treeErrors({ id: '', kind: 'tree', argument: b.tree, system: b.system }).filter((x) => !x.startsWith('there’s too little')).forEach((x) => { throw new Error(x); })));
+    if ('values' in b) return at(!lines(b.values) ? ['needs sentences'] : tried(() => valueTable({ logic: b.logic, formulas: b.values, only: b.only })));
     if ('table' in b) {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;
@@ -192,7 +199,6 @@ function checkBlock(b: LessonBlock, where: string): string[] {
       if (b.files && !fileList(b.files)) return [`${where}: files must be names with their text`];
       return (b.asks ?? []).every((a) => text(a.ask) && text(a.gives)) ? [] : [`${where}: every ask needs what it gives`];
     }
-    const at = (e: string[]) => e.map((x) => `${where}: ${x}`);
     if ('lang' in b) {
       const errors = langErrors({ form: b.lang, text: b.text });
       return at(errors.length || b.word === undefined || text(b.word) ? errors : ['the word is empty: write ε']);
@@ -217,7 +223,8 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('proof' in b) {
       const e = proofErrors(b.proof, `${where}: proof`);
       if (e.length) return e;
-      const res = checkProof(parseBarProof(b.proof), undefined, undefined, b.numbers);
+      const tongue = b.numbers ?? tongueOf(b.proof);
+      const res = checkProof(parseBarProof(b.proof), undefined, allowedRules(b.rules ?? (tongue === 'modal' ? 'S5' : 'all')), tongue);
       return res.complete ? [] : [`${where}: the worked proof doesn't check: ${describe(res)}`];
     }
   }
@@ -257,15 +264,16 @@ function checkCard(card: CardDef): string[] {
         if (!text(card.prompt)) e.push('empty prompt');
         if (!card.key || typeof card.key !== 'object' || !Object.keys(card.key).length) e.push('needs a key');
         if (card.domain !== undefined && !text(card.domain)) e.push('domain must be text');
-        const fe = formulaErrors(card.answer, 'answer');
+        const tongue = symbolizeTongue(card);
+        const fe = formulaErrors(card.answer, 'answer', { tongue });
         e.push(...fe);
         if (!fe.length && card.key) {
-          const extra = outsideKey(tryParseOk(card.answer), card.key);
+          const extra = outsideKey(parse(card.answer, tongue), card.key);
           if (extra.length) e.push(`answer uses ${extra.join(', ')}, which the key doesn't define`);
-          const sig = signatureOf([tryParseOk(card.answer)]);
+          const sig = signatureOf([parse(card.answer, tongue)]);
           for (const k of Object.keys(card.key)) {
             const sym = k.replace(/\(.*$/, '').trim();
-            if (!sig.preds.has(sym) && !sig.names.has(sym)) e.push(`key letter ${k} isn't used in the answer`);
+            if (!sig.preds.has(sym) && !sig.names.has(sym) && !(tongue && /^([□◇]|[KB][a-r])$/.test(sym) && card.answer.includes(sym))) e.push(`key letter ${k} isn't used in the answer`);
           }
         }
         break;
@@ -294,7 +302,7 @@ function checkCard(card: CardDef): string[] {
         const pe = proofErrors(card.proof, 'proof');
         if (pe.length) return pe;
         const lines = parseBarProof(card.proof);
-        const res = checkProof(lines);
+        const res = checkProof(lines, undefined, allowedRules(tongueOf(card.proof) ? 'S5' : 'all'), tongueOf(card.proof));
         if (!res.correct) e.push(`the proof must be correct: ${describe(res)}`);
         if (!Number.isInteger(card.line) || card.line < 1 || card.line > lines.length) e.push('line is out of range');
         else if (/^\s*(pr|as)\b/i.test(lines[card.line - 1].rule)) e.push('pick a line justified by a rule, not a premise or assumption');
@@ -310,13 +318,13 @@ function checkCard(card: CardDef): string[] {
       }
       case 'proof': {
         if (!Array.isArray(card.premises)) e.push('premises must be a list');
-        else card.premises.forEach((p, i) => e.push(...formulaErrors(p, `premise ${i + 1}`, { numbers: card.numbers })));
-        e.push(...formulaErrors(card.conclusion, 'conclusion', { numbers: card.numbers }));
-        if (!['tfl-basic', 'tfl', 'fol-basic', 'all'].includes(card.rules)) e.push('rules must be tfl-basic, tfl, fol-basic or all');
+        else card.premises.forEach((p, i) => e.push(...formulaErrors(p, `premise ${i + 1}`, { tongue: proofTongue(card) })));
+        e.push(...formulaErrors(card.conclusion, 'conclusion', { tongue: proofTongue(card) }));
+        if (!['tfl-basic', 'tfl', 'fol-basic', 'all', 'K', 'T', 'S4', 'S5', 'int'].includes(card.rules)) e.push('rules must be tfl-basic, tfl, fol-basic, all, K, T, S4, S5 or int');
         const pe = proofErrors(card.solution, 'solution');
         e.push(...pe);
         if (!e.length) {
-          const res = checkProof(parseBarProof(card.solution), proofProblem(card), allowedRules(card.rules), card.numbers);
+          const res = checkProof(parseBarProof(card.solution), proofProblem(card), allowedRules(card.rules), proofTongue(card));
           if (!res.complete) e.push(`the solution doesn't check: ${describe(res)}`);
           const prs = parseBarProof(card.solution).filter((l) => /^\s*pr\b/i.test(l.rule)).map((l) => l.formula);
           if (prs.length !== card.premises.length) e.push('the solution must list every premise, in order, as PR lines');
@@ -555,6 +563,18 @@ function checkCard(card: CardDef): string[] {
         e.push(...expressErrors(card));
         break;
       case 'resolve': e.push(...resolveErrors(card)); break;
+      case 'worlds':
+        e.push(...worldsCardErrors(card));
+        break;
+      case 'kripke':
+        e.push(...kripkeErrors(card));
+        break;
+      case 'tree':
+        e.push(...treeErrors(card));
+        break;
+      case 'values':
+        e.push(...valuesErrors(card));
+        break;
       case 'steps':
         if (!text(card.prompt)) e.push('needs a prompt');
         e.push(...stepsErrors(card));

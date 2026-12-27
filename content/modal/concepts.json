@@ -1,0 +1,991 @@
+[
+ {
+  "id": "modal/more-ways",
+  "title": "Must and might aren’t truth-functions",
+  "summary": "Whether “it must be that A” is true isn’t settled by whether A is; so □ and ◇ need more than a truth table.",
+  "decks": [
+   "more-ways"
+  ],
+  "needs": [
+   "fol/truth-function",
+   "fol/tfl-limits"
+  ]
+ },
+ {
+  "id": "modal/worlds",
+  "title": "Models with several worlds",
+  "summary": "A model has worlds, arrows that say which worlds are seen from which, and for each world the letters true there.",
+  "decks": [
+   "worlds"
+  ],
+  "needs": [
+   "modal/more-ways",
+   "fol/truth-in-model"
+  ],
+  "same": [
+   "automata/following",
+   "fol/model"
+  ]
+ },
+ {
+  "id": "modal/truth-at",
+  "title": "□ looks at every world seen, ◇ for one",
+  "summary": "□A is true at a world when A is true at every world it sees; ◇A when A is true at one of them at least.",
+  "decks": [
+   "truth-at"
+  ],
+  "needs": [
+   "modal/worlds"
+  ],
+  "same": [
+   "fol/quantifier"
+  ]
+ },
+ {
+  "id": "modal/nested",
+  "title": "Several boxes in a row",
+  "summary": "Each box or diamond in a row takes one more step along the arrows.",
+  "decks": [
+   "nested"
+  ],
+  "needs": [
+   "modal/truth-at"
+  ]
+ },
+ {
+  "id": "modal/duals",
+  "title": "□ and ◇ define each other",
+  "summary": "□A is ¬◇¬A and ◇A is ¬□¬A; pushing ¬ past a box turns it into a diamond, and back.",
+  "decks": [
+   "duals"
+  ],
+  "needs": [
+   "modal/truth-at",
+   "fol/quantifier-duality"
+  ],
+  "same": [
+   "fol/quantifier-duality"
+  ]
+ },
+ {
+  "id": "modal/scope",
+  "title": "Necessity of the consequence",
+  "summary": "□(A → B) and A → □B are different claims, and English “if A, then it must be that B” mostly means the first.",
+  "decks": [
+   "scope"
+  ],
+  "needs": [
+   "modal/duals",
+   "fol/argument"
+  ],
+  "same": [
+   "fol/multiple-generality"
+  ]
+ },
+ {
+  "id": "modal/everywhere",
+  "title": "Valid sentences, and K",
+  "summary": "Valid: true at every world of every model. Every tautology is, whatever sentences stand in it; so is □(A → B) → (□A → □B); and if A is, □A is too.",
+  "decks": [
+   "everywhere"
+  ],
+  "needs": [
+   "modal/nested",
+   "modal/duals",
+   "metalogic/two-signs"
+  ],
+  "same": [
+   "fol/fol-validity"
+  ]
+ },
+ {
+  "id": "modal/counter-worlds",
+  "title": "One world is enough to refute",
+  "summary": "An argument is invalid if some world of some model has true premises and a false conclusion; build it by working through what each □ and ◇ asks for.",
+  "decks": [
+   "counter-worlds"
+  ],
+  "needs": [
+   "modal/everywhere",
+   "modal/scope",
+   "fol/counter-model"
+  ]
+ },
+ {
+  "id": "modal/readings",
+  "title": "What the box can mean",
+  "summary": "Each reading of □ (must, ought, always, known, provable) goes with its own arrows, and so with its own laws.",
+  "decks": [
+   "readings"
+  ],
+  "needs": [
+   "modal/everywhere",
+   "modal/counter-worlds"
+  ]
+ },
+ {
+  "id": "modal/reflexive",
+  "title": "□A → A and reflexive arrows (T)",
+  "summary": "□A → A holds at every world, whatever A is, exactly when every world sees itself.",
+  "decks": [
+   "reflexive"
+  ],
+  "needs": [
+   "modal/readings",
+   "metalogic/kinds-of-relation"
+  ],
+  "same": [
+   "fol/relations"
+  ]
+ },
+ {
+  "id": "modal/transitive",
+  "title": "□A → □□A and transitive arrows (4)",
+  "summary": "□A → □□A corresponds to transitive arrows: whatever is seen from a world I see, I see as well.",
+  "decks": [
+   "transitive"
+  ],
+  "needs": [
+   "modal/reflexive",
+   "modal/nested"
+  ]
+ },
+ {
+  "id": "modal/three-more",
+  "title": "The laws B, 5 and D",
+  "summary": "B (A → □◇A) goes with symmetric arrows, 5 (◇A → □◇A) with euclidean ones, D (□A → ◇A) with never seeing nothing.",
+  "decks": [
+   "three-more"
+  ],
+  "needs": [
+   "modal/transitive"
+  ]
+ },
+ {
+  "id": "modal/ladder",
+  "title": "K, T, S4 and S5",
+  "summary": "T has reflexive arrows, S4 adds transitive, S5 adds symmetric; in S5 worlds fall into groups that see each other fully, and only the last sign in a row counts.",
+  "decks": [
+   "ladder"
+  ],
+  "needs": [
+   "modal/three-more",
+   "metalogic/kinds-of-relation"
+  ],
+  "same": [
+   "metalogic/kinds-of-relation"
+  ]
+ },
+ {
+  "id": "modal/no-box-says",
+  "title": "Bisimulation",
+  "summary": "Two worlds that agree on letters and can match each other’s steps forever make the same sentences true, so no sentence says “I don’t see myself”.",
+  "decks": [
+   "no-box-says"
+  ],
+  "needs": [
+   "modal/ladder",
+   "metalogic/cannot-say"
+  ],
+  "same": [
+   "automata/smallest",
+   "metalogic/same-shape"
+  ]
+ },
+ {
+  "id": "modal/strict",
+  "title": "Strict subproofs: □E and □I",
+  "summary": "A strict subproof starts with a lone □ and takes in nothing but what □E brings; what’s proved in it may be boxed.",
+  "decks": [
+   "strict"
+  ],
+  "needs": [
+   "modal/everywhere",
+   "fol/subproof",
+   "metalogic/what-a-line-says"
+  ]
+ },
+ {
+  "id": "modal/box-strategy",
+  "title": "Working backwards from a box",
+  "summary": "To get □A, open a strict subproof and aim for A; look which boxed lines can come in, and which must first be made.",
+  "decks": [
+   "box-strategy"
+  ],
+  "needs": [
+   "modal/strict",
+   "fol/strategy"
+  ]
+ },
+ {
+  "id": "modal/diamond-rules",
+  "title": "Def◇ and MC",
+  "summary": "◇A may be swapped for ¬□¬A, and a ¬ may be pushed past □ or ◇, which flips it.",
+  "decks": [
+   "diamond-rules"
+  ],
+  "needs": [
+   "modal/box-strategy",
+   "modal/duals"
+  ]
+ },
+ {
+  "id": "modal/rule-t",
+  "title": "RT: from □A to A",
+  "summary": "With reflexive arrows, □A gives A on the same level.",
+  "decks": [
+   "rule-t"
+  ],
+  "needs": [
+   "modal/diamond-rules",
+   "modal/reflexive"
+  ]
+ },
+ {
+  "id": "modal/rule-4",
+  "title": "R4: a box goes through the wall whole",
+  "summary": "With transitive arrows, □A may be carried into a strict subproof with its box still on.",
+  "decks": [
+   "rule-4"
+  ],
+  "needs": [
+   "modal/rule-t",
+   "modal/transitive"
+  ]
+ },
+ {
+  "id": "modal/rule-5",
+  "title": "R5: ¬□A goes through the wall",
+  "summary": "In S5 it’s also necessary what isn’t necessary, so ¬□A may be carried into a strict subproof.",
+  "decks": [
+   "rule-5"
+  ],
+  "needs": [
+   "modal/rule-4",
+   "modal/ladder"
+  ]
+ },
+ {
+  "id": "modal/rules-right",
+  "title": "Soundness and completeness for K, T, S4, S5",
+  "summary": "Each rule matches a fact about arrows; and whatever holds in all models of the right shape has a proof.",
+  "decks": [
+   "rules-right"
+  ],
+  "needs": [
+   "modal/rule-5",
+   "metalogic/rule-by-rule",
+   "metalogic/the-plan"
+  ],
+  "same": [
+   "metalogic/what-soundness-gives"
+  ]
+ },
+ {
+  "id": "modal/hunting",
+  "title": "Trees: the idea",
+  "summary": "Assume that the premises are true and the conclusion false at world 1, and write down everything that this forces; a contradiction shows that the argument is valid.",
+  "decks": [
+   "hunting"
+  ],
+  "needs": [
+   "modal/counter-worlds",
+   "modal/rules-right",
+   "metalogic/full-prover"
+  ],
+  "same": [
+   "fol/counter-model"
+  ]
+ },
+ {
+  "id": "modal/new-worlds",
+  "title": "Tree rules for □ and ◇",
+  "summary": "A true ◇ or false □ makes one new world; a true □ or false ◇ speaks about every world already there, and again about each new one.",
+  "decks": [
+   "new-worlds"
+  ],
+  "needs": [
+   "modal/hunting"
+  ],
+  "same": [
+   "metalogic/witnesses"
+  ]
+ },
+ {
+  "id": "modal/read-worlds",
+  "title": "From an open branch to a model",
+  "summary": "The worlds named on an open, finished branch, with arrows from each to those made from it and the letters that are T, are a counter-model.",
+  "decks": [
+   "read-worlds"
+  ],
+  "needs": [
+   "modal/new-worlds",
+   "metalogic/read-off"
+  ],
+  "same": [
+   "metalogic/read-off"
+  ]
+ },
+ {
+  "id": "modal/tree-systems",
+  "title": "Tree rules for T, S4 and S5",
+  "summary": "A true box speaks to every world that the arrows of the system reach: also its own in T, also later ones in S4, all in S5.",
+  "decks": [
+   "tree-systems"
+  ],
+  "needs": [
+   "modal/read-worlds",
+   "modal/ladder"
+  ]
+ },
+ {
+  "id": "modal/endless",
+  "title": "Loops and the finite model property",
+  "summary": "In S4 a tree can go on forever; since only finitely many different worlds are possible, a repeated one may stand in for the rest.",
+  "decks": [
+   "endless"
+  ],
+  "needs": [
+   "modal/tree-systems",
+   "metalogic/too-fast"
+  ],
+  "same": [
+   "algorithms/memo",
+   "metalogic/always-found"
+  ]
+ },
+ {
+  "id": "modal/was-will",
+  "title": "P, F, H and G",
+  "summary": "Worlds may be moments: F and P say “at some later/earlier moment”, G and H “at every later/earlier one”, and now is left out.",
+  "decks": [
+   "was-will"
+  ],
+  "needs": [
+   "modal/readings",
+   "modal/truth-at"
+  ],
+  "same": [
+   "lojban/tense"
+  ]
+ },
+ {
+  "id": "modal/jbo-tenses",
+  "title": "pu and ba, and what can be",
+  "summary": "«pu» and «ba» work like P and F, and a row of them is read from left to right as a journey; «ka'e», «ca'a», «pu'i» and «nu'o» speak of what can be.",
+  "decks": [
+   "jbo-tenses"
+  ],
+  "needs": [
+   "modal/was-will",
+   "lojban/tense"
+  ],
+  "same": [
+   "lojban/tense"
+  ]
+ },
+ {
+  "id": "modal/shape-of-time",
+  "title": "Laws about the shape of time",
+  "summary": "Transitivity is taken for granted; whether time ends, has gaps or branches shows in which laws hold.",
+  "decks": [
+   "shape-of-time"
+  ],
+  "needs": [
+   "modal/was-will",
+   "modal/three-more"
+  ],
+  "same": [
+   "metalogic/compactness"
+  ]
+ },
+ {
+  "id": "modal/branching",
+  "title": "EF, AF, EG and AG",
+  "summary": "When several futures are open: E “on some way”, A “on every way”; F “sooner or later”, G “all along”; now counts.",
+  "decks": [
+   "branching"
+  ],
+  "needs": [
+   "modal/shape-of-time"
+  ],
+  "same": [
+   "automata/every-way"
+  ]
+ },
+ {
+  "id": "modal/until",
+  "title": "X, U and S",
+  "summary": "X looks one step ahead; “M U B” says that B comes at some later moment and that M holds at all moments between.",
+  "decks": [
+   "until"
+  ],
+  "needs": [
+   "modal/branching"
+  ]
+ },
+ {
+  "id": "modal/machines",
+  "title": "States as worlds, runs as futures",
+  "summary": "The states of a machine with its steps are a model; what must never happen is AG ¬…, what must come is AF ….",
+  "decks": [
+   "machines"
+  ],
+  "needs": [
+   "modal/branching",
+   "automata/following"
+  ],
+  "same": [
+   "automata/following",
+   "computers/clock"
+  ]
+ },
+ {
+  "id": "modal/checking",
+  "title": "How a model checker works",
+  "summary": "Work from the inside of the sentence outwards, marking states; EF spreads backwards along the arrows until nothing changes.",
+  "decks": [
+   "checking"
+  ],
+  "needs": [
+   "modal/machines",
+   "modal/until"
+  ],
+  "same": [
+   "algorithms/bfs",
+   "algorithms/tables"
+  ]
+ },
+ {
+  "id": "modal/knowing",
+  "title": "Knowledge as a box",
+  "summary": "Ann knows A at a world if A is true at every world that she can’t tell from it; “knows whether” is Ka A ∨ Ka ¬A.",
+  "decks": [
+   "knowing"
+  ],
+  "needs": [
+   "modal/ladder"
+  ],
+  "same": [
+   "fol/fol-validity"
+  ]
+ },
+ {
+  "id": "modal/several",
+  "title": "Several knowers",
+  "summary": "With a kind of line for each person, boxes can be stacked: Ka Kb A follows an a-line, then a b-line.",
+  "decks": [
+   "several"
+  ],
+  "needs": [
+   "modal/knowing",
+   "modal/nested"
+  ],
+  "same": [
+   "fol/multiple-generality"
+  ]
+ },
+ {
+  "id": "modal/common",
+  "title": "Common knowledge",
+  "summary": "E A: everyone knows A. C A: everyone knows it, everyone knows that everyone does, and so on: A holds wherever any chain of lines leads.",
+  "decks": [
+   "common"
+  ],
+  "needs": [
+   "modal/several"
+  ],
+  "same": [
+   "algorithms/groups"
+  ]
+ },
+ {
+  "id": "modal/announce",
+  "title": "Public announcements",
+  "summary": "[A]B: after A has truthfully been said to all, B; the worlds where A was false are struck out.",
+  "decks": [
+   "announce"
+  ],
+  "needs": [
+   "modal/common"
+  ]
+ },
+ {
+  "id": "modal/muddy",
+  "title": "Learning from “I don’t know”",
+  "summary": "After “at least one of you is muddy”, k muddy children all find out in the round after k−1 rounds of silence: each silence strikes out worlds.",
+  "decks": [
+   "muddy"
+  ],
+  "needs": [
+   "modal/announce"
+  ],
+  "same": [
+   "fol/strategy",
+   "metalogic/induction"
+  ]
+ },
+ {
+  "id": "modal/belief",
+  "title": "Belief: KD45",
+  "summary": "Belief has arrows that needn’t lead back to here, so Ba A doesn’t give A; but beliefs don’t contradict each other, and one knows one’s own.",
+  "decks": [
+   "belief"
+  ],
+  "needs": [
+   "modal/announce",
+   "modal/three-more",
+   "lojban/facts"
+  ]
+ },
+ {
+  "id": "modal/duty",
+  "title": "Deontic logic",
+  "summary": "With □ as “ought”: allowed is ◇A, forbidden □¬A; the law is D, not T; and “if you fail, then at least…” needs more than a box.",
+  "decks": [
+   "duty"
+  ],
+  "needs": [
+   "modal/belief",
+   "lojban/requests"
+  ]
+ },
+ {
+  "id": "modal/odd-if",
+  "title": "The paradoxes of →",
+  "summary": "A → B is true whenever A is false or B is true, so it says nothing about how the two hang together, and it’s useless for “if it were so”.",
+  "decks": [
+   "odd-if"
+  ],
+  "needs": [
+   "fol/if",
+   "modal/belief"
+  ],
+  "same": [
+   "fol/if"
+  ]
+ },
+ {
+  "id": "modal/strict-if",
+  "title": "Strict implication",
+  "summary": "□(A → B): in no way A without B. It removes the worst oddities, but keeps some, and can’t put up with exceptions.",
+  "decks": [
+   "strict-if"
+  ],
+  "needs": [
+   "modal/odd-if",
+   "modal/scope"
+  ]
+ },
+ {
+  "id": "modal/nearest",
+  "title": "Counterfactuals: □→",
+  "summary": "A □→ B: at the nearest worlds where A is true, B is true; if there are none, it counts as true.",
+  "decks": [
+   "nearest"
+  ],
+  "needs": [
+   "modal/strict-if"
+  ],
+  "same": [
+   "algorithms/dijkstra"
+  ]
+ },
+ {
+  "id": "modal/what-fails",
+  "title": "Three steps that fail for □→",
+  "summary": "Adding to the front, chaining two ifs, and turning one round are valid for → and □(→), but not for “would”.",
+  "decks": [
+   "what-fails"
+  ],
+  "needs": [
+   "modal/nearest",
+   "fol/derived-rules"
+  ]
+ },
+ {
+  "id": "modal/jbo-suppose",
+  "title": "da’i, ganai … gi",
+  "summary": "«ganai … gi …» is →, no more; «da'i» marks what’s only supposed; «va'o», “under the condition”, and «nibli» say more about the tie.",
+  "decks": [
+   "jbo-suppose"
+  ],
+  "needs": [
+   "modal/what-fails",
+   "lojban/events"
+  ],
+  "same": [
+   "fol/if",
+   "fol/jbo-connective"
+  ]
+ },
+ {
+  "id": "modal/de-re",
+  "title": "De dicto and de re",
+  "summary": "□∃x W(x): someone or other must win. ∃x□W(x): there’s someone who must win.",
+  "decks": [
+   "de-re"
+  ],
+  "needs": [
+   "modal/scope",
+   "fol/multiple-generality"
+  ],
+  "same": [
+   "fol/multiple-generality"
+  ]
+ },
+ {
+  "id": "modal/who-exists",
+  "title": "Varying domains and Barcan’s formula",
+  "summary": "∀x□F(x) → □∀xF(x) holds when no new things turn up at worlds seen, and fails when they do.",
+  "decks": [
+   "who-exists"
+  ],
+  "needs": [
+   "modal/de-re",
+   "fol/model"
+  ]
+ },
+ {
+  "id": "modal/rigid",
+  "title": "Rigid names",
+  "summary": "A name stands for the same thing at every world, a description for whatever fits there; so a = b, for names, is necessary if true.",
+  "decks": [
+   "rigid"
+  ],
+  "needs": [
+   "modal/who-exists",
+   "fol/identity",
+   "fol/description"
+  ]
+ },
+ {
+  "id": "modal/provable",
+  "title": "Provability logic (GL)",
+  "summary": "Read □ as “arithmetic proves that”: K and 4 hold, T isn’t provable, and Löb’s law □(□A → A) → □A says it all.",
+  "decks": [
+   "provable"
+  ],
+  "needs": [
+   "modal/rigid",
+   "metalogic/second-theorem",
+   "modal/rules-right"
+  ],
+  "same": [
+   "metalogic/second-theorem"
+  ]
+ },
+ {
+  "id": "modal/proof-in-hand",
+  "title": "Constructive proofs",
+  "summary": "Constructively, a proof of “A or B” gives one of them, a proof of “there is an x” gives the x, a proof of A → B turns proofs of A into proofs of B.",
+  "decks": [
+   "proof-in-hand"
+  ],
+  "needs": [
+   "modal/rules-right",
+   "fol/contradiction"
+  ],
+  "same": [
+   "metalogic/no-method"
+  ]
+ },
+ {
+  "id": "modal/without",
+  "title": "Intuitionistic proofs",
+  "summary": "Drop IP, DNE, LEM and what depends on them: A → ¬¬A and ¬¬¬A → ¬A stay, ¬¬A → A goes.",
+  "decks": [
+   "without"
+  ],
+  "needs": [
+   "modal/proof-in-hand",
+   "fol/derived-rules",
+   "metalogic/what-a-line-says"
+  ]
+ },
+ {
+  "id": "modal/growing",
+  "title": "Models that grow",
+  "summary": "Points are stages of knowledge: letters once true stay true; A → B is true if at every later stage with A there’s B; ¬A if A never comes.",
+  "decks": [
+   "growing"
+  ],
+  "needs": [
+   "modal/without",
+   "modal/transitive",
+   "modal/was-will"
+  ],
+  "same": [
+   "algorithms/invariants"
+  ]
+ },
+ {
+  "id": "modal/no-third",
+  "title": "Intuitionistic counter-models",
+  "summary": "Two or three stages refute A ∨ ¬A, ¬¬A → A and one half of De Morgan.",
+  "decks": [
+   "no-third"
+  ],
+  "needs": [
+   "modal/growing",
+   "modal/counter-worlds"
+  ]
+ },
+ {
+  "id": "modal/whats-lost",
+  "title": "Glivenko, and the disjunction property",
+  "summary": "A is a classical law just if ¬¬A is an intuitionistic one (without quantifiers), and a proved A ∨ B always has one side proved.",
+  "decks": [
+   "whats-lost"
+  ],
+  "needs": [
+   "modal/no-third"
+  ]
+ },
+ {
+  "id": "modal/back-forth",
+  "title": "The box that means “proved”",
+  "summary": "Read each letter A as □A, and put □ before every → and ¬: intuitionistic laws become laws of S4, and nothing else does.",
+  "decks": [
+   "back-forth"
+  ],
+  "needs": [
+   "modal/whats-lost",
+   "modal/rule-4",
+   "modal/provable"
+  ]
+ },
+ {
+  "id": "modal/proofs-programs",
+  "title": "Curry–Howard, a first look",
+  "summary": "Read A → B as “function from A to B”, ∧ as a pair, ∨ as a value with a tag: then an intuitionistic proof is a program, and →E is calling it.",
+  "decks": [
+   "proofs-programs"
+  ],
+  "needs": [
+   "modal/whats-lost",
+   "python/functions-as-values"
+  ],
+  "same": [
+   "python/type-hints"
+  ]
+ },
+ {
+  "id": "modal/third",
+  "title": "Kleene’s three values (K3)",
+  "summary": "Tables with 1, 0 and ½ for “no value”: a compound has a value as soon as its parts settle it; then no sentence is a law, but many arguments stay valid.",
+  "decks": [
+   "third"
+  ],
+  "needs": [
+   "modal/whats-lost",
+   "fol/truth-table"
+  ],
+  "same": [
+   "fol/truth-table"
+  ]
+ },
+ {
+  "id": "modal/sql-gaps",
+  "title": "NULL, WHERE and CHECK",
+  "summary": "SQL computes with Kleene’s tables; WHERE keeps a row only if the condition is true, CHECK lets it in unless it’s false: the same tables with another idea of what counts.",
+  "decks": [
+   "sql-gaps"
+  ],
+  "needs": [
+   "modal/third",
+   "sql/null",
+   "sql/constraints"
+  ],
+  "same": [
+   "sql/null"
+  ]
+ },
+ {
+  "id": "modal/open-future",
+  "title": "Łukasiewicz’s logic (Ł3)",
+  "summary": "Like Kleene’s tables, but ½ → ½ is 1, so A → A is a law again; the price is that using an assumption twice can matter.",
+  "decks": [
+   "open-future"
+  ],
+  "needs": [
+   "modal/third",
+   "modal/branching"
+  ],
+  "same": [
+   "probability/fuzzy"
+  ]
+ },
+ {
+  "id": "modal/paradox",
+  "title": "The liar, and the logic of paradox (LP)",
+  "summary": "Read ½ as “both” and let it count as true: all classical laws stay, but A and ¬A no longer give everything, and neither does →E work.",
+  "decks": [
+   "paradox"
+  ],
+  "needs": [
+   "modal/sql-gaps",
+   "metalogic/truth-undefinable"
+  ],
+  "same": [
+   "fol/contradiction"
+  ]
+ },
+ {
+  "id": "modal/four",
+  "title": "Four values (FDE)",
+  "summary": "Told true, told false, told both, told nothing: values as sets of what’s been reported; neither explosion nor A ∨ ¬A.",
+  "decks": [
+   "four"
+  ],
+  "needs": [
+   "modal/paradox"
+  ],
+  "same": [
+   "algorithms/tables",
+   "sql/null"
+  ]
+ },
+ {
+  "id": "modal/degrees",
+  "title": "Vague words and degrees",
+  "summary": "Fuzzy logic gives every value from 0 to 1; it takes the sting out of the heap, but degrees of truth aren’t chances.",
+  "decks": [
+   "degrees"
+  ],
+  "needs": [
+   "modal/open-future",
+   "probability/fuzzy"
+  ],
+  "same": [
+   "probability/fuzzy"
+  ]
+ },
+ {
+  "id": "modal/which-logic",
+  "title": "Many logics",
+  "summary": "Each logic you’ve met keeps some steps and drops others for a reason; which one to use depends on what “follows” is to preserve.",
+  "decks": [
+   "which-logic"
+  ],
+  "needs": [
+   "modal/degrees",
+   "modal/four",
+   "modal/back-forth",
+   "modal/nearest"
+  ],
+  "same": [
+   "metalogic/minds"
+  ]
+ },
+ {
+  "id": "modal/worlds-checker",
+  "title": "Truth at a world, in Python",
+  "summary": "A model is two dictionaries (what each world sees, what’s true there); a recursive function with one case per sign works out any sentence.",
+  "decks": [
+   "worlds-checker"
+  ],
+  "needs": [
+   "modal/truth-at",
+   "metalogic/model-checker"
+  ],
+  "same": [
+   "metalogic/model-checker"
+  ]
+ },
+ {
+  "id": "modal/model-hunter",
+  "title": "Trying all small models",
+  "summary": "Go through every model with one, two… worlds, keep those with the right arrows, and stop at the first world where the sentence fails.",
+  "decks": [
+   "model-hunter"
+  ],
+  "needs": [
+   "modal/worlds-checker",
+   "modal/ladder",
+   "python/generators"
+  ],
+  "same": [
+   "metalogic/counterexamples"
+  ]
+ },
+ {
+  "id": "modal/tree-prover",
+  "title": "A tree prover for K",
+  "summary": "closes(T, F) asks whether no world can make T true and F false: take signs apart, then visit each world that’s asked for with what every world must have.",
+  "decks": [
+   "tree-prover"
+  ],
+  "needs": [
+   "modal/model-hunter",
+   "modal/new-worlds",
+   "metalogic/full-prover"
+  ],
+  "same": [
+   "metalogic/full-prover"
+  ]
+ },
+ {
+  "id": "modal/run-checker",
+  "title": "EF and AF by marking",
+  "summary": "Start from the goal states and mark backwards until nothing changes; “never” and “always” are made from these two with “not”.",
+  "decks": [
+   "run-checker"
+  ],
+  "needs": [
+   "modal/tree-prover",
+   "modal/checking"
+  ],
+  "same": [
+   "algorithms/bfs",
+   "automata/savings"
+  ]
+ },
+ {
+  "id": "modal/one-at-a-time",
+  "title": "Checking mutual exclusion",
+  "summary": "Let a program explore every state two processes can get into, and look for one with both inside; Peterson’s protocol passes, the obvious one doesn’t.",
+  "decks": [
+   "one-at-a-time"
+  ],
+  "needs": [
+   "modal/run-checker"
+  ],
+  "same": [
+   "sql/transactions",
+   "computers/many-cores"
+  ]
+ },
+ {
+  "id": "modal/any-tables",
+  "title": "A program that takes the logic as input",
+  "summary": "Give the values, those that count and a function for each sign; then one short program finds counter-rows in every many-valued logic.",
+  "decks": [
+   "any-tables"
+  ],
+  "needs": [
+   "modal/run-checker",
+   "modal/which-logic"
+  ],
+  "same": [
+   "python/functions-as-values",
+   "probability/fuzzy"
+  ]
+ },
+ {
+  "id": "modal/knowledge-solver",
+  "title": "Knowledge puzzles by program",
+  "summary": "Worlds are the possible answers, a person is what they see, a statement is a filter: say the statements one by one and look at what’s left.",
+  "decks": [
+   "knowledge-solver"
+  ],
+  "needs": [
+   "modal/any-tables",
+   "modal/muddy"
+  ],
+  "same": [
+   "fol/strategy",
+   "algorithms/planner"
+  ]
+ }
+]

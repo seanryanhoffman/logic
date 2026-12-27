@@ -34,6 +34,8 @@ A learning app for Lojban, logic, programming and the fields that connect them, 
 
 *Metalogic.* Sets, formulas about numbers and the steps of a proof are judged as you go, and any right answer counts, not only the one in the book. In Lab, then Metalogic, you can calculate with sets, see which numbers a formula is true of and what number the formula itself has, prove things in a small theory of numbers, or give a prover some premises and a conclusion and watch it search.
 
+*Modal and non-classical logic.* Circles are worlds (or moments, or what somebody thinks possible) and arrows say which can be seen from which. Tap the worlds where a sentence is true, or build your own under the drawing with "Add a world" and the buttons beside each world. Any model that does what's asked is right. In a tree, tap a line and say what it gives. In Lab, then Worlds, you can draw a model and ask it anything, let the app hunt for a counter-example with a tree, write proofs with boxes, and compare logics with more than two truth values.
+
 *Probability.* Type a chance however you like: `1/6`, `0.25`, `30%`, or a sum such as `0.3 * 0.9`. Lab, then Probability, has a network builder: say what there is, what depends on what, and how likely each is, then ask, and tap a box to say what you know. ProbLog and WebPPL are there too.
 
 *Lojprob.* Lab, then Lojban, has a switch to Lojprob, your version of Lojban with words for certainty. Type a sentence and it says what you claimed in decibans, odds and percent. Type a whole change of mind and it adds up the clues and shows where the sum goes wrong. "Decibans, odds and chances" at the bottom is a slider for turning one into the other.

@@ -62,6 +62,7 @@ export function holds(f: Formula, env: Env = {}, reach: Reach = { one: 200, ever
       }
       case 'eq': return { value: valueOf(g.l, e) === valueOf(g.r, e), sure: true };
       case 'bot': return { value: false, sure: true };
+      case 'mod': case 'two': throw new Error(`${g.op} isn't in the language of arithmetic.`);
       case 'not': { const r = go(g.a, e, !positive); return { value: !r.value, sure: r.sure }; }
       case 'and': return both(go(g.a, e, positive), () => go(g.b, e, positive));
       case 'or': return not(both(not(go(g.a, e, positive)), () => not(go(g.b, e, positive))));
@@ -100,7 +101,7 @@ function both(a: Truth, b: () => Truth): Truth {
 function depth(f: Formula): number {
   switch (f.k) {
     case 'pred': case 'eq': case 'bot': return 0;
-    case 'not': return depth(f.a);
+    case 'not': case 'mod': return depth(f.a);
     case 'all': case 'ex': return 1 + depth(f.a);
     default: return Math.max(depth(f.a), depth(f.b));
   }

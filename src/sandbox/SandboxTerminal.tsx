@@ -46,13 +46,18 @@ export function SandboxTerminal({ height = 18, onReset }: { height?: number; onR
     const fit = new FitAddon();
     t.loadAddon(fit);
     t.open(box.current);
+    let asked = 0;
     const resize = () => {
       // Only the columns follow the page: the box grows with its rows, so fitting those too would add
       // a row at every resize (a phone's address bar sliding away is one). Under 20 columns the page
       // is hidden or not laid out yet.
       const cols = fit.proposeDimensions()?.cols ?? 0;
       if (cols >= 20 && cols !== t.cols) t.resize(cols, height);
-      void setTerminalSize(t.cols, t.rows);
+      // Written on the box once Linux knows the width: a program such as nano draws for it at its next key.
+      const width = t.cols;
+      const mine = ++asked;
+      if (box.current) delete box.current.dataset.told;
+      void setTerminalSize(width, t.rows).then(() => { if (box.current && mine === asked) box.current.dataset.told = String(width); });
     };
     resize();
     window.addEventListener('resize', resize);

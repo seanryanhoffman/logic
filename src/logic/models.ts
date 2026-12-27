@@ -49,6 +49,7 @@ function ev(f: Formula, I: Compiled, env: Env): boolean {
     case 'eq':
       return lookup(I, env, f.l) === lookup(I, env, f.r);
     case 'bot': return false;
+    case 'mod': case 'two': throw new Error(`${f.op} looks at other worlds, and a model like this has only one.`);
     case 'not': return !ev(f.a, I, env);
     case 'and': return ev(f.a, I, env) && ev(f.b, I, env);
     case 'or': return ev(f.a, I, env) || ev(f.b, I, env);

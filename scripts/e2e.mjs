@@ -1493,6 +1493,171 @@ section('Automata (phone)', async () => {
   await c.close();
 });
 
+section('Modal logic (phone)', async () => {
+  const { c, p } = await seededPhone('modal', ['truth-at/box-1', 'scope/no-split', 'strict/box-and', 'new-worlds/dia-and-no', 'until/u-build', 'muddy/cube', 'no-third/dem', 'third/k-and'].map((x) => `modal/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).click();
+  const right = () => feedback.getByText(/Right\./).first().waitFor();
+  const next = () => p.getByRole('button', { name: /Good|Hard|Again/ }).first().click();
+  const world = (w) => p.locator(`[data-world="${w}"]`).first().click();
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+
+  // Tap the worlds where a sentence is true; a wrong set is shown for what it is.
+  await world(1);
+  await press('Check');
+  await feedback.getByText(/It’s true at 2, 3, 4/).waitFor();
+  await shot(p, '122-worlds-phone');
+  check(true, 'the worlds where a sentence is true are shown after a wrong answer');
+  await next();
+
+  // Build a model.
+  const put = async (...names) => { for (const n of names) await p.getByRole('button', { name: n, exact: true }).click(); };
+  await press('Add a world');
+  await put('1 sees 2', 'A at 2');
+  await press('Check');
+  await problem.waitFor();
+  await shot(p, '123-model-phone');
+  await press('Add a world');
+  await put('1 sees 3', 'B at 3');
+  await press('Check');
+  await right();
+  await fits('a model with worlds');
+  check(true, 'a model with worlds is built to tell two sentences apart');
+  await next();
+
+  // A proof with a strict subproof: the first try takes the box off outside.
+  await press('+ Line');
+  await p.getByLabel('Line 2 formula').fill('A & B');
+  await p.getByLabel('Line 2 rule').fill('□E 1');
+  await press('Check proof');
+  await p.getByText(/strict subproof/).first().waitFor();
+  await press('Delete line 2');
+  await press('+ Strict subproof');
+  for (const [i, [f, rule]] of [['A ∧ B', '□E 1'], ['A', '∧E 3']].entries()) {
+    await press('+ Line');
+    await p.getByLabel(`Line ${i + 3} formula`).fill(f);
+    await p.getByLabel(`Line ${i + 3} rule`).fill(rule);
+  }
+  await press('End subproof');
+  await p.getByLabel('Line 5 formula').fill('[]A');
+  await p.getByLabel('Line 5 rule').fill('□I 2-4');
+  await press('Check proof');
+  await feedback.getByText(/Done, after 1 check/).waitFor();
+  await shot(p, '124-box-proof-phone');
+  check(true, 'a proof with a box is checked, and a box can’t be taken off outside a strict subproof');
+  await next();
+
+  // A tree, one line at a time.
+  const row = (n) => p.locator(`[data-row="${n}"]`).first().click();
+  await row(1);
+  await p.getByTestId('offers').waitFor();
+  await shot(p, '125-tree-phone');
+  const offer = (text) => p.getByTestId('offers').getByRole('button').filter({ hasText: text }).first().click();
+  await offer(/^1\.1\s*F/);
+  await problem.waitFor();
+  await offer(/^1\.1\s*T/);
+  await row(3);
+  await offer(/^1\.1\s*F\s*A ∧ B/);
+  await row(5);
+  await row(2);
+  await offer(/^1\.2\s*T/);
+  await row(3);
+  await offer(/^1\.2\s*F\s*A ∧ B/);
+  await shot(p, '126-tree-growing-phone');
+  await row(9);
+  await feedback.getByTestId('tree-outcome').getByText(/One branch stays open/).waitFor();
+  await feedback.getByTestId('worlds').waitFor();
+  await shot(p, '127-tree-done-phone');
+  await fits('a tree');
+  check(true, 'a tree is grown line by line, and its open branch is a model');
+  await next();
+
+  // Time in a single line: moments, not worlds.
+  for (let i = 0; i < 3; i++) await press('Add a world');
+  await put('1 sees 2', '2 sees 3', '2 sees 4', 'M at 2', 'M at 3', 'B at 4');
+  await press('Check');
+  await problem.getByText(/doesn’t branch/).waitFor();
+  await put('2 sees 4', '3 sees 4');
+  await press('Check');
+  await right();
+  check(true, 'a stretch of time is built, and it mayn’t branch when it’s a single line');
+  await next();
+
+  // Knowledge: the cube of three children.
+  for (const w of ['b', 'ab', 'bc', 'abc']) await world(w);
+  await press('Check');
+  await right();
+  await shot(p, '128-knowledge-phone');
+  await fits('a model of who knows what');
+  check(true, 'worlds where someone knows something are tapped');
+  await next();
+
+  // Intuitionistic logic: what's true stays true.
+  await press('Add a world');
+  await put('1 leads to 2', 'A at 1');
+  await press('Check');
+  await problem.waitFor();
+  await put('A at 1', 'A at 2');
+  await press('Add a world');
+  await put('1 leads to 3', 'B at 3');
+  await press('Check');
+  await right();
+  check(true, 'a model that grows shows that a classical law has no constructive proof');
+  await next();
+
+  // Three values.
+  const values = p.getByTestId('values-fill').locator('button.cell');
+  const least = (a, b) => (a === '0' || b === '0' ? 3 : a === '½' || b === '½' ? 2 : 1);
+  for (let r = 0; r < 9; r++) {
+    const v = await p.getByTestId('values-fill').locator('tbody tr').nth(r).locator('td.letter').allTextContents();
+    for (let i = 0; i < least(...v); i++) await values.nth(r).click();
+  }
+  await shot(p, '129-three-values-phone');
+  await press('Check table');
+  await right();
+  check(true, 'a table with three values is filled in');
+  await next();
+
+  // Lessons and the Lab, offline.
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('button', { name: /^Modal/ }).click();
+  await press('Read the lesson: Truth at a world');
+  const ask = p.getByTestId('worlds-ask').first();
+  await ask.fill('◇B');
+  await p.getByTestId('worlds-said').first().getByText('True at 1, 2, 3.').waitFor();
+  await shot(p, '130-modal-lesson-phone');
+  check(true, 'a lesson shows where any sentence is true');
+  await p.reload();
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Worlds' }).first().click();
+  await p.getByTestId('worlds-ask').fill('<>A -> []A');
+  await p.getByTestId('worlds-said').waitFor();
+  await shot(p, '131-worlds-lab-phone');
+  await fits('the Lab with worlds');
+  await p.getByRole('tab', { name: 'Trees', exact: true }).click();
+  await press('To the end');
+  await p.getByTestId('tree-outcome').getByText(/Every branch is closed/).waitFor();
+  await p.getByTestId('tree-conclusion').fill('[][]B');
+  await press('To the end');
+  await p.getByTestId('tree-outcome').getByText(/One branch stays open/).waitFor();
+  await shot(p, '132-trees-lab-phone');
+  await fits('the Lab with trees');
+  await p.getByRole('tab', { name: 'Proofs', exact: true }).last().click();
+  await press('Check proof');
+  await p.getByTestId('proof-status').getByText(/Every line is correct/).waitFor();
+  await p.getByRole('tab', { name: 'Values', exact: true }).click();
+  await p.getByLabel('Logic', { exact: true }).selectOption('LP');
+  await p.getByTestId('values-said').getByText(/yes, on every row/).waitFor();
+  await shot(p, '133-values-lab-phone');
+  check(true, 'the Lab grows trees, checks proofs with boxes and works out many-valued tables');
+  await c.close();
+});
+
 section('Metalogic (phone)', async () => {
   const { c, p } = await seededPhone('metalogic', ['members/write-odd', 'parts/both', 'combining/dist-proof', 'structure/build-1', 'expressing/last-two', 'resolution/all-four', 'about-numbers/odd', 'theory-q/x-plus-1'].map((x) => `metalogic/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);
@@ -1990,9 +2155,8 @@ section('nano, and skipping a unit (phone)', async () => {
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForFunction((was) => document.querySelector('.xterm-screen').style.width === was, before.split(',')[1]);
   check((await size()) === before, 'the terminal follows a turned phone and keeps its height');
-  // nano has to have redrawn for the narrow screen before the next key: a key that comes in the same moment as
-  // the new size leaves its old, wide drawing up until the key after that.
-  await p.waitForFunction(() => document.querySelector('.xterm-rows > div').textContent.includes('shopping.txt'));
+  // Linux has to know the new width before the next key: nano draws only at a key, for the width it knows then.
+  await p.locator('.sandbox-term[data-told]').waitFor();
   // Not a full-page shot: that resizes the page for a moment, and nano would be redrawing when Enter comes.
   if (shots) await p.screenshot({ path: join(shots, '38-nano-phone.png') });
   await p.keyboard.press('Enter');

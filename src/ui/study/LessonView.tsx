@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect } from 'react';
 import { parseBarProof } from '../../logic/barproof';
 import { parse } from '../../logic/parse';
 import { print } from '../../logic/print';
+import { tongueOf } from '../../modal/worlds';
 import type { DeckDef, LessonBlock } from '../../engine/types';
 import { Watch } from '../algo/Watch';
 import { PlayButtons } from '../audio/Speak';
@@ -22,6 +23,10 @@ const metaBlocks = () => import('../meta/Lesson');
 const LessonSets = lazy(() => metaBlocks().then((m) => ({ default: m.LessonSets })));
 const LessonAbout = lazy(() => metaBlocks().then((m) => ({ default: m.LessonAbout })));
 const LessonRefute = lazy(() => metaBlocks().then((m) => ({ default: m.LessonRefute })));
+const modalBlocks = () => import('../modal/Lesson');
+const LessonWorlds = lazy(() => modalBlocks().then((m) => ({ default: m.LessonWorlds })));
+const LessonTree = lazy(() => modalBlocks().then((m) => ({ default: m.LessonTree })));
+const LessonValues = lazy(() => modalBlocks().then((m) => ({ default: m.LessonValues })));
 const LessonStructure = lazy(() => metaBlocks().then((m) => ({ default: m.LessonStructure })));
 const LessonChip = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonChip })));
 const LessonTwig = lazy(() => import('../chips/LessonChips').then((m) => ({ default: m.LessonTwig })));
@@ -51,13 +56,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="example">
               <p className="en"><Rich text={b.example} /></p>
-              <p className="math big">{print(parse(b.formula))}</p>
+              <p className="math big">{print(parse(b.formula, b.tongue ?? tongueOf([b.formula])))}</p>
             </div>
           );
         if ('formula' in b)
           return (
             <div key={i} className="display">
-              <p className="math big">{print(parse(b.formula, b.numbers))}</p>
+              <p className="math big">{print(parse(b.formula, b.numbers ?? b.tongue ?? tongueOf([b.formula])))}</p>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );
@@ -143,6 +148,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}>{'sets' in b ? <LessonSets {...b} /> : 'about' in b ? <LessonAbout {...b} /> : 'refute' in b ? <LessonRefute argument={b.refute} /> : <LessonStructure {...b} />}</Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('worlds' in b || 'tree' in b || 'values' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}>{'worlds' in b ? <LessonWorlds {...b} /> : 'tree' in b ? <LessonTree {...b} /> : <LessonValues {...b} />}</Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

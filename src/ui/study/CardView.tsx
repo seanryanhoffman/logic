@@ -1,11 +1,11 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
-import { allowedRules, fixProofAnswer, gradeSymbolize, proofProblem, ruleQuestion, startingLines, tflQuestion, type SymbolizeGrade } from '../../engine/cards';
+import { allowedRules, fixProofAnswer, gradeSymbolize, proofProblem, proofTongue, ruleQuestion, startingLines, symbolizeTongue, tflQuestion, type SymbolizeGrade } from '../../engine/cards';
 import type { CardDef, ChoiceCard, FixProofCard, ProofCard, Rating, RuleCard, SymbolizeCard, TflCard, TruthTableCard } from '../../engine/types';
 import { parseBarProof } from '../../logic/barproof';
 import { parse } from '../../logic/parse';
 import { print } from '../../logic/print';
 import { connectiveColumns, evalTFL, lettersOf, mainColumn, valuations } from '../../logic/truth';
-import { KeyboardProvider, LogicInput } from '../logic/keyboard';
+import { KeyboardProvider, LogicInput, modeFor } from '../logic/keyboard';
 import { ProofEditor } from '../logic/ProofEditor';
 import { describeModel, describeRow } from '../logic/TruthTable';
 import { ProofView } from './ProofView';
@@ -37,6 +37,12 @@ const BuildView = lazy(() => meta().then((m) => ({ default: m.BuildView })));
 const ExpressView = lazy(() => meta().then((m) => ({ default: m.ExpressView })));
 const ResolveView = lazy(() => meta().then((m) => ({ default: m.ResolveView })));
 const StepsView = lazy(() => meta().then((m) => ({ default: m.StepsView })));
+const modal = () => import('./ModalCards');
+const WorldsCardView = lazy(() => modal().then((m) => ({ default: m.WorldsCardView })));
+const KripkeView = lazy(() => modal().then((m) => ({ default: m.KripkeView })));
+const TreeCardView = lazy(() => modal().then((m) => ({ default: m.TreeCardView })));
+const ValuesView = lazy(() => modal().then((m) => ({ default: m.ValuesView })));
+const AnyWorlds = lazy(() => import('../modal/WorldsView').then((m) => ({ default: m.AnyWorlds })));
 const UpdateView = lazy(() => import('./UpdateCard').then((m) => ({ default: m.UpdateView })));
 
 const prolog = () => import('./PrologCards');
@@ -212,6 +218,14 @@ function Body(props: Props) {
       return <Suspense fallback={null}><ResolveView {...props} card={card} /></Suspense>;
     case 'steps':
       return <Suspense fallback={null}><StepsView {...props} card={card} /></Suspense>;
+    case 'worlds':
+      return <Suspense fallback={null}><WorldsCardView {...props} card={card} /></Suspense>;
+    case 'kripke':
+      return <Suspense fallback={null}><KripkeView {...props} card={card} /></Suspense>;
+    case 'tree':
+      return <Suspense fallback={null}><TreeCardView {...props} card={card} /></Suspense>;
+    case 'values':
+      return <Suspense fallback={null}><ValuesView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':
@@ -352,7 +366,8 @@ function Symbolize({ card, outcome, onAnswer }: Props & { card: SymbolizeCard })
     if (g.kind === 'right') onAnswer(RIGHT);
     else if (g.kind === 'wrong') onAnswer(WRONG);
   };
-  const arities = useMemo(() => signatureOf([parse(card.answer)]).preds, [card.answer]);
+  const tongue = symbolizeTongue(card);
+  const arities = useMemo(() => signatureOf([parse(card.answer, tongue)]).preds, [card.answer, tongue]);
   return (
     <KeyboardProvider>
       <p className="front" data-testid="card-front"><Rich text={card.prompt} /></p>
@@ -363,19 +378,20 @@ function Symbolize({ card, outcome, onAnswer }: Props & { card: SymbolizeCard })
         ))}
       </dl>
       <div className="answer-row">
-        <LogicInput label="Your formula" value={value} onChange={(v) => { setValue(v); if (grade?.kind === 'unreadable') setGrade(null); }} testId="symbolize-input" />
+        <LogicInput mode={modeFor(tongue)} label="Your formula" value={value} onChange={(v) => { setValue(v); if (grade?.kind === 'unreadable') setGrade(null); }} testId="symbolize-input" />
         {!outcome && <button type="button" className="primary" onClick={check}>Check</button>}
       </div>
       {grade?.kind === 'unreadable' && <p className="error small" role="alert">{grade.message}</p>}
-      {grade?.kind === 'right' && <Verdict right>{print(parse(value)) !== print(parse(card.answer)) && <p>The book's version: <span className="math">{print(parse(card.answer))}</span></p>}{card.explain && <p><Rich text={card.explain} /></p>}</Verdict>}
+      {grade?.kind === 'right' && <Verdict right>{print(parse(value, tongue)) !== print(parse(card.answer, tongue)) && <p>The book's version: <span className="math">{print(parse(card.answer, tongue))}</span></p>}{card.explain && <p><Rich text={card.explain} /></p>}</Verdict>}
       {grade?.kind === 'wrong' && (
         <Verdict right={false}>
-          <p>A right answer: <span className="math">{print(parse(grade.answer))}</span></p>
+          <p>A right answer: <span className="math">{print(parse(grade.answer, tongue))}</span></p>
           <p className="small">
             {grade.why}
-            {grade.row ? ` when ${describeRow(grade.row)}.` : ' in this interpretation: '}
+            {grade.worlds ? ':' : grade.row ? ` when ${describeRow(grade.row)}.` : ' in this interpretation: '}
             {grade.model && describeModel(grade.model, arities).join('; ')}
           </p>
+          {grade.worlds && <Suspense fallback={null}><AnyWorlds def={grade.worlds.def} on={[grade.worlds.at]} /></Suspense>}
           {card.explain && <p><Rich text={card.explain} /></p>}
         </Verdict>
       )}
@@ -454,7 +470,7 @@ function FixProof({ card, outcome, onAnswer }: Props & { card: FixProofCard }) {
   const [picked, setPicked] = useState<number | null>(null);
   return (
     <>
-      <p className="front" data-testid="card-front">One line of this proof is wrong. Tap it.</p>
+      <p className="front" data-testid="card-front">{card.rules === 'int' ? 'In intuitionistic logic, one' : /^(K|T|S4|S5)$/.test(card.rules ?? '') ? `With the rules of ${card.rules}, one` : 'One'} line of this proof is wrong. Tap it.</p>
       <ProofView
         lines={a.lines}
         onPick={outcome ? undefined : (i) => {
@@ -485,10 +501,10 @@ function Proof({ card, outcome, onAnswer }: Props & { card: ProofCard }) {
   return (
     <KeyboardProvider>
       <p className="front" data-testid="card-front">
-        Prove: {card.premises.length ? `${card.premises.map((p) => print(parse(p, card.numbers))).join(', ')} ` : ''}⊢ {print(problem.conclusion)}
+        Prove: {card.premises.length ? `${card.premises.map((p) => print(parse(p, proofTongue(card)))).join(', ')} ` : ''}⊢ {print(problem.conclusion)}
       </p>
       <p className="muted small">
-        {card.rules === 'tfl-basic' ? 'Basic rules only (no DS, MT, DNE, LEM or DeM).' : card.rules === 'tfl' ? 'Basic and derived TFL rules.' : 'Any rule.'}
+        {/^(K|T|S4|S5)$/.test(card.rules) ? `The rules of ${card.rules}${{ K: ' (□I, □E, Def◇, MC)', T: ' (those of K, and RT)', S4: ' (those of T, and R4)', S5: ' (those of S4, and R5)' }[card.rules as 'K']}, besides the ones you know.` : card.rules === 'int' ? 'Intuitionistic logic: without IP, DNE, LEM, DeM and CQ.' : card.rules === 'tfl-basic' ? 'Basic rules only (no DS, MT, DNE, LEM or DeM).' : card.rules === 'tfl' ? 'Basic and derived TFL rules.' : 'Any rule.'}
       </p>
       {!gaveUp && (
         <ProofEditor
@@ -496,7 +512,7 @@ function Proof({ card, outcome, onAnswer }: Props & { card: ProofCard }) {
           onChange={setLines}
           problem={problem}
           allowed={rules}
-          numbers={card.numbers}
+          tongue={proofTongue(card)}
           locked={outcome !== null}
           onCheck={(res) => {
             if (outcome) return;

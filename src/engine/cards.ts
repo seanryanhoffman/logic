@@ -1,17 +1,18 @@
 import { parseBarProof, ruleWord } from '../logic/barproof';
 import { compare, findCounterModel, isTrue, type Interpretation } from '../logic/models';
-import { tryParse } from '../logic/parse';
-import { ALL_RULES, checkProof, FOL_BASIC, normalizeRuleName, TFL_BASIC, TFL_DERIVED, type ProofLineInput } from '../logic/proof';
+import { tryParse, type Tongue } from '../logic/parse';
+import { tellApart, tongueOf, type Found } from '../modal/worlds';
+import { ALL_RULES, checkProof, FOL_BASIC, MODAL_RULES, normalizeRuleName, TFL_BASIC, TFL_DERIVED, type ProofLineInput } from '../logic/proof';
 import { isSentence, isTFL, signatureOf, type Formula } from '../logic/syntax';
 import { classify, entailsTFL, equivalentTFL, jointlyConsistentTFL, type Valuation } from '../logic/truth';
-import type { CounterModelCard, EvaluateCard, FixProofCard, ModelDef, ProofCard, RuleCard, SymbolizeCard, TflCard } from './types';
+import type { CounterModelCard, EvaluateCard, FixProofCard, ModelDef, ProofCard, RuleCard, RuleSet, SymbolizeCard, TflCard } from './types';
 
 // The logic behind each checked card kind: computing answers from the question, and grading.
 // The content validator and the study screens both use these, so what is checked before shipping
 // is exactly what grades the learner.
 
-export function parseOrThrow(s: string, numbers = false): Formula {
-  const r = tryParse(s, numbers);
+export function parseOrThrow(s: string, tongue: Tongue = false): Formula {
+  const r = tryParse(s, tongue);
   if (!r.ok) throw new Error(`"${s}" doesn't parse: ${r.error}`);
   return r.formula;
 }
@@ -87,7 +88,7 @@ function hash(s: string): number {
 export function ruleQuestion(card: RuleCard): { lines: ProofLineInput[]; rule: string; choices: string[] } {
   const lines = parseBarProof(card.proof);
   const rule = normalizeRuleName(ruleWord(lines[card.line - 1].rule));
-  const pool = (RULE_POOL.includes(rule) ? RULE_POOL : [...ALL_RULES]).filter((r) => r !== rule);
+  const pool = ((MODAL_RULES as readonly string[]).includes(rule) ? [...MODAL_RULES, 'R'] : RULE_POOL.includes(rule) ? RULE_POOL : [...ALL_RULES]).filter((r) => r !== rule);
   const others: string[] = [];
   let h = hash(card.id);
   while (others.length < 3) {
@@ -105,7 +106,7 @@ export function ruleQuestion(card: RuleCard): { lines: ProofLineInput[]; rule: s
 /** The proof's lines and the index of its one wrong line, or an error if it doesn't have exactly one. */
 export function fixProofAnswer(card: FixProofCard): { lines: ProofLineInput[]; wrong: number; message: string } {
   const lines = parseBarProof(card.proof);
-  const res = checkProof(lines);
+  const res = checkProof(lines, undefined, allowedRules(card.rules ?? (tongueOf(card.proof) ? 'S5' : 'all')), tongueOf(card.proof));
   const bad = res.lines.flatMap((r, i) => (r.ok ? [] : [i]));
   if (bad.length !== 1) throw new Error(`a find-the-mistake proof needs exactly one wrong line; the checker flags ${bad.length ? bad.map((i) => i + 1).join(', ') : 'none'}`);
   return { lines, wrong: bad[0], message: res.lines[bad[0]].messages.join(' ') };
@@ -113,15 +114,24 @@ export function fixProofAnswer(card: FixProofCard): { lines: ProofLineInput[]; w
 
 // ---------- write the proof ----------
 
-export function allowedRules(r: ProofCard['rules']): readonly string[] {
+/** Rules that lean on every sentence being true or false, which intuitionistic logic doesn't take for granted. */
+const CLASSICAL = ['IP', 'DNE', 'LEM', 'DeM'];
+
+export function allowedRules(r: RuleSet): readonly string[] {
+  if (r === 'K' || r === 'T' || r === 'S4' || r === 'S5') return [...ALL_RULES, ...MODAL_RULES.slice(0, { K: 4, T: 5, S4: 6, S5: 7 }[r])];
+  if (r === 'int') return [...TFL_BASIC, ...TFL_DERIVED, ...FOL_BASIC].filter((x) => !CLASSICAL.includes(x));
   if (r === 'tfl-basic') return TFL_BASIC;
   if (r === 'tfl') return [...TFL_BASIC, ...TFL_DERIVED];
   if (r === 'fol-basic') return [...TFL_BASIC, ...TFL_DERIVED, ...FOL_BASIC];
   return ALL_RULES;
 }
 
+/** The language that a proof is written in. */
+export const proofTongue = (card: Pick<ProofCard, 'numbers' | 'rules'>): Tongue => card.numbers ?? /^(K|T|S4|S5)$/.test(card.rules) ? card.numbers ?? 'modal' : false;
+
 export function proofProblem(card: ProofCard) {
-  return { premises: card.premises.map((s) => parseOrThrow(s, card.numbers)), conclusion: parseOrThrow(card.conclusion, card.numbers) };
+  const tongue = proofTongue(card);
+  return { premises: card.premises.map((s) => parseOrThrow(s, tongue)), conclusion: parseOrThrow(card.conclusion, tongue) };
 }
 
 export function startingLines(card: ProofCard): ProofLineInput[] {
@@ -133,7 +143,9 @@ export function startingLines(card: ProofCard): ProofLineInput[] {
 export type SymbolizeGrade =
   | { kind: 'unreadable'; message: string }
   | { kind: 'right' }
-  | { kind: 'wrong'; answer: string; why: string; row?: Valuation; model?: Interpretation };
+  | { kind: 'wrong'; answer: string; why: string; row?: Valuation; model?: Interpretation; worlds?: Found };
+
+export const symbolizeTongue = (card: SymbolizeCard): Tongue => card.tongue ?? tongueOf([card.answer]);
 
 /** Letters, predicates and names a formula uses that the key doesn't define. */
 export function outsideKey(f: Formula, key: Record<string, string>): string[] {
@@ -143,12 +155,17 @@ export function outsideKey(f: Formula, key: Record<string, string>): string[] {
 }
 
 export function gradeSymbolize(card: SymbolizeCard, input: string): SymbolizeGrade {
-  const r = tryParse(input);
+  const tongue = symbolizeTongue(card);
+  const r = tryParse(input, tongue);
   if (!input.trim()) return { kind: 'unreadable', message: 'Write a formula first.' };
   if (!r.ok) return { kind: 'unreadable', message: r.error };
   const extra = outsideKey(r.formula, card.key);
   if (extra.length) return { kind: 'unreadable', message: `${extra.join(', ')} ${extra.length === 1 ? "isn't" : "aren't"} in the key. Use only the letters it gives.` };
-  const answer = parseOrThrow(card.answer);
+  const answer = parseOrThrow(card.answer, tongue);
+  if (tongue) {
+    const found = tellApart(r.formula, answer, { system: card.system });
+    return found ? { kind: 'wrong', answer: card.answer, why: `Yours and the answer differ at world ${found.at} of this model`, worlds: found } : { kind: 'right' };
+  }
   const c = compare(r.formula, answer);
   if (c.verdict === 'same') return { kind: 'right' };
   const why = c.firstTrue ? 'Yours is true and the answer false' : 'Yours is false and the answer true';

@@ -1,0 +1,130 @@
+# Known-good proofs with □ and ◇, in the systems of forall x: Calgary, chapter 43. The same form as good.txt;
+# "system:" names the system, K where nothing is said. A box on its own opens a strict subproof.
+
+## boxes come together
+| □A : PR
+| □B : PR
+|| □ : AS
+|| A : □E 1
+|| B : □E 2
+|| A ∧ B : ∧I 4, 5
+| □(A ∧ B) : □I 3–6
+
+## the box distributes over →
+| □(A → B) : PR
+|| □A : AS
+||| □ : AS
+||| A : □E 2
+||| A → B : □E 1
+||| B : →E 4, 5
+|| □B : □I 3–6
+| □A → □B : →I 2–7
+
+## a box in a box, of a tautology
+|| □ : AS
+||| □ : AS
+|||| P : AS
+|||| P : R 3
+||| P → P : →I 3–4
+|| □(P → P) : □I 2–5
+| □□(P → P) : □I 1–6
+
+## an ordinary subproof inside a strict one
+| □(A → B) : PR
+| □(B → C) : PR
+|| □ : AS
+||| A : AS
+||| A → B : □E 1
+||| B : →E 4, 5
+||| B → C : □E 2
+||| C : →E 6, 7
+|| A → C : →I 4–8
+| □(A → C) : □I 3–9
+
+## the diamond's two rules
+| ◇A : PR
+| ¬□¬A : Def◇ 1
+| ◇A : Def◇ 2
+|| ¬A : AS
+|| ¬A ∨ B : ∨I 4
+| ¬A → (¬A ∨ B) : →I 4–5
+
+## modal conversion of ¬□
+| ¬□A : PR
+| ◇¬A : MC 1
+| ¬□A : MC 2
+
+## modal conversion of ¬◇
+| ¬◇B : PR
+| □¬B : MC 1
+| ¬◇B : MC 2
+
+## T: what must be is
+system: T
+| □A : PR
+| A : RT 1
+
+## S4: a box more
+system: S4
+|| □A : AS
+||| □ : AS
+||| □A : R4 1
+|| □□A : □I 2–3
+| □A → □□A : →I 1–4
+
+## S5: ◇□A gives □A
+system: S5
+| ◇□A : PR
+| ¬□¬□A : Def◇ 1
+|| ¬□A : AS
+||| □ : AS
+||| ¬□A : R5 3
+|| □¬□A : □I 4–5
+|| ⊥ : ¬E 2, 6
+| □A : IP 3–7
+
+## what's necessary of each is necessary of all
+| ∀x□F(x) : PR
+| □F(a) : ∀E 1
+|| □ : AS
+|| F(a) : □E 2
+|| ∀xF(x) : ∀I 4
+| □∀xF(x) : □I 3–5
+
+## S5 without R4: a box more
+system: S5
+| □A : PR
+|| □¬□A : AS
+|| ¬□A : RT 2
+|| ⊥ : ¬E 1, 3
+| ¬□¬□A : ¬I 2–4
+|| □ : AS
+||| ¬□A : AS
+|||| □ : AS
+|||| ¬□A : R5 7
+||| □¬□A : □I 8–9
+||| ¬□¬□A : R5 5
+||| ⊥ : ¬E 10, 11
+|| □A : IP 7–12
+| □□A : □I 6–13
+
+## names stay put
+| a = b : PR
+|| □ : AS
+|| a = a : =I
+| □a = a : □I 2–3
+| □a = b : =E 1, 4
+
+## what's possible goes along
+| □(A → B) : PR
+| ◇A : PR
+| ¬□¬A : Def◇ 2
+|| ¬◇B : AS
+|| □¬B : MC 4
+||| □ : AS
+||| ¬B : □E 5
+||| A → B : □E 1
+||| ¬A : MT 8, 7
+|| □¬A : □I 6–9
+|| ⊥ : ¬E 3, 10
+| ◇B : IP 4–11

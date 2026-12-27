@@ -208,6 +208,7 @@ function inward(f: Formula, neg: boolean): F {
     case 'pred': return { k: 'lit', neg, p: f.p, a: f.args.map(term) };
     case 'eq': throw new ClauseError('The prover here doesn’t know what = means.');
     case 'bot': return { k: neg ? 'top' : 'bot' };
+    case 'mod': case 'two': throw new ClauseError(`The prover here knows nothing of ${f.op}.`);
     case 'not': return inward(f.a, !neg);
     case 'and': case 'or': return { k: (f.k === 'and') === neg ? 'or' : 'and', l: inward(f.a, neg), r: inward(f.b, neg) };
     case 'imp': return { k: neg ? 'and' : 'or', l: inward(f.a, !neg), r: inward(f.b, neg) };

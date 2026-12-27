@@ -5,57 +5,18 @@ import type { Interpretation } from '../../logic/models';
 import { parse } from '../../logic/parse';
 import { print } from '../../logic/print';
 import { signatureOf } from '../../logic/syntax';
-import { buildSentences, givenSets, judgeBuild, judgeExpress, judgeSet, judgeSteps, refutation, setAnswer, trueIn, type Judged } from '../../meta/cards';
+import { buildSentences, givenSets, judgeBuild, judgeExpress, judgeSet, judgeSteps, refutation, setAnswer, trueIn } from '../../meta/cards';
 import { factors, readClause, resolvents, showClause, type Clause, type Step } from '../../meta/resolution';
 import { sayFact, show } from '../../meta/sets';
 import { KeyboardProvider, LogicInput } from '../logic/keyboard';
 import { describeModel } from '../logic/TruthTable';
 import { AboutNumbers, StepLines, StructureText, StructureView } from '../meta/Lesson';
-import { RIGHT, Verdict, WRONG, type Outcome } from './CardView';
+import { Verdict } from './CardView';
 import { ModelBuilder } from './ModelCards';
 import { Rich } from './Rich';
+import { Actions, Front, useTries, type CardProps } from './tries';
 
-interface Props<C> { card: C; outcome: Outcome | null; onAnswer: (o: Outcome) => void }
-/** Solved only after a failed try: it counts, but it wasn't easy. */
-const AFTER_A_MISS: Outcome = { allowed: [1, 2] };
-const Front = ({ text }: { text: string }) => <div className="front task-prompt" data-testid="card-front"><Rich text={text} /></div>;
-
-/** What every one of these cards shares: trying, being told what's wrong, a hint, and giving up. */
-function useTries(onAnswer: (o: Outcome) => void) {
-  const [found, setFound] = useState<Judged | null>(null);
-  const [missed, setMissed] = useState(false);
-  const [gaveUp, setGaveUp] = useState(false);
-  return {
-    gaveUp,
-    clear: () => setFound(null),
-    miss: () => setMissed(true),
-    check: (j: Judged) => {
-      setFound(j);
-      if (j.ok) onAnswer(missed ? AFTER_A_MISS : RIGHT);
-      // What can't be read yet isn't a failed try.
-      else if (j.ok === false) setMissed(true);
-    },
-    giveUp: () => { setGaveUp(true); onAnswer(WRONG); },
-    says: found && !found.ok ? found.says : null,
-  };
-}
-
-function Actions({ t, onCheck, label = 'Check', hint, disabled }: { t: ReturnType<typeof useTries>; onCheck?: () => void; label?: string; hint?: string; disabled?: boolean }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <div className="actions">
-        {onCheck && <button type="button" className="primary" disabled={disabled} onClick={onCheck}>{label}</button>}
-        {hint && !open && <button type="button" className="link" onClick={() => setOpen(true)}>Hint</button>}
-        <button type="button" className="link" onClick={t.giveUp}>Show the answer</button>
-      </div>
-      {t.says && <p className="hint" role="status" data-testid="test-problem">{t.says}</p>}
-      {open && hint && <p className="hint"><Rich text={hint} /></p>}
-    </>
-  );
-}
-
-export function SetView({ card, outcome, onAnswer }: Props<SetCard>) {
+export function SetView({ card, outcome, onAnswer }: CardProps<SetCard>) {
   const names = card.find ?? [''];
   const [mine, setMine] = useState<Record<string, string>>({});
   const t = useTries(onAnswer);
@@ -88,7 +49,7 @@ export function SetView({ card, outcome, onAnswer }: Props<SetCard>) {
   );
 }
 
-export function BuildView({ card, outcome, onAnswer }: Props<BuildCard>) {
+export function BuildView({ card, outcome, onAnswer }: CardProps<BuildCard>) {
   const { truths, falses, sig } = useMemo(() => { const s = buildSentences(card); return { ...s, sig: signatureOf([...s.truths, ...s.falses]) }; }, [card]);
   const names = [...sig.names].sort();
   const [model, setModel] = useState<Interpretation>(() => ({ size: 2, names: Object.fromEntries(names.map((n) => [n, 0])), preds: {} }));
@@ -113,7 +74,7 @@ export function BuildView({ card, outcome, onAnswer }: Props<BuildCard>) {
   );
 }
 
-export function ExpressView({ card, outcome, onAnswer }: Props<ExpressCard>) {
+export function ExpressView({ card, outcome, onAnswer }: CardProps<ExpressCard>) {
   const [text, setText] = useState('');
   const t = useTries(onAnswer);
   const numbers = card.numbers !== undefined;
@@ -149,7 +110,7 @@ export function ExpressView({ card, outcome, onAnswer }: Props<ExpressCard>) {
   );
 }
 
-export function ResolveView({ card, outcome, onAnswer }: Props<ResolveCard>) {
+export function ResolveView({ card, outcome, onAnswer }: CardProps<ResolveCard>) {
   const start = useMemo((): Step[] => card.clauses.map((c) => ({ clause: readClause(c), from: [] })), [card]);
   const [steps, setSteps] = useState<Step[]>(start);
   const [picked, setPicked] = useState<number[]>([]);
@@ -217,7 +178,7 @@ function shuffle(n: number): number[] {
   return xs;
 }
 
-export function StepsView({ card, outcome, onAnswer }: Props<StepsCard>) {
+export function StepsView({ card, outcome, onAnswer }: CardProps<StepsCard>) {
   const all = useMemo(() => [...card.steps, ...(card.decoys ?? [])].map((s) => s.say), [card]);
   const pool = useMemo(() => shuffle(all.length), [all]);
   const [order, setOrder] = useState<number[]>([]);

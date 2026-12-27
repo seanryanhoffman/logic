@@ -13,9 +13,10 @@ const LINE = 15;
 
 export const nameWidth = (s: string) => [...s].length * 8.2;
 
-export function picture(m: Machine, label: (i: number) => string): Picture {
+/** `least` is the smallest circle to draw, for when more than the name goes into it. */
+export function picture(m: Machine, label: (i: number) => string, least = 19): Picture {
   const cols = columns(m);
-  let best = drawn(m, label, cols);
+  let best = drawn(m, label, cols, least);
   // Swap neighbours within a column as long as that makes a clearer drawing.
   for (let tries = 0, better = m.arrows.length < 25; better && tries < 24;) {
     better = false;
@@ -24,7 +25,7 @@ export function picture(m: Machine, label: (i: number) => string): Picture {
       const swap = () => { [col[i - 1], col[i]] = [col[i]!, col[i - 1]!]; };
       swap();
       tries++;
-      const next = drawn(m, label, cols);
+      const next = drawn(m, label, cols, least);
       if (next.cost < best.cost - 5) { best = next; better = true; } else swap();
     }
   }
@@ -49,8 +50,8 @@ function columns(m: Machine): string[][] {
   return Array.from(cols, (c) => c ?? []);
 }
 
-function drawn(m: Machine, label: (i: number) => string, cols: string[][]): { picture: Picture; cost: number } {
-  const r = Math.max(19, ...m.states.map((s) => nameWidth(s) / 2 + 7));
+function drawn(m: Machine, label: (i: number) => string, cols: string[][], least: number): { picture: Picture; cost: number } {
+  const r = Math.max(least, ...m.states.map((s) => nameWidth(s) / 2 + 7));
   const row = new Map(cols.flatMap((col) => col.map((s, i) => [s, i - (col.length - 1) / 2] as const)));
   let total = 0;
   const pairs = new Map<string, { from: string; to: string; arrows: number[] }>();

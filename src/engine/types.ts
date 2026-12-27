@@ -2,6 +2,10 @@ import type { Board, BoardState, Growth } from '../algo/board';
 import type { Network } from '../prob/network';
 import type { SqlTable } from '../sql/engine';
 import type { Asked, Lang, MachineForm, Need } from '../automata/langs';
+import type { Tongue } from '../logic/parse';
+import type { TreeSystem } from '../modal/tree';
+import type { Values } from '../modal/values';
+import type { System, WorldsDef } from '../modal/worlds';
 
 // Core data types. The review log is the only source of truth for scheduling: every review is a
 // permanent record, and card schedules are recomputed from those records.
@@ -29,7 +33,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -63,6 +67,9 @@ export interface SymbolizeCard extends CardBase {
   key: Record<string, string>;
   /** For first-order sentences: what the quantifiers range over, e.g. "people". */
   domain?: string;
+  /** The language, where it isn't seen from □ or ◇ in the answer, and the arrows that are taken for granted. */
+  tongue?: Tongue;
+  system?: System;
   answer: string;
   explain?: string;
 }
@@ -94,10 +101,17 @@ export interface RuleCard extends CardBase {
   line: number;
 }
 
+/** Which rules a proof may use: TFL's basic rules; TFL's basic and derived rules; those plus FOL's basic
+ *  quantifier and identity rules; everything, quantifier conversion included; everything and the rules of
+ *  K, T, S4 or S5 for □ and ◇; or only what intuitionistic logic accepts. */
+export type RuleSet = 'tfl-basic' | 'tfl' | 'fol-basic' | 'all' | 'K' | 'T' | 'S4' | 'S5' | 'int';
+
 /** Find the one wrong line in a proof. The checker decides which line it is. */
 export interface FixProofCard extends CardBase {
   kind: 'fixproof';
   proof: string[];
+  /** The rules that are allowed, if using another one is the mistake. */
+  rules?: RuleSet;
   explain: string;
 }
 
@@ -106,9 +120,7 @@ export interface ProofCard extends CardBase {
   kind: 'proof';
   premises: string[];
   conclusion: string;
-  /** Which rules may be used: TFL's basic rules; TFL's basic and derived rules; those plus FOL's
-   *  basic quantifier and identity rules; or everything, quantifier conversion included. */
-  rules: 'tfl-basic' | 'tfl' | 'fol-basic' | 'all';
+  rules: RuleSet;
   /** The sentences are about numbers: 0, ′, +, × and < may be used. */
   numbers?: true;
   /** A proof that the checker accepts, shown on request. */
@@ -810,6 +822,68 @@ export interface StepsCard extends CardBase {
   explain?: string;
 }
 
+// Cards of the course on modal and non-classical logic (src/modal/). The app works every answer out.
+
+/** Tap the worlds at which a sentence is true. */
+export interface WorldsCard extends CardBase {
+  kind: 'worlds';
+  prompt?: string;
+  model: WorldsDef;
+  formula: string;
+  /** What the letters may be: □ and ◇ (the default), tenses and runs, or who knows what. */
+  tongue?: Tongue;
+  explain?: string;
+}
+
+/** Build worlds and arrows. The sentences are judged at world 1, the first one. */
+export interface KripkeCard extends CardBase {
+  kind: 'kripke';
+  prompt?: string;
+  truths?: string[];
+  falses?: string[];
+  /** True at every world. */
+  everywhere?: string[];
+  /** What the arrows drawn have to be, such as `transitive` or `not reflexive`. */
+  laws?: string[];
+  /** The arrows of this system are taken as there. */
+  closed?: System;
+  /** What's true stays true, and → looks ahead: intuitionistic logic. */
+  grows?: true;
+  /** The arrows are time, and it's a single line. */
+  linear?: true;
+  tongue?: Tongue;
+  /** The most worlds it may take. */
+  most?: number;
+  key?: Record<string, string>;
+  solution: WorldsDef;
+  hint?: string;
+  explain?: string;
+}
+
+/** Grow a tree by tapping its lines, until it's closed or shows a counter-model. */
+export interface TreeCard extends CardBase {
+  kind: 'tree';
+  prompt?: string;
+  /** Premises, then the conclusion. */
+  argument: string[];
+  /** K unless it says otherwise. */
+  system?: TreeSystem;
+  /** Ask what every line gives, and not only those with □ or ◇ in front. */
+  ask?: 'all';
+  explain?: string;
+}
+
+/** Fill in a table with more than two values. */
+export interface ValuesCard extends CardBase {
+  kind: 'values';
+  prompt?: string;
+  logic: Values;
+  formulas: string[];
+  /** Only these rows: the letters' values in alphabetical order, as in `1 ½`. */
+  only?: string[];
+  explain?: string;
+}
+
 /** Write a web page, or part of one; every test opens it afresh and tries it. */
 export interface PageCard extends CardBase {
   kind: 'page';
@@ -879,7 +953,11 @@ export type CardDef =
   | BelongsCard
   | DeriveCard
   | ExampleCard
-  | PumpCard;
+  | PumpCard
+  | WorldsCard
+  | KripkeCard
+  | TreeCard
+  | ValuesCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -890,11 +968,11 @@ export type LessonBlock =
   | string
   | { h: string }
   | { list: string[] }
-  | { formula: string; numbers?: true; note?: string }
-  | { example: string; formula: string }
+  | { formula: string; numbers?: true; tongue?: Tongue; note?: string }
+  | { example: string; formula: string; tongue?: Tongue }
   /** A Lojban example with its English, and a button to hear it. */
   | Phrase
-  | { proof: string[]; numbers?: true; note?: string }
+  | { proof: string[]; numbers?: true; rules?: RuleSet; note?: string }
   | { table: string }
   /** Lines typed at a terminal, shown in a terminal-style box. A line starting `$ ` is a command. */
   | { code: string[]; note?: string }
@@ -933,6 +1011,12 @@ export type LessonBlock =
   | { refute: string[]; note?: string }
   /** A model, drawn if it has pairs, with sentences to try in it. */
   | { model: ModelDef; asks?: string[]; note?: string }
+  /** Worlds and arrows, and a sentence with the worlds at which it's true; both can be changed. `fixed`: only the sentence. */
+  | { worlds: WorldsDef; ask?: string; tongue?: Tongue; fixed?: true; note?: string }
+  /** An argument and the tree that the app grows for it, a step at a time. */
+  | { tree: string[]; system?: TreeSystem; note?: string }
+  /** Tables with more than two values, for sentences that can be changed. */
+  | { values: string[]; logic: Values; only?: string[]; note?: string }
   /** A small table; the first row is the headings. */
   | { grid: string[][]; note?: string }
   /** A sum with what it comes to, worked out by the app. */

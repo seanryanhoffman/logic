@@ -140,6 +140,18 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M20 DETAILS
+
+*The language.* `src/logic/parse.ts` reads four "tongues": the plain one, `modal` (□, ◇, □→), `time` (F G P H X U S, and A or E in front for forking time) and `agents` (Ka, Ba, E, C, [A]). A letter such as F means something else in each, so a card or lesson block says which one it's in (`tongue`).
+
+*Judges.* `src/modal/`: `worlds.ts` (truth at a world for all of them, laws of arrows, intuitionistic models with `grows`, nearness), `tree.ts` (signed trees for K, D, T, B, S4 and S5, with the loop check), `values.ts` (tables for K3, Ł3, LP, G3, FDE) and `cards.ts` (judging the new cards). `src/logic/proof.ts` knows strict subproofs and □I, □E, Def◇, MC, RT, R4 and R5, and the rule set `int` leaves out IP, DNE, LEM, DeM and CQ.
+
+*New card kinds.* `worlds` (tap the worlds where a sentence is true), `kripke` (build a model in which some sentences are true and others false; any that does it is right), `tree` (say what each line of a tree gives) and `values` (fill in a table with three or four values). `proof`, `fixproof` and `symbolize` cards understand the new signs. Lessons have `worlds`, `tree` and `values` blocks that can be changed.
+
+*The course.* `content/modal/course.json`: 70 lessons and 396 cards in eleven units. The projects use one file, `content/python/files/boxes.py` (it reads sentences with boxes into tuples). `tests/modal-course-*.test.ts` run every program and the SQL; `tests/modal.test.ts` checks the engine, among other things trees against a search through small models, and the proofs in `tests/proofs/modal-good.txt` and `modal-bad.txt`.
+
+*The Lab.* A Worlds tab with four sides: worlds, trees, proofs with boxes, and tables with more than two values.
+
 ## M19 DETAILS
 
 *Judges.* `src/meta/`: `sets.ts` (a calculator for finite sets, pairs and functions, with reasons), `resolution.ts` (sentences into clauses, matching, resolution, and a prover that starts with short clauses) and `cards.ts` (judging the new cards). `src/logic/` now also reads arithmetic, 0, ′, +, × and <, when it's asked to (`numbers`), and `arithmetic.ts` works out truth on small numbers and turns formulas into Gödel numbers and back.

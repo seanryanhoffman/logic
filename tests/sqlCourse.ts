@@ -70,7 +70,7 @@ async function cardHolds(engine: SqlEngine, c: CardDef): Promise<void> {
   } else await pythonHolds(c);
 }
 
-function lessonHolds(engine: SqlEngine, d: DeckDef): void {
+export function lessonHolds(engine: SqlEngine, d: DeckDef): void {
   for (const b of d.lesson ?? []) {
     if (typeof b === 'string') continue;
     if ('database' in b) {

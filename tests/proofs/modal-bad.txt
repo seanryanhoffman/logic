@@ -1,0 +1,104 @@
+# Proofs with □ and ◇ that must be refused, and why. The same form as bad.txt.
+
+## a line from outside a strict subproof
+expect: 3 /outside this strict subproof/
+| A : PR
+|| □ : AS
+|| A : R 1
+| □A : □I 2–3
+
+## from A to □A by way of a premise
+expect: 3 /outside this strict subproof/
+| A ∧ B : PR
+|| □ : AS
+|| A : ∧E 1
+| □A : □I 2–3
+
+## □E two strict subproofs deep
+expect: 4 /first strict subproof/
+| □A : PR
+|| □ : AS
+||| □ : AS
+||| A : □E 1
+|| □A : □I 3–4
+| □□A : □I 2–5
+
+## □E in the main proof
+expect: 2 /only works inside a strict subproof/
+| □A : PR
+| A : □E 1
+
+## RT where the system has no such rule
+system: K
+expect: 2 /isn't allowed/
+| □A : PR
+| A : RT 1
+
+## RT into a strict subproof
+system: T
+expect: 3 /outside this strict subproof/
+| □A : PR
+|| □ : AS
+|| A : RT 1
+| □A : □I 2–3
+
+## R4 without the box
+system: S4
+expect: 3 /just as it is/
+| □A : PR
+|| □ : AS
+|| A : R4 1
+| □A : □I 2–3
+
+## R5 on a line without ¬□
+system: S5
+expect: 3 /begins with ¬□/
+| ¬A : PR
+|| □ : AS
+|| ¬A : R5 1
+| □¬A : □I 2–3
+
+## □I from an ordinary subproof
+expect: 3 /needs a strict subproof/
+|| A : AS
+|| A : R 1
+| □A : □I 1–2
+
+## →I from a strict subproof
+expect: 6 /only □I can use it/
+|| □ : AS
+||| A : AS
+||| A : R 2
+|| A → A : →I 2–3
+|| (A → A) ∨ B : ∨I 4
+| A → ((A → A) ∨ B) : →I 1–5
+
+## a strict subproof with nothing in it
+expect: 2 /at least one line/
+|| □ : AS
+| □A : □I 1–1
+
+## a box that isn't an assumption
+expect: 2 /opens a strict subproof/
+| A : PR
+| □ : R 1
+
+## the box only on a part
+expect: 2 /for the whole of it/
+system: T
+| □A → B : PR
+| A : RT 1
+
+## modal conversion inside a line
+expect: 2 /whole line/
+| A ∧ ¬□B : PR
+| A ∧ ◇¬B : MC 1
+
+## a subproof from outside the strict one
+expect: 5 /outside this strict subproof/
+|| A : AS
+|| A ∨ B : ∨I 1
+| A → (A ∨ B) : →I 1–2
+|| □ : AS
+|| A → (A ∨ B) : →I 1–2
+| □(A → (A ∨ B)) : □I 4–5

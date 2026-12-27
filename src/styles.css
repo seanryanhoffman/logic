@@ -798,3 +798,52 @@ pre.commands.sql { white-space: pre-wrap; overflow-wrap: anywhere; }
 .proof-steps li { margin: 6px 0; }
 .clausing { margin: 10px 0; padding-left: 10px; border-left: 3px solid var(--line); }
 .clausing p, .clausing ul { margin: 4px 0; }
+
+/* Worlds, trees and tables with more than two values (Course 12). */
+.machine-svg.worlds .state text.name { font-size: 11.5px; fill: var(--muted); }
+.machine-svg.worlds .state text.true { font-size: 14px; font-weight: 600; }
+.machine-svg.worlds .state.on text.true { fill: var(--gold); }
+.machine-svg.worlds .state.miss circle:first-child { stroke: var(--warm); stroke-width: 2.4; stroke-dasharray: 5 3; }
+.machine-svg.worlds .ring { fill: none; stroke: #5a5a5a; stroke-dasharray: 3 5; }
+.mid-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.pill { min-width: 2.4rem; min-height: 2.2rem; padding: 0 0.5rem; border-radius: 8px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line); font-size: 15px; }
+.pill.on { color: var(--gold); border-color: var(--gold); background: #2c2614; font-weight: 600; }
+.pill:disabled { opacity: 0.75; }
+.worlds-editor { margin: 10px 0; }
+.world-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.world-row .who { min-width: 1.6rem; font: 600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.world-row .part { display: flex; flex-wrap: wrap; gap: 5px; }
+.world-row .link { margin-left: auto; padding: 4px 10px; }
+.small-button { margin-top: 10px; padding: 0.35rem 0.8rem; font-size: 14px; }
+details.change { margin-top: 10px; }
+details.change summary { cursor: pointer; color: var(--muted); }
+.field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.field select { font: 15px var(--sans); min-height: 2.4rem; max-width: 100%; padding: 0.3rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); }
+.tableau { display: inline-block; min-width: 100%; box-sizing: border-box; }
+.tableau ol { list-style: none; margin: 0; padding: 0; width: fit-content; min-width: 8.5rem; margin-inline: auto; }
+.tableau .row, .way .row { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 4px 8px; white-space: nowrap; font-size: 15px; text-align: left; color: var(--ink); }
+.tableau button.row { min-height: 2.1rem; background: transparent; border: 1px solid transparent; border-radius: 8px; }
+.tableau button.row:not(.done) { border-color: var(--line); background: var(--panel2); margin: 2px 0; }
+.tableau .row.done { opacity: 0.72; }
+.tableau .row.at { border-color: var(--gold) !important; }
+.tableau .row.fresh .math { color: var(--gold); }
+.tableau .row.clash { opacity: 1; }
+.tableau .row.clash .math { text-decoration: underline; text-decoration-color: var(--warm); text-underline-offset: 4px; }
+.tableau .num { min-width: 1.3rem; color: #8a8a8a; font-size: 12px; text-align: right; }
+.tableau .w, .way .w { min-width: 1.5rem; color: var(--muted); font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tableau b.yes, .way b.yes { color: var(--green); }
+.tableau b.no, .way b.no { color: var(--warm); }
+.tableau .shut { margin: 4px 0 0; text-align: center; color: var(--warm); }
+.tableau .ways { display: flex; justify-content: center; gap: 14px; margin-top: 8px; border-top: 1px solid var(--line); }
+.tableau .ways > .tableau { min-width: 0; flex: 0 1 auto; padding-top: 6px; }
+/* Beside another branch there's less room, most of all inside a split of a split. */
+.tableau .ways ol { min-width: 0; }
+.tableau .ways .row { gap: 5px; padding-inline: 3px; }
+.tableau .ways .num { min-width: 0.9rem; }
+.tableau .ways .ways { gap: 6px; }
+.tableau .ways .shut .small { font-size: 11px; }
+.offers { margin: 12px 0; }
+.offers .option { display: block; margin-bottom: 8px; }
+.offers .or { display: block; padding: 2px 8px; }
+.way { display: block; }
+table.truth td.good { color: var(--gold); font-weight: 600; }

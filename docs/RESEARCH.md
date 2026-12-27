@@ -99,6 +99,8 @@ For a free, personal, non-commercial app, there are three kinds of license. CC B
 
 *JavaScript: Eloquent JavaScript, 4th edition (Haverbeke).* Text CC BY-NC, code MIT (checked on the site). Good as a second language after Python, and it covers the browser, which is where the app runs. javascript.info (CC BY-NC-SA, checked) is the reference.
 
+*Modal and non-classical logic (checked 2026-12-26, M20).* All CC BY 4.0: the modal part of forall x: Calgary (its rules are the app's), Richard Zach's "Boxes and Diamonds" from the Open Logic Project (frames, trees, time, knowledge, conditionals, intuitionistic logic), and the Open Logic Project's part on many-valued logic, still a draft. The text and the exercises are the app's own.
+
 *Automata and formal languages (checked 2026-12-26, M18).* Erickson's "Models of Computation" notes: CC BY-NC-SA 4.0 (his textbook Algorithms is CC BY 4.0, the other notes aren't). Maheshwari and Smid, "Introduction to Theory of Computation": CC BY-SA 4.0. Russ Cox, "Regular Expression Matching Can Be Simple And Fast" (2007, all rights reserved, link only): engines that try one way after another need about 2^n steps for `a?` n times, then `a` n times, on n letters a, while following all ways at once needs about n². Ford's page on parsing expression grammars: ordered choice instead of free choice, so there's never a second tree, and any such grammar has a parser that takes linear time.
 
 *Rust: dropped.* BRIEF.md Addendum 4 replaces Rust with Rattle; see the Rattle section below. (For the record: the Rust Book is MIT/Apache-2.0 and Rustlings is MIT, both checked, and the Rattle course can link to them for background.)
