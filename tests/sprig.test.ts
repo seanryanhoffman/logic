@@ -47,7 +47,7 @@ describe('checking Sprig', () => {
     expect(says('let count = 1;\nprint(cuont);')).toEqual(['2:7 There’s no `cuont` here. Do you mean `count`?']);
     expect(says('fn f(x) { if x < 1 { return 2; } }')).toEqual(['1:4 Not every way through `f` ends in a `return`.']);
     expect(says('let n = 3;\nfn f() { return n; }')[0]).toMatch(/A function sees only its own names/);
-    expect(says('let l = [1, 2];\nl[0] = true;')[0]).toMatch(/list of int, and the new value is true or false/);
+    expect(says('let l = [1, 2];\nl[0] = true;')[0]).toMatch(/list of numbers, and the new value is true or false/);
     expect(says('fn f(x) { return 1; }\nprint(f(1, 2));')[0]).toBe('2:7 `f` takes one input, and here are 2.');
     expect(says('let l = [];\nl = [l];')[0]).toMatch(/is a list/);
     expect(says('fn f(a) { print(a); }\nlet x = f(1);')[0]).toMatch(/gives nothing back/);

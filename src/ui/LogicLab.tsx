@@ -72,7 +72,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, machines and grammars, calculate with sets, let a prover work, draw worlds and ask what’s true in them, work out λ-terms and prove things in AnTT, work with chances, write C and look inside an operating system, write contracts and prove them, or try things on the practice Linux computer.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, machines and grammars, calculate with sets, let a prover work, draw worlds and ask what’s true in them, work out λ-terms and prove things in AnTT, work with chances, write C and look inside an operating system, write contracts and prove them, take a compiler apart, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {TABS.map(([t, name]) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>

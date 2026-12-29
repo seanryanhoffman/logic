@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
+import type { Tongue } from '../../sprig';
 import type { SprigError } from '../../sprig/read';
 import { Rich } from '../study/Rich';
 
@@ -7,7 +8,12 @@ const PIECES = /(\/\/.*$|"[^"\n]*"|'.'|\b(?:let|fn|if|else|while|for|in|return|a
 export function paintSprig(text: string): ReactNode {
   return text.split(PIECES).map((p, i) => (i % 2 ? <span key={i} className={p.startsWith('//') ? 'c-note' : /^["']/.test(p) ? 'c-text' : /^(let|fn|if|else|while|for|in|return|and|or|not)$/.test(p) ? 'c-def' : 'c-var'}>{p}</span> : <Fragment key={i}>{p}</Fragment>));
 }
-export const SprigCode = ({ text }: { text: string }) => <pre className="commands source py">{paintSprig(text)}</pre>;
+const LOJBAN_PIECES = /(\blu\s[^]*?li'u\b|\.i\b|(?:^|(?<=[\s.]))(?:va'o|ca'o|nai|zo'u|tu'e|tu'u|goi|binxo|danfu|ciska|vimcu|zmadu|mleca|du|ge|ga|gi|na)(?=[\s.]|$)|(?:^|(?<=[\s.]))(?:(?:[bcdfgjklmnprstvxz]y|[aeiouy]bu|y'y)(?=[\s.]|$)))/g;
+/** Spati: the words that build sentences, the texts and the letters. */
+export function paintSpati(text: string): ReactNode {
+  return text.split(LOJBAN_PIECES).map((p, i) => (i % 2 ? <span key={i} className={/^lu\s/.test(p) ? 'c-text' : /^(.y|[aeiouy]bu|y'y)$/.test(p) ? 'c-var' : 'c-def'}>{p}</span> : <Fragment key={i}>{p}</Fragment>));
+}
+export const SprigCode = ({ text, tongue }: { text: string; tongue?: Tongue }) => (tongue === 'spati' ? <pre className="commands source py wrap" lang="jbo">{paintSpati(text)}</pre> : <pre className="commands source py">{paintSprig(text)}</pre>);
 export const paintStem = (text: string): ReactNode => text.split(/((?:\/\/|#).*$|^\s*\w+:|\b[a-z]+\b(?=\s|$))/gm).map((p, i) => (i % 2 ? <span key={i} className={/^(\/\/|#)/.test(p) ? 'c-note' : p.endsWith(':') ? 'c-var' : 'c-def'}>{p}</span> : <Fragment key={i}>{p}</Fragment>));
 
 /** What's wrong with a program and where: the line, with the place marked below it. */

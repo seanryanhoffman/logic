@@ -27,13 +27,13 @@ export function SprigView({ card, outcome, onAnswer }: CardProps<SprigCard>) {
   return (
     <>
       <Front text={card.prompt} />
-      {card.given && <><p className="muted small">Above your lines stands:</p><SprigCode text={card.given.join('\n')} /></>}
-      {!outcome && <CodeEditor lang="sprig" label="Your lines" testId="sprig-input" value={text} onChange={(v) => { setText(v); setJ(null); t.clear(); }} />}
+      {card.given && <><p className="muted small">Above your lines stands:</p><SprigCode tongue={card.tongue} text={card.given.join('\n')} /></>}
+      {!outcome && <CodeEditor lang={card.tongue ?? 'sprig'} label="Your lines" testId="sprig-input" value={text} onChange={(v) => { setText(v); setJ(null); t.clear(); }} />}
       {!outcome && <Actions t={t} onCheck={check} label="Run the tests" disabled={!text.trim()} hint={card.hint} />}
       {!outcome && j && j.errors.length > 0 && <SprigErrors errors={j.errors} text={text} />}
       {!outcome && j?.test && (
         <div className="failed-test">
-          {j.test.with && <><p className="label">With these lines below yours</p><SprigCode text={j.test.with.join('\n')} /></>}
+          {j.test.with && <><p className="label">With these lines below yours</p><SprigCode tongue={card.tongue} text={j.test.with.join('\n')} /></>}
           {j.test.key !== undefined && <p className="small">While the key {j.test.key} is held down.</p>}
           <p className="label">Yours</p><Did ran={{ ...j.got!, error: j.got!.error ? { message: j.got!.error } : null }} />
           <p className="label">It should give</p><Did ran={{ ...j.want!, error: j.want!.error ? { message: j.want!.error } : null }} />
@@ -41,8 +41,8 @@ export function SprigView({ card, outcome, onAnswer }: CardProps<SprigCard>) {
       )}
       {outcome && (
         <Verdict right={!t.gaveUp}>
-          <SprigCode text={t.gaveUp ? card.solution.join('\n') : text.trimEnd()} />
-          {!t.gaveUp && !same(text, card.solution) && <details><summary className="small">Another way</summary><SprigCode text={card.solution.join('\n')} /></details>}
+          <SprigCode tongue={card.tongue} text={t.gaveUp ? card.solution.join('\n') : text.trimEnd()} />
+          {!t.gaveUp && !same(text, card.solution) && <details><summary className="small">Another way</summary><SprigCode tongue={card.tongue} text={card.solution.join('\n')} /></details>}
           <Explain text={card.explain} />
         </Verdict>
       )}

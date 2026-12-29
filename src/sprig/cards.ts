@@ -1,8 +1,9 @@
 import type { BracketsCard, HeapCard, LiveCard, ShareCard, SprigCard, StackCard, StemCard } from '../engine/types';
 import type { Judged } from '../meta/cards';
-import { understand } from './index';
+import { understand, type Tongue } from './index';
 import { counts, freed, moved, swept, type Heap } from './heap';
 import { bracketed, parseExpr, SprigError, wordsOf } from './read';
+import { piecesOf } from './spati';
 import { run, shown, type Value } from './run';
 import { readStem, Stem } from './stem';
 import { clashes, needed, readThree, share, show, type Three } from './three';
@@ -19,8 +20,8 @@ const tick = (xs: readonly string[]) => list(xs.map((x) => `\`${x}\``));
 export interface SprigTry { out: string; screen: number[]; error: string | null }
 /** The whole program of one test: what's given, what the learner wrote, and what the test puts below it. */
 export const wholeOf = (card: Pick<SprigCard, 'given'>, text: string, test: SprigCard['tests'][number] = {}): string => [...(card.given ?? []), text, ...(test.with ?? [])].join('\n');
-export function trySprig(text: string, key = 0): SprigTry {
-  const u = understand(text);
+export function trySprig(text: string, key = 0, tongue?: Tongue): SprigTry {
+  const u = understand(text, tongue);
   if (!u.program) return { out: '', screen: [], error: u.errors[0]!.message };
   const r = run(u.program, 400_000, key);
   return { out: r.out, screen: r.screen, error: r.error?.message ?? null };
@@ -30,18 +31,18 @@ export function judgeSprig(card: SprigCard, text: string): JudgedSprig {
   const top = (card.given ?? []).join('\n').split('\n').length * (card.given?.length ? 1 : 0);
   const mine = text.split('\n').length;
   // Mistakes in the learner's own lines, counted from their first line.
-  const u = understand(wholeOf(card, text));
+  const u = understand(wholeOf(card, text), card.tongue);
   const own = u.errors.map((e) => new SprigError(e.message, { ...e.at, line: e.at.line - top })).filter((e) => e.at.line >= 1);
   if (own.length) return { verdict: unread(own[0]!.message), errors: own };
-  const used = new Set(wordsOf(text).map((w) => w.text));
+  const used = new Set((card.tongue ? piecesOf(text) : wordsOf(text)).map((w) => w.text));
   for (const w of card.uses ?? []) if (!used.has(w)) return { verdict: no(`This card asks for \`${w}\`.`), errors: [] };
   for (const w of card.without ?? []) if (used.has(w)) return { verdict: no(`Here it has to go without \`${w}\`.`), errors: [] };
   for (const test of card.tests) {
     const whole = wholeOf(card, text, test);
-    const bad = understand(whole).errors[0];
+    const bad = understand(whole, card.tongue).errors[0];
     if (bad) return { verdict: no(bad.at.line > top + mine || bad.at.line <= top ? `Your part doesn’t fit what’s below it. ${bad.message}` : bad.message), errors: [] };
-    const got = trySprig(whole, test.key);
-    const want = trySprig(wholeOf(card, card.solution.join('\n'), test), test.key);
+    const got = trySprig(whole, test.key, card.tongue);
+    const want = trySprig(wholeOf(card, card.solution.join('\n'), test), test.key, card.tongue);
     if (got.error !== want.error || got.out.trimEnd() !== want.out.trimEnd() || got.screen.join() !== want.screen.join()) return { verdict: no(got.error ?? 'It does something else than it should.'), errors: [], test, got, want };
   }
   return { verdict: { ok: true }, errors: [] };
@@ -52,17 +53,17 @@ export function sprigErrors(card: SprigCard): string[] {
   if (j.verdict.ok !== true) e.push(`the solution fails: ${(j.verdict as { says: string }).says}`);
   if (judgeSprig(card, card.start.join('\n')).verdict.ok) e.push('the start is already right');
   for (const o of card.others ?? []) { const v = judgeSprig(card, o.join('\n')); if (v.verdict.ok !== false) e.push(`this wrong answer isn’t refused by a test: ${o.join(' / ')}${v.verdict.ok === null ? ` (${v.verdict.says})` : ''}`); }
-  if (card.tests.some((t) => { const w = trySprig(wholeOf(card, card.solution.join('\n'), t), t.key); return !w.out && !w.screen.some(Boolean) && !w.error; })) e.push('a test shows nothing');
+  if (card.tests.some((t) => { const w = trySprig(wholeOf(card, card.solution.join('\n'), t), t.key, card.tongue); return !w.out && !w.screen.some(Boolean) && !w.error; })) e.push('a test shows nothing');
   return e;
 }
 
 /** A program in a lesson has to do what the lesson says. */
-export function sprigBlockErrors(b: { sprig: string[]; out?: string; error?: string; show?: string[]; key?: number }): string[] {
-  const u = understand(b.sprig.join('\n'));
-  const r = trySprig(b.sprig.join('\n'), b.key);
+export function sprigBlockErrors(b: { sprig: string[]; tongue?: 'spati'; out?: string; error?: string; show?: string[]; key?: number }): string[] {
+  const u = understand(b.sprig.join('\n'), b.tongue);
+  const r = trySprig(b.sprig.join('\n'), b.key, b.tongue);
   if (r.error !== (b.error ?? null)) return [r.error === null ? 'it runs without trouble' : `it says: ${r.error}`];
   if (!u.program) return [];
-  return b.out === undefined ? (r.out || !r.screen.some(Boolean) ? [`say what it prints (out): ${JSON.stringify(r.out.trimEnd())}`] : []) : r.out.trimEnd() === b.out.trimEnd() ? [] : [`it prints ${JSON.stringify(r.out.trimEnd())}`];
+  return b.out === undefined ? (r.out || (!r.error && !r.screen.some(Boolean)) ? [`say what it prints (out): ${JSON.stringify(r.out.trimEnd())}`] : []) : r.out.trimEnd() === b.out.trimEnd() ? [] : [`it prints ${JSON.stringify(r.out.trimEnd())}`];
 }
 
 // ---------- the stack machine ----------

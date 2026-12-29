@@ -2,15 +2,18 @@ import { assemble, Twig } from '../chips/twig';
 import { check, type Checked } from './check';
 import { parse, SprigError, type At, type Program } from './read';
 import { DEEPEST, ROOM, run, TROUBLE, type Ran } from './run';
+import { parseSpati } from './spati';
 import { Stem, toStem, type Ins } from './stem';
 import { toFastTwig } from './three';
 import { CELL, CODES, toTwig, twigText, type Line } from './totwig';
 import { window } from './window';
 
+/** Sprig, or its sister in Lojban words. */
+export type Tongue = 'sprig' | 'spati';
 /** Reads and checks. The program is only there if nothing is wrong with it. */
-export function understand(text: string): { program: Program | null; checked: Checked | null; errors: SprigError[] } {
+export function understand(text: string, tongue: Tongue = 'sprig'): { program: Program | null; checked: Checked | null; errors: SprigError[] } {
   const errors: SprigError[] = [];
-  const program = parse(text, errors);
+  const program = (tongue === 'spati' ? parseSpati : parse)(text, errors);
   if (errors.length) return { program: null, checked: null, errors: errors.sort((a, b) => a.at.line - b.at.line || a.at.col - b.at.col) };
   const checked = check(program);
   return { program: checked.errors.length ? null : program, checked, errors: checked.errors };

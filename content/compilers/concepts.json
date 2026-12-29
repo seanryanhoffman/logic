@@ -1,0 +1,763 @@
+[
+ {
+  "id": "compilers/what",
+  "title": "What a compiler does",
+  "summary": "A compiler is a program that turns programs in one language into programs in another that do the same.",
+  "decks": [
+   "what"
+  ],
+  "needs": [
+   "computers/from-python",
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "compilers/tour",
+  "title": "Sprig",
+  "summary": "Sprig has whole numbers, true and false, names, choices, loops and functions, and curly brackets around blocks.",
+  "decks": [
+   "tour"
+  ],
+  "needs": [
+   "compilers/what",
+   "python/while",
+   "python/defining"
+  ]
+ },
+ {
+  "id": "compilers/tour-lists",
+  "title": "Lists in Sprig",
+  "summary": "A list is a row of values in memory. Texts are lists of numbers, and two names can stand for one list.",
+  "decks": [
+   "tour-lists"
+  ],
+  "needs": [
+   "compilers/tour",
+   "python/same-list",
+   "computers/screen"
+  ]
+ },
+ {
+  "id": "compilers/stages",
+  "title": "The stages of a compiler",
+  "summary": "Text becomes words, words become a tree, the tree is checked, then translated into simple instructions and at last into the machine’s own.",
+  "decks": [
+   "stages"
+  ],
+  "needs": [
+   "compilers/tour-lists",
+   "automata/tokens",
+   "automata/trees",
+   "computers/assembler"
+  ]
+ },
+ {
+  "id": "compilers/two-ways",
+  "title": "Interpreters and compilers",
+  "summary": "An interpreter walks through the program and does what it says. A compiler writes a program for the machine, which then runs without it.",
+  "decks": [
+   "two-ways"
+  ],
+  "needs": [
+   "compilers/stages"
+  ]
+ },
+ {
+  "id": "compilers/words",
+  "title": "Words with their places",
+  "summary": "The first stage cuts the text into words. Each keeps its kind and its line, so that later stages can say where something is wrong.",
+  "decks": [
+   "words"
+  ],
+  "needs": [
+   "compilers/stages",
+   "automata/tokens",
+   "python/patterns"
+  ]
+ },
+ {
+  "id": "compilers/strength",
+  "title": "Reading by strength",
+  "summary": "One function reads every expression: it’s told how tightly a sign has to bind, and reads on as long as the signs do.",
+  "decks": [
+   "strength"
+  ],
+  "needs": [
+   "compilers/words",
+   "automata/binding",
+   "automata/one-per-rule"
+  ]
+ },
+ {
+  "id": "compilers/statements",
+  "title": "Reading statements",
+  "summary": "The first word of a statement tells which kind it is, so each kind gets a function that reads it from there.",
+  "decks": [
+   "statements"
+  ],
+  "needs": [
+   "compilers/strength"
+  ],
+  "same": [
+   "automata/looking"
+  ]
+ },
+ {
+  "id": "compilers/say-wrong",
+  "title": "Good error messages",
+  "summary": "A message should say what’s wrong in the words of the person who wrote the program, and point at the place where it can be put right.",
+  "decks": [
+   "say-wrong"
+  ],
+  "needs": [
+   "compilers/statements",
+   "computers/good-errors"
+  ]
+ },
+ {
+  "id": "compilers/go-on",
+  "title": "Recovering from mistakes",
+  "summary": "After a mistake the reader skips to the next place where something new surely begins, and goes on from there to find more.",
+  "decks": [
+   "go-on"
+  ],
+  "needs": [
+   "compilers/say-wrong",
+   "python/exceptions"
+  ]
+ },
+ {
+  "id": "compilers/values",
+  "title": "Evaluating a tree",
+  "summary": "To work out an expression, work out its parts and put them together: one case for each kind of node.",
+  "decks": [
+   "values"
+  ],
+  "needs": [
+   "compilers/go-on",
+   "algorithms/walks",
+   "python/recursion"
+  ],
+  "same": [
+   "hol/py-run"
+  ]
+ },
+ {
+  "id": "compilers/scopes",
+  "title": "Scopes",
+  "summary": "Each block has names of its own. A name is looked for in the innermost block first, then further out.",
+  "decks": [
+   "scopes"
+  ],
+  "needs": [
+   "compilers/values",
+   "python/inside"
+  ]
+ },
+ {
+  "id": "compilers/doing",
+  "title": "Running statements",
+  "summary": "A statement isn’t worth anything; it changes something. Choices and loops of the interpreted program become choices and loops of the interpreter.",
+  "decks": [
+   "doing"
+  ],
+  "needs": [
+   "compilers/scopes"
+  ]
+ },
+ {
+  "id": "compilers/calls",
+  "title": "Function calls",
+  "summary": "A call works out the inputs, gives them the names that the function uses, and runs its body in a fresh scope.",
+  "decks": [
+   "calls"
+  ],
+  "needs": [
+   "compilers/doing",
+   "python/calling"
+  ]
+ },
+ {
+  "id": "compilers/returning",
+  "title": "Returning from a function",
+  "summary": "A return may stand deep inside loops and choices. An exception that carries the value gets out of all of them at once.",
+  "decks": [
+   "returning"
+  ],
+  "needs": [
+   "compilers/calls",
+   "python/exceptions"
+  ]
+ },
+ {
+  "id": "compilers/remembering",
+  "title": "Closures",
+  "summary": "A function that’s made inside another one can use its names, so it has to carry their scope with it, even after the outer one has ended.",
+  "decks": [
+   "remembering"
+  ],
+  "needs": [
+   "compilers/returning",
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "compilers/which-name",
+  "title": "Resolving names",
+  "summary": "Which name stands for which thing can be found out from the text alone, before anything runs.",
+  "decks": [
+   "which-name"
+  ],
+  "needs": [
+   "compilers/remembering"
+  ],
+  "same": [
+   "computers/two-passes"
+  ]
+ },
+ {
+  "id": "compilers/kinds",
+  "title": "Types",
+  "summary": "A type says what can be done with a value. If each piece of a program has one, whole classes of mistakes can’t happen any more.",
+  "decks": [
+   "kinds"
+  ],
+  "needs": [
+   "compilers/which-name"
+  ]
+ },
+ {
+  "id": "compilers/checking",
+  "title": "Checking types",
+  "summary": "A type checker walks through the tree like an interpreter, but works out types instead of values.",
+  "decks": [
+   "checking"
+  ],
+  "needs": [
+   "compilers/kinds",
+   "hol/py-types"
+  ]
+ },
+ {
+  "id": "compilers/working-out",
+  "title": "Working out types",
+  "summary": "Every unknown type starts as a gap. Each use says something about it, until all gaps are filled or two things don’t fit.",
+  "decks": [
+   "working-out"
+  ],
+  "needs": [
+   "compilers/checking",
+   "prolog/matching"
+  ],
+  "same": [
+   "prolog/matching"
+  ]
+ },
+ {
+  "id": "compilers/promise",
+  "title": "What a type checker promises",
+  "summary": "If it lets a program through, certain mistakes never happen. In return it refuses some programs that would have been fine.",
+  "decks": [
+   "promise"
+  ],
+  "needs": [
+   "compilers/working-out",
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "compilers/stack",
+  "title": "A stack machine",
+  "summary": "Its instructions name no places. Each takes what it needs from the top of a stack and puts its result back there.",
+  "decks": [
+   "stack"
+  ],
+  "needs": [
+   "compilers/two-ways",
+   "algorithms/stacks"
+  ],
+  "same": [
+   "automata/stack-machine"
+  ]
+ },
+ {
+  "id": "compilers/expressions",
+  "title": "Translating expressions",
+  "summary": "First the instructions for the left side, then those for the right side, then the one for the sign.",
+  "decks": [
+   "expressions"
+  ],
+  "needs": [
+   "compilers/stack",
+   "compilers/values"
+  ]
+ },
+ {
+  "id": "compilers/slots",
+  "title": "Slots for names",
+  "summary": "Each name gets a numbered place. The compiler works out the number once, and the finished program knows no names any more.",
+  "decks": [
+   "slots"
+  ],
+  "needs": [
+   "compilers/expressions",
+   "compilers/scopes",
+   "compilers/which-name"
+  ]
+ },
+ {
+  "id": "compilers/jumps",
+  "title": "Jumps",
+  "summary": "A choice is a jump over some instructions, a loop is a jump back. Labels name the places.",
+  "decks": [
+   "jumps"
+  ],
+  "needs": [
+   "compilers/slots",
+   "computers/jumps"
+  ],
+  "same": [
+   "computers/choices"
+  ]
+ },
+ {
+  "id": "compilers/stem-calls",
+  "title": "Calls on a stack machine",
+  "summary": "A call sets up a frame with the function’s slots and the place to go back to. A return throws it away and leaves the result.",
+  "decks": [
+   "stem-calls"
+  ],
+  "needs": [
+   "compilers/jumps",
+   "compilers/calls",
+   "computers/stack-use"
+  ]
+ },
+ {
+  "id": "compilers/stem-machine",
+  "title": "The stack machine as a program",
+  "summary": "A loop that takes the next instruction and does it: a list for the stack, a number for the place.",
+  "decks": [
+   "stem-machine"
+  ],
+  "needs": [
+   "compilers/stem-calls",
+   "computers/machine-in-python"
+  ]
+ },
+ {
+  "id": "compilers/stack-in-memory",
+  "title": "A stack in memory",
+  "summary": "A piece of memory and one register are enough: the register holds the address of the first free place.",
+  "decks": [
+   "stack-in-memory"
+  ],
+  "needs": [
+   "compilers/stem-machine",
+   "computers/stack-use"
+  ]
+ },
+ {
+  "id": "compilers/one-at-a-time",
+  "title": "Translating one instruction at a time",
+  "summary": "Each stack instruction becomes a fixed little pattern for the real machine, without looking left or right.",
+  "decks": [
+   "one-at-a-time"
+  ],
+  "needs": [
+   "compilers/stack-in-memory"
+  ]
+ },
+ {
+  "id": "compilers/frames",
+  "title": "Stack frames",
+  "summary": "Before its body a function saves the caller’s slot register and the way back. Before returning it brings both back.",
+  "decks": [
+   "frames"
+  ],
+  "needs": [
+   "compilers/one-at-a-time",
+   "compilers/stem-calls",
+   "computers/stack-use"
+  ]
+ },
+ {
+  "id": "compilers/multiply",
+  "title": "Runtime routines",
+  "summary": "What the machine can’t do is written once as a routine, which every compiled program that needs it brings along.",
+  "decks": [
+   "multiply"
+  ],
+  "needs": [
+   "compilers/frames",
+   "computers/last-programs"
+  ]
+ },
+ {
+  "id": "compilers/lists-in-memory",
+  "title": "Lists on a heap",
+  "summary": "A list is an address. At that place its length is written, and behind it the values. The length makes it possible to check each access.",
+  "decks": [
+   "lists-in-memory"
+  ],
+  "needs": [
+   "compilers/multiply",
+   "computers/lists"
+  ]
+ },
+ {
+  "id": "compilers/whole",
+  "title": "The whole compiler",
+  "summary": "All stages in a row turn a text into instructions that run on the computer you built from NAND gates.",
+  "decks": [
+   "whole"
+  ],
+  "needs": [
+   "compilers/lists-in-memory",
+   "computers/assembler"
+  ]
+ },
+ {
+  "id": "compilers/known",
+  "title": "Constant folding",
+  "summary": "What can be worked out while translating needn’t be worked out while running.",
+  "decks": [
+   "known"
+  ],
+  "needs": [
+   "compilers/whole"
+  ]
+ },
+ {
+  "id": "compilers/small-window",
+  "title": "Peephole optimising",
+  "summary": "Look at a few neighbouring instructions at a time, and replace known silly patterns with shorter ones.",
+  "decks": [
+   "small-window"
+  ],
+  "needs": [
+   "compilers/known",
+   "compilers/one-at-a-time"
+  ]
+ },
+ {
+  "id": "compilers/pieces",
+  "title": "Basic blocks",
+  "summary": "Between two jumps everything runs in a row. Cut there, a program becomes a graph, and names for each intermediate result replace the stack.",
+  "decks": [
+   "pieces"
+  ],
+  "needs": [
+   "compilers/small-window",
+   "algorithms/graphs"
+  ]
+ },
+ {
+  "id": "compilers/still-needed",
+  "title": "Liveness",
+  "summary": "A name is needed after a line if some way on from there uses it before it gets a new value. This is worked out from back to front.",
+  "decks": [
+   "still-needed"
+  ],
+  "needs": [
+   "compilers/pieces"
+  ]
+ },
+ {
+  "id": "compilers/sharing",
+  "title": "Register allocation",
+  "summary": "Names that are needed at the same time clash. Giving out registers means colouring the graph of clashes.",
+  "decks": [
+   "sharing"
+  ],
+  "needs": [
+   "compilers/still-needed",
+   "algorithms/graphs"
+  ]
+ },
+ {
+  "id": "compilers/how-much",
+  "title": "The limits of optimising",
+  "summary": "There’s no best compiler: each improvement costs time and risk, and the biggest gains often lie in the program itself.",
+  "decks": [
+   "how-much"
+  ],
+  "needs": [
+   "compilers/sharing",
+   "algorithms/growth",
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "compilers/right",
+  "title": "What a correct compiler is",
+  "summary": "A compiler is right if each program does the same after translating as its meaning says. For that the meaning has to be laid down first.",
+  "decks": [
+   "right"
+  ],
+  "needs": [
+   "compilers/how-much"
+  ]
+ },
+ {
+  "id": "compilers/random",
+  "title": "Random testing of compilers",
+  "summary": "A generator makes thousands of random programs; interpreter and compiler have to agree on each. If one shows a mistake, it’s shrunk.",
+  "decks": [
+   "random"
+  ],
+  "needs": [
+   "compilers/right"
+  ]
+ },
+ {
+  "id": "compilers/small-compiler",
+  "title": "A small compiler in a prover",
+  "summary": "Language, machine and compiler fit on one page of AnTT, and so does the sentence that says the compiler is right.",
+  "decks": [
+   "small-compiler"
+  ],
+  "needs": [
+   "compilers/right",
+   "hol/meaning",
+   "hol/antt-lists"
+  ]
+ },
+ {
+  "id": "compilers/its-proof",
+  "title": "Proving a compiler right",
+  "summary": "By induction on the expression: each part keeps its promise, so the whole does.",
+  "decks": [
+   "its-proof"
+  ],
+  "needs": [
+   "compilers/small-compiler",
+   "hol/antt-induction"
+  ]
+ },
+ {
+  "id": "compilers/checked-output",
+  "title": "Checking a compiler’s output",
+  "summary": "Instead of proving the compiler right for all programs, check each single translation. Then a mistake in the compiler can’t slip through.",
+  "decks": [
+   "checked-output"
+  ],
+  "needs": [
+   "compilers/its-proof",
+   "hol/antt-trust"
+  ]
+ },
+ {
+  "id": "compilers/garbage",
+  "title": "Garbage",
+  "summary": "A piece of memory can be used again as soon as no way leads to it from the names of the running program.",
+  "decks": [
+   "garbage"
+  ],
+  "needs": [
+   "compilers/checked-output",
+   "compilers/lists-in-memory"
+  ]
+ },
+ {
+  "id": "compilers/counting",
+  "title": "Reference counting",
+  "summary": "Each thing notes how many places hold its address. If the count drops to nought, it goes, and lets go of what it holds.",
+  "decks": [
+   "counting"
+  ],
+  "needs": [
+   "compilers/garbage"
+  ]
+ },
+ {
+  "id": "compilers/mark-sweep",
+  "title": "Mark and sweep",
+  "summary": "Walk from the roots through everything that can be reached and mark it. Then go over all memory and free what has no mark.",
+  "decks": [
+   "mark-sweep"
+  ],
+  "needs": [
+   "compilers/garbage",
+   "algorithms/walks"
+  ]
+ },
+ {
+  "id": "compilers/moving",
+  "title": "Copying collection",
+  "summary": "Copy everything that lives into a second half of memory, close together, and forget the first half as a whole.",
+  "decks": [
+   "moving"
+  ],
+  "needs": [
+   "compilers/mark-sweep"
+  ]
+ },
+ {
+  "id": "compilers/cost",
+  "title": "Choosing how to manage memory",
+  "summary": "Most things die young. So real collectors look often at the young ones and seldom at the old, and some languages do without one.",
+  "decks": [
+   "cost"
+  ],
+  "needs": [
+   "compilers/counting",
+   "compilers/mark-sweep",
+   "compilers/moving"
+  ]
+ },
+ {
+  "id": "compilers/itself",
+  "title": "Bootstrapping",
+  "summary": "A compiler written in its own language needs an older compiler once. After that it can translate itself.",
+  "decks": [
+   "itself"
+  ],
+  "needs": [
+   "compilers/whole"
+  ]
+ },
+ {
+  "id": "compilers/first",
+  "title": "The first compilers",
+  "summary": "Around 1950 programs were written by hand in numbers. The first translators had to prove that a machine could do that work.",
+  "decks": [
+   "first"
+  ],
+  "needs": [
+   "compilers/itself",
+   "computers/assembler"
+  ]
+ },
+ {
+  "id": "compilers/trust",
+  "title": "Trusting a compiler",
+  "summary": "A trap in the compiler’s program can hide even if its source text is clean. Two compilers of different origin can bring it to light.",
+  "decks": [
+   "trust"
+  ],
+  "needs": [
+   "compilers/itself",
+   "hol/antt-trust"
+  ]
+ },
+ {
+  "id": "compilers/while-running",
+  "title": "Just-in-time compilers",
+  "summary": "Interpret first, count what runs often, and translate only that, with what has been seen while running.",
+  "decks": [
+   "while-running"
+  ],
+  "needs": [
+   "compilers/kinds",
+   "compilers/how-much",
+   "compilers/stem-machine"
+  ]
+ },
+ {
+  "id": "compilers/your-computer",
+  "title": "Compilers in daily use",
+  "summary": "Real compilers have the same stages as Sprig’s, only with more languages at the front and more machines at the back.",
+  "decks": [
+   "your-computer"
+  ],
+  "needs": [
+   "compilers/while-running",
+   "compilers/first",
+   "compilers/lists-in-memory"
+  ]
+ },
+ {
+  "id": "compilers/another",
+  "title": "Front and back",
+  "summary": "After the tree, no stage knows what the text looked like. So a new language only needs a new reader.",
+  "decks": [
+   "another"
+  ],
+  "needs": [
+   "compilers/whole",
+   "lojban/requests"
+  ]
+ },
+ {
+  "id": "compilers/numbers-in-words",
+  "title": "Expressions in Spati",
+  "summary": "In Lojban all signs bind equally tightly, from left to right. Brackets and one small word change that.",
+  "decks": [
+   "numbers-in-words"
+  ],
+  "needs": [
+   "compilers/another",
+   "compilers/strength"
+  ]
+ },
+ {
+  "id": "compilers/sentences",
+  "title": "Statements in Spati",
+  "summary": "Orders, conditions and groups are made of ordinary Lojban sentences, and .i stands between them.",
+  "decks": [
+   "sentences"
+  ],
+  "needs": [
+   "compilers/numbers-in-words",
+   "compilers/statements"
+  ],
+  "same": [
+   "lojban/events"
+  ]
+ },
+ {
+  "id": "compilers/same-tree",
+  "title": "Two readers, one tree",
+  "summary": "Spati’s reader makes the same tuples as Sprig’s, so everything behind it works without a change.",
+  "decks": [
+   "same-tree"
+  ],
+  "needs": [
+   "compilers/sentences"
+  ],
+  "same": [
+   "automata/trees"
+  ]
+ },
+ {
+  "id": "compilers/two-judges",
+  "title": "Checking against a second parser",
+  "summary": "Two programs that read the same language check each other. Random programs show where they differ.",
+  "decks": [
+   "two-judges"
+  ],
+  "needs": [
+   "compilers/same-tree",
+   "compilers/random",
+   "lojban/requests"
+  ]
+ },
+ {
+  "id": "compilers/game",
+  "title": "A game in Spati",
+  "summary": "Draw, look at the keys, wait, wipe, go on: with that loop a program becomes a game.",
+  "decks": [
+   "game"
+  ],
+  "needs": [
+   "compilers/two-judges",
+   "computers/screen"
+  ]
+ },
+ {
+  "id": "compilers/last-round",
+  "title": "The whole course",
+  "summary": "One task from each part: reading, translating, improving, proving, cleaning up, and a program in your second language.",
+  "decks": [
+   "last-round"
+  ],
+  "needs": [
+   "compilers/game",
+   "compilers/slots",
+   "compilers/sharing",
+   "compilers/right",
+   "compilers/mark-sweep"
+  ]
+ }
+]

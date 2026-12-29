@@ -17,7 +17,7 @@ export const STEM = {
 } as const;
 export type StemOp = keyof typeof STEM;
 export type Ins = { at?: At } & (
-  | { op: 'fn'; name: string; inputs: number; slots: number } | { op: 'label'; name: string }
+  | { op: 'fn'; name: string; inputs: number; slots: number; /** What stands in each slot; null if it's not always the same. */ names?: (string | null)[] } | { op: 'label'; name: string }
   | { op: 'push' | 'get' | 'set' | 'make'; n: number } | { op: 'jump' | 'unless' | 'call'; to: string }
   | { op: Exclude<StemOp, 'push' | 'get' | 'set' | 'make' | 'jump' | 'unless' | 'call'> });
 
@@ -27,7 +27,8 @@ export function toStem(p: Program, prints: Checked['prints']): Ins[] {
   let labels = 0;
   const label = (what: string) => `${what}${++labels}`;
   function fn(name: string, params: readonly string[], body: readonly Stmt[], end: Ins[]): void {
-    const head: Ins = { op: 'fn', name, inputs: params.length, slots: 0 };
+    const called: (string | null)[] = [...params];
+    const head: Ins = { op: 'fn', name, inputs: params.length, slots: 0, names: called };
     out.push(head);
     const scopes: Map<string, number>[] = [new Map(params.map((n, i) => [n, i]))];
     let used = params.length;
@@ -70,7 +71,7 @@ export function toStem(p: Program, prints: Checked['prints']): Ins[] {
     const stmt = (s: Stmt): void => {
       const at = s.at;
       switch (s.k) {
-        case 'let': expr(s.e); scopes[0]!.set(s.name, used); emit({ op: 'set', n: used++ }, at); head.slots = Math.max(head.slots, used - params.length); break;
+        case 'let': expr(s.e); scopes[0]!.set(s.name, used); called[used] = called[used] === undefined || called[used] === s.name ? s.name : null; emit({ op: 'set', n: used++ }, at); head.slots = Math.max(head.slots, used - params.length); break;
         case 'set': expr(s.e); emit({ op: 'set', n: slot(s.name) }, at); break;
         case 'put': expr(s.a); expr(s.i); expr(s.e); emit({ op: 'put' }, at); break;
         case 'if': {
@@ -78,7 +79,7 @@ export function toStem(p: Program, prints: Checked['prints']): Ins[] {
           expr(s.c);
           emit({ op: 'unless', to: no }, at);
           block(s.yes);
-          if (s.no) { const end = label('end'); emit({ op: 'jump', to: end }, at); emit({ op: 'label', name: no }, at); block(s.no); emit({ op: 'label', name: end }, at); } else emit({ op: 'label', name: no }, at);
+          if (s.no?.length) { const end = label('end'); emit({ op: 'jump', to: end }, at); emit({ op: 'label', name: no }, at); block(s.no); emit({ op: 'label', name: end }, at); } else emit({ op: 'label', name: no }, at);
           break;
         }
         case 'while': {

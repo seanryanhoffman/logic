@@ -137,7 +137,7 @@ export function check(p: Program): Checked {
           wants(s.a, { t: 'list', of }, 'What stands before the square brackets');
           wants(s.i, INT, 'A place');
           const v = value(s.e);
-          if (!same(of, v)) bad(`This is a list of ${showType(of)}, and the new value is ${an(v)}.`, s.e.at);
+          if (!same(of, v)) bad(`This is a list of ${many(of)}, and the new value is ${an(v)}.`, s.e.at);
           break;
         }
         case 'if': wants(s.c, BOOL, 'A condition'); body(s.yes, scopes, gives); if (s.no) body(s.no, scopes, gives); break;
@@ -167,7 +167,8 @@ export function check(p: Program): Checked {
 }
 
 const returns = (body: readonly Stmt[]): boolean => body.some((s) => (s.k === 'return' && s.e !== null) || (s.k === 'if' && (returns(s.yes) || (s.no !== null && returns(s.no)))) || ((s.k === 'while' || s.k === 'block') && returns(s.body)));
-const an = (t: Type): string => { const r = real(t); return r.t === 'int' ? 'a number' : r.t === 'bool' ? 'true or false' : r.t === 'none' ? 'nothing' : r.t === 'list' ? `a list${real(r.of).t === 'gap' ? '' : ` of ${showType(r.of).replace('int', 'numbers').replace('bool', 'trues and falses')}`}` : 'of a type that isn’t known yet'; };
+const an = (t: Type): string => { const r = real(t); return r.t === 'int' ? 'a number' : r.t === 'bool' ? 'true or false' : r.t === 'none' ? 'nothing' : r.t === 'list' ? `a ${many(r).replace('lists', 'list')}` : 'of a type that isn’t known yet'; };
+const many = (t: Type): string => { const r = real(t); return r.t === 'int' ? 'numbers' : r.t === 'bool' ? 'truth values' : r.t === 'list' ? `lists${real(r.of).t === 'gap' ? '' : ` of ${many(r.of)}`}` : 'things'; };
 const count = (n: number) => (n === 0 ? 'no inputs' : n === 1 ? 'one input' : `${n} inputs`);
 function builtin(f: string, gap: () => Type): FnType {
   const of = gap();

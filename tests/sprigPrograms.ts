@@ -1,3 +1,6 @@
+import type { BinOp, Expr, Program, Stmt } from '../src/sprig/read';
+import { parseSpati } from '../src/sprig/spati';
+
 // Sprig programs for the tests: some written by hand, and as many as wanted made at random.
 
 /** A program that means something and ends, made from a number. The same number always gives the same one. */
@@ -50,4 +53,56 @@ export function randomProgram(seed: number): string {
   text.push(...block([], 3, null, ''), ...block([], 3, null, '').map((l) => l));
   text.push(`print(${expr('int', [], 3)});`);
   return text.join('\n');
+}
+
+/** A tree that Spati can say, made from a number. It needn't mean anything. */
+export function randomSpati(seed: number): Program {
+  let s = seed;
+  const r = (n: number) => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return (s >> 8) % n; };
+  const pick = <T>(x: readonly T[]): T => x[r(x.length)]!;
+  const at = { line: 1, col: 1, len: 1 };
+  const NAMES = ['xy', 'ybu', 'zy', 'abu', 'xypa', 'nyby', 'yhy', 'fyci'];
+  const name = (): Expr => ({ k: 'name', name: pick(NAMES), at });
+  const bin = (op: BinOp, a: Expr, b: Expr): Expr => ({ k: 'bin', op, a, b, at });
+  const num = (deep: number): Expr => {
+    switch (deep ? r(8) : r(2)) {
+      case 0: return { k: 'num', n: r(400), at };
+      case 2: return { k: 'un', op: '-', a: num(deep - 1), at };
+      case 3: return { k: 'call', f: pick(['fy', 'gyby']), args: Array.from({ length: 1 + r(3) }, () => num(deep - 1)), at };
+      case 1: case 7: return name();
+      default: return bin(pick(['+', '-', '*', '/', '%']), num(deep - 1), num(deep - 1));
+    }
+  };
+  const cond = (deep: number): Expr => (deep && r(3) === 0 ? bin(pick(['and', 'or']), cond(deep - 1), cond(deep - 1)) : bin(pick(['<', '>', '==', '!=', '<=', '>=']), num(2), num(1)));
+  const body = (deep: number): Stmt[] => Array.from({ length: 1 + r(3) }, () => stmt(deep));
+  const call = (f: string, args: Expr[]): Stmt => ({ k: 'do', e: { k: 'call', f, args, at }, at });
+  function stmt(deep: number): Stmt {
+    switch (r(deep ? 9 : 5)) {
+      case 0: return { k: 'let', name: pick(NAMES), e: num(2), at };
+      case 1: return { k: 'set', name: pick(NAMES), e: num(3), at };
+      case 2: return call('print', [num(2)]);
+      case 3: return call(pick(['dot', 'undot']), [num(1), num(1)]);
+      case 4: return { k: 'return', e: num(2), at };
+      case 5: case 6: return { k: 'if', c: cond(2), yes: body(deep - 1), no: r(2) ? body(deep - 1) : null, at };
+      case 7: return { k: 'while', c: cond(1), body: body(deep - 1), at };
+      default: return { k: 'block', body: body(deep - 1), at };
+    }
+  }
+  return { fns: Array.from({ length: r(3) }, (_, k) => ({ name: ['fy', 'gyby'][k]!, params: ['xy', 'ybu'].slice(0, 1 + r(2)), body: body(1), at })), main: body(2) };
+}
+/** A tree without its places in the text. */
+export const bare = (p: unknown) => JSON.stringify(p, (k, v) => (k === 'at' ? undefined : v));
+/** The same text with closing words left out, or another in their place, wherever the reader still gets the same tree. */
+export function terser(text: string, seed: number): string {
+  let s = seed;
+  const r = (n: number) => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return (s >> 8) % n; };
+  const want = bare(parseSpati(text));
+  for (let k = 0; k < 40; k++) {
+    const w = text.split(' ');
+    const j = r(w.length);
+    if (!['boi', "ku'e", "lo'o", 'kei', 'ku', "te'u", "be'o", 'cu', "ve'o"].includes(w[j]!)) continue;
+    const other = (w[j] === "te'u" && r(2) ? w.map((x, i) => (i === j ? 'boi' : x)) : w.filter((_, i) => i !== j)).join(' ');
+    try { if (bare(parseSpati(other)) === want) text = other; } catch { /* it's needed there */ }
+  }
+  return text;
 }

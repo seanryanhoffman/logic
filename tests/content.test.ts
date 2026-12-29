@@ -239,6 +239,21 @@ describe('content validator', () => {
     ] as const) expect(withCard(bad), JSON.stringify(bad)).toMatch(says);
     for (const good of [{ crate: CRATE, out: 'x' }, { crate: CRATE, refused: 'x' }, { crate: CRATE, open: ['x'] }]) expect(block(good), JSON.stringify(good)).toBe('');
     for (const bad of [{ crate: { program: [] } }, { crate: CRATE, out: 'x', refused: 'y' }, { crate: CRATE, open: [] }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
+    // Course 16.
+    const SPRIG = { kind: 'sprig', prompt: 'Print 6.', start: [''], solution: ['print(6);'], tests: [{}], others: [['print(7);']] };
+    const STEM = { kind: 'stem', prompt: 'Double it.', start: [''], solution: ['get 0', 'push 2', 'mul', 'print'], tests: [{ slots: [4] }], others: [['get 0', 'print']] };
+    const STACK = { kind: 'stack', code: ['push 1', 'push 2', 'add', 'print'], ask: [2, 3] };
+    const THREE = ['a = 1', 'b = 2', 'c = a + b', 'return c'];
+    const HEAP = { kind: 'heap', prompt: 'What goes?', heap: { roots: [{ name: 'x', to: 'A' }], things: [{ id: 'A', holds: [] }, { id: 'B', holds: ['A'] }] }, ask: 'swept' };
+    for (const good of [SPRIG, { ...SPRIG, tongue: 'spati', solution: ['ko ciska li xa'], others: [['ko ciska li ze']] }, STEM, STACK, { kind: 'brackets', expr: '1 + 2 * 3' }, { kind: 'live', code: THREE, after: [1, 3] }, { kind: 'share', code: THREE, registers: 2 }, { kind: 'share', code: THREE, registers: 1, memory: 1 }, HEAP, { ...HEAP, ask: 'moved' }]) expect(withCard(good), JSON.stringify(good)).toBe('');
+    for (const [bad, says] of [
+      [{ ...SPRIG, solution: ['print(6)'] }, /the solution fails/], [{ ...SPRIG, start: ['print(3 + 3);'] }, /already right/], [{ ...SPRIG, others: [['print(3 * 2);']] }, /isn’t refused/], [{ ...SPRIG, start: ['print(1);'], solution: ['let x = 1;'], others: [] }, /shows nothing/],
+      [{ ...STEM, solution: ['get 0', 'dubble'] }, /the solution fails/], [{ ...STEM, others: [['get 0', 'get 0', 'add', 'print']] }, /isn’t refused/], [{ ...STACK, ask: [9] }, /never run/], [{ ...STACK, code: ['push 1', 'add'], ask: [1] }, /stops with/],
+      [{ kind: 'brackets', expr: '(1 + 2)' }, /no brackets are missing/], [{ kind: 'brackets', expr: '1 +' }, /value should stand/], [{ kind: 'live', code: THREE, after: [4] }, /too easy/], [{ kind: 'live', code: ['a ='], after: [1] }, /can’t read line 1/],
+      [{ kind: 'share', code: THREE, registers: 3 }, /a register for every name/], [{ kind: 'share', code: THREE, registers: 1 }, /have to go to memory/], [{ ...HEAP, heap: { ...HEAP.heap, things: [HEAP.heap.things[0]] } }, /nothing is to be tapped/], [{ ...HEAP, heap: { ...HEAP.heap, roots: [{ name: 'x', to: 'Z' }] } }, /there’s no Z/], [{ ...HEAP, ask: 'freed' }, /who lets go/],
+    ] as const) expect(withCard(bad), JSON.stringify(bad)).toMatch(says);
+    for (const good of [{ sprig: ['print(1);'], out: '1' }, { sprig: ['print(x);'], error: 'There’s no `x` here.' }, { sprig: ['ko ciska li pa'], tongue: 'spati', out: '1' }, { stem: ['push 1', 'print'] }, { parsed: '1 + 2' }, { three: THREE }, { heap: HEAP.heap }]) expect(block(good), JSON.stringify(good)).toBe('');
+    for (const bad of [{ sprig: ['print(1);'], out: '2' }, { sprig: ['print(1);'] }, { sprig: ['print(x);'], out: '1' }, { stem: ['psh 1'] }, { parsed: '1 +' }, { three: ['a = = 1'] }, { heap: { roots: [{ name: 'x', to: 'Q' }], things: [] } }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], others: ['DELETE FROM a'] })).toMatch(/lists of lines/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], checks: [{}] })).toMatch(/something to do/);

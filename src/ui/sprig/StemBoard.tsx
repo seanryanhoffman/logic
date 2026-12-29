@@ -1,9 +1,12 @@
 import { useMemo, useState } from 'react';
 import { readStem } from '../../sprig/stem';
 import { stemWith } from '../../sprig/cards';
-import { shown } from '../../sprig/run';
+import { shown, type Value } from '../../sprig/run';
 import { Screen } from '../chips/TwigBoard';
 import { SprigErrors } from './Code';
+
+/** Long lists are cut in the middle of the board; the program still has all of them. */
+const brief = (v: Value): string => { const s = shown(v); return s.length > 40 && Array.isArray(v) ? `[${v.slice(0, 8).map(shown).join(', ').slice(0, 34)}, … ${v.length} in all]` : s; };
 
 /** What lies on the stack, the top at the top. */
 export function Pile({ stack, label = 'Stack' }: { stack: readonly string[]; label?: string }) {
@@ -36,9 +39,9 @@ export function StemBoard({ text, slots = [], names = [] }: { text: string; slot
         {text.split('\n').map((l, i) => (l.trim() ? <li key={i} className={now === i + 1 ? 'now' : ''} ref={(el) => { if (el && now === i + 1 && el.parentElement) { const p = el.parentElement; if (el.offsetTop < p.scrollTop || el.offsetTop + el.offsetHeight > p.scrollTop + p.clientHeight) p.scrollTop = el.offsetTop - p.clientHeight / 2; } }}><span className="pc">{i + 1}</span><code>{l}</code></li> : null))}
       </ol>
       <div className="stem-state">
-        <Pile stack={m.stack.map(shown)} />
+        <Pile stack={m.stack.map(brief)} />
         <div className="twig-state">
-          {f.slots.length > 0 && <div className="twig-regs">{f.slots.map((v, i) => <div key={i}><span>{names[i] ?? `slot ${i}`}</span><b>{shown(v)}</b></div>)}</div>}
+          {f.slots.length > 0 && <div className="twig-regs">{f.slots.map((v, i) => <div key={i}><span>{names[i] ?? `slot ${i}`}</span><b>{brief(v)}</b></div>)}</div>}
           {m.frames.length > 1 && <p className="muted small">{m.frames.length - 1} {m.frames.length === 2 ? 'call is' : 'calls are'} open.</p>}
           {m.out && <pre className="py-screen" data-testid="stem-out">{m.out}</pre>}
           {m.screen.some(Boolean) && <Screen rows={m.screen} />}

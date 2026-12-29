@@ -1063,6 +1063,8 @@ export interface PromiseCard extends CardBase {
 export interface SprigCard extends CardBase {
   kind: 'sprig';
   prompt: string;
+  /** Written in Spati, the same language in Lojban words. */
+  tongue?: 'spati';
   /** Stands above the learner's part. */
   given?: string[];
   start: string[];
@@ -1425,7 +1427,7 @@ export type LessonBlock =
   /** What stands in memory when a C program gets to its `//@` lines, which name what's shown (src/os/memory.ts). */
   | { memory: string[]; boxes: Box[]; note?: string }
   /** A program in Sprig with what it prints, or the mistake in it, and the stages of its way to the machine. */
-  | { sprig: string[]; out?: string; error?: string; show?: ('words' | 'tree' | 'stem' | 'twig' | 'window' | 'three' | 'fast')[]; key?: number; note?: string }
+  | { sprig: string[]; tongue?: 'spati'; out?: string; error?: string; show?: ('words' | 'tree' | 'stem' | 'twig' | 'window' | 'three' | 'fast')[]; key?: number; note?: string }
   /** Instructions for the stack machine, to go through step by step. */
   | { stem: string[]; slots?: number[]; names?: string[]; note?: string }
   /** An expression of Sprig and its tree; the learner can change it. */

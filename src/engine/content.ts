@@ -200,7 +200,7 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('stem' in b) return at(readStem(b.stem.join('\n')).errors.map((x) => x.message));
     if ('parsed' in b) return at(tried(() => { parseExpr(b.parsed); }));
     if ('three' in b) return at(readThree(b.three.join('\n')).bad.map((n) => `can’t read line ${n}`));
-    if ('heap' in b) return at(tried(() => { for (const x of heapErrors({ id: '', kind: 'heap', prompt: '', heap: b.heap, ask: 'moved' })) throw new Error(x); }));
+    if ('heap' in b) return at(tried(() => { for (const x of heapErrors({ id: '', kind: 'heap', prompt: '', heap: b.heap, ask: b.show === 'moved' ? 'moved' : 'swept' })) if (b.show === 'moved' || b.show === 'swept' || x !== 'nothing is to be tapped') throw new Error(x); }));
     if ('table' in b) {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;

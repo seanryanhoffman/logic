@@ -22,6 +22,9 @@ export function toThree(code: readonly Ins[]): Body[] {
   const out: Body[] = [];
   let now: Body = { name: '', params: [], code: [] };
   let high = 0;
+  /** Slots go by the name they have in the program, unless that wouldn't be clear. */
+  let names: string[] = [];
+  const slot = (k: number) => names[k] ?? `s${k}`;
   const heights = new Map<string, number>();
   let dead = false;
   for (const i of code) {
@@ -29,7 +32,7 @@ export function toThree(code: readonly Ins[]): Body[] {
     const add = (t: Three) => { now.code.push({ ...t, at }); };
     const pop = () => `t${--high}`;
     const push = () => `t${high++}`;
-    if (i.op === 'fn') { now = { name: i.name, params: Array.from({ length: i.inputs }, (_, k) => `s${k}`), code: [] }; out.push(now); high = 0; dead = false; heights.clear(); continue; }
+    if (i.op === 'fn') { const plain = (i.names ?? []).map((n) => n?.replace(/ end \d+$/, '_end') ?? null); names = Array.from({ length: i.inputs + i.slots }, (_, k) => { const n = plain[k]; return n && plain.indexOf(n) === plain.lastIndexOf(n) && !/^[st]\d+$|^tx$/.test(n) ? n : `s${k}`; }); now = { name: i.name, params: Array.from({ length: i.inputs }, (_, k) => slot(k)), code: [] }; out.push(now); high = 0; dead = false; heights.clear(); continue; }
     if (i.op === 'label') { if (dead) { if (!heights.has(i.name)) continue; dead = false; } high = heights.get(i.name) ?? high; heights.set(i.name, high); add({ op: 'label', name: i.name }); continue; }
     if (dead) continue;
     switch (i.op) {
@@ -37,8 +40,8 @@ export function toThree(code: readonly Ins[]): Body[] {
       case 'pop': pop(); break;
       case 'dup': add({ op: 'copy', d: push(), a: `t${high - 2}` }); break;
       case 'swap': add({ op: 'copy', d: 'tx', a: `t${high - 1}` }); add({ op: 'copy', d: `t${high - 1}`, a: `t${high - 2}` }); add({ op: 'copy', d: `t${high - 2}`, a: 'tx' }); break;
-      case 'get': add({ op: 'copy', d: push(), a: `s${i.n}` }); break;
-      case 'set': add({ op: 'copy', d: `s${i.n}`, a: pop() }); break;
+      case 'get': add({ op: 'copy', d: push(), a: slot(i.n) }); break;
+      case 'set': add({ op: 'copy', d: slot(i.n), a: pop() }); break;
       case 'add': case 'sub': case 'less': case 'same': case 'mul': case 'div': case 'rem': { const b = pop(); const a = pop(); add({ op: i.op, d: push(), a, b }); break; }
       case 'not': case 'len': { const a = pop(); add({ op: i.op, d: push(), a }); break; }
       case 'key': add({ op: 'key', d: push() }); break;

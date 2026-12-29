@@ -37,7 +37,7 @@ function LessonStem({ stem, slots, names }: Of<'stem'>) {
   );
 }
 export function LessonSprigs({ b }: { b: SprigBlock }) {
-  if ('sprig' in b) return <LessonSprig sprig={b.sprig} out={b.out} error={b.error} show={b.show} key_={b.key} />;
+  if ('sprig' in b) return <LessonSprig sprig={b.sprig} tongue={b.tongue} out={b.out} error={b.error} show={b.show} key_={b.key} />;
   if ('stem' in b) return <LessonStem {...b} />;
   if ('parsed' in b) return <Parsed text={b.parsed} />;
   if ('three' in b) return <ThreeView code={b.three} show={b.show} registers={b.registers} />;

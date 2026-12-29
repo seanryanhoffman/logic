@@ -945,7 +945,7 @@ pre.spots { line-height: 2; }
 button.spot { display: inline; min-height: 0; margin: 0; padding: 2px 4px; border: 1px dashed var(--muted2); border-radius: 5px; background: none; color: inherit; font: inherit; text-align: left; white-space: pre-wrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 button.spot.on { border: 1px solid var(--accent); background: rgba(90, 170, 232, 0.16); }
 button.spot.right { border: 1px solid var(--good); background: rgba(90, 200, 130, 0.14); opacity: 1; }
-button.spot.wrong { border: 1px solid var(--red); text-decoration: line-through; opacity: 1; }
+button.spot.wrong { border: 1px solid var(--warm); text-decoration: line-through; opacity: 1; }
 button.spot.dim { opacity: 0.75; }
 ul.asks { margin: 8px 0; padding-left: 1.2em; color: var(--ink2); }
 ul.asks li + li { margin-top: 3px; }
@@ -987,7 +987,10 @@ ul.asks li + li { margin-top: 3px; }
 .heap-svg .thing:focus-visible rect { stroke-width: 3; stroke: var(--accent); }
 .heap-svg .on rect { stroke: var(--accent); fill: rgba(90, 170, 232, 0.2); }
 .heap-svg .right rect { stroke: var(--good); fill: rgba(90, 200, 130, 0.14); }
-.heap-svg .wrong rect { stroke: var(--red); stroke-dasharray: 4 3; }
+.heap-svg .wrong rect { stroke: var(--warm); stroke-dasharray: 4 3; }
 .heap-svg .count { font-size: 11px; fill: var(--gold); }
 .failed-test .label { margin: 10px 0 2px; }
 .hidden-submit { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+table.truth.compare { margin: 10px 0; font-size: 14.5px; }
+table.truth.compare td, table.truth.compare th { text-align: right; }
+table.truth.compare td:first-child, table.truth.compare th:first-child { text-align: left; }
