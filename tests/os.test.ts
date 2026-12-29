@@ -153,5 +153,8 @@ describe('cards on threads', () => {
     expect(judgeSync(sync, { ...sync.solution, B: race.threads.B! })).toMatchObject({ ok: false, trouble: { k: 'end' } });
     expect(judgeSync(sync, { A: ['add(&n, 1);'], B: ['add(&n, 1);'] })).toMatchObject({ ok: false, says: expect.stringContaining('still has to do') });
     expect(judgeSync(sync, { A: ['lock(m'] }).ok).toBe(null);
+    const tool = { ...sync, uses: { B: ['add(|lock('] } };
+    expect(judgeSync(tool, sync.solution).ok).toBe(true);
+    expect(judgeSync({ ...tool, uses: { B: ['xchg('] } }, sync.solution)).toMatchObject({ ok: false, says: expect.stringContaining('has to use `xchg`') });
   });
 });

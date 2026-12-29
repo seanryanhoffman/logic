@@ -1790,6 +1790,139 @@ section('Higher-order logic and types (phone)', async () => {
   await c.close();
 });
 
+section('Operating systems (phone)', async () => {
+  const { c, p } = await seededPhone('os', ['cutting-in/rr-two', 'not-a-place/fork-address', 'pages/page-1', 'full/fifo-1', 'races/lose-one', 'locks/count-lock', 'finding/read-top', 'own-heap/round'].map((x) => `os/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).first().click();
+  const right = () => feedback.getByText(/Right\./).first().waitFor();
+  const next = async () => { await p.getByRole('button', { name: /Good|Hard|Again/ }).first().click(); await feedback.waitFor({ state: 'detached' }); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+
+  // Say who runs when.
+  for (const x of 'AAB') await press(x);
+  await press('C');
+  await press('Check');
+  await problem.waitFor();
+  await press('Take one back');
+  for (const x of 'BCCAAB') await press(x);
+  await press('Check');
+  await right();
+  await shot(p, '142-schedule-phone');
+  await fits('who runs when');
+  check(true, 'processes are given their turns by tapping, and the first wrong turn is named');
+  await next();
+
+  // What does it print?
+  await p.getByTestId('output-input').fill('5');
+  await press('Check');
+  await right();
+  await next();
+
+  // Translate an address.
+  const address = p.getByTestId('address-input');
+  await address.fill('0x7f03');
+  await press('Check');
+  await problem.waitFor();
+  await address.fill('0xcf03');
+  await press('Check');
+  await right();
+  await shot(p, '143-translate-phone');
+  await fits('an address');
+  check(true, 'an address is translated by hand');
+  await next();
+
+  // Say which page goes.
+  for (let i = 0; i < 3; i++) await press('There’s a free place');
+  await press('B has to go');
+  await problem.waitFor();
+  await press('A has to go');
+  await press('B has to go');
+  await shot(p, '144-evict-phone');
+  await press('It’s there');
+  await right();
+  await fits('memory that’s full');
+  check(true, 'pages are thrown out by a rule, one visit at a time');
+  await next();
+
+  // Find an order that goes wrong.
+  await press('Step A');
+  await press('Step A');
+  await press('Back one step');
+  await press('Step B');
+  await press('Step A');
+  await press('Step B');
+  await right();
+  await shot(p, '145-race-phone');
+  await fits('two threads');
+  check(true, 'an order of steps that loses a count is found');
+  await next();
+
+  // Make it right in every order.
+  await p.getByTestId('thread-A').fill('lock(m);\nn = n + 1;\nunlock(m);');
+  await press('Try every order');
+  await problem.waitFor();
+  await p.getByTestId('thread-B').fill('lock(m);\nn = n + 1;\nunlock(m);');
+  await press('Try every order');
+  await right();
+  await shot(p, '146-sync-phone');
+  check(true, 'a lock in one thread isn’t enough, in both it is');
+  await next();
+
+  // Tap the blocks a disk reads.
+  const place = (x) => p.locator(`[data-place="${x}"]`).first().click();
+  for (const x of ['inode 0', 'data 0', 'inode 4', 'data 4']) await place(x);
+  await press('Check');
+  await right();
+  await shot(p, '147-disk-phone');
+  await fits('a disk');
+  check(true, 'the way through a disk to a file is tapped');
+  await next();
+
+  // C, on the practice Linux: a mistake for the compiler, a wrong answer, a right one.
+  const program = p.getByTestId('program-input');
+  await program.fill('int round_up(int n) {\n  return n / 8 * 8 + 8\n}');
+  await press('Compile and run');
+  await p.getByTestId('program-notes').waitFor({ timeout: 90_000 });
+  await program.fill('int round_up(int n) {\n  return n / 8 * 8 + 8;\n}');
+  await press('Compile and run');
+  await problem.waitFor({ timeout: 30_000 });
+  await shot(p, '148-c-card-phone');
+  await program.fill('int round_up(int n) {\n  return (n + 7) / 8 * 8;\n}');
+  await press('Compile and run');
+  await feedback.getByText(/Right\./).first().waitFor({ timeout: 30_000 });
+  await fits('a C program');
+  check(true, 'C is compiled and run on the phone: it shows the compiler’s complaint, a wrong result and a right one');
+  await next();
+
+  // Offline: a lesson with a program to run, and every side of the Lab.
+  await c.setOffline(true);
+  await p.reload();
+  await p.getByRole('button', { name: /^Operating systems/ }).click();
+  await press('Read the lesson: Threads');
+  await p.getByTestId('lesson').waitFor();
+  await press('Try it');
+  await press('Compile and run');
+  await p.getByTestId('reply').getByText('49').first().waitFor({ timeout: 90_000 });
+  await shot(p, '149-c-lesson-phone');
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Systems' }).click();
+  await press('Compile and run');
+  await p.getByTestId('reply').waitFor({ timeout: 90_000 });
+  await fits('the Lab with C');
+  for (const [i, [tab, id]] of [['Whose turn', 'plan'], ['Memory', 'space'], ['Threads', 'threads'], ['Disk', 'disk']].entries()) {
+    await p.getByRole('tab', { name: tab, exact: true }).click();
+    await p.getByTestId(id).first().waitFor();
+    await shot(p, `${150 + i}-lab-${id}-phone`);
+    await fits(`the Lab with ${id}`);
+  }
+  check(true, 'lessons run C, and all five sides of the Lab work, offline');
+  await c.close();
+});
+
 section('Metalogic (phone)', async () => {
   const { c, p } = await seededPhone('metalogic', ['members/write-odd', 'parts/both', 'combining/dist-proof', 'structure/build-1', 'expressing/last-two', 'resolution/all-four', 'about-numbers/odd', 'theory-q/x-plus-1'].map((x) => `metalogic/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

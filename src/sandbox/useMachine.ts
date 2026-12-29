@@ -63,6 +63,7 @@ export function typeKeys(text: string): void {
 
 /** The last step of starting up. */
 async function started(m: Machine): Promise<Machine> {
+  await m.up;
   live = m;
   if (wanted) await m.resize(...wanted);
   ready(m);

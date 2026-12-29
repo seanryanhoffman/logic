@@ -433,7 +433,7 @@ code.source { font-size: 14.5px; color: var(--ink); white-space: pre-wrap; overf
 .page-window { border: 1px solid var(--line); border-radius: 10px; overflow: auto; background: #fff; }
 .page-window iframe { display: block; border: 0; background: #fff; }
 .tabs.small-tabs { margin: 10px 0 0; border-radius: 18px; }
-.tabs.small-tabs button { min-height: 2rem; }
+.tabs.small-tabs button { min-height: 2rem; white-space: normal; max-width: 100%; line-height: 1.25; }
 
 /* Python */
 .c-def { color: var(--warm); }
@@ -904,7 +904,7 @@ table.data tr.total td { color: var(--ink); font-weight: 600; border-bottom: 0; 
 .found { color: var(--ink2); }
 table.visits { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 table.visits th { font-weight: 500; font-size: 13px; color: var(--muted); text-align: left; padding-right: 8px; white-space: nowrap; }
-table.visits td { min-width: 1.75rem; height: 1.9rem; padding: 0 3px; text-align: center; border: 1px solid var(--line); position: relative; }
+table.visits td { min-width: min(1.75rem, 5.6vw); height: 1.9rem; padding: 0 2px; text-align: center; border: 1px solid var(--line); position: relative; }
 table.visits tr:last-child td, table.visits tr:first-child td { border-color: transparent; }
 table.visits td.asked { font-weight: 600; }
 table.visits td.now { color: var(--gold); }

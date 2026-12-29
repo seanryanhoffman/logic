@@ -42,7 +42,8 @@ export class Machine {
   private screenTail = '';
   private checks = new Map<string, (r: { code: number; output: string }) => void>();
   private seq = 0;
-  private checkerReady: Promise<void>;
+  /** Resolves once the machine can answer. Whatever is sent to it before that is lost. */
+  readonly up: Promise<void>;
   private onScreen: ((text: string) => void) | null = null;
   private promptWaiters: (() => void)[] = [];
   /** Set while a saved state is being loaded; checks wait for it, since the old machine can't answer. */
@@ -50,7 +51,7 @@ export class Machine {
 
   constructor(files: MachineFiles) {
     let markReady!: () => void;
-    this.checkerReady = new Promise((r) => (markReady = r));
+    this.up = new Promise((r) => (markReady = r));
     this.emulator = new files.V86({
       wasm_path: files.wasm,
       memory_size: 64 * 1024 * 1024,
@@ -67,7 +68,8 @@ export class Machine {
       disable_speaker: true,
       screen_container: null,
     } as ConstructorParameters<typeof V86>[0]);
-    if (files.state) markReady();
+    // A saved state is only in place at this event: v86 loads it after the constructor is done.
+    if (files.state) this.emulator.add_listener('emulator-loaded', () => markReady());
     // Tell both serial lines a terminal is connected, or Linux reads the missing carrier as a hang-up.
     this.emulator.add_listener('emulator-ready', () => {
       this.emulator.serial_set_carrier_detect(0, true);
@@ -117,7 +119,7 @@ export class Machine {
 
   /** Runs a check script as root in the learner's home folder. Exit code 0 means done. */
   async run(script: string, timeoutMs = 15_000): Promise<{ code: number; output: string }> {
-    await this.checkerReady;
+    await this.up;
     while (this.restoring) await this.restoring;
     const id = `c${++this.seq}`;
     return new Promise((resolve, reject) => {

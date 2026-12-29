@@ -127,7 +127,7 @@ export function judgeVisit(card: EvictCard, i: number, says: 'hit' | 'room' | { 
   if (says === 'hit') return no(`${v.page} isn’t in memory now.`);
   if (v.out === undefined) return says === 'room' ? yes : no('There’s still a free place, so nothing has to go.');
   if (says === 'room') return no('All places are taken.');
-  return says.out === v.out ? yes : no(says.out === v.also?.[0] || v.also?.includes(says.out) ? `That would be as good, but on a tie the one further left goes.` : `${says.out} isn’t the one that goes under this rule.`);
+  return says.out === v.out ? yes : no(says.out === v.also?.[0] || v.also?.includes(says.out) ? `That would be as good, but on a tie the one further up in the table goes.` : `${says.out} isn’t the one that goes under this rule.`);
 }
 export function evictErrors(card: EvictCard): string[] {
   const v = evictOf(card);
@@ -194,7 +194,12 @@ export function judgeSync(card: SyncCard, answer: Record<string, string[]>): Jud
     if (count(card.threads[n]!) > count(answer[n] ?? card.threads[n]!)) return no(`Thread ${n} still has to do \`${k}\`.`);
   }
   const r = explore(p, { ends: card.ends, always: card.always });
-  return r.trouble ? { ...no(sayTrouble(r.trouble)), trouble: r.trouble, program: p } : { ...yes, states: r.states, program: p };
+  if (r.trouble) return { ...no(sayTrouble(r.trouble)), trouble: r.trouble, program: p };
+  for (const [n, tools] of Object.entries(card.uses ?? {})) for (const t of tools) {
+    const some = t.split('|'), text = (answer[n] ?? card.threads[n]!).map(squeeze).join('\n');
+    if (!some.some((x) => text.includes(x))) return no(`It goes right in every order, but thread ${n} has to use ${some.map((x) => `\`${x.replace('(', '')}\``).join(' or ')}.`);
+  }
+  return { ...yes, states: r.states, program: p };
 }
 export function syncErrors(card: SyncCard): string[] {
   const e: string[] = [];

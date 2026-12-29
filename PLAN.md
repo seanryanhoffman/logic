@@ -140,6 +140,18 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M22 DETAILS
+
+*C in the app.* `src/os/c.ts` writes the script that compiles and runs a C program on the practice Linux and reads back what happened: what it printed, how it ended, which line reached where it mustn't, and memory never given back. The compiler is Tiny C, now part of the sandbox image (`sandbox/`, image version 3); programs run as a user of their own, in a control group with little memory and few processes, with a time limit. `src/os/memory.ts` draws a program's variables as boxes, with the addresses it really had.
+
+*The simulators.* `sched.ts` (seven scheduling rules), `pages.ts` (translating addresses with base and limit, one table or several, and throwing pages out), `threads.ts` (a tiny C-like language whose steps are tried in every possible order), `disk.ts` (a small file system, and what's left of it after a power cut). `cards.ts` judges all the new cards.
+
+*New card kinds.* `c` (write C), `cout` (say what a program prints), `schedule` (who runs when), `translate` (an address), `evict` (which page goes), `race` (find the order that goes wrong), `sync` (write steps that go right in every order) and `disk` (which blocks are read or written, or what's wrong after a power cut).
+
+*The course.* `content/os/course.json`: 77 lessons and 465 cards in ten units. The projects are a shell and a memory allocator, both in C. `tests/os-course-*.test.ts` run every C program on the real image; `tests/os.test.ts` and `tests/os-threads.test.ts` check the simulators.
+
+*The Lab.* A Systems tab with five sides: C, whose turn, memory, threads and disk.
+
 ## M21 DETAILS
 
 *The language.* `src/lambda/` is one language for λ-terms, types and the sentences of higher-order logic, written as AnTT writes them: `parse.ts`, `terms.ts` (with printing), `reduce.ts` (steps, outermost or inside first), `types.ts` (finding a type), `models.ts` (a search through small standard models), `proof.ts` (the Fitch checker for properties, with β, Ext and naming what's put in) and `cards.ts` (judging the new cards).

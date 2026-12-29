@@ -26,7 +26,9 @@ export const lessonCommands = [
       .flatMap((c) => c.decks.flatMap((d) => d.lesson ?? []))
       .flatMap((b) => (typeof b === 'object' && 'code' in b ? b.code : []))
       .filter((l) => l.startsWith('$ '))
-      .map((l) => l.slice(2).trim().split(/\s+/)[0]),
+      .map((l) => l.slice(2).trim().split(/\s+/)[0])
+      // `./hello` is a program the learner has just made, not one of the image's.
+      .filter((c) => !c!.startsWith('./')),
   ),
 ];
 
@@ -53,16 +55,20 @@ export async function typeLine(line: string): Promise<void> {
   await next;
 }
 
+export const makeMachine = (state?: ArrayBuffer) =>
+  new Machine({
+    V86,
+    wasm: 'node_modules/v86/build/v86.wasm',
+    bios: buf('public/sandbox/seabios.bin'),
+    vgaBios: buf('public/sandbox/vgabios.bin'),
+    kernel: buf('public/sandbox/linux.bin'),
+    state,
+  });
+
 /** Starts one sandbox for the test file that calls this. */
 export function useSandbox(): void {
   beforeAll(async () => {
-    m = new Machine({
-      V86,
-      wasm: 'node_modules/v86/build/v86.wasm',
-      bios: buf('public/sandbox/seabios.bin'),
-      vgaBios: buf('public/sandbox/vgabios.bin'),
-      kernel: buf('public/sandbox/linux.bin'),
-    });
+    m = makeMachine();
     await m.prompt();
     await m.run('true');
     clean = await m.save();

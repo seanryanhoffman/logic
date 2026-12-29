@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clean, lessonCommands, m, typeLine, useSandbox } from './sandboxTasks';
+import { clean, lessonCommands, m, makeMachine, typeLine, useSandbox } from './sandboxTasks';
 
 useSandbox();
 
@@ -21,6 +21,15 @@ describe('the sandbox', () => {
     await m.restore(clean);
     const r = await m.run(lessonCommands.map((c) => `bash -c 'type ${c}' >/dev/null 2>&1 || echo "${c}"`).join('\n'));
     expect(r.output.trim()).toBe('');
+  });
+
+  it('answers a machine started from a saved state at once, before it has been loaded', async () => {
+    const again = makeMachine(clean.slice(0));
+    try {
+      expect((await again.run('echo up', 10_000)).output.trim()).toBe('up');
+    } finally {
+      again.destroy();
+    }
   });
 
   it('resets to exactly the clean state', async () => {

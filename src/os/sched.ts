@@ -34,9 +34,9 @@ export const RULES: Record<Rule, string> = {
   fifo: 'First come, first served: whoever came first runs until done.',
   sjf: 'Shortest job first: when the processor is free, the shortest job that’s there runs until done.',
   stcf: 'Shortest time to completion first: whoever has the least left runs, and a newcomer may cut in.',
-  rr: 'Round robin: everyone in the line gets a turn of the same length; then it’s back to the end of the line.',
+  rr: 'Round robin: everyone in the line gets a turn of the same length; then it’s back to the end of the line. A job that comes just as a turn ends joins the line first.',
   mlfq: 'Queues with levels: the highest level that has jobs takes turns. Whoever uses up its turn drops a level.',
-  fair: 'Fair shares: whoever has the least virtual time runs. It grows by the time used, divided by the weight.',
+  fair: 'Fair shares: whoever has the least virtual time runs. It grows by the time used, divided by the weight. A newcomer starts level with the least there is. On a tie, the one that came first goes, then the earlier letter.',
   lottery: 'A lottery: each turn a ticket is drawn, and whoever holds it runs.',
 };
 

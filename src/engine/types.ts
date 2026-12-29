@@ -1065,6 +1065,8 @@ export interface SyncCard extends CardBase {
   always?: string[];
   /** Lines that have to stay. */
   keep?: string[];
+  /** What each thread has to use, such as `wait(`; `a|b` means one of them. */
+  uses?: Record<string, string[]>;
   solution: Record<string, string[]>;
   hint?: string;
   explain?: string;

@@ -1,5 +1,92 @@
 [
  {
+  "id": "os/first-c",
+  "title": "A C program",
+  "summary": "C is translated into the processor’s own instructions before it runs. Every program starts at `main`.",
+  "decks": [
+   "first-c"
+  ],
+  "needs": [
+   "computers/from-python",
+   "python/orders",
+   "skills/shell"
+  ]
+ },
+ {
+  "id": "os/sizes",
+  "title": "Numbers with a size",
+  "summary": "A C number has a fixed number of bytes, so there’s a largest one.",
+  "decks": [
+   "sizes"
+  ],
+  "needs": [
+   "os/first-c",
+   "computers/negative",
+   "computers/binary"
+  ]
+ },
+ {
+  "id": "os/choices-loops",
+  "title": "if, while and for in C",
+  "summary": "The condition stands in brackets, what belongs to it in braces. Zero is false, everything else is true.",
+  "decks": [
+   "choices-loops"
+  ],
+  "needs": [
+   "os/sizes",
+   "python/while"
+  ]
+ },
+ {
+  "id": "os/functions-c",
+  "title": "Functions in C",
+  "summary": "A function says what types go in and what type comes out, and it gets copies.",
+  "decks": [
+   "functions-c"
+  ],
+  "needs": [
+   "os/choices-loops",
+   "python/defining",
+   "computers/calling"
+  ]
+ },
+ {
+  "id": "os/text-bytes",
+  "title": "Text in C",
+  "summary": "A text is a row of characters in memory that ends with a byte 0.",
+  "decks": [
+   "text-bytes"
+  ],
+  "needs": [
+   "os/functions-c",
+   "computers/letters"
+  ]
+ },
+ {
+  "id": "os/from-outside",
+  "title": "Arguments, input and the exit status",
+  "summary": "A program gets words from the command line and text that’s typed in, and gives back a number.",
+  "decks": [
+   "from-outside"
+  ],
+  "needs": [
+   "os/text-bytes",
+   "skills/pipe",
+   "skills/script"
+  ]
+ },
+ {
+  "id": "os/compiler-says",
+  "title": "Undefined behaviour",
+  "summary": "For some mistakes C promises nothing: not an error, not even the same result twice.",
+  "decks": [
+   "compiler-says"
+  ],
+  "needs": [
+   "os/from-outside"
+  ]
+ },
+ {
   "id": "os/addresses",
   "title": "Addresses and pointers",
   "summary": "Every variable stands at an address. `&x` is the address of x, `*p` is what stands at the address p.",
@@ -92,6 +179,738 @@
   "needs": [
    "os/linked-list",
    "os/compiler-says"
+  ]
+ },
+ {
+  "id": "os/two-modes",
+  "title": "User mode and kernel mode",
+  "summary": "The processor runs either with all rights, for the kernel, or with few, for everybody else.",
+  "decks": [
+   "two-modes"
+  ],
+  "needs": [
+   "os/the-heap",
+   "computers/sharing",
+   "skills/operating-system"
+  ]
+ },
+ {
+  "id": "os/system-calls",
+  "title": "System calls",
+  "summary": "A program does nothing outside its own memory by itself: it asks the kernel.",
+  "decks": [
+   "system-calls"
+  ],
+  "needs": [
+   "os/two-modes",
+   "skills/reading-files"
+  ]
+ },
+ {
+  "id": "os/process",
+  "title": "Processes",
+  "summary": "A process is a program that’s running, with everything that belongs to it.",
+  "decks": [
+   "process"
+  ],
+  "needs": [
+   "os/system-calls",
+   "skills/process"
+  ]
+ },
+ {
+  "id": "os/fork",
+  "title": "fork",
+  "summary": "`fork` makes a copy of the process that calls it. It’s called once and returns twice.",
+  "decks": [
+   "fork"
+  ],
+  "needs": [
+   "os/process"
+  ]
+ },
+ {
+  "id": "os/exec",
+  "title": "exec",
+  "summary": "`exec` puts another program into the process. If it works, it never returns.",
+  "decks": [
+   "exec"
+  ],
+  "needs": [
+   "os/fork"
+  ]
+ },
+ {
+  "id": "os/waiting",
+  "title": "wait, zombies and orphans",
+  "summary": "A process that has ended stays as an entry until its parent has asked how it ended.",
+  "decks": [
+   "waiting"
+  ],
+  "needs": [
+   "os/exec"
+  ]
+ },
+ {
+  "id": "os/redirecting",
+  "title": "File descriptors",
+  "summary": "A process knows its open files by small numbers. Redirecting changes what such a number means.",
+  "decks": [
+   "redirecting"
+  ],
+  "needs": [
+   "os/waiting",
+   "skills/pipe"
+  ]
+ },
+ {
+  "id": "os/pipes",
+  "title": "Pipes",
+  "summary": "A pipe is a small store in the kernel: what one process writes, another reads.",
+  "decks": [
+   "pipes"
+  ],
+  "needs": [
+   "os/redirecting",
+   "skills/pipe"
+  ]
+ },
+ {
+  "id": "os/signals",
+  "title": "Signals",
+  "summary": "A signal is a tap on the shoulder: the kernel interrupts a process with a number.",
+  "decks": [
+   "signals"
+  ],
+  "needs": [
+   "os/pipes",
+   "skills/process"
+  ]
+ },
+ {
+  "id": "os/taking-back",
+  "title": "Timer interrupts and context switches",
+  "summary": "A clock interrupts every program, so the kernel gets the processor back and can give it to another.",
+  "decks": [
+   "taking-back"
+  ],
+  "needs": [
+   "os/process",
+   "computers/clock"
+  ]
+ },
+ {
+  "id": "os/first-come",
+  "title": "Turnaround time",
+  "summary": "If jobs run to the end, the shortest first gives the best average time until they’re done.",
+  "decks": [
+   "first-come"
+  ],
+  "needs": [
+   "os/taking-back",
+   "algorithms/scheduling"
+  ]
+ },
+ {
+  "id": "os/cutting-in",
+  "title": "Response time and time slices",
+  "summary": "Turns of equal length make everyone get a turn soon, and everyone finish later.",
+  "decks": [
+   "cutting-in"
+  ],
+  "needs": [
+   "os/first-come"
+  ]
+ },
+ {
+  "id": "os/learning",
+  "title": "Queues with levels",
+  "summary": "A scheduler can’t see the future, but it can watch: who uses up its turns is a calculator, who gives them up is talking to someone.",
+  "decks": [
+   "learning"
+  ],
+  "needs": [
+   "os/cutting-in"
+  ]
+ },
+ {
+  "id": "os/fair",
+  "title": "Virtual time",
+  "summary": "Whoever has had the least so far goes next. That needs no levels and no guessing.",
+  "decks": [
+   "fair"
+  ],
+  "needs": [
+   "os/learning",
+   "algorithms/heaps"
+  ]
+ },
+ {
+  "id": "os/nice",
+  "title": "nice",
+  "summary": "With `nice` a process gives up part of its share. Nobody but root may take more.",
+  "decks": [
+   "nice"
+  ],
+  "needs": [
+   "os/fair",
+   "os/waiting",
+   "skills/permission"
+  ]
+ },
+ {
+  "id": "os/several",
+  "title": "Scheduling on several cores",
+  "summary": "Each core has a queue of its own, and work is moved only when one of them has too little.",
+  "decks": [
+   "several"
+  ],
+  "needs": [
+   "os/nice",
+   "computers/many-cores",
+   "computers/caches"
+  ]
+ },
+ {
+  "id": "os/not-a-place",
+  "title": "Virtual memory",
+  "summary": "The addresses a program sees aren’t places in memory. The processor translates every one of them.",
+  "decks": [
+   "not-a-place"
+  ],
+  "needs": [
+   "os/fork",
+   "os/arrays-memory"
+  ]
+ },
+ {
+  "id": "os/moving",
+  "title": "Base and limit",
+  "summary": "The simplest translation: add a fixed number, and refuse everything beyond a limit.",
+  "decks": [
+   "moving"
+  ],
+  "needs": [
+   "os/not-a-place"
+  ]
+ },
+ {
+  "id": "os/pages",
+  "title": "Pages and frames",
+  "summary": "Memory is cut into pages of equal size. A table says for each in which frame it is.",
+  "decks": [
+   "pages"
+  ],
+  "needs": [
+   "os/moving",
+   "computers/hex"
+  ]
+ },
+ {
+  "id": "os/table-entries",
+  "title": "Rights in the page table",
+  "summary": "Each entry also says what’s allowed: read, write, run. The hardware checks it at every access.",
+  "decks": [
+   "table-entries"
+  ],
+  "needs": [
+   "os/pages",
+   "os/two-modes"
+  ]
+ },
+ {
+  "id": "os/tlb",
+  "title": "The TLB",
+  "summary": "The processor keeps the last translations at hand, or each access would cost several.",
+  "decks": [
+   "tlb"
+  ],
+  "needs": [
+   "os/table-entries",
+   "computers/caches"
+  ]
+ },
+ {
+  "id": "os/two-levels",
+  "title": "Tables with several levels",
+  "summary": "A single table would be huge and mostly empty. So the table itself is cut into pages.",
+  "decks": [
+   "two-levels"
+  ],
+  "needs": [
+   "os/tlb"
+  ]
+ },
+ {
+  "id": "os/on-touch",
+  "title": "Demand paging and copy on write",
+  "summary": "The kernel promises memory and fetches it only at the first access. Copies are made only when someone writes.",
+  "decks": [
+   "on-touch"
+  ],
+  "needs": [
+   "os/two-levels",
+   "os/the-heap"
+  ]
+ },
+ {
+  "id": "os/full",
+  "title": "Which page has to go",
+  "summary": "When there’s no free frame, one page has to go. Best would be the one needed furthest in the future; the one not used for longest is a good guess.",
+  "decks": [
+   "full"
+  ],
+  "needs": [
+   "os/on-touch",
+   "algorithms/invariants"
+  ]
+ },
+ {
+  "id": "os/linux-shows",
+  "title": "A process’s memory map",
+  "summary": "`/proc/PID/maps` shows every area of a process: where, from what, and with which rights.",
+  "decks": [
+   "linux-shows"
+  ],
+  "needs": [
+   "os/full",
+   "os/process"
+  ]
+ },
+ {
+  "id": "os/gaps",
+  "title": "The free list",
+  "summary": "`malloc` keeps a list of the free pieces, inside the free pieces themselves.",
+  "decks": [
+   "gaps"
+  ],
+  "needs": [
+   "os/the-heap",
+   "os/linked-list",
+   "os/pages"
+  ]
+ },
+ {
+  "id": "os/which-gap",
+  "title": "First fit and best fit",
+  "summary": "Take the first gap that’s long enough, or the tightest one, and leave the rest as a smaller gap.",
+  "decks": [
+   "which-gap"
+  ],
+  "needs": [
+   "os/gaps"
+  ]
+ },
+ {
+  "id": "os/joining",
+  "title": "Coalescing",
+  "summary": "When a piece comes back beside a gap, the two are joined, or memory crumbles.",
+  "decks": [
+   "joining"
+  ],
+  "needs": [
+   "os/which-gap"
+  ]
+ },
+ {
+  "id": "os/getting-lost",
+  "title": "Fragmentation",
+  "summary": "Free memory can be useless because it’s in pieces that are too small, or hidden inside pieces that are too large.",
+  "decks": [
+   "getting-lost"
+  ],
+  "needs": [
+   "os/joining",
+   "os/moving"
+  ]
+ },
+ {
+  "id": "os/threads",
+  "title": "Threads",
+  "summary": "Threads are several runs through one program, in the same memory.",
+  "decks": [
+   "threads"
+  ],
+  "needs": [
+   "os/several",
+   "os/the-stack",
+   "os/on-touch"
+  ]
+ },
+ {
+  "id": "os/races",
+  "title": "Race conditions",
+  "summary": "If the result depends on whose step comes first, there’s a race. n = n + 1 is two steps.",
+  "decks": [
+   "races"
+  ],
+  "needs": [
+   "os/threads",
+   "computers/instructions"
+  ]
+ },
+ {
+  "id": "os/locks",
+  "title": "Locks (mutexes)",
+  "summary": "Only one thread at a time has the lock. Whoever else asks for it waits; whoever doesn’t ask isn’t stopped.",
+  "decks": [
+   "locks"
+  ],
+  "needs": [
+   "os/races"
+  ]
+ },
+ {
+  "id": "os/lock-inside",
+  "title": "Atomic instructions",
+  "summary": "To build a lock the processor has to read and write in one step.",
+  "decks": [
+   "lock-inside"
+  ],
+  "needs": [
+   "os/locks"
+  ]
+ },
+ {
+  "id": "os/conditions",
+  "title": "Condition variables",
+  "summary": "Sleep until something is true, giving the lock back meanwhile. And look again after waking.",
+  "decks": [
+   "conditions"
+  ],
+  "needs": [
+   "os/lock-inside"
+  ]
+ },
+ {
+  "id": "os/producers",
+  "title": "Producers and consumers",
+  "summary": "One puts things into a store, another takes them out. Both may have to wait, each for something else.",
+  "decks": [
+   "producers"
+  ],
+  "needs": [
+   "os/conditions",
+   "os/pipes"
+  ]
+ },
+ {
+  "id": "os/semaphores",
+  "title": "Semaphores",
+  "summary": "A semaphore is a number of permits. Whoever takes one when there’s none has to wait.",
+  "decks": [
+   "semaphores"
+  ],
+  "needs": [
+   "os/producers"
+  ]
+ },
+ {
+  "id": "os/deadlock",
+  "title": "Deadlock",
+  "summary": "Each has what the other wants, and nobody gives way.",
+  "decks": [
+   "deadlock"
+  ],
+  "needs": [
+   "os/semaphores"
+  ]
+ },
+ {
+  "id": "os/no-deadlock",
+  "title": "Lock order",
+  "summary": "If everyone takes the locks in the same order, there can be no circle.",
+  "decks": [
+   "no-deadlock"
+  ],
+  "needs": [
+   "os/deadlock"
+  ]
+ },
+ {
+  "id": "os/disks",
+  "title": "Disks and SSDs",
+  "summary": "Disks keep data without power, but are slow, and read and write whole blocks.",
+  "decks": [
+   "disks"
+  ],
+  "needs": [
+   "os/system-calls",
+   "os/full"
+  ]
+ },
+ {
+  "id": "os/fs-on-disk",
+  "title": "Inodes, data and maps",
+  "summary": "An inode says what a file is and where its data stands. Maps say what’s taken.",
+  "decks": [
+   "fs-on-disk"
+  ],
+  "needs": [
+   "os/disks"
+  ]
+ },
+ {
+  "id": "os/finding",
+  "title": "Looking up a path",
+  "summary": "From the root on, for each part of the path: read the inode, then the folder’s list.",
+  "decks": [
+   "finding"
+  ],
+  "needs": [
+   "os/fs-on-disk",
+   "skills/path"
+  ]
+ },
+ {
+  "id": "os/folders",
+  "title": "Names and links",
+  "summary": "A folder is a list of names with inode numbers. A file can have several names.",
+  "decks": [
+   "folders"
+  ],
+  "needs": [
+   "os/finding",
+   "skills/copy-move-delete"
+  ]
+ },
+ {
+  "id": "os/saved-when",
+  "title": "Buffers and fsync",
+  "summary": "write puts the data in the kernel’s memory. Only fsync waits until it’s on the disk.",
+  "decks": [
+   "saved-when"
+  ],
+  "needs": [
+   "os/folders",
+   "os/redirecting"
+  ]
+ },
+ {
+  "id": "os/power-cuts",
+  "title": "Crash consistency",
+  "summary": "One change needs several blocks, and only some may have arrived.",
+  "decks": [
+   "power-cuts"
+  ],
+  "needs": [
+   "os/saved-when"
+  ]
+ },
+ {
+  "id": "os/journal",
+  "title": "Journaling",
+  "summary": "First write down what you’re going to do, then do it. After a crash, repeat or ignore.",
+  "decks": [
+   "journal"
+  ],
+  "needs": [
+   "os/power-cuts",
+   "os/locks"
+  ]
+ },
+ {
+  "id": "os/files-in-c",
+  "title": "Files in C",
+  "summary": "fopen, fgets, fprintf, fclose for lines; open, read, write, lseek for bytes.",
+  "decks": [
+   "files-in-c"
+  ],
+  "needs": [
+   "os/journal",
+   "os/from-outside"
+  ]
+ },
+ {
+  "id": "os/power-on",
+  "title": "Booting",
+  "summary": "Firmware, boot loader, kernel, process 1, and then everything else.",
+  "decks": [
+   "power-on"
+  ],
+  "needs": [
+   "os/waiting",
+   "os/taking-back",
+   "os/table-entries",
+   "skills/operating-system"
+  ]
+ },
+ {
+  "id": "os/all-files",
+  "title": "Device files, /proc and /sys",
+  "summary": "Devices, processes and settings look like files, so every tool works with them.",
+  "decks": [
+   "all-files"
+  ],
+  "needs": [
+   "os/power-on",
+   "os/files-in-c"
+  ]
+ },
+ {
+  "id": "os/who-may",
+  "title": "Users, root and setuid",
+  "summary": "Every process belongs to a user. The kernel compares that with the file’s rights at open.",
+  "decks": [
+   "who-may"
+  ],
+  "needs": [
+   "os/all-files",
+   "skills/permission"
+  ]
+ },
+ {
+  "id": "os/containers",
+  "title": "Namespaces and cgroups",
+  "summary": "A container is a group of ordinary processes that see only part of the system and may use only part of it.",
+  "decks": [
+   "containers"
+  ],
+  "needs": [
+   "os/who-may",
+   "os/on-touch"
+  ]
+ },
+ {
+  "id": "os/machines-inside",
+  "title": "Virtual machines",
+  "summary": "A hypervisor shares one computer among several whole systems, each with its own kernel.",
+  "decks": [
+   "machines-inside"
+  ],
+  "needs": [
+   "os/containers",
+   "os/several"
+  ]
+ },
+ {
+  "id": "os/windows",
+  "title": "Windows and Linux compared",
+  "summary": "The same ideas with other names. And WSL is a real Linux in a small VM.",
+  "decks": [
+   "windows"
+  ],
+  "needs": [
+   "os/machines-inside",
+   "os/journal",
+   "skills/wsl"
+  ]
+ },
+ {
+  "id": "os/shell-words",
+  "title": "Splitting a line into words",
+  "summary": "A shell’s first step: one line of text becomes a list of addresses, one for each word.",
+  "decks": [
+   "shell-words"
+  ],
+  "needs": [
+   "os/from-outside",
+   "os/pipes"
+  ]
+ },
+ {
+  "id": "os/shell-run",
+  "title": "Running a command",
+  "summary": "fork, execvp, wait: the heart of every shell.",
+  "decks": [
+   "shell-run"
+  ],
+  "needs": [
+   "os/shell-words"
+  ]
+ },
+ {
+  "id": "os/shell-inside",
+  "title": "Built-in commands",
+  "summary": "cd has to change the shell itself, so no child can do it.",
+  "decks": [
+   "shell-inside"
+  ],
+  "needs": [
+   "os/shell-run"
+  ]
+ },
+ {
+  "id": "os/shell-redirect",
+  "title": "Redirecting in a shell",
+  "summary": "Between fork and exec, the child points 0 and 1 at files.",
+  "decks": [
+   "shell-redirect"
+  ],
+  "needs": [
+   "os/shell-inside",
+   "os/redirecting"
+  ]
+ },
+ {
+  "id": "os/shell-pipe",
+  "title": "Pipes in a shell",
+  "summary": "Two children, one pipe, and everyone closes the ends they don’t need.",
+  "decks": [
+   "shell-pipe"
+  ],
+  "needs": [
+   "os/shell-redirect",
+   "os/deadlock"
+  ]
+ },
+ {
+  "id": "os/shell-whole",
+  "title": "A whole shell",
+  "summary": "Decide from the outside in: && first, then |, then the single command.",
+  "decks": [
+   "shell-whole"
+  ],
+  "needs": [
+   "os/shell-pipe"
+  ]
+ },
+ {
+  "id": "os/own-heap",
+  "title": "Laying out a heap",
+  "summary": "Each piece begins with a header, and all sizes are rounded so that everything stands at a good address.",
+  "decks": [
+   "own-heap"
+  ],
+  "needs": [
+   "os/getting-lost",
+   "os/joining"
+  ]
+ },
+ {
+  "id": "os/own-malloc",
+  "title": "Writing malloc",
+  "summary": "Find the first gap that fits, cut it, take it off the list.",
+  "decks": [
+   "own-malloc"
+  ],
+  "needs": [
+   "os/own-heap",
+   "os/which-gap"
+  ]
+ },
+ {
+  "id": "os/own-free",
+  "title": "Writing free",
+  "summary": "Put the piece back in the order of addresses, and join it with its neighbours.",
+  "decks": [
+   "own-free"
+  ],
+  "needs": [
+   "os/own-malloc"
+  ]
+ },
+ {
+  "id": "os/own-tested",
+  "title": "Testing with random orders",
+  "summary": "Say what must always be true, check it after every step, and take thousands of random steps.",
+  "decks": [
+   "own-tested"
+  ],
+  "needs": [
+   "os/own-free",
+   "os/on-touch",
+   "algorithms/invariants"
   ]
  }
 ]

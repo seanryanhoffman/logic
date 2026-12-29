@@ -613,8 +613,8 @@ function checkCard(card: CardDef): string[] {
         card.tests.forEach((t, i) => {
           if (t.prints === undefined && t.exits === undefined && !t.leaves) e.push(`test ${i + 1} needs prints, exits or leaves`);
           for (const k of ['files', 'leaves'] as const) if (t[k] !== undefined && !Object.entries(t[k]).every(([n, v]) => text(n) && (typeof v === 'string' || (k === 'leaves' && v === null)))) e.push(`test ${i + 1}: ${k} must be names with their text`);
-          if (wrongRun(t, { out: '', err: '', code: 0, files: {} }) === null) e.push(`test ${i + 1}: a program that does nothing passes it`);
         });
+        if (card.tests.every((t) => wrongRun(t, { out: '', err: '', code: 0, files: {} }) === null)) e.push('a program that does nothing passes');
         break;
       case 'cout':
         if (!lines(card.program)) e.push('needs lines of C');
