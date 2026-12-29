@@ -140,6 +140,18 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M24 DETAILS
+
+*The language.* `src/sprig/` is a whole compiler for Sprig: `read.ts` (words and tree, with messages that say where and what), `check.ts` (names and worked-out types), `run.ts` (the interpreter that says what a program means), `stem.ts` (the stack machine), `totwig.ts` (down to Twig, the computer of Course 8), `window.ts` and `three.ts` (fewer steps, and names in registers), `heap.ts` (garbage), `spati.ts` (a second language, in Lojban, with the same tree). All five ways to run a program have to agree: `tests/sprig.test.ts` tries them on random programs, and `tests/spati.test.ts` puts random Spati programs before camxes.
+
+*New card kinds.* `sprig` (write a program, in Sprig or Spati), `stem` (write for the stack machine), `stack` (say what's on the stack), `brackets` (put them where the grammar does), `live` (which values are still needed), `share` (share out registers) and `heap` (what's garbage, and in which order things move). `cards.ts` judges them all.
+
+*The course.* `content/compilers/course.json`: 61 lessons and 358 cards in eleven units. The project is the compiler itself, in Python; its finished parts are in `content/python/files/` (`sprig_*.py`, `stem_*.py`, `twig_*.py`, `spati_*.py`), with forty test programs in `programs.json` (`scripts/build-sprig-files.mjs`). `tests/compilers-course-*.test.ts` run every program of the course.
+
+*The Lab.* A Compiler tab: Sprig, Spati or the stack machine, every stage of a program, and how many steps each way takes.
+
+*Loading.* Each course's content is a file of its own now (`vite.config.ts`), so an update only downloads the courses that changed.
+
 ## M22 DETAILS
 
 *C in the app.* `src/os/c.ts` writes the script that compiles and runs a C program on the practice Linux and reads back what happened: what it printed, how it ended, which line reached where it mustn't, and memory never given back. The compiler is Tiny C, now part of the sandbox image (`sandbox/`, image version 3); programs run as a user of their own, in a control group with little memory and few processes, with a time limit. `src/os/memory.ts` draws a program's variables as boxes, with the addresses it really had.

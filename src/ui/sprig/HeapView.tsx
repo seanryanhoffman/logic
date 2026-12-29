@@ -41,8 +41,9 @@ export function HeapView({ heap, picked = [], right, onPick, count, order }: { h
     const [ux, uy] = [(x2 - x1) / len, (y2 - y1) / len];
     const out = (extra: number) => Math.min(Math.abs(ux) > 0.01 ? (W / 2 + extra) / Math.abs(ux) : Infinity, Math.abs(uy) > 0.01 ? (H / 2 + extra) / Math.abs(uy) : Infinity);
     // Two arrows between the same things, and arrows along a row past other things, are bent.
-    const past = [...p.at.values()].some((q) => q !== b && q !== a && (() => { const [x, y] = mid(q); const t = ((x - x1) * ux + (y - y1) * uy); return t > 5 && t < len - 5 && Math.abs((x - x1) * uy - (y - y1) * ux) < H / 2; })());
-    const bend = past ? 34 : both ? 12 : 0;
+    const hits = (bend: number) => [...p.at.values()].some((q) => q !== b && q !== a && (() => { const [x, y] = mid(q); for (let i = 1; i < 20; i++) { const t = i / 20; const off = 2 * t * (1 - t) * bend; if (Math.abs(x1 + ux * len * t - uy * off - x) < W / 2 + 3 && Math.abs(y1 + uy * len * t + ux * off - y) < H / 2 + 3) return true; } return false; })());
+    const past = hits(0);
+    const bend = past ? ([34, -34, 60, -60].find((x) => !hits(x)) ?? 34) : both ? 12 : 0;
     const [s, e] = [out(0), out(7)];
     const [sx, sy, ex, ey] = [x1 + ux * s - uy * bend * 0.4, y1 + uy * s + ux * bend * 0.4, x2 - ux * e - uy * bend * 0.4, y2 - uy * e + ux * bend * 0.4];
     return bend ? `M ${sx} ${sy} Q ${(sx + ex) / 2 - uy * bend} ${(sy + ey) / 2 + ux * bend} ${ex} ${ey}` : `M ${sx} ${sy} L ${ex} ${ey}`;

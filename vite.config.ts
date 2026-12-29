@@ -32,6 +32,8 @@ export default defineConfig({
   // `npm run dev` in a GitHub Codespace is opened under an address of this kind (Course 9 has the learner do it).
   server: { allowedHosts: ['.app.github.dev'] },
   define: { __APP_VERSION__: JSON.stringify(pkg.version), __PYODIDE_VERSION__: JSON.stringify(pyodideVersion) },
+  // Every course is a file of its own: they load side by side, and an update only fetches those that changed.
+  build: { rolldownOptions: { output: { codeSplitting: { groups: [{ name: (id: string) => `course-${/content\/([\w-]+)\/course\.json/.exec(id)?.[1] ?? 'other'}`, test: /content\/[\w-]+\/course\.json/ }] } } } },
   plugins: [
     react(),
     pyodideFiles(),

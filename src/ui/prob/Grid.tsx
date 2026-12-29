@@ -8,7 +8,7 @@ export function Grid({ rows }: { rows: string[][] }) {
     <div className="table-wrap">
       <table className="truth grid">
         <thead><tr>{head!.map((h, i) => <th key={i}><Rich text={h} /></th>)}</tr></thead>
-        <tbody>{body.map((r, k) => <tr key={k}>{r.map((c, i) => (side && i === 0 ? <th key={i} scope="row"><Rich text={c} /></th> : <td key={i}><Rich text={c} /></td>))}</tr>)}</tbody>
+        <tbody>{body.map((r, k) => <tr key={k}>{r.map((c, i) => (side && i === 0 ? <th key={i} scope="row"><Rich text={c} /></th> : <td key={i} className={c.length > 26 ? 'long' : undefined}><Rich text={c} /></td>))}</tr>)}</tbody>
       </table>
     </div>
   );

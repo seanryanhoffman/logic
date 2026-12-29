@@ -51,7 +51,7 @@ export function TwigBoard({ text, given, show = [], lab }: { text: string; given
   const [says, setSays] = useState('');
   const [pace, setPace] = useState(500);
   const redraw = () => setBeat((n) => n + 1);
-  const usesKey = useMemo(() => /\bload\b.*\[\s*-1\s*\]/.test(text), [text]);
+  const usesKey = useMemo(() => /\bload\b.*\[\s*(r0\s*)?-\s*1\s*\]/.test(text), [text]);
   const usesScreen = show.includes('screen') || m.current.screen().some(Boolean);
   const list = useRef<HTMLOListElement>(null);
 

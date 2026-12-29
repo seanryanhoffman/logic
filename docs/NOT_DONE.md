@@ -42,7 +42,7 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 ## SMALL THINGS
 
-The app downloads about 26 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. Prolog (4 MB), Python (14 MB) and the practice Linux computer (9 MB) and the proof assistant AnTT (13 MB) are fetched the first time you use them, and work offline after that. ProbLog uses Python too; WebPPL is under 1 MB. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
+The app downloads about 32 MB in the background on the first visit, mostly the Lojban voice, so it can work offline; do that first visit on Wi-Fi. Prolog (4 MB), Python (14 MB) and the practice Linux computer (9 MB) and the proof assistant AnTT (13 MB) are fetched the first time you use them, and work offline after that. ProbLog uses Python too; WebPPL is under 1 MB. The whole review history is replayed at every start, which will need a shortcut after some tens of thousands of reviews. The Lab doesn't keep what you typed between visits, and a half-written proof is lost if you leave the session.
 
 ## WHAT I'D DO FOR VERSION 2
 

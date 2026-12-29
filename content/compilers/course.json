@@ -7520,7 +7520,7 @@
      "h": "If there aren’t enough"
     },
     "If only dots with many lines are left, take out one of them and hope. When it’s put back, there may still be a colour free by luck. If not, this name has to live in memory, in a slot on the stack, as all of them did before. That’s called *spilling*. The compiler takes one that’s seldom used, and not in the innermost loop.",
-    "How much does it bring? Our compiler gives the names of each function registers in this way:",
+    "How much does it bring? The app’s compiler gives the names of each function registers in this way:",
     {
      "grid": [
       [
@@ -8106,6 +8106,8 @@
     "`value` is the interpreter. Then the machine. `act` does one instruction. The stack is a list, and its head is the top. `run` does one instruction after another.",
     {
      "code": [
+      "data Instr : Type 0 where",
+      "  push : ℕ → Instr",
       "  add : Instr",
       "  mul : Instr",
       "abbrev act : Instr → List ℕ → List ℕ",
@@ -10234,7 +10236,7 @@
      ],
      "out": "RESUME\nLOAD_FAST_BORROW_LOAD_FAST_BORROW w, h\nBINARY_OP *\nLOAD_SMALL_INT\nBINARY_OP +\nRETURN_VALUE"
     },
-    "You can read that by now: put w and h on the stack, multiply, put a 1 on, add, return. Some instructions do two things at once, because they often stand together. That’s a small window.",
+    "You can read that by now: put w and h on the stack, multiply, put a 1 on, add, return. The names are long, but `LOAD` always means “put on the stack”. The first of them loads two names at once, because two loads so often stand together: a small window found the pair. `BORROW` means that the garbage collector needn’t count this one, and `RESUME` is only a place where the machine looks whether somebody wants to interrupt.",
     {
      "h": "One middle for all"
     },
@@ -10247,7 +10249,7 @@
       ],
       [
        "words, tree, names and types",
-       "the same, but with a thousand pages of rules"
+       "the same, but with hundreds of pages of rules"
       ],
       [
        "Stem or three-address code",
@@ -11333,7 +11335,7 @@
       "    .i py binxo li py su'i pa",
       "    .i ko ciska lo mokca be li py su'i pa ce'o li pamu",
       "  tu'u",
-      "  .i li no goi dy .i ca'o lo nu li dy mleca li vonono zo'u tu'e dy binxo li dy su'i pa tu'u",
+      "  .i li no goi dy .i ca'o lo nu li dy mleca li xanono zo'u tu'e dy binxo li dy su'i pa tu'u",
       "  .i ko vimcu lo mokca be li xy ce'o li ny",
       "  .i ny binxo li ny su'i pa",
       "  .i va'o lo nu li ny du li pamu zo'u tu'e",
@@ -11388,7 +11390,7 @@
       ]
      ]
     },
-    "Two things are typical. The program *waits* by counting to 400 and doing nothing. On real computers a clock is there for that, since otherwise the game would run faster on a faster machine. In the eighties that really happened: old games were unplayable on new computers.",
+    "Two things are typical. The program *waits* by counting to 600 and doing nothing. On real computers a clock is there for that, since otherwise the game would run faster on a faster machine. In the eighties that really happened: old games were unplayable on new computers.",
     "And the next dot comes from `xy pi'i mu su'i zy su'i ci`, with the remainder by 16. That looks random but isn’t, as you know from Course 4. Read it from left to right, as Lojban does: five times x, plus the score, plus 3.",
     {
      "h": "Seven layers"
@@ -11515,7 +11517,7 @@
     {
      "id": "compilers/game/wait",
      "kind": "choice",
-     "prompt": "The game waits by counting to 400. What’s the trouble with that?",
+     "prompt": "The game waits by counting to 600. What’s the trouble with that?",
      "choices": [
       "On a machine that’s twice as fast, or with a better compiler, the game runs faster too.",
       "Counting makes the numbers too big.",

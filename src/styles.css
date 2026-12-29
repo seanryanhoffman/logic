@@ -484,6 +484,7 @@ pre.commands.py { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
 table.truth.chances td:last-child { padding: 3px 0.55rem; }
 table.truth.grid th { color: var(--ink2); white-space: normal; }
 table.truth.grid tbody th { text-align: left; }
+table.truth.grid td.long { white-space: normal; min-width: 11rem; }
 .matters tr.on th button { color: var(--ink); }
 .matters { margin: 10px 0; }
 .matters tbody th button { text-align: left; }
@@ -976,6 +977,9 @@ ul.asks li + li { margin-top: 3px; }
 .row-taps > :first-child { flex: 0 0 5.6rem; }
 .row-taps > .name { flex-basis: 3.2rem; }
 .row-taps .taps { flex: 1; margin: 0; }
+.row-taps .taps button.on { color: var(--ink); border-color: var(--accent); background: rgba(90, 170, 232, 0.22); box-shadow: inset 0 0 0 1px var(--accent); }
+.front + .twig-program, .front + form > .twig-program { margin-top: 12px; }
+pre.commands.py.wrap { white-space: pre-wrap; overflow-wrap: break-word; }
 .heap-svg { display: block; }
 .heap-svg .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
 .heap-svg marker path { fill: var(--muted); }

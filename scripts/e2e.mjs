@@ -1872,6 +1872,147 @@ section('Rattle (phone)', async () => {
   await c.close();
 });
 
+section('Compilers (phone)', async () => {
+  const ids = ['tour/bigger-digit', 'strength/plus-times', 'stack/calc', 'stack/trace-1', 'still-needed/line-1', 'sharing/share-1', 'garbage/swept-1', 'numbers-in-words/formula'].map((x) => `compilers/${x}`);
+  const { c, p } = await seededPhone('compilers', ids, scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await c.setOffline(true);
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).first().click();
+  const right = () => feedback.getByText(/Right\./).first().waitFor({ timeout: 30_000 });
+  const next = async () => { await p.getByRole('button', { name: /Good|Hard|Again/ }).first().click(); await p.waitForTimeout(150); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+  const cards = JSON.parse(readFileSync('content/compilers/course.json', 'utf8')).decks.flatMap((d) => d.cards);
+  const cardOf = (id) => cards.find((k) => k.id === `compilers/${id}`);
+
+  // A program in Sprig: one that doesn't read, one that does something else, a right one.
+  const sprig = cardOf('tour/bigger-digit');
+  await p.getByTestId('sprig-input').waitFor();
+  await p.getByTestId('sprig-input').fill('print(1');
+  await press('Run the tests');
+  await p.getByTestId('program-notes').waitFor();
+  await p.getByTestId('sprig-input').fill(sprig.others[0].join('\n'));
+  await press('Run the tests');
+  await p.getByText('It should give').waitFor();
+  await shot(p, '158-sprig-card-phone');
+  await fits('a program in Sprig that does something else');
+  await p.getByTestId('sprig-input').fill(sprig.solution.join('\n'));
+  await press('Run the tests');
+  await right();
+  await next();
+
+  // Brackets where the grammar puts them.
+  const brackets = p.getByTestId('brackets-input');
+  await brackets.fill('(1 + 2) * 3 - 4');
+  await press('Check');
+  await problem.waitFor();
+  await brackets.fill('(1 + (2 * 3)) - 4');
+  await press('Check');
+  await right();
+  await shot(p, '159-brackets-phone');
+  await fits('an expression with its tree');
+  await next();
+
+  // What's on the stack after each line; then write for the machine, and step through it.
+  await p.getByTestId('stack-2').waitFor();
+  await p.getByTestId('stack-2').fill('4 10');
+  await press('Check');
+  await problem.getByText(/other way round/).waitFor();
+  for (const [line, stack] of [[2, '10 4'], [3, '6'], [5, '18']]) await p.getByTestId(`stack-${line}`).fill(stack);
+  await press('Check');
+  await right();
+  await shot(p, '160-stack-card-phone');
+  await fits('what’s on the stack');
+  await next();
+  await p.getByTestId('stem-input').fill('push 1\nprint');
+  await press('Check');
+  await problem.waitFor();
+  await p.getByTestId('stem-input').fill(cardOf('stack/calc').solution.join('\n'));
+  await press('Check');
+  await right();
+  for (let i = 0; i < 5; i++) await press('Step');
+  await shot(p, '161-stem-card-phone');
+  await fits('the stack machine');
+  await next();
+
+  // What's still needed, registers, and garbage: wrong first, then right.
+  await p.locator('[data-live="2.c"]').click();
+  await press('Check');
+  await problem.getByText(/isn’t needed/).waitFor();
+  await p.locator('[data-live="2.c"]').click();
+  for (const x of ['2.a', '2.b', '3.c', '4.a']) await p.locator(`[data-live="${x}"]`).click();
+  await shot(p, '162-live-card-phone');
+  await fits('names to tap');
+  await press('Check');
+  await right();
+  await next();
+  for (const x of ['a.r1', 'b.r1', 'c.r1', 'd.r1']) await p.locator(`[data-share="${x}"]`).click();
+  await press('Check');
+  await problem.getByText(/can’t share/).waitFor();
+  await p.locator('[data-share="c.r2"]').click();
+  await shot(p, '163-share-card-phone');
+  await fits('registers to share out');
+  await press('Check');
+  await right();
+  await next();
+  await p.locator('[data-thing="B"]').click();
+  await press('Check');
+  await problem.getByText(/can still get at/).waitFor();
+  for (const x of ['B', 'D', 'E']) await p.locator(`[data-thing="${x}"]`).click();
+  await press('Check');
+  await right();
+  await shot(p, '164-heap-card-phone');
+  await fits('a picture of memory');
+  await next();
+
+  // The same language in Lojban.
+  const spati = cardOf('numbers-in-words/formula');
+  await p.getByTestId('sprig-input').fill(spati.others[0].join('\n'));
+  await press('Run the tests');
+  await p.getByText('It should give').waitFor();
+  await p.getByTestId('sprig-input').fill(spati.solution.join('\n'));
+  await press('Run the tests');
+  await right();
+  await shot(p, '165-spati-card-phone');
+  await fits('a program in Spati');
+  check(true, 'all card kinds of Course 16 tell wrong from right, offline');
+  await p.getByRole('button', { name: /Hard/ }).first().click();
+  await p.waitForTimeout(200);
+
+  // The Lab: a program through all its stages down to Twig, how many steps each way takes, then Spati and the stack machine.
+  await p.goto(URL);
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Compiler', exact: true }).click();
+  await p.getByTestId('sprig-input').fill('print(6 * 7);');
+  await press('Run');
+  await p.getByTestId('sprig-out').getByText('42').waitFor();
+  await press('How many steps?');
+  await p.getByTestId('compare').waitFor();
+  for (const stage of ['Tree', 'Stack machine', 'Twig', 'Small window', 'Names', 'Fast Twig']) { await p.getByRole('tablist', { name: 'Stages' }).getByRole('tab', { name: stage, exact: true }).click(); await fits(`the Lab’s compiler at “${stage}”`); }
+  await p.getByTestId('twig').getByRole('button', { name: 'Run', exact: true }).click();
+  await p.getByTestId('twig-text').getByText('42').waitFor();
+  await shot(p, '166-lab-compiler-phone');
+  await p.getByRole('tab', { name: 'Spati', exact: true }).click();
+  await p.getByRole('button', { name: 'A line of dots', exact: true }).click();
+  await press('Run');
+  await p.getByTestId('twig-screen').first().waitFor();
+  await shot(p, '167-lab-spati-phone');
+  await fits('the Lab with Spati');
+  // A program that asks for a key gets keys to touch, though its machine code writes the place of the key as [r0 - 1].
+  await p.getByTestId('sprig-input').fill("ko ciska li mo'e lo batke");
+  await press('Run');
+  await p.getByRole('tablist', { name: 'Stages' }).getByRole('tab', { name: 'Fast Twig', exact: true }).click();
+  await p.getByTestId('twig').getByRole('button', { name: 'Left', exact: true }).waitFor();
+  await p.getByRole('tablist', { name: 'Parts' }).getByRole('tab', { name: 'Stack machine', exact: true }).click();
+  await press('To the end');
+  await p.getByTestId('stem-out').getByText('42').waitFor();
+  check(true, 'the Lab compiles Sprig and Spati down to Twig and runs the stack machine, offline');
+  await c.close();
+});
+
 section('Operating systems (phone)', async () => {
   const { c, p } = await seededPhone('os', ['cutting-in/rr-two', 'not-a-place/fork-address', 'pages/page-1', 'full/fifo-1', 'races/lose-one', 'locks/count-lock', 'finding/read-top', 'own-heap/round'].map((x) => `os/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);
