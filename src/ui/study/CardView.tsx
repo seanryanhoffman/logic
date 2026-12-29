@@ -70,6 +70,15 @@ const TypeofView = lazy(() => hol().then((m) => ({ default: m.TypeofView })));
 const HolView = lazy(() => hol().then((m) => ({ default: m.HolView })));
 const HolProofView = lazy(() => hol().then((m) => ({ default: m.HolProofView })));
 const AnttView = lazy(() => hol().then((m) => ({ default: m.AnttView })));
+const osCards = () => import('./OsCards');
+const CView = lazy(() => osCards().then((m) => ({ default: m.CView })));
+const CoutView = lazy(() => osCards().then((m) => ({ default: m.CoutView })));
+const ScheduleView = lazy(() => osCards().then((m) => ({ default: m.ScheduleView })));
+const TranslateView = lazy(() => osCards().then((m) => ({ default: m.TranslateView })));
+const EvictView = lazy(() => osCards().then((m) => ({ default: m.EvictView })));
+const RaceView = lazy(() => osCards().then((m) => ({ default: m.RaceView })));
+const SyncView = lazy(() => osCards().then((m) => ({ default: m.SyncView })));
+const DiskCardView = lazy(() => osCards().then((m) => ({ default: m.DiskCardView })));
 const prob = () => import('./ProbCards');
 const TapView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.TapView })));
 const GrowthView = lazy(() => import('./AlgorithmCards').then((m) => ({ default: m.GrowthView })));
@@ -245,6 +254,22 @@ function Body(props: Props) {
       return <Suspense fallback={null}><HolProofView {...props} card={card} /></Suspense>;
     case 'antt':
       return <Suspense fallback={null}><AnttView {...props} card={card} /></Suspense>;
+    case 'c':
+      return <Suspense fallback={null}><CView {...props} card={card} /></Suspense>;
+    case 'cout':
+      return <Suspense fallback={null}><CoutView {...props} card={card} /></Suspense>;
+    case 'schedule':
+      return <Suspense fallback={null}><ScheduleView {...props} card={card} /></Suspense>;
+    case 'translate':
+      return <Suspense fallback={null}><TranslateView {...props} card={card} /></Suspense>;
+    case 'evict':
+      return <Suspense fallback={null}><EvictView {...props} card={card} /></Suspense>;
+    case 'race':
+      return <Suspense fallback={null}><RaceView {...props} card={card} /></Suspense>;
+    case 'sync':
+      return <Suspense fallback={null}><SyncView {...props} card={card} /></Suspense>;
+    case 'disk':
+      return <Suspense fallback={null}><DiskCardView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

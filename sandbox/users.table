@@ -1,1 +1,2 @@
 learner -1 learner -1 =learner /home/learner /bin/bash - Sandbox learner
+runner -1 runner -1 ! - /bin/sh - Runs the C programs from cards

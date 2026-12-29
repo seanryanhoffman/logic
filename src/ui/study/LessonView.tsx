@@ -39,6 +39,7 @@ const LessonTerm = lazy(() => hol().then((m) => ({ default: m.LessonTerm })));
 const LessonHol = lazy(() => hol().then((m) => ({ default: m.LessonHol })));
 const LessonHolProof = lazy(() => hol().then((m) => ({ default: m.LessonHolProof })));
 const LessonAntt = lazy(() => hol().then((m) => ({ default: m.LessonAntt })));
+const LessonOs = lazy(() => import('../os/Lesson').then((m) => ({ default: m.LessonOs })));
 const LessonModel = lazy(() => import('../prob/Models').then((m) => ({ default: m.LessonModel })));
 
 /** A deck's lesson: short explanation and worked examples, read before its cards. */
@@ -168,6 +169,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}>{'lambda' in b ? <LessonLambda {...b} /> : 'term' in b ? <LessonTerm {...b} /> : 'hol' in b ? <LessonHol {...b} /> : 'holproof' in b ? <LessonHolProof {...b} /> : <LessonAntt {...b} />}</Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('c' in b || 'memory' in b || 'plan' in b || 'space' in b || 'visits' in b || 'threads' in b || 'disk' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}><LessonOs b={b} /></Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

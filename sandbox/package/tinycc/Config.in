@@ -1,0 +1,8 @@
+config BR2_PACKAGE_TINYCC
+	bool "tinycc"
+	depends on BR2_i386 && BR2_TOOLCHAIN_USES_MUSL
+	help
+	  The Tiny C Compiler, so the sandbox can compile and run C
+	  programs. trim.sh adds the C library's headers.
+
+	  https://bellard.org/tcc/

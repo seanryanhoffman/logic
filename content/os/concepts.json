@@ -1,0 +1,97 @@
+[
+ {
+  "id": "os/addresses",
+  "title": "Addresses and pointers",
+  "summary": "Every variable stands at an address. `&x` is the address of x, `*p` is what stands at the address p.",
+  "decks": [
+   "addresses"
+  ],
+  "needs": [
+   "os/functions-c",
+   "computers/memory-use",
+   "computers/hex"
+  ]
+ },
+ {
+  "id": "os/arrays-memory",
+  "title": "Arrays in memory",
+  "summary": "An array is a row without gaps, and `a[i]` means: the thing i places after the address a.",
+  "decks": [
+   "arrays-memory"
+  ],
+  "needs": [
+   "os/addresses",
+   "os/text-bytes"
+  ]
+ },
+ {
+  "id": "os/handing-over",
+  "title": "Changing something from inside a function",
+  "summary": "A function can change your variable if you hand it the address.",
+  "decks": [
+   "handing-over"
+  ],
+  "needs": [
+   "os/arrays-memory"
+  ]
+ },
+ {
+  "id": "os/structs",
+  "title": "Structs",
+  "summary": "A struct is several variables side by side under one name. `p->x` is the part x of the struct p points at.",
+  "decks": [
+   "structs"
+  ],
+  "needs": [
+   "os/handing-over",
+   "python/dataclasses"
+  ]
+ },
+ {
+  "id": "os/the-stack",
+  "title": "The stack in C",
+  "summary": "Local variables stand on the stack, and disappear when their function ends.",
+  "decks": [
+   "the-stack"
+  ],
+  "needs": [
+   "os/structs",
+   "computers/stack-use"
+  ]
+ },
+ {
+  "id": "os/the-heap",
+  "title": "malloc and free",
+  "summary": "`malloc` gives you memory that stays until you give it back with `free`.",
+  "decks": [
+   "the-heap"
+  ],
+  "needs": [
+   "os/the-stack"
+  ]
+ },
+ {
+  "id": "os/linked-list",
+  "title": "A linked list in C",
+  "summary": "Each piece holds a value and the address of the next. The last one holds NULL.",
+  "decks": [
+   "linked-list"
+  ],
+  "needs": [
+   "os/the-heap",
+   "algorithms/linked"
+  ]
+ },
+ {
+  "id": "os/five-mistakes",
+  "title": "Memory mistakes",
+  "summary": "Past the end, used after free, freed twice, never freed, never set: what C lets you do.",
+  "decks": [
+   "five-mistakes"
+  ],
+  "needs": [
+   "os/linked-list",
+   "os/compiler-says"
+  ]
+ }
+]

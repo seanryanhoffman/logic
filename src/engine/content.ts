@@ -19,6 +19,11 @@ import { splitCondition } from '../prob/worlds';
 import { argumentClauses, buildErrors, expressErrors, isSetFact, namedSets, refutation, resolveErrors, setErrors, stepsErrors } from '../meta/cards';
 import { evaluate as setValue, wrong as setWrong } from '../meta/sets';
 import { trueOf } from '../logic/arithmetic';
+import { diskErrors, evictErrors, raceErrors, scheduleErrors, syncErrors, translateErrors, wrongRun } from '../os/cards';
+import { copyOf, format, halfway, perform } from '../os/disk';
+import { translate, visits } from '../os/pages';
+import { run as runPlan } from '../os/sched';
+import { explore, program as threadProgram } from '../os/threads';
 import { askedErrors, belongsErrors, deriveErrors, exampleErrors, langErrors, pumpErrors, walkErrors } from '../automata/langs';
 import type { SqlTable } from '../sql/engine';
 import { isPlace } from '../chips/judge';
@@ -173,6 +178,14 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('holproof' in b) return at(!lines(b.holproof) ? ['needs a proof'] : tried(() => { for (const x of holProofErrors(b.holproof, undefined, b.types)) throw new Error(x); }));
     if ('hol' in b) return at(tried(() => { prepare([parseTerm(b.hol, true)], envOf(b.types)); }));
     if ('antt' in b) return at([...(lines(b.antt) ? [] : ['needs lines of AnTT']), ...(b.folded === undefined || lines(b.folded) ? [] : ['folded must be lines of AnTT']), ...(b.says === undefined || lines(b.says) ? [] : ['says must be a list'])]);
+    // Course 14. What C programs print, and pictures of their memory, are tried in tests/os-course-*.test.ts.
+    if ('c' in b) return at([...(lines(b.c) ? [] : ['needs lines of C']), ...(b.files && !fileList(b.files) ? ['files must be names with their text'] : []), ...(b.out === undefined && !b.varies && !b.bad ? ['say what it prints (out), or that it varies'] : [])]);
+    if ('memory' in b) return at(lines(b.memory) && Array.isArray(b.boxes) && b.boxes.length ? [] : ['needs lines of C with a //@ line, and the boxes it makes']);
+    if ('plan' in b) return at(tried(() => { for (const rule of b.rules ?? [b.plan.rule]) if (runPlan({ ...b.plan, rule }).length > 30) throw new Error('takes more than 30 units'); }));
+    if ('space' in b) return at(tried(() => { translate(b.space, b.address, b.access); }));
+    if ('visits' in b) return at(!lines(b.visits) ? ['needs the pages that are used'] : tried(() => { for (const r of b.rules ?? [b.rule]) visits(b.visits, b.frames, r); }));
+    if ('threads' in b) return at(tried(() => { const t = explore(threadProgram({ shared: b.shared, threads: b.threads }), { ends: b.ends, always: b.always }).trouble; if (t?.k === 'error' || t?.k === 'toomany') throw new Error(t.k === 'error' ? t.message : 'too many orders to try'); }));
+    if ('disk' in b) return at(tried(() => { const d = format(b.disk); for (const w of b.works) { const c = copyOf(d); perform(c, w); } if (b.arrived) halfway(d, b.works[0]!, b.arrived); }));
     if ('table' in b) {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;
@@ -591,6 +604,35 @@ function checkCard(card: CardDef): string[] {
         if (!lines(card.wants) || !card.wants.every((w) => /^\S+ : \S/.test(w))) e.push('wants must be names with their types, such as "f : ℕ → ℕ"');
         if (card.without !== undefined && !lines(card.without)) e.push('without must be words');
         break;
+      // Course 14: C is compiled and run in tests/os-course-*.test.ts; the rest is worked out here.
+      case 'c':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        if (!lines(card.solution)) e.push('the solution must be lines of C');
+        for (const k of ['given', 'after', 'starter'] as const) if (card[k] !== undefined && !lines(card[k])) e.push(`${k} must be lines of C`);
+        if (!Array.isArray(card.tests) || !card.tests.length) { e.push('needs tests'); break; }
+        card.tests.forEach((t, i) => {
+          if (t.prints === undefined && t.exits === undefined && !t.leaves) e.push(`test ${i + 1} needs prints, exits or leaves`);
+          for (const k of ['files', 'leaves'] as const) if (t[k] !== undefined && !Object.entries(t[k]).every(([n, v]) => text(n) && (typeof v === 'string' || (k === 'leaves' && v === null)))) e.push(`test ${i + 1}: ${k} must be names with their text`);
+          if (wrongRun(t, { out: '', err: '', code: 0, files: {} }) === null) e.push(`test ${i + 1}: a program that does nothing passes it`);
+        });
+        break;
+      case 'cout':
+        if (!lines(card.program)) e.push('needs lines of C');
+        if (typeof card.answer !== 'string' || !card.answer.trim()) e.push('needs an answer');
+        if (card.choices && (card.choices.length < 2 || !card.choices.every(text) || new Set(card.choices).size !== card.choices.length || !card.choices.includes(card.answer))) e.push('choices must differ and include the answer');
+        break;
+      case 'schedule': e.push(...tried(() => { for (const x of scheduleErrors(card)) throw new Error(x); })); break;
+      case 'translate': e.push(...tried(() => { for (const x of translateErrors(card)) throw new Error(x); })); break;
+      case 'evict': e.push(...tried(() => { for (const x of evictErrors(card)) throw new Error(x); })); break;
+      case 'race':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...tried(() => { for (const x of raceErrors(card)) throw new Error(x); }));
+        break;
+      case 'sync':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...tried(() => { for (const x of syncErrors(card)) throw new Error(x); }));
+        break;
+      case 'disk': e.push(...tried(() => { for (const x of diskErrors(card)) throw new Error(x); })); break;
       case 'worlds':
         e.push(...worldsCardErrors(card));
         break;

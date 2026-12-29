@@ -3,6 +3,11 @@ import type { Network } from '../prob/network';
 import type { SqlTable } from '../sql/engine';
 import type { Asked, Lang, MachineForm, Need } from '../automata/langs';
 import type { Tongue } from '../logic/parse';
+import type { Files, Place, Work } from '../os/disk';
+import type { Box } from '../os/memory';
+import type { Access, Replace, Space } from '../os/pages';
+import type { Plan, Rule } from '../os/sched';
+import type { Shared } from '../os/threads';
 import type { TreeSystem } from '../modal/tree';
 import type { Values } from '../modal/values';
 import type { System, WorldsDef } from '../modal/worlds';
@@ -33,7 +38,7 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt', 'c', 'cout', 'schedule', 'translate', 'evict', 'race', 'sync', 'disk'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -967,6 +972,115 @@ export interface AnttCard extends CardBase {
   explain?: string;
 }
 
+// Cards of the course on operating systems (src/os/).
+
+export interface CTest {
+  args?: string[];
+  input?: string;
+  files?: Record<string, string>;
+  /** What it has to print; spaces at the ends of lines don't count. */
+  prints?: string;
+  /** What `main` gives back. */
+  exits?: number;
+  /** Files it has to leave behind, or not (null). */
+  leaves?: Record<string, string | null>;
+  /** What's said when only this test fails. */
+  says?: string;
+}
+/** Write C. It's compiled and run in the practice Linux. */
+export interface CCard extends CardBase {
+  kind: 'c';
+  prompt: string;
+  /** Lines above and below the learner's that can't be changed; the ones below usually try out a function. */
+  given?: string[];
+  after?: string[];
+  starter?: string[];
+  solution: string[];
+  tests: CTest[];
+  /** Runs with every step into memory watched; what isn't given back counts as a mistake too. */
+  watched?: true;
+  /** Words that may not be used. */
+  without?: string[];
+  hint?: string;
+  explain?: string;
+}
+/** Say what a C program prints. */
+export interface CoutCard extends CardBase {
+  kind: 'cout';
+  prompt?: string;
+  program: string[];
+  args?: string[];
+  input?: string;
+  answer: string;
+  /** Pick instead of write. */
+  choices?: string[];
+  explain?: string;
+}
+/** Say who gets the processor when. */
+export interface ScheduleCard extends CardBase {
+  kind: 'schedule';
+  prompt?: string;
+  plan: Plan;
+  explain?: string;
+}
+/** Turn a program's address into a place in memory, or say that there's none. */
+export interface TranslateCard extends CardBase {
+  kind: 'translate';
+  prompt?: string;
+  space: Space;
+  address: number;
+  access?: Access;
+  /** How addresses are written. */
+  show?: 'hex' | 'bin';
+  explain?: string;
+}
+/** Go through the pages a program uses, and say which one has to go each time. */
+export interface EvictCard extends CardBase {
+  kind: 'evict';
+  prompt?: string;
+  trace: string[];
+  frames: number;
+  rule: Replace;
+  explain?: string;
+}
+/** Find an order of the threads' steps in which something goes wrong. */
+export interface RaceCard extends CardBase {
+  kind: 'race';
+  prompt: string;
+  shared: Shared;
+  threads: Record<string, string[]>;
+  /** A fact that has to be true at the end, or that nobody can go on, or that two are inside at once. */
+  aim: { end: string } | { stuck: true } | { crowd: true };
+  explain?: string;
+}
+/** Write threads' steps that go right in every order. */
+export interface SyncCard extends CardBase {
+  kind: 'sync';
+  prompt: string;
+  shared: Shared;
+  threads: Record<string, string[]>;
+  /** The threads the learner may change; all, if it doesn't say. */
+  edit?: string[];
+  ends?: string[];
+  always?: string[];
+  /** Lines that have to stay. */
+  keep?: string[];
+  solution: Record<string, string[]>;
+  hint?: string;
+  explain?: string;
+}
+/** Say which blocks of a disk something reads (in order) or writes, or what's wrong after a power cut. */
+export interface DiskCard extends CardBase {
+  kind: 'disk';
+  prompt?: string;
+  files: Files;
+  work: Work;
+  ask: 'reads' | 'writes' | 'wrong';
+  /** For `wrong`: the writes that arrived before the power went. */
+  arrived?: Place[];
+  explain?: string;
+}
+
 /** Write a web page, or part of one; every test opens it afresh and tries it. */
 export interface PageCard extends CardBase {
   kind: 'page';
@@ -1046,7 +1160,15 @@ export type CardDef =
   | TypeofCard
   | HolCard
   | HolProofCard
-  | AnttCard;
+  | AnttCard
+  | CCard
+  | CoutCard
+  | ScheduleCard
+  | TranslateCard
+  | EvictCard
+  | RaceCard
+  | SyncCard
+  | DiskCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -1116,6 +1238,19 @@ export type LessonBlock =
   | { holproof: string[]; types?: Record<string, string>; note?: string }
   /** An AnTT file, which the learner can change and check. `folded` runs above it. `says`: what AnTT answers, or a part of it. */
   | { antt: string[]; folded?: string[]; says?: string[]; note?: string }
+  /** A C program with what it prints. `varies`: not the same every time. `bad`: it isn't built, or it ends badly, on purpose. */
+  | { c: string[]; args?: string[]; input?: string; files?: Record<string, string>; watched?: true; out?: string; varies?: true; bad?: true; note?: string }
+  /** What stands in memory when a C program gets to its `//@` lines, which name what's shown (src/os/memory.ts). */
+  | { memory: string[]; boxes: Box[]; note?: string }
+  /** The same jobs under one rule or several. */
+  | { plan: Plan; rules?: Rule[]; note?: string }
+  /** An address taken apart and looked up; the learner can try others. */
+  | { space: Space; address: number; access?: Access; show?: 'hex' | 'bin'; note?: string }
+  | { visits: string[]; frames: number; rule: Replace; rules?: Replace[]; note?: string }
+  /** Threads that can be run a step at a time, and in every order. */
+  | { threads: Record<string, string[]>; shared: Shared; ends?: string[]; always?: string[]; note?: string }
+  /** A small disk, and what each piece of work touches. */
+  | { disk: Files; works: Work[]; arrived?: Place[]; note?: string }
   /** A small table; the first row is the headings. */
   | { grid: string[][]; note?: string }
   /** A sum with what it comes to, worked out by the app. */

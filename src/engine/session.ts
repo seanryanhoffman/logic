@@ -73,6 +73,7 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   sql: { review: 60, first: 120 }, rows: { review: 25, first: 50 }, result: { review: 20, first: 40 },
   chip: { review: 75, first: 150 }, wires: { review: 20, first: 40 }, bits: { review: 20, first: 35 }, asm: { review: 90, first: 180 }, trace: { review: 40, first: 60 },
   reduce: { review: 30, first: 60 }, lambda: { review: 60, first: 120 }, typeof: { review: 25, first: 50 }, hol: { review: 45, first: 90 }, holproof: { review: 150, first: 300 }, antt: { review: 100, first: 210 },
+  c: { review: 90, first: 180 }, cout: { review: 25, first: 50 }, schedule: { review: 45, first: 80 }, translate: { review: 40, first: 70 }, evict: { review: 40, first: 75 }, race: { review: 45, first: 80 }, sync: { review: 100, first: 200 }, disk: { review: 40, first: 75 },
   language: { review: 75, first: 150 }, walk: { review: 25, first: 45 }, belongs: { review: 20, first: 40 }, derive: { review: 45, first: 80 }, example: { review: 30, first: 60 }, pump: { review: 45, first: 90 },
   worlds: { review: 25, first: 45 }, kripke: { review: 60, first: 120 }, tree: { review: 60, first: 100 }, values: { review: 50, first: 90 },
   set: { review: 30, first: 60 }, build: { review: 60, first: 120 }, express: { review: 60, first: 120 }, resolve: { review: 45, first: 90 }, steps: { review: 60, first: 100 },

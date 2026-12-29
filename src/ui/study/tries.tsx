@@ -37,7 +37,7 @@ export function Actions({ t, onCheck, label = 'Check', hint, disabled }: { t: Re
         {hint && !open && <button type="button" className="link" onClick={() => setOpen(true)}>Hint</button>}
         <button type="button" className="link" onClick={t.giveUp}>Show the answer</button>
       </div>
-      {t.says && <p className="hint" role="status" data-testid="test-problem">{t.says}</p>}
+      {t.says && <p className="hint" role="status" data-testid="test-problem">{t.says.includes('`') ? <Rich text={t.says} /> : t.says}</p>}
       {open && hint && <p className="hint"><Rich text={hint} /></p>}
     </>
   );

@@ -3,6 +3,19 @@
 # same program under another name) and drops what the sandbox can't use: servers, mail, network
 # helpers and the scripts that need Perl or Python.
 set -eu
+HERE=$(dirname "$0")
+# The C compiler's other half: the C library's headers (headers.txt names them) and start files, which
+# Buildroot takes out of a finished system, and empty libraries for old habits such as -lpthread.
+TCC=$(ls -d "$BUILD_DIR"/tinycc-*)
+mkdir -p "$1/usr/include" "$1/usr/lib/tcc/include"
+while read -r name; do cp -r "$STAGING_DIR/usr/include/$name" "$1/usr/include/"; done < "$HERE/headers.txt"
+cp "$STAGING_DIR/lib/crt1.o" "$STAGING_DIR/lib/crti.o" "$STAGING_DIR/lib/crtn.o" "$1/usr/lib/"
+cp "$TCC/libtcc1.a" "$TCC/lib/runmain.o" "$TCC/lib/bt-exe.o" "$TCC/lib/bt-log.o" "$TCC/lib/bcheck.o" "$1/usr/lib/tcc/"
+cp "$TCC"/include/*.h "$1/usr/lib/tcc/include/"
+for name in m dl pthread rt; do cp "$STAGING_DIR/lib/lib$name.a" "$1/usr/lib/"; done
+# Libraries that nothing here uses.
+for name in libstdc++ libgomp libatomic libform libmenu libpanel; do rm -f "$1/usr/lib/$name."* "$1/lib/$name."*; done
+
 CORE=$1/usr/libexec/git-core
 [ -d "$CORE" ] || exit 0
 for f in "$CORE"/*; do

@@ -1,0 +1,1944 @@
+{
+ "id": "os",
+ "title": "Operating systems",
+ "order": 14,
+ "units": [
+  {
+   "n": 1,
+   "title": "Memory in your hands"
+  }
+ ],
+ "source": "Written for this app with an AI’s help. The order of topics follows Operating Systems: Three Easy Pieces by Remzi and Andrea Arpaci-Dusseau, which is free to read at ostep.org; nothing is copied from it, and each unit names the chapters to read next. Every C program was compiled by Tiny C (tinycc) and run on the practice Linux inside the app, whose kernel is Linux 6.19; what’s said about Linux was tried there or comes from its manual pages (man7.org) and its own documentation (docs.kernel.org).",
+ "decks": [
+  {
+   "id": "addresses",
+   "title": "Where something stands",
+   "unit": 1,
+   "lesson": [
+    "Course 8’s computer had memory: a long row of places, numbered from 0. A variable is one such place, or a few in a row, and its number is called its *address*. Python never shows it to you. C does, with the sign `&`, read “address of”:",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int x = 5;",
+      "  printf(\"%p\\n\", (void *)&x);",
+      "}"
+     ],
+     "note": "Addresses are written in hexadecimal. `%p` is the place for one. On your laptop’s Linux it’s longer, and another one each time you run the program; Unit 5 says why.",
+     "out": "0xbffffdd4"
+    },
+    "An address is a number like any other, so it can be put into a variable. A variable that holds an address is called a *pointer*. Its type is written with a star: `int *p` is “the address of an int”.",
+    {
+     "memory": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int x = 5;",
+      "  int *p = &x;",
+      "  //@ x, p",
+      "}"
+     ],
+     "boxes": [
+      {
+       "name": "x",
+       "at": 3221224916,
+       "size": 4,
+       "kind": "int",
+       "value": "5",
+       "where": "stack"
+      },
+      {
+       "name": "p",
+       "at": 3221224912,
+       "size": 4,
+       "kind": "address",
+       "value": "3221224916",
+       "where": "stack"
+      }
+     ],
+     "note": "This is a picture of the program’s memory, made while it ran. x is 5. p holds a number too: the address of x. The small arrow says what stands there."
+    },
+    {
+     "h": "Following it"
+    },
+    "The star does a second job. In front of a pointer, `*p` means “what stands at the address p”. You can read it, and you can write it:",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int x = 5;",
+      "  int *p = &x;",
+      "  printf(\"%d\\n\", *p);",
+      "  *p = 9;",
+      "  printf(\"%d\\n\", x);",
+      "}"
+     ],
+     "note": "x has changed, though no line says x = 9. *p is x, by another name.",
+     "out": "5\n9"
+    },
+    "So `&` goes from a thing to its address, and `*` goes from an address to the thing. They undo each other: `*&x` is `x`.",
+    "Python has this too, only hidden: a Python name always holds an address, and that’s why two names can mean the same list. In C you see it, and you choose.",
+    {
+     "h": "Nowhere"
+    },
+    "A pointer that doesn’t point at anything gets the value `NULL`, the address 0. Nothing of yours ever stands there. Following it is a mistake, and on Linux it ends the program at once:",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int *p = NULL;",
+      "  printf(\"%d\\n\", *p);",
+      "}"
+     ],
+     "note": "Run it with “Try it”. Linux stops it. How it can notice is the subject of Unit 5.",
+     "bad": true
+    }
+   ],
+   "cards": [
+    {
+     "id": "os/addresses/follow",
+     "kind": "cout",
+     "program": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int a = 1, b = 2;",
+      "  int *p = &a;",
+      "  *p = 7;",
+      "  p = &b;",
+      "  *p = 8;",
+      "  printf(\"%d %d\\n\", a, b);",
+      "}"
+     ],
+     "answer": "7 8",
+     "explain": "First p points at a, so *p = 7 changes a. Then p itself is changed and points at b."
+    },
+    {
+     "id": "os/addresses/two-pointers",
+     "kind": "cout",
+     "program": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int x = 3;",
+      "  int *p = &x;",
+      "  int *q = p;",
+      "  *q = *p + 1;",
+      "  printf(\"%d %d\\n\", x, *p);",
+      "}"
+     ],
+     "answer": "4 4",
+     "explain": "q = p copies the address, so both point at x. There is only one number, and it’s 4 now."
+    },
+    {
+     "id": "os/addresses/amp-star",
+     "kind": "choice",
+     "prompt": "`int *p = &x;` What’s the difference between `p` and `*p`?",
+     "choices": [
+      "`p` is the address of x, `*p` is x itself",
+      "`p` is x itself, `*p` is its address",
+      "`p` is a copy of x, `*p` is x",
+      "None: the star only belongs to the type"
+     ],
+     "answer": 0,
+     "explain": "`p = …` makes it point somewhere else; `*p = …` changes what stands there."
+    },
+    {
+     "id": "os/addresses/bigger-pointer",
+     "kind": "c",
+     "prompt": "Set `p` so that it points at the larger of `a` and `b`. (If they’re equal, either is fine.)",
+     "given": [
+      "#include <stdio.h>",
+      "int main(void) {",
+      "  int a, b;",
+      "  int *p = NULL;",
+      "  scanf(\"%d %d\", &a, &b);"
+     ],
+     "after": [
+      "  *p = 0;  // the larger one becomes 0",
+      "  printf(\"%d %d\\n\", a, b);",
+      "}"
+     ],
+     "solution": [
+      "if (a > b) {",
+      "  p = &a;",
+      "} else {",
+      "  p = &b;",
+      "}"
+     ],
+     "tests": [
+      {
+       "input": "3 8\n",
+       "prints": "3 0"
+      },
+      {
+       "input": "9 2\n",
+       "prints": "0 2"
+      }
+     ],
+     "hint": "`p = &a;` makes it point at a."
+    },
+    {
+     "id": "os/addresses/null",
+     "kind": "choice",
+     "prompt": "What happens on Linux when a program follows a pointer that is `NULL`?",
+     "choices": [
+      "It reads whatever stands at the start of memory",
+      "The compiler refuses the program",
+      "Linux ends the program",
+      "It reads 0"
+     ],
+     "answer": 2,
+     "explain": "You’ll see “Segmentation fault”. The compiler can’t know what p will hold when the program runs."
+    },
+    {
+     "id": "os/addresses/declare-pointer",
+     "kind": "choice",
+     "prompt": "What does `char *s;` make?",
+     "choices": [
+      "A variable that holds a char and its address",
+      "An array of chars",
+      "An empty text",
+      "A variable that holds the address of a char"
+     ],
+     "answer": 3,
+     "explain": "It has no value yet, so following it now would be a mistake."
+    },
+    {
+     "id": "os/addresses/amp",
+     "kind": "basic",
+     "front": "What does `&x` mean in C?",
+     "back": "The address of x: where in memory it stands."
+    }
+   ]
+  },
+  {
+   "id": "arrays-memory",
+   "title": "Arrays, and counting with addresses",
+   "unit": 1,
+   "lesson": [
+    "An array is the simplest thing there is in memory: its elements stand side by side, without gaps. Four ints take sixteen bytes.",
+    {
+     "memory": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int a[4] = {10, 20, 30, 40};",
+      "  int *p = a;",
+      "  int *q = &a[2];",
+      "  //@ a[0..3], p, q",
+      "}"
+     ],
+     "boxes": [
+      {
+       "name": "a[3]",
+       "at": 3221224916,
+       "size": 4,
+       "kind": "int",
+       "value": "40",
+       "where": "stack"
+      },
+      {
+       "name": "a[2]",
+       "at": 3221224912,
+       "size": 4,
+       "kind": "int",
+       "value": "30",
+       "where": "stack"
+      },
+      {
+       "name": "a[1]",
+       "at": 3221224908,
+       "size": 4,
+       "kind": "int",
+       "value": "20",
+       "where": "stack"
+      },
+      {
+       "name": "a[0]",
+       "at": 3221224904,
+       "size": 4,
+       "kind": "int",
+       "value": "10",
+       "where": "stack"
+      },
+      {
+       "name": "p",
+       "at": 3221224900,
+       "size": 4,
+       "kind": "address",
+       "value": "3221224904",
+       "where": "stack"
+      },
+      {
+       "name": "q",
+       "at": 3221224896,
+       "size": 4,
+       "kind": "address",
+       "value": "3221224912",
+       "where": "stack"
+      }
+     ],
+     "note": "The name of the array, used on its own, is the address of its first element. That’s why p = a needs no &."
+    },
+    {
+     "h": "Plus one means one further"
+    },
+    "When you add 1 to a pointer, it moves on by *one element*, not by one byte. If `p` is the address of an int, `p + 1` is four bytes further on, because an int is four bytes long. The compiler knows the type, so it does the multiplying for you.",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int a[4] = {10, 20, 30, 40};",
+      "  int *p = a;",
+      "  printf(\"%d %d\\n\", *p, *(p + 3));",
+      "  p++;",
+      "  printf(\"%d %d\\n\", *p, p[1]);",
+      "}"
+     ],
+     "out": "10 40\n20 30"
+    },
+    "And now you can see what the brackets are: `a[i]` is nothing but a short way of writing `*(a + i)`. Start at a, go i elements on, take what stands there. That’s also why the first one has the number 0: it’s zero places away from the start. And it’s why nobody checks that i is small enough. It’s an addition, and an addition doesn’t know where the array ends.",
+    {
+     "h": "Handed to a function"
+    },
+    "When you give an array to a function, the array isn’t copied. The function gets its address, eight bytes on your laptop, however long the row is. So `int a[]` as an input means exactly the same as `int *a`. Two things follow. The function can change the original, as you saw with texts. And it can’t know how long the row is, so you have to tell it:",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "int sum(int *a, int n) {",
+      "  int total = 0;",
+      "  for (int i = 0; i < n; i++) {",
+      "    total += a[i];",
+      "  }",
+      "  return total;",
+      "}",
+      "",
+      "int main(void) {",
+      "  int days[] = {3, 5, 2, 8, 1};",
+      "  printf(\"%d %d\\n\", sum(days, 5), sum(days + 1, 2));",
+      "}"
+     ],
+     "note": "days + 1 is the address of the second element. The function takes it for a row of two, and doesn’t notice that there’s more on either side.",
+     "out": "19 7"
+    }
+   ],
+   "cards": [
+    {
+     "id": "os/arrays-memory/pointer-plus",
+     "kind": "cout",
+     "program": [
+      "#include <stdio.h>",
+      "",
+      "int main(void) {",
+      "  int a[] = {5, 6, 7, 8};",
+      "  int *p = a + 1;",
+      "  printf(\"%d %d\\n\", *p, p[2]);",
+      "}"
+     ],
+     "answer": "6 8",
+     "explain": "p points at the 6. p[2] is two places further on: 8."
+    },
+    {
+     "id": "os/arrays-memory/plus-bytes",
+     "kind": "choice",
+     "prompt": "An `int` has 4 bytes. `p` is an `int *` with the value `0x1000`. What’s `p + 2`?",
+     "choices": [
+      "`0x1004`",
+      "`0x2000`",
+      "`0x1008`",
+      "`0x1002`"
+     ],
+     "answer": 2,
+     "explain": "Plus 2 means two elements further, and each has 4 bytes: 8 bytes."
+    },
+    {
+     "id": "os/arrays-memory/brackets",
+     "kind": "choice",
+     "prompt": "What does `a[i]` mean exactly?",
+     "choices": [
+      "`*a + i`",
+      "`*(a) + *(i)`",
+      "`*(a + i)`",
+      "`&a + i`"
+     ],
+     "answer": 2,
+     "explain": "Go i elements on from the address a, and take what’s there. `*a + i` would add i to the first element."
+    },
+    {
+     "id": "os/arrays-memory/reverse",
+     "kind": "c",
+     "prompt": "Write `reverse`: it turns the row of `n` numbers round, in place.",
+     "given": [
+      "#include <stdio.h>"
+     ],
+     "after": [
+      "void show(int *a, int n) {",
+      "  reverse(a, n);",
+      "  for (int i = 0; i < n; i++) printf(\"%d%c\", a[i], i == n - 1 ? '\\n' : ' ');",
+      "}",
+      "int main(void) {",
+      "  int a[] = {1, 2, 3, 4}, b[] = {1, 2, 3}, c[] = {9};",
+      "  show(a, 4);",
+      "  show(b, 3);",
+      "  show(c, 1);",
+      "}"
+     ],
+     "starter": [
+      "void reverse(int *a, int n) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "void reverse(int *a, int n) {",
+      "  for (int i = 0; i < n / 2; i++) {",
+      "    int keep = a[i];",
+      "    a[i] = a[n - 1 - i];",
+      "    a[n - 1 - i] = keep;",
+      "  }",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "4 3 2 1\n3 2 1\n9"
+      }
+     ],
+     "watched": true,
+     "hint": "Swap the first with the last, the second with the last but one, and so on up to the middle. You need a third variable for each swap.",
+     "explain": "If you went all the way to n, everything would be swapped twice and stand where it was."
+    },
+    {
+     "id": "os/arrays-memory/needs-length",
+     "kind": "choice",
+     "prompt": "Why does a C function that gets an array also need its length?",
+     "choices": [
+      "Arrays can change their length",
+      "The length is needed to free the array",
+      "It only gets the address of the first element",
+      "It gets a copy that may be shorter"
+     ],
+     "answer": 2,
+     "explain": "An address says where the row begins and nothing about where it ends."
+    },
+    {
+     "id": "os/arrays-memory/find",
+     "kind": "c",
+     "prompt": "Write `find`: it gives back the address of the first `x` in the row, or `NULL` if there’s none.",
+     "given": [
+      "#include <stdio.h>"
+     ],
+     "after": [
+      "int main(void) {",
+      "  int a[] = {4, 7, 7, 9};",
+      "  int look[] = {7, 9, 5};",
+      "  for (int i = 0; i < 3; i++) {",
+      "    int *p = find(a, 4, look[i]);",
+      "    printf(\"%d\\n\", p == NULL ? -1 : (int)(p - a));  // p - a: how many places from the start",
+      "  }",
+      "}"
+     ],
+     "starter": [
+      "int *find(int *a, int n, int x) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "int *find(int *a, int n, int x) {",
+      "  for (int i = 0; i < n; i++) {",
+      "    if (a[i] == x) {",
+      "      return &a[i];",
+      "    }",
+      "  }",
+      "  return NULL;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "1\n3\n-1"
+      }
+     ],
+     "watched": true,
+     "hint": "The address of a[i] is `&a[i]`, or `a + i`."
+    },
+    {
+     "id": "os/arrays-memory/array-name",
+     "kind": "basic",
+     "front": "`int a[10];` What is `a`, used on its own?",
+     "back": "The address of its first element, `&a[0]`."
+    }
+   ]
+  },
+  {
+   "id": "handing-over",
+   "title": "Handing over an address",
+   "unit": 1,
+   "lesson": [
+    "A function gets copies. So how can it change something of yours? You give it a copy of the *address*. A copied address still leads to the same place.",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "void swap(int *a, int *b) {",
+      "  int keep = *a;",
+      "  *a = *b;",
+      "  *b = keep;",
+      "}",
+      "",
+      "int main(void) {",
+      "  int x = 1, y = 2;",
+      "  swap(&x, &y);",
+      "  printf(\"%d %d\\n\", x, y);",
+      "}"
+     ],
+     "out": "2 1"
+    },
+    {
+     "memory": [
+      "#include <stdio.h>",
+      "",
+      "void swap(int *a, int *b) {",
+      "  int keep = *a;",
+      "  *a = *b;",
+      "  *b = keep;",
+      "  //@ a, b, keep",
+      "}",
+      "",
+      "int main(void) {",
+      "  int x = 1, y = 2;",
+      "  swap(&x, &y);",
+      "  //@ x, y",
+      "}"
+     ],
+     "boxes": [
+      {
+       "name": "x",
+       "at": 3221224916,
+       "size": 4,
+       "kind": "int",
+       "value": "2",
+       "where": "stack"
+      },
+      {
+       "name": "y",
+       "at": 3221224912,
+       "size": 4,
+       "kind": "int",
+       "value": "1",
+       "where": "stack"
+      },
+      {
+       "name": "b",
+       "at": 3221224908,
+       "size": 4,
+       "kind": "address",
+       "value": "3221224912",
+       "where": "stack"
+      },
+      {
+       "name": "a",
+       "at": 3221224904,
+       "size": 4,
+       "kind": "address",
+       "value": "3221224916",
+       "where": "stack"
+      },
+      {
+       "name": "keep",
+       "at": 3221224892,
+       "size": 4,
+       "kind": "int",
+       "value": "1",
+       "where": "stack"
+      }
+     ],
+     "note": "a and b are variables of swap’s own. What they hold are the addresses of x and y in main."
+    },
+    "So that’s what the `&` in `scanf(\"%d\", &n)` is for: `scanf` should change n, so it has to know where n stands. `printf` only wants the value, so it needs none.",
+    {
+     "h": "More than one result"
+    },
+    "A C function gives back one value. If you want two, let it write the second to an address you hand over. It’s very common that the value given back says whether it worked, and the result itself goes to an address:",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "int divide(int a, int b, int *result) {",
+      "  if (b == 0) {",
+      "    return 0;",
+      "  }",
+      "  *result = a / b;",
+      "  return 1;",
+      "}",
+      "",
+      "int main(void) {",
+      "  int r;",
+      "  if (divide(42, 6, &r)) {",
+      "    printf(\"%d\\n\", r);",
+      "  }",
+      "  if (!divide(1, 0, &r)) {",
+      "    printf(\"not possible\\n\");",
+      "  }",
+      "}"
+     ],
+     "out": "7\nnot possible"
+    },
+    {
+     "h": "A promise not to change it"
+    },
+    "When a function gets an address only to look, it can say so with `const`: `int length(const char *text)`. The compiler then refuses any line in it that would change the text. For the reader, `const` or no `const` is the quickest way to see what a function does with your data."
+   ],
+   "cards": [
+    {
+     "id": "os/handing-over/no-star",
+     "kind": "cout",
+     "program": [
+      "#include <stdio.h>",
+      "",
+      "void set(int *p) {",
+      "  int other = 9;",
+      "  p = &other;",
+      "}",
+      "",
+      "int main(void) {",
+      "  int x = 4;",
+      "  set(&x);",
+      "  printf(\"%d\\n\", x);",
+      "}"
+     ],
+     "answer": "4",
+     "explain": "`p = …` only changes set’s own copy of the address. Changing x would need `*p = …`."
+    },
+    {
+     "id": "os/handing-over/min-max",
+     "kind": "c",
+     "prompt": "Write `ends`: it puts the smallest number of the row into `*low` and the largest into `*high`. The row has at least one number.",
+     "given": [
+      "#include <stdio.h>"
+     ],
+     "after": [
+      "int main(void) {",
+      "  int a[] = {4, 1, 9, 3}, b[] = {-3, -7, -2}, c[] = {5};",
+      "  int low = 100, high = 100;",
+      "  ends(a, 4, &low, &high);",
+      "  printf(\"%d %d\\n\", low, high);",
+      "  ends(b, 3, &low, &high);",
+      "  printf(\"%d %d\\n\", low, high);",
+      "  ends(c, 1, &low, &high);",
+      "  printf(\"%d %d\\n\", low, high);",
+      "}"
+     ],
+     "starter": [
+      "void ends(const int *a, int n, int *low, int *high) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "void ends(const int *a, int n, int *low, int *high) {",
+      "  *low = a[0];",
+      "  *high = a[0];",
+      "  for (int i = 1; i < n; i++) {",
+      "    if (a[i] < *low) {",
+      "      *low = a[i];",
+      "    }",
+      "    if (a[i] > *high) {",
+      "      *high = a[i];",
+      "    }",
+      "  }",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "1 9\n-7 -2\n5 5"
+      }
+     ],
+     "watched": true,
+     "hint": "Begin with `*low = a[0];`. Then `*low` can be used like any variable."
+    },
+    {
+     "id": "os/handing-over/call-swap",
+     "kind": "choice",
+     "prompt": "`void swap(int *a, int *b)` swaps two numbers. How do you call it for `x` and `y`?",
+     "choices": [
+      "`swap(x, y);`",
+      "`swap(*x, *y);`",
+      "`swap(int *x, int *y);`",
+      "`swap(&x, &y);`"
+     ],
+     "answer": 3,
+     "explain": "It wants addresses, and & gives the address of a variable."
+    },
+    {
+     "id": "os/handing-over/const",
+     "kind": "choice",
+     "prompt": "What does `const` say in `int length(const char *text)`?",
+     "choices": [
+      "The text is known when the program is compiled",
+      "The pointer has to be NULL or valid",
+      "The function won’t change the text",
+      "The text never changes, by anyone"
+     ],
+     "answer": 2,
+     "explain": "It’s a promise of this function, and the compiler holds it to it."
+    },
+    {
+     "id": "os/handing-over/split-time",
+     "kind": "c",
+     "prompt": "Write `split`: from a number of seconds it works out `*h` hours, `*m` minutes and `*s` seconds. It gives back 0, and changes nothing, if the number is negative; otherwise 1.",
+     "given": [
+      "#include <stdio.h>"
+     ],
+     "after": [
+      "int main(void) {",
+      "  int h, m, s, ok;",
+      "  ok = split(3665, &h, &m, &s);",
+      "  printf(\"%d %d:%02d:%02d\\n\", ok, h, m, s);",
+      "  ok = split(-1, &h, &m, &s);",
+      "  printf(\"%d %d:%02d:%02d\\n\", ok, h, m, s);",
+      "  ok = split(3599, &h, &m, &s);",
+      "  printf(\"%d %d:%02d:%02d\\n\", ok, h, m, s);",
+      "}"
+     ],
+     "starter": [
+      "int split(int seconds, int *h, int *m, int *s) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "int split(int seconds, int *h, int *m, int *s) {",
+      "  if (seconds < 0) {",
+      "    return 0;",
+      "  }",
+      "  *h = seconds / 3600;",
+      "  *m = seconds % 3600 / 60;",
+      "  *s = seconds % 60;",
+      "  return 1;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "1 1:01:05\n0 1:01:05\n1 0:59:59"
+      }
+     ],
+     "hint": "What’s left after the hours is `seconds % 3600`."
+    },
+    {
+     "id": "os/handing-over/why-amp-scanf",
+     "kind": "basic",
+     "front": "Why does `scanf` want `&n`, while `printf` takes `n`?",
+     "back": "scanf has to change n, so it needs to know where n stands. printf only needs the value."
+    }
+   ]
+  },
+  {
+   "id": "structs",
+   "title": "Things that belong together",
+   "unit": 1,
+   "lesson": [
+    "Python has classes. C has something simpler: a *struct*, several variables that stand side by side in memory and are handled as one. No methods, no hidden parts.",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "struct point {",
+      "  int x;",
+      "  int y;",
+      "};",
+      "",
+      "int main(void) {",
+      "  struct point a = {3, 4};",
+      "  struct point b = a;",
+      "  b.x = 10;",
+      "  printf(\"%d %d\\n\", a.x, b.x);",
+      "}"
+     ],
+     "note": "The type is called struct point. b = a copies the whole thing, unlike in Python, where both names would mean the same object.",
+     "out": "3 10"
+    },
+    {
+     "memory": [
+      "#include <stdio.h>",
+      "",
+      "struct pet {",
+      "  char initial;",
+      "  int age;",
+      "  struct pet *friend;",
+      "};",
+      "",
+      "int main(void) {",
+      "  struct pet bo = {'B', 4, NULL};",
+      "  struct pet cy = {'C', 7, &bo};",
+      "  //@ bo.initial, bo.age, bo.friend, cy.initial, cy.age, cy.friend",
+      "}"
+     ],
+     "boxes": [
+      {
+       "name": "bo.friend",
+       "at": 3221224916,
+       "size": 4,
+       "kind": "address",
+       "value": "0",
+       "where": "stack"
+      },
+      {
+       "name": "bo.age",
+       "at": 3221224912,
+       "size": 4,
+       "kind": "int",
+       "value": "4",
+       "where": "stack"
+      },
+      {
+       "name": "bo.initial",
+       "at": 3221224908,
+       "size": 1,
+       "kind": "char",
+       "value": "66",
+       "where": "stack"
+      },
+      {
+       "name": "cy.friend",
+       "at": 3221224904,
+       "size": 4,
+       "kind": "address",
+       "value": "3221224908",
+       "where": "stack"
+      },
+      {
+       "name": "cy.age",
+       "at": 3221224900,
+       "size": 4,
+       "kind": "int",
+       "value": "7",
+       "where": "stack"
+      },
+      {
+       "name": "cy.initial",
+       "at": 3221224896,
+       "size": 1,
+       "kind": "char",
+       "value": "67",
+       "where": "stack"
+      }
+     ],
+     "note": "The parts stand in the order in which you wrote them. Look at the addresses: after the initial, which is one byte, three bytes are left empty. An int wants to stand at an address that can be divided by 4, because the processor fetches it faster from there. This is called alignment."
+    },
+    {
+     "h": "The arrow"
+    },
+    "Structs are usually handed over by address, so that nothing has to be copied and the function can change them. If `p` points at a struct, its part x is `(*p).x`. That’s needed so often that there’s a sign for it: `p->x`.",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "struct account {",
+      "  int number;",
+      "  int cents;",
+      "};",
+      "",
+      "void pay_in(struct account *a, int cents) {",
+      "  a->cents = a->cents + cents;",
+      "}",
+      "",
+      "int main(void) {",
+      "  struct account mine = {17, 500};",
+      "  pay_in(&mine, 250);",
+      "  printf(\"%d\\n\", mine.cents);",
+      "}"
+     ],
+     "out": "750"
+    },
+    "A dot for the thing itself, an arrow for a pointer to it. Everything in an operating system is kept this way. A running program, an open file, a folder: each is a struct somewhere in the memory of Linux. Its struct for a running program is called `task_struct`, and has a few hundred parts."
+   ],
+   "cards": [
+    {
+     "id": "os/structs/copy-struct",
+     "kind": "cout",
+     "program": [
+      "#include <stdio.h>",
+      "",
+      "struct point { int x, y; };",
+      "",
+      "int main(void) {",
+      "  struct point a = {1, 2};",
+      "  struct point *p = &a;",
+      "  struct point b = a;",
+      "  p->x = 5;",
+      "  b.y = 6;",
+      "  printf(\"%d %d %d %d\\n\", a.x, a.y, b.x, b.y);",
+      "}"
+     ],
+     "answer": "5 2 1 6",
+     "explain": "p points at a, so p->x changes a. b is a copy of its own, made before that."
+    },
+    {
+     "id": "os/structs/dot-arrow",
+     "kind": "choice",
+     "prompt": "`p` is a pointer to a struct with a part `age`. How do you get at it?",
+     "choices": [
+      "`p.age`",
+      "`*p.age`",
+      "`&p.age`",
+      "`p->age`"
+     ],
+     "answer": 3,
+     "explain": "`p->age` is short for `(*p).age`. Without the brackets the dot would go first."
+    },
+    {
+     "id": "os/structs/move",
+     "kind": "c",
+     "prompt": "Write `move`: it shifts the point by `dx` and `dy`.",
+     "given": [
+      "#include <stdio.h>",
+      "struct point { int x, y; };"
+     ],
+     "after": [
+      "int main(void) {",
+      "  struct point a = {1, 1};",
+      "  move(&a, 3, 0);",
+      "  printf(\"%d %d\\n\", a.x, a.y);",
+      "  move(&a, 0, -10);",
+      "  printf(\"%d %d\\n\", a.x, a.y);",
+      "}"
+     ],
+     "solution": [
+      "void move(struct point *p, int dx, int dy) {",
+      "  p->x += dx;",
+      "  p->y += dy;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "4 1\n4 -9"
+      }
+     ],
+     "hint": "Write the whole function, first line too: it gives nothing back, and takes the address of a `struct point` and two ints."
+    },
+    {
+     "id": "os/structs/padding",
+     "kind": "cout",
+     "program": [
+      "#include <stdio.h>",
+      "",
+      "struct both {",
+      "  char c;",
+      "  int n;",
+      "};",
+      "",
+      "int main(void) {",
+      "  printf(\"%d\\n\", (int)sizeof(struct both));",
+      "}"
+     ],
+     "answer": "8",
+     "choices": [
+      "5",
+      "4",
+      "6",
+      "8"
+     ],
+     "explain": "One byte for c, three empty ones, four for n. An int stands at an address that can be divided by 4."
+    },
+    {
+     "id": "os/structs/oldest",
+     "kind": "c",
+     "prompt": "Write `oldest`: it gives back the address of the oldest of `n` people, the first one if several are equally old.",
+     "given": [
+      "#include <stdio.h>",
+      "struct person { char *name; int age; };"
+     ],
+     "after": [
+      "int main(void) {",
+      "  struct person a[] = {{\"Bo\", 31}, {\"Cy\", 62}, {\"Di\", 62}, {\"Ed\", 8}};",
+      "  printf(\"%s\\n\", oldest(a, 4)->name);",
+      "  printf(\"%s\\n\", oldest(a, 1)->name);",
+      "}"
+     ],
+     "starter": [
+      "struct person *oldest(struct person *all, int n) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "struct person *oldest(struct person *all, int n) {",
+      "  struct person *best = &all[0];",
+      "  for (int i = 1; i < n; i++) {",
+      "    if (all[i].age > best->age) {",
+      "      best = &all[i];",
+      "    }",
+      "  }",
+      "  return best;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "Cy\nBo"
+      }
+     ],
+     "watched": true,
+     "hint": "`all[i]` is a struct, so `all[i].age`. Your best one so far is a pointer, so `best->age`."
+    },
+    {
+     "id": "os/structs/struct-assign",
+     "kind": "choice",
+     "prompt": "`struct point b = a;` What happens in C?",
+     "choices": [
+      "b gets the address of a",
+      "Only the first part is copied",
+      "All parts of a are copied into b",
+      "b becomes another name for a"
+     ],
+     "answer": 2,
+     "explain": "In Python both names would mean the same object. In C b is a second one."
+    },
+    {
+     "id": "os/structs/task-struct",
+     "kind": "basic",
+     "front": "What does Linux keep in a `task_struct`?",
+     "back": "Everything it knows about one running program: its number, its state, its memory, its open files and so on."
+    }
+   ]
+  },
+  {
+   "id": "the-stack",
+   "title": "The stack",
+   "unit": 1,
+   "lesson": [
+    "Where do local variables stand? You built the answer in Course 8: on the *stack*. Each call puts a new piece on it, called a *frame*, with the function’s variables and the address to go back to. When the function ends, its frame is taken off. In memory the stack grows downwards, towards smaller addresses:",
+    {
+     "memory": [
+      "#include <stdio.h>",
+      "",
+      "void inner(int c) {",
+      "  int d = 4;",
+      "  //@ c, d",
+      "}",
+      "",
+      "void outer(int a) {",
+      "  int b = 2;",
+      "  inner(3);",
+      "  //@ a, b",
+      "}",
+      "",
+      "int main(void) {",
+      "  int m = 0;",
+      "  outer(1);",
+      "  //@ m",
+      "}"
+     ],
+     "boxes": [
+      {
+       "name": "m",
+       "at": 3221224916,
+       "size": 4,
+       "kind": "int",
+       "value": "0",
+       "where": "stack"
+      },
+      {
+       "name": "a",
+       "at": 3221224912,
+       "size": 4,
+       "kind": "int",
+       "value": "1",
+       "where": "stack"
+      },
+      {
+       "name": "b",
+       "at": 3221224900,
+       "size": 4,
+       "kind": "int",
+       "value": "2",
+       "where": "stack"
+      },
+      {
+       "name": "c",
+       "at": 3221224896,
+       "size": 4,
+       "kind": "int",
+       "value": "3",
+       "where": "stack"
+      },
+      {
+       "name": "d",
+       "at": 3221224884,
+       "size": 4,
+       "kind": "int",
+       "value": "4",
+       "where": "stack"
+      }
+     ],
+     "note": "main’s variable stands at the top, at the largest address. Below it come outer’s, and below those inner’s. (An input stands a little above the function’s own variables, because the caller puts it there.)"
+    },
+    "That’s why a function can call itself: each call has variables of its own, in a frame of its own. And it’s why this costs almost nothing. Making room for a frame is a single subtraction.",
+    {
+     "h": "Gone when it’s over"
+    },
+    "After a function has ended, its frame is free again, and the next call uses the same place. So this is a serious mistake:",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "",
+      "int *make(void) {",
+      "  int n = 42;",
+      "  return &n;",
+      "}",
+      "",
+      "int main(void) {",
+      "  int *p = make();",
+      "  printf(\"this uses the stack too\\n\");",
+      "  printf(\"%d\\n\", *p == 42);",
+      "}"
+     ],
+     "note": "make gives back the address of its own variable. When main uses it, that variable is long gone, and printf has written its own things there. The 0 says: it’s no longer 42.",
+     "out": "this uses the stack too\n0"
+    },
+    "So the rule is: an address may be handed *down*, to functions you call, because your own variables live longer than theirs. It must not be handed *up*.",
+    {
+     "h": "Too deep"
+    },
+    "The stack has a limit, 8 megabytes on most Linux systems. A function that calls itself without end fills it, and Linux stops the program: a *stack overflow*. Large arrays don’t belong there either. For everything that’s large, or that should outlive its function, there’s a second place."
+   ],
+   "cards": [
+    {
+     "id": "os/the-stack/return-local",
+     "kind": "choice",
+     "prompt": "Why must a function never give back the address of one of its own local variables?",
+     "choices": [
+      "Its place on the stack is used again after the function ends",
+      "Addresses can’t be given back in C",
+      "The variable is copied, so the address is wrong",
+      "The address changes each time it’s read"
+     ],
+     "answer": 0,
+     "explain": "The address still leads somewhere, but what stands there soon belongs to another call."
+    },
+    {
+     "id": "os/the-stack/recursion",
+     "kind": "cout",
+     "program": [
+      "#include <stdio.h>",
+      "",
+      "void down(int n) {",
+      "  if (n == 0) {",
+      "    return;",
+      "  }",
+      "  down(n - 1);",
+      "  printf(\"%d \", n);",
+      "}",
+      "",
+      "int main(void) {",
+      "  down(3);",
+      "  printf(\"\\n\");",
+      "}"
+     ],
+     "answer": "1 2 3",
+     "explain": "Each call has an n of its own and prints it only after the inner call has come back. The innermost one with something to print has n = 1."
+    },
+    {
+     "id": "os/the-stack/which-ok",
+     "kind": "choice",
+     "prompt": "Which of these is fine?",
+     "choices": [
+      "Giving back a local array",
+      "Handing `&x` to a function you call",
+      "Giving back `&x` from the function x belongs to",
+      "Keeping `&x` in a global variable and using it after the function has ended"
+     ],
+     "answer": 1,
+     "explain": "Your x lives on while a function you’ve called is running. In the other three cases it’s gone by the time it’s used. (A local array given back is its address, too.)"
+    },
+    {
+     "id": "os/the-stack/grows",
+     "kind": "choice",
+     "prompt": "`outer` calls `inner`. Where does the frame of `inner` stand?",
+     "choices": [
+      "Anywhere that’s free",
+      "At smaller addresses than the frame of `outer`",
+      "At larger addresses than the frame of `outer`",
+      "In the same place, with outer’s variables saved elsewhere"
+     ],
+     "answer": 1,
+     "explain": "On nearly all computers today the stack grows downwards."
+    },
+    {
+     "id": "os/the-stack/frame",
+     "kind": "basic",
+     "front": "What’s in a function’s stack frame?",
+     "back": "Its local variables and the address to go back to when it ends."
+    },
+    {
+     "id": "os/the-stack/overflow",
+     "kind": "choice",
+     "prompt": "What’s a stack overflow?",
+     "choices": [
+      "A number that’s too large for its variable on the stack",
+      "Two functions that use the same frame",
+      "A return without a call",
+      "So many calls are open at once that the stack’s limit is reached"
+     ],
+     "answer": 3,
+     "explain": "Usually it’s a function that calls itself and never stops. On Linux the program ends with “Segmentation fault”."
+    }
+   ]
+  },
+  {
+   "id": "the-heap",
+   "title": "The heap",
+   "unit": 1,
+   "lesson": [
+    "Sometimes a thing must outlive the function that made it. Or you only know while running how much room you need. For that there’s the *heap*: a large area from which you ask for pieces.",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "int *squares(int n) {",
+      "  int *a = malloc(n * sizeof(int));",
+      "  for (int i = 0; i < n; i++) {",
+      "    a[i] = i * i;",
+      "  }",
+      "  return a;",
+      "}",
+      "",
+      "int main(void) {",
+      "  int *s = squares(5);",
+      "  printf(\"%d %d\\n\", s[2], s[4]);",
+      "  free(s);",
+      "}"
+     ],
+     "out": "4 16"
+    },
+    "`malloc` (“memory allocate”) takes a number of *bytes* and gives back the address of a piece that long. That’s why there’s `n * sizeof(int)`. The piece belongs to you until you call `free` with that address. It doesn’t matter which function does it, and when. What’s in the piece at first is anything at all; `calloc(n, sizeof(int))` gives you one filled with zeros.",
+    {
+     "memory": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "int main(void) {",
+      "  int n = 3;",
+      "  int *a = malloc(n * sizeof(int));",
+      "  a[0] = 7; a[1] = 8; a[2] = 9;",
+      "  //@ n, a, a[0..2]",
+      "  free(a);",
+      "}"
+     ],
+     "boxes": [
+      {
+       "name": "n",
+       "at": 3221224916,
+       "size": 4,
+       "kind": "int",
+       "value": "3",
+       "where": "stack"
+      },
+      {
+       "name": "a",
+       "at": 3221224912,
+       "size": 4,
+       "kind": "address",
+       "value": "3087007040",
+       "where": "stack"
+      },
+      {
+       "name": "a[2]",
+       "at": 3087007048,
+       "size": 4,
+       "kind": "int",
+       "value": "9",
+       "where": "heap"
+      },
+      {
+       "name": "a[1]",
+       "at": 3087007044,
+       "size": 4,
+       "kind": "int",
+       "value": "8",
+       "where": "heap"
+      },
+      {
+       "name": "a[0]",
+       "at": 3087007040,
+       "size": 4,
+       "kind": "int",
+       "value": "7",
+       "where": "heap"
+      }
+     ],
+     "note": "The pointer a is on the stack, a local variable like any other. What it points at is on the heap, at quite different addresses."
+    },
+    {
+     "h": "Giving back"
+    },
+    "Python looks by itself which objects nobody can reach any more, and clears them away. C does nothing of the kind. Each `malloc` needs exactly one `free`. If you forget it, the piece stays taken until the program ends. That’s a *memory leak*. In a program that runs for a second nobody notices; in one that runs for weeks, such as a web server, memory fills up slowly until everything stops.",
+    "If there’s no room, `malloc` gives back `NULL`. Careful programs check that each time.",
+    {
+     "h": "Growing"
+    },
+    "A piece has a fixed length. `realloc(p, bytes)` makes it longer or shorter. If there’s no room behind it, it copies everything to a new place and gives you the new address, so always use what it gives back. This is exactly how Python’s lists grow, as you saw in Course 6: when the row is full, get one that’s longer by a good part, not by one."
+   ],
+   "cards": [
+    {
+     "id": "os/the-heap/range",
+     "kind": "c",
+     "prompt": "Write `range`: it gives back a new row on the heap with the numbers 0, 1, …, n − 1.",
+     "given": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>"
+     ],
+     "after": [
+      "int main(void) {",
+      "  int *a = range(4), *b = range(6);",
+      "  printf(\"%d %d %d %d %d %d\\n\", a[0], a[1], a[2], b[3], b[4], b[5]);",
+      "  free(a);",
+      "  free(b);",
+      "}"
+     ],
+     "starter": [
+      "int *range(int n) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "int *range(int n) {",
+      "  int *a = malloc(n * sizeof(int));",
+      "  for (int i = 0; i < n; i++) {",
+      "    a[i] = i;",
+      "  }",
+      "  return a;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "0 1 2 3 4 5"
+      }
+     ],
+     "watched": true,
+     "hint": "`malloc` counts in bytes, not in ints.",
+     "explain": "With `malloc(n)` there’d be room for only a quarter of the numbers. A very common mistake, and the watched program catches it."
+    },
+    {
+     "id": "os/the-heap/malloc-gives",
+     "kind": "choice",
+     "prompt": "What does `malloc(40)` give you?",
+     "choices": [
+      "40 bytes on the stack",
+      "The number of bytes that are free",
+      "The address of a piece of 40 bytes on the heap",
+      "An array of 40 ints"
+     ],
+     "answer": 2,
+     "explain": "It counts in bytes and knows nothing of types. For 10 ints: `malloc(10 * sizeof(int))`."
+    },
+    {
+     "id": "os/the-heap/join",
+     "kind": "c",
+     "prompt": "Write `join`: it gives back a new text on the heap that’s `a` followed by `b`.",
+     "given": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "#include <string.h>"
+     ],
+     "after": [
+      "int main(void) {",
+      "  char *s = join(\"sun\", \"flower\");",
+      "  char *t = join(\"\", \"x\");",
+      "  printf(\"%s\\n%s\\n\", s, t);",
+      "  free(s);",
+      "  free(t);",
+      "}"
+     ],
+     "starter": [
+      "char *join(const char *a, const char *b) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "char *join(const char *a, const char *b) {",
+      "  char *s = malloc(strlen(a) + strlen(b) + 1);",
+      "  strcpy(s, a);",
+      "  strcat(s, b);",
+      "  return s;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "sunflower\nx"
+      }
+     ],
+     "watched": true,
+     "hint": "`strcpy(to, from)` copies a text, `strcat(to, more)` puts one behind it. And don’t forget the byte 0 at the end when you count.",
+     "explain": "Without the + 1 there’s no room for the ending 0."
+    },
+    {
+     "id": "os/the-heap/leak",
+     "kind": "choice",
+     "prompt": "What’s a memory leak?",
+     "choices": [
+      "Memory that’s given back twice",
+      "Memory from `malloc` that’s never given back",
+      "Memory that another program can read",
+      "An array that’s written past its end"
+     ],
+     "answer": 1,
+     "explain": "It stays taken until the program ends. That matters in programs that run for a long time."
+    },
+    {
+     "id": "os/the-heap/stack-or-heap",
+     "kind": "choice",
+     "prompt": "A function reads a file of unknown length and gives its text back. Where should the text stand?",
+     "choices": [
+      "In the function’s frame, and its address is given back",
+      "On the heap",
+      "On the stack, in a local array",
+      "In a global array that’s surely long enough"
+     ],
+     "answer": 1,
+     "explain": "It has to outlive the function, and nobody knows the length beforehand. “Surely long enough” is how security holes come about."
+    },
+    {
+     "id": "os/the-heap/malloc-free",
+     "kind": "basic",
+     "front": "For each `malloc` there has to be exactly one …",
+     "back": "`free`, with the address malloc gave you, when the memory isn’t needed any more."
+    },
+    {
+     "id": "os/the-heap/realloc",
+     "kind": "choice",
+     "prompt": "Why do you write `a = realloc(a, …)` and not just `realloc(a, …)`?",
+     "choices": [
+      "Otherwise the contents are lost",
+      "The piece may have moved, and only what’s given back is its address now",
+      "realloc needs to know the name of the variable",
+      "Otherwise the old piece is never given back"
+     ],
+     "answer": 1,
+     "explain": "If there’s no room to grow, it copies everything to another place and frees the old one."
+    }
+   ]
+  },
+  {
+   "id": "linked-list",
+   "title": "A list that’s linked",
+   "unit": 1,
+   "lesson": [
+    "Now everything comes together: structs, pointers, the heap. In Course 6 you met the linked list. Here it is as it stands in memory:",
+    {
+     "memory": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "struct node {",
+      "  int value;",
+      "  struct node *next;",
+      "};",
+      "",
+      "struct node *push(struct node *first, int value) {",
+      "  struct node *n = malloc(sizeof(struct node));",
+      "  n->value = value;",
+      "  n->next = first;",
+      "  return n;",
+      "}",
+      "",
+      "int main(void) {",
+      "  struct node *list = NULL;",
+      "  list = push(list, 30);",
+      "  list = push(list, 20);",
+      "  list = push(list, 10);",
+      "  //@ list, list->value, list->next, list->next->value, list->next->next, list->next->next->value, list->next->next->next",
+      "}"
+     ],
+     "boxes": [
+      {
+       "name": "list",
+       "at": 3221224916,
+       "size": 4,
+       "kind": "address",
+       "value": "3087007072",
+       "where": "stack"
+      },
+      {
+       "name": "list->next",
+       "at": 3087007076,
+       "size": 4,
+       "kind": "address",
+       "value": "3087007056",
+       "where": "heap"
+      },
+      {
+       "name": "list->value",
+       "at": 3087007072,
+       "size": 4,
+       "kind": "int",
+       "value": "10",
+       "where": "heap"
+      },
+      {
+       "name": "list->next->next",
+       "at": 3087007060,
+       "size": 4,
+       "kind": "address",
+       "value": "3087007040",
+       "where": "heap"
+      },
+      {
+       "name": "list->next->value",
+       "at": 3087007056,
+       "size": 4,
+       "kind": "int",
+       "value": "20",
+       "where": "heap"
+      },
+      {
+       "name": "list->next->next->next",
+       "at": 3087007044,
+       "size": 4,
+       "kind": "address",
+       "value": "0",
+       "where": "heap"
+      },
+      {
+       "name": "list->next->next->value",
+       "at": 3087007040,
+       "size": 4,
+       "kind": "int",
+       "value": "30",
+       "where": "heap"
+      }
+     ],
+     "note": "Follow the arrows: list leads to the 10, that one’s next to the 20, that one’s to the 30, and there stands NULL: the end."
+    },
+    "`push` makes a new node, and lets it point at what was first until now. An empty list is simply `NULL`.",
+    {
+     "h": "Walking along it"
+    },
+    "To visit all of them, keep a pointer and let it jump:",
+    {
+     "c": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "struct node { int value; struct node *next; };",
+      "",
+      "struct node *push(struct node *first, int value) {",
+      "  struct node *n = malloc(sizeof(struct node));",
+      "  n->value = value;",
+      "  n->next = first;",
+      "  return n;",
+      "}",
+      "",
+      "int main(void) {",
+      "  struct node *list = push(push(push(NULL, 3), 2), 1);",
+      "  for (struct node *n = list; n != NULL; n = n->next) {",
+      "    printf(\"%d \", n->value);",
+      "  }",
+      "  printf(\"\\n\");",
+      "  while (list != NULL) {",
+      "    struct node *next = list->next;",
+      "    free(list);",
+      "    list = next;",
+      "  }",
+      "}"
+     ],
+     "watched": true,
+     "note": "Look at the last loop, which gives everything back. It reads next before free. After free(list), the node isn’t yours any more, and neither is what’s written in it.",
+     "out": "1 2 3"
+    },
+    "Linux is full of lists like this: programs waiting for the processor, programs waiting for a disk, pieces of memory that are free. You’ll meet the last of those again in Unit 6, where the list lives *inside* the free memory itself."
+   ],
+   "cards": [
+    {
+     "id": "os/linked-list/length-list",
+     "kind": "c",
+     "prompt": "Write `length`: how many nodes does the list have?",
+     "given": [
+      "#include <stdio.h>",
+      "struct node { int value; struct node *next; };"
+     ],
+     "after": [
+      "int main(void) {",
+      "  struct node c = {3, NULL}, b = {2, &c}, a = {1, &b};",
+      "  printf(\"%d %d %d\\n\", length(NULL), length(&c), length(&a));",
+      "}"
+     ],
+     "starter": [
+      "int length(struct node *list) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "int length(struct node *list) {",
+      "  int n = 0;",
+      "  while (list != NULL) {",
+      "    n++;",
+      "    list = list->next;",
+      "  }",
+      "  return n;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "0 1 3"
+      }
+     ],
+     "watched": true,
+     "hint": "Go on until list is NULL, not until list->next is."
+    },
+    {
+     "id": "os/linked-list/push",
+     "kind": "c",
+     "prompt": "Write `push`: it puts a new node with `value` in front of the list, and gives back the new first node.",
+     "given": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "struct node { int value; struct node *next; };"
+     ],
+     "after": [
+      "int main(void) {",
+      "  struct node *list = NULL;",
+      "  for (int i = 1; i <= 3; i++) list = push(list, i);",
+      "  while (list != NULL) {",
+      "    struct node *next = list->next;",
+      "    printf(\"%d%s\", list->value, next ? \" \" : \"\\n\");",
+      "    free(list);",
+      "    list = next;",
+      "  }",
+      "}"
+     ],
+     "starter": [
+      "struct node *push(struct node *list, int value) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "struct node *push(struct node *list, int value) {",
+      "  struct node *n = malloc(sizeof(struct node));",
+      "  n->value = value;",
+      "  n->next = list;",
+      "  return n;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "3 2 1"
+      }
+     ],
+     "watched": true,
+     "hint": "Room for one `struct node`, then fill in both parts. The old list comes after the new node."
+    },
+    {
+     "id": "os/linked-list/free-list",
+     "kind": "c",
+     "prompt": "Write `drop`: it gives back the memory of a whole list.",
+     "given": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "struct node { int value; struct node *next; };",
+      "struct node *push(struct node *list, int value) {",
+      "  struct node *n = malloc(sizeof(struct node));",
+      "  n->value = value;",
+      "  n->next = list;",
+      "  return n;",
+      "}"
+     ],
+     "after": [
+      "int main(void) {",
+      "  drop(push(push(push(NULL, 1), 2), 3));",
+      "  drop(NULL);",
+      "  printf(\"done\\n\");",
+      "}"
+     ],
+     "starter": [
+      "void drop(struct node *list) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "void drop(struct node *list) {",
+      "  while (list != NULL) {",
+      "    struct node *next = list->next;",
+      "    free(list);",
+      "    list = next;",
+      "  }",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "done"
+      }
+     ],
+     "watched": true,
+     "hint": "Once a node is freed, you may no longer read its next. So take that out first."
+    },
+    {
+     "id": "os/linked-list/empty-list",
+     "kind": "choice",
+     "prompt": "How is an empty linked list written in C?",
+     "choices": [
+      "As `NULL`",
+      "As a node with the value 0",
+      "As a node whose next is NULL",
+      "As a list of length 0 from malloc(0)"
+     ],
+     "answer": 0,
+     "explain": "A node whose next is NULL is a list with one element."
+    },
+    {
+     "id": "os/linked-list/list-vs-array",
+     "kind": "choice",
+     "prompt": "What’s quicker in a linked list than in an array?",
+     "choices": [
+      "Getting at the hundredth element",
+      "Walking through all of them",
+      "Finding out the length",
+      "Putting something in front"
+     ],
+     "answer": 3,
+     "explain": "Only two pointers change. For the hundredth element you have to jump 99 times, and each jump may land far away in memory."
+    },
+    {
+     "id": "os/linked-list/next-first",
+     "kind": "basic",
+     "front": "Freeing a linked list: what do you have to do before `free(n)`?",
+     "back": "Keep `n->next` in a variable. After free you may not read the node any more."
+    }
+   ]
+  },
+  {
+   "id": "five-mistakes",
+   "title": "The five mistakes",
+   "unit": 1,
+   "lesson": [
+    "Nearly everything that goes wrong with memory in C is one of five things. Each of these examples is broken on purpose and runs watched, so “Try it” tells you which line does it. Without the checker, most would seem to work.",
+    {
+     "h": "1. Past the end"
+    },
+    {
+     "c": [
+      "#include <stdio.h>",
+      "#include <string.h>",
+      "",
+      "int main(void) {",
+      "  char name[4];",
+      "  strcpy(name, \"Anna\");",
+      "  printf(\"%s\\n\", name);",
+      "}"
+     ],
+     "watched": true,
+     "note": "Four letters need five bytes. The 0 at the end lands on whatever stands behind name. If the text comes from outside, someone can choose what gets written there. This is the classic buffer overflow, and Course 18 shows what attackers make of it.",
+     "bad": true
+    },
+    {
+     "h": "2. Used after it was given back"
+    },
+    {
+     "c": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "int main(void) {",
+      "  int *p = malloc(sizeof(int));",
+      "  *p = 5;",
+      "  free(p);",
+      "  printf(\"%d\\n\", *p);",
+      "}"
+     ],
+     "watched": true,
+     "note": "After free, the piece may already belong to another part of the program. You’d read, or worse change, something of theirs.",
+     "bad": true
+    },
+    {
+     "h": "3. Given back twice"
+    },
+    {
+     "c": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "int main(void) {",
+      "  int *p = malloc(sizeof(int));",
+      "  int *q = p;",
+      "  free(p);",
+      "  free(q);",
+      "}"
+     ],
+     "watched": true,
+     "note": "p and q are two names for the same piece. The second free confuses the list of free pieces.",
+     "bad": true
+    },
+    {
+     "h": "4. Never given back"
+    },
+    {
+     "c": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "",
+      "int main(void) {",
+      "  int *p = malloc(sizeof(int));",
+      "  *p = 1;",
+      "  p = malloc(sizeof(int));",
+      "  *p = 2;",
+      "  printf(\"%d\\n\", *p);",
+      "  free(p);",
+      "}"
+     ],
+     "watched": true,
+     "note": "The address of the first piece was only in p, and is overwritten. Nobody can ever give it back now.",
+     "out": "2",
+     "bad": true
+    },
+    {
+     "h": "5. Never set"
+    },
+    "A variable, or a fresh piece from `malloc`, that’s read before anything was put in. What you get is whatever stood there before. This one the checker here doesn’t see; `valgrind` on your laptop does.",
+    {
+     "h": "Who gives it back?"
+    },
+    "Four of the five come down to one question: *who owns this piece?* Whoever owns it gives it back, exactly once, after the last use. C programmers write the answer into comments and hope that everyone reads them. Newer languages let the compiler check it. That’s what Rattle’s ownership rules in Course 15 are: the answer to this question, as part of the types."
+   ],
+   "cards": [
+    {
+     "id": "os/five-mistakes/uaf",
+     "kind": "choice",
+     "prompt": "`free(p); printf(\"%d\", *p);` Which mistake is this?",
+     "choices": [
+      "Never giving it back",
+      "Using memory after giving it back",
+      "Giving it back twice",
+      "Reaching past the end"
+     ],
+     "answer": 1,
+     "explain": "The piece may belong to someone else by now. This is often called *use after free*."
+    },
+    {
+     "id": "os/five-mistakes/lost-address",
+     "kind": "choice",
+     "prompt": "`p = malloc(8); p = malloc(8); free(p);` Which mistake is this?",
+     "choices": [
+      "The second piece is given back twice",
+      "The first piece is used after it was given back",
+      "None",
+      "The first piece is never given back"
+     ],
+     "answer": 3,
+     "explain": "Its address was only in p, and p has been overwritten."
+    },
+    {
+     "id": "os/five-mistakes/repair",
+     "kind": "c",
+     "prompt": "This function has two memory mistakes. Repair it: it should give back a new text on the heap that’s `s` with its letters in reverse order.",
+     "given": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "#include <string.h>"
+     ],
+     "after": [
+      "int main(void) {",
+      "  char *a = reversed(\"sun\"), *b = reversed(\"a\");",
+      "  printf(\"%s\\n%s\\n\", a, b);",
+      "  free(a);",
+      "  free(b);",
+      "}"
+     ],
+     "starter": [
+      "char *reversed(const char *s) {",
+      "  int n = strlen(s);",
+      "  char *r = malloc(n);",
+      "  for (int i = 0; i < n; i++) {",
+      "    r[i] = s[n - i];",
+      "  }",
+      "  r[n] = '\\0';",
+      "  return r;",
+      "}"
+     ],
+     "solution": [
+      "char *reversed(const char *s) {",
+      "  int n = strlen(s);",
+      "  char *r = malloc(n + 1);",
+      "  for (int i = 0; i < n; i++) {",
+      "    r[i] = s[n - 1 - i];",
+      "  }",
+      "  r[n] = '\\0';",
+      "  return r;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "nus\na"
+      }
+     ],
+     "watched": true,
+     "hint": "How many bytes does a text of n letters need? And which place does the first letter of the result come from?",
+     "explain": "`s[n - 0]` is the ending 0 of s, so the result would begin with a 0 and look empty."
+    },
+    {
+     "id": "os/five-mistakes/replace-name",
+     "kind": "c",
+     "prompt": "A struct owns its `name`, a text on the heap. Write `rename_to`: it gives the pet a new name (its own copy) without leaking the old one.",
+     "given": [
+      "#include <stdio.h>",
+      "#include <stdlib.h>",
+      "#include <string.h>",
+      "struct pet { char *name; };"
+     ],
+     "after": [
+      "int main(void) {",
+      "  struct pet a = {NULL};",
+      "  char typed[20] = \"Rex\";",
+      "  rename_to(&a, typed);",
+      "  strcpy(typed, \"Rexina\");",
+      "  printf(\"%s\\n\", a.name);",
+      "  rename_to(&a, typed);",
+      "  printf(\"%s\\n\", a.name);",
+      "  free(a.name);",
+      "}"
+     ],
+     "starter": [
+      "void rename_to(struct pet *p, const char *name) {",
+      "",
+      "}"
+     ],
+     "solution": [
+      "void rename_to(struct pet *p, const char *name) {",
+      "  char *copy = malloc(strlen(name) + 1);",
+      "  strcpy(copy, name);",
+      "  free(p->name);",
+      "  p->name = copy;",
+      "}"
+     ],
+     "tests": [
+      {
+       "prints": "Rex\nRexina"
+      }
+     ],
+     "watched": true,
+     "hint": "Three things: a new piece with room for the text and its 0, the copy, and `free` for the old name. `free(NULL)` does nothing, so the first time is fine too.",
+     "explain": "Just keeping the address the caller gave would make the pet’s name change when the caller’s text does."
+    },
+    {
+     "id": "os/five-mistakes/overflow-danger",
+     "kind": "choice",
+     "prompt": "Why is writing past the end of an array a security problem, not only a mistake?",
+     "choices": [
+      "The program gets slower and slower",
+      "Other people’s programs can crash from it",
+      "The compiler puts the input into the program",
+      "Someone who chooses the input can choose what gets overwritten"
+     ],
+     "answer": 3,
+     "explain": "What stands behind the array may be another variable, or the address a function returns to."
+    },
+    {
+     "id": "os/five-mistakes/ownership",
+     "kind": "basic",
+     "front": "Which one question answers most memory mistakes?",
+     "back": "Who owns this piece? The owner gives it back, exactly once, after the last use."
+    }
+   ]
+  }
+ ]
+}
