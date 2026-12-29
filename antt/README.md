@@ -1,6 +1,6 @@
 # AnTT in the browser
 
-AnTT is the proof assistant inside Rattle (github.com/anthropics/rattle, Apache License 2.0). Course 13 uses it, so this app carries it compiled to WebAssembly: `public/antt/antt.wasm.bin` is the program, `public/antt/lib.json.bin` its library `std` as `{ path: text }`, both packed with gzip, and `public/antt/LICENSES.txt` the licences.
+AnTT is the proof assistant inside Rattle (github.com/anthropics/rattle, Apache License 2.0). Courses 13 and 15 use it, so this app carries it compiled to WebAssembly: `public/antt/antt.wasm.bin` is the program, `public/antt/lib.json.bin` its libraries `std` and, since Course 15, `native` (the fast numbers and lists that Rattle's contracts use, with the tactics `omega` and `grind`) as `{ path: text }`, both packed with gzip, and `public/antt/LICENSES.txt` the licences.
 
 `build.sh` makes them again from a fixed commit. It needs about an hour and 10 GB, so it isn't part of the check.
 

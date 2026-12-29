@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { checkAntt } from '../../antt/client';
-import { judgeAntt } from '../../antt/explain';
+import { fileOf, judgeAntt } from '../../antt/explain';
 import type { AnttCard, HolCard, HolProofCard, LambdaCard, ReduceCard, TypeofCard } from '../../engine/types';
 import { envOf, holProblem, judgeHol, judgeLambda, judgeTypeof, mayStep, sayOpen, sayResult, startOf, typeofAnswer } from '../../lambda/cards';
 import { parseTerm } from '../../lambda/parse';
@@ -171,7 +171,7 @@ export function AnttView({ card, outcome, onAnswer }: CardProps<AnttCard>) {
   return (
     <>
       <Front text={card.prompt} />
-      {!gaveUp && <AnttPanel given={card.given} value={text} onChange={(v) => { setText(v); setSays(null); }} onRun={run} locked={outcome !== null} />}
+      {!gaveUp && <AnttPanel given={card.given} skip={fileOf(card, '').split('\n').length - 1} value={text} onChange={(v) => { setText(v); setSays(null); }} onRun={run} locked={outcome !== null} />}
       {says && !outcome && <p className="hint" role="status" data-testid="test-problem"><Rich text={says} /></p>}
       {!outcome && (
         <div className="actions">

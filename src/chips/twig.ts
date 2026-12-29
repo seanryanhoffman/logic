@@ -70,6 +70,9 @@ export function assemble(text: string): Assembled {
     };
     const num = (s: string | undefined, low: number, high: number): number => {
       if (s === undefined) return bad(`A number is missing. It’s written like this: \`${USAGE[op as Op]}\`.`);
+      // `<label` and `>label` are the two halves of a label's address, for `set` and `high`.
+      const half = /^([<>])([A-Za-z_]\w*)$/.exec(s);
+      if (half && Object.hasOwn(out.labels, half[2]!)) return half[1] === '<' ? out.labels[half[2]!]! & 255 : out.labels[half[2]!]! >> 8;
       const n = literal(s) ?? (Object.hasOwn(out.labels, s) ? out.labels[s]! : null);
       if (n === null) return bad(/^[A-Za-z_]\w*$/.test(s) ? `There’s no label \`${s}\`.` : `\`${s}\` isn’t a number.`);
       if (n < low || n > high) return bad(`${n} doesn’t fit here. The number has to be from ${low} to ${high}.`);

@@ -47,9 +47,10 @@ export class Antt {
   constructor(private module: WebAssembly.Module, library: Record<string, string>) {
     put(this.root, '/proc/self/exe', buildId());
     put(this.root, '/cache/.keep', '');
-    for (const [path, text] of Object.entries(library)) put(this.root, `/lib/src/${path}`, text);
+    for (const [path, text] of Object.entries(library)) put(this.root, path.startsWith('native:') ? `/native/src/${path.slice(7)}` : `/lib/src/${path}`, text);
     put(this.root, '/lib/antt-project.json', '{"name":"std"}');
-    put(this.root, '/work/antt-project.json', '{"name":"my","src":".","mounts":{"std":"../lib"}}');
+    put(this.root, '/native/antt-project.json', '{"name":"native","mounts":{"std":"../lib"},"native-extensions":["nat"]}');
+    put(this.root, '/work/antt-project.json', '{"name":"my","src":".","mounts":{"std":"../lib","native":"../native"},"native-extensions":["nat"]}');
   }
   /** Checks one file. Holes are allowed, and listed. */
   async check(text: string): Promise<AnttRun> {

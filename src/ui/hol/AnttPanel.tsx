@@ -51,6 +51,8 @@ export function AnttOutput({ run, skip = 0 }: { run: AnttRun; skip?: number }) {
 
 interface Props {
   given?: readonly string[];
+  /** How many lines stand above the learner's part, if more than the given ones. */
+  skip?: number;
   /** The given part is folded away. */
   fold?: boolean;
   value: string;
@@ -60,7 +62,7 @@ interface Props {
   locked?: boolean;
   more?: ReactNode;
 }
-export function AnttPanel({ given, fold, value, onChange, onRun, locked, more }: Props) {
+export function AnttPanel({ given, skip, fold, value, onChange, onRun, locked, more }: Props) {
   const [run, setRun] = useState<AnttRun | null>(null);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState('');
@@ -77,7 +79,7 @@ export function AnttPanel({ given, fold, value, onChange, onRun, locked, more }:
       {!locked && <div className="actions"><button type="button" className="primary" disabled={busy} onClick={go}>{busy ? 'Checking…' : 'Check'}</button>{more}</div>}
       {busy && <p className="muted small">AnTT reads the parts of its library that you use, so the first check takes longest.</p>}
       {(problem || starting) && <p className="error small" role="alert">{problem || starting}</p>}
-      {run && !busy && <AnttOutput run={run} skip={given?.length} />}
+      {run && !busy && <AnttOutput run={run} skip={skip ?? given?.length} />}
     </>
   );
 }

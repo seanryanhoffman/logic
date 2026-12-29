@@ -34,9 +34,9 @@ export function skippedCards(courses: readonly CourseDef[], records: readonly Re
 
 // What a check asks. Doing beats recognising, but a whole proof or table takes minutes, so at most
 // two of the long kinds; kinds you rate yourself can't show that you know the unit.
-const LONG: CardKind[] = ['proof', 'countermodel', 'truthtable', 'fixproof', 'program', 'code', 'page', 'model', 'network', 'chances', 'build', 'kripke', 'tree', 'values', 'holproof', 'antt', 'c', 'sync'];
-const DOING: CardKind[] = ['task', 'query', 'predict', 'output', 'arrange', 'tap', 'write', 'think', 'symbolize', 'evaluate', 'places', 'listen', 'tfl', 'rule', 'number', 'independent', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'express', 'resolve', 'steps', 'worlds', 'reduce', 'lambda', 'typeof', 'hol', 'cout', 'schedule', 'translate', 'evict', 'race', 'disk'];
-const selfRated = (c: CardDef) => c.kind === 'basic' || c.kind === 'say' || (c.kind === 'word' && c.ask === 'meaning');
+const LONG: CardKind[] = ['proof', 'countermodel', 'truthtable', 'fixproof', 'program', 'code', 'page', 'model', 'network', 'chances', 'build', 'kripke', 'tree', 'values', 'holproof', 'antt', 'c', 'sync', 'promise', 'rattle', 'sprig', 'stem'];
+const DOING: CardKind[] = ['task', 'query', 'predict', 'output', 'arrange', 'tap', 'write', 'think', 'symbolize', 'evaluate', 'places', 'listen', 'tfl', 'rule', 'number', 'independent', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'express', 'resolve', 'steps', 'worlds', 'reduce', 'lambda', 'typeof', 'hol', 'cout', 'schedule', 'translate', 'evict', 'race', 'disk', 'spots', 'runs', 'stack', 'brackets', 'live', 'share', 'heap'];
+const selfRated = (c: CardDef) => c.kind === 'basic' || c.kind === 'say' || c.kind === 'rattle' || (c.kind === 'word' && c.ask === 'meaning');
 const MIN_QUESTIONS = 5;
 const MAX_QUESTIONS = 8;
 const MAX_LONG = 2;

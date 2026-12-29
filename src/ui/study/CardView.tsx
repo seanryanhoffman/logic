@@ -70,6 +70,18 @@ const TypeofView = lazy(() => hol().then((m) => ({ default: m.TypeofView })));
 const HolView = lazy(() => hol().then((m) => ({ default: m.HolView })));
 const HolProofView = lazy(() => hol().then((m) => ({ default: m.HolProofView })));
 const AnttView = lazy(() => hol().then((m) => ({ default: m.AnttView })));
+const rattleCards = () => import('./RattleCards');
+const PromiseView = lazy(() => rattleCards().then((m) => ({ default: m.PromiseView })));
+const SpotsView = lazy(() => rattleCards().then((m) => ({ default: m.SpotsView })));
+const RunsView = lazy(() => rattleCards().then((m) => ({ default: m.RunsView })));
+const RattleView = lazy(() => rattleCards().then((m) => ({ default: m.RattleView })));
+const SprigView = lazy(() => import('./SprigCards').then((m) => ({ default: m.SprigView })));
+const StemView = lazy(() => import('./SprigCards').then((m) => ({ default: m.StemView })));
+const StackView = lazy(() => import('./SprigCards').then((m) => ({ default: m.StackView })));
+const BracketsView = lazy(() => import('./SprigCards').then((m) => ({ default: m.BracketsView })));
+const LiveView = lazy(() => import('./SprigCards').then((m) => ({ default: m.LiveView })));
+const ShareView = lazy(() => import('./SprigCards').then((m) => ({ default: m.ShareView })));
+const HeapCardView = lazy(() => import('./SprigCards').then((m) => ({ default: m.HeapCardView })));
 const osCards = () => import('./OsCards');
 const CView = lazy(() => osCards().then((m) => ({ default: m.CView })));
 const CoutView = lazy(() => osCards().then((m) => ({ default: m.CoutView })));
@@ -115,6 +127,7 @@ export function CardView(props: Props) {
   return (
     <article className={`card kind-${card.kind}`} aria-live="polite">
       {props.isNew && <p className="tag">New</p>}
+      {card.kicker && <p className="tag about">{card.kicker}</p>}
       <Body {...props} />
       {props.outcome && card.notes && <p className="notes"><Rich text={card.notes} /></p>}
     </article>
@@ -270,6 +283,28 @@ function Body(props: Props) {
       return <Suspense fallback={null}><SyncView {...props} card={card} /></Suspense>;
     case 'disk':
       return <Suspense fallback={null}><DiskCardView {...props} card={card} /></Suspense>;
+    case 'promise':
+      return <Suspense fallback={null}><PromiseView {...props} card={card} /></Suspense>;
+    case 'spots':
+      return <Suspense fallback={null}><SpotsView {...props} card={card} /></Suspense>;
+    case 'runs':
+      return <Suspense fallback={null}><RunsView {...props} card={card} /></Suspense>;
+    case 'rattle':
+      return <Suspense fallback={null}><RattleView {...props} card={card} /></Suspense>;
+    case 'sprig':
+      return <Suspense fallback={null}><SprigView {...props} card={card} /></Suspense>;
+    case 'stem':
+      return <Suspense fallback={null}><StemView {...props} card={card} /></Suspense>;
+    case 'stack':
+      return <Suspense fallback={null}><StackView {...props} card={card} /></Suspense>;
+    case 'brackets':
+      return <Suspense fallback={null}><BracketsView {...props} card={card} /></Suspense>;
+    case 'live':
+      return <Suspense fallback={null}><LiveView {...props} card={card} /></Suspense>;
+    case 'share':
+      return <Suspense fallback={null}><ShareView {...props} card={card} /></Suspense>;
+    case 'heap':
+      return <Suspense fallback={null}><HeapCardView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

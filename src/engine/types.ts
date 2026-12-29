@@ -1,5 +1,6 @@
 import type { Board, BoardState, Growth } from '../algo/board';
 import type { Network } from '../prob/network';
+import type { Heap } from '../sprig/heap';
 import type { SqlTable } from '../sql/engine';
 import type { Asked, Lang, MachineForm, Need } from '../automata/langs';
 import type { Tongue } from '../logic/parse';
@@ -38,13 +39,15 @@ export interface ReviewRecord {
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt', 'c', 'cout', 'schedule', 'translate', 'evict', 'race', 'sync', 'disk'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt', 'c', 'cout', 'schedule', 'translate', 'evict', 'race', 'sync', 'disk', 'promise', 'spots', 'runs', 'rattle', 'sprig', 'stem', 'stack', 'brackets', 'live', 'share', 'heap'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
   id: string;
   /** Shown after the answer, whatever it was. */
   notes?: string;
+  /** A small label above the card, where the question alone doesn't say which language it's about. */
+  kicker?: string;
 }
 
 /** Recall: think of the answer, reveal it, rate yourself. */
@@ -959,6 +962,8 @@ export interface HolProofCard extends CardBase {
 /** Fill the holes of an AnTT file. AnTT checks it, and then that each of `wants` is there with its type. */
 export interface AnttCard extends CardBase {
   kind: 'antt';
+  /** The names that contracts and proofs mostly need stand above everything (src/antt/usual.ts). */
+  usual?: true;
   prompt: string;
   /** What stands above the learner's part and can't be changed. */
   given?: string[];
@@ -969,6 +974,170 @@ export interface AnttCard extends CardBase {
   /** Words that may not be used, such as a tactic that would do it all. */
   without?: string[];
   hint?: string;
+  explain?: string;
+}
+
+// Cards of the course on Rattle (src/rattle/).
+
+/** A small Rattle program: plain Rattle, or its dialect that's like Rust. `runner/crate.mjs` adds what every crate has. */
+export interface Crate {
+  program: string[];
+  rust?: true;
+  /** Rattle's own search tries every goal. Without it, all of them stay open. */
+  auto?: true;
+  /** AnTT: the words that its contracts use, its loop invariants, its proofs. */
+  specs?: string[];
+  invariants?: string[];
+  proofs?: string[];
+}
+/** Tap the places in a program, marked ⟦like this⟧, that something is true of. */
+export interface SpotsCard extends CardBase {
+  kind: 'spots';
+  prompt: string;
+  crate: Crate;
+  /** The marked places, counted from 0. */
+  right: number[];
+  /** What's true of them, by Rattle's own word: it refuses that line, or it leaves something to prove there. */
+  because?: 'refused' | 'owes';
+  explain?: string;
+}
+/** What does it print? `answer` is what Rattle's program printed. */
+export interface RunsCard extends CardBase {
+  kind: 'runs';
+  prompt?: string;
+  crate: Crate;
+  answer: string;
+  /** Other answers, for a card that offers a choice. */
+  choices?: string[];
+  explain?: string;
+}
+/** Write a program. Rattle builds and proves it on a runner; without one, it's compared with the app's own. */
+export interface RattleCard extends CardBase {
+  kind: 'rattle';
+  prompt: string;
+  start: string[];
+  solution: string[];
+  /** Everything of the crate but `program`. */
+  crate?: Omit<Crate, 'program'>;
+  /** What stands below the learner's part, such as `main`. */
+  after?: string[];
+  /** Lines that have to be left as they are, such as a contract. */
+  keep?: string[];
+  prints: string;
+  /** What to look for when comparing by eye. */
+  look: string[];
+  hint?: string;
+  explain?: string;
+}
+
+/** A statement about the learner's answer that has to be provable. */
+export interface PromiseProof {
+  /** In words, such as "One round keeps it". */
+  claim: string;
+  /** The statement and its proof, in AnTT. */
+  lines: string[];
+  /** What's said when it can't be proved. */
+  says: string;
+}
+/** Write a contract or an invariant in AnTT. It's right if everything in `proofs` can be proved of it. */
+export interface PromiseCard extends CardBase {
+  kind: 'promise';
+  prompt: string;
+  /** The Rattle program it's about. */
+  program?: string[];
+  /** AnTT above the learner's part, besides the usual names. */
+  given?: string[];
+  start: string[];
+  solution: string[];
+  proofs: PromiseProof[];
+  /** Plausible wrong answers, and which of the proofs stops each. For the tests. */
+  others: { answer: string[]; fails: number }[];
+  without?: string[];
+  hint?: string;
+  explain?: string;
+}
+
+// Cards of the course on compilers (src/sprig/).
+
+/** Write a program in Sprig. It's run with every test and has to do what the solution does. */
+export interface SprigCard extends CardBase {
+  kind: 'sprig';
+  prompt: string;
+  /** Stands above the learner's part. */
+  given?: string[];
+  start: string[];
+  solution: string[];
+  /** `with` is put below the learner's part; `key` is held down. */
+  tests: { with?: string[]; key?: number }[];
+  /** Words that the answer has to have, or can't have. */
+  uses?: string[];
+  without?: string[];
+  /** Plausible wrong answers that the tests have to catch. */
+  others?: string[][];
+  hint?: string;
+  explain?: string;
+}
+/** Write instructions for the stack machine. */
+export interface StemCard extends CardBase {
+  kind: 'stem';
+  prompt: string;
+  start: string[];
+  solution: string[];
+  /** What stands in the slots at first. */
+  tests: { slots?: number[] }[];
+  /** What the slots are called in the task, and which of them have to be right at the end. */
+  names?: string[];
+  look?: number[];
+  /** At most so many instructions. */
+  most?: number;
+  others?: string[][];
+  hint?: string;
+  explain?: string;
+}
+/** Fill in what's on the stack after some of the lines. */
+export interface StackCard extends CardBase {
+  kind: 'stack';
+  prompt?: string;
+  code: string[];
+  slots?: number[];
+  names?: string[];
+  ask: number[];
+  explain?: string;
+}
+/** Put brackets where the grammar puts them. */
+export interface BracketsCard extends CardBase {
+  kind: 'brackets';
+  prompt?: string;
+  expr: string;
+  explain?: string;
+}
+/** Tap the names whose values are still needed after some of the lines. */
+export interface LiveCard extends CardBase {
+  kind: 'live';
+  prompt?: string;
+  code: string[];
+  after: number[];
+  hint?: string;
+  explain?: string;
+}
+/** Share registers out so that nothing gets overwritten. */
+export interface ShareCard extends CardBase {
+  kind: 'share';
+  prompt?: string;
+  code: string[];
+  registers: number;
+  /** So many names don't fit and go to memory. */
+  memory?: number;
+  hint?: string;
+  explain?: string;
+}
+/** Play garbage collector: what may go, what counting frees when some names let go, or in which order things are moved. */
+export interface HeapCard extends CardBase {
+  kind: 'heap';
+  prompt: string;
+  heap: Heap;
+  ask: 'swept' | 'freed' | 'moved';
+  dropped?: string[];
   explain?: string;
 }
 
@@ -1170,7 +1339,18 @@ export type CardDef =
   | EvictCard
   | RaceCard
   | SyncCard
-  | DiskCard;
+  | DiskCard
+  | PromiseCard
+  | SpotsCard
+  | RunsCard
+  | RattleCard
+  | SprigCard
+  | StemCard
+  | StackCard
+  | BracketsCard
+  | LiveCard
+  | ShareCard
+  | HeapCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -1244,6 +1424,16 @@ export type LessonBlock =
   | { c: string[]; args?: string[]; input?: string; files?: Record<string, string>; watched?: true; out?: string; varies?: true; bad?: true; note?: string }
   /** What stands in memory when a C program gets to its `//@` lines, which name what's shown (src/os/memory.ts). */
   | { memory: string[]; boxes: Box[]; note?: string }
+  /** A program in Sprig with what it prints, or the mistake in it, and the stages of its way to the machine. */
+  | { sprig: string[]; out?: string; error?: string; show?: ('words' | 'tree' | 'stem' | 'twig' | 'window' | 'three' | 'fast')[]; key?: number; note?: string }
+  /** Instructions for the stack machine, to go through step by step. */
+  | { stem: string[]; slots?: number[]; names?: string[]; note?: string }
+  /** An expression of Sprig and its tree; the learner can change it. */
+  | { parsed: string; note?: string }
+  /** Lines of names and numbers, with what's still needed, who can't share, or the registers they get. */
+  | { three: string[]; show?: 'needed' | 'registers' | 'clashes'; registers?: number; note?: string }
+  /** Things in memory and who holds on to them. */
+  | { heap: Heap; show?: 'counts' | 'swept' | 'moved'; note?: string }
   /** The same jobs under one rule or several. */
   | { plan: Plan; rules?: Rule[]; note?: string }
   /** An address taken apart and looked up; the learner can try others. */
@@ -1253,6 +1443,8 @@ export type LessonBlock =
   | { threads: Record<string, string[]>; shared: Shared; ends?: string[]; always?: string[]; note?: string }
   /** A small disk, and what each piece of work touches. */
   | { disk: Files; works: Work[]; arrived?: Place[]; note?: string }
+  /** A Rattle program, and what Rattle did with it: printed, refused, or left open to prove (tests check it against its receipt). */
+  | { crate: Crate; out?: string; refused?: string; open?: string[]; note?: string }
   /** A small table; the first row is the headings. */
   | { grid: string[][]; note?: string }
   /** A sum with what it comes to, worked out by the app. */

@@ -12,7 +12,9 @@ const pack = (name, data) => { const z = gzipSync(data, { level: 9 }); writeFile
 pack('antt.wasm.bin', readFileSync(wasm));
 const files = (at, d = '') => readdirSync(join(at, d), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))
   .flatMap((f) => (f.isDirectory() ? files(at, `${d}${f.name}/`) : f.name.endsWith('.antt') ? [[d + f.name, readFileSync(join(at, d, f.name), 'utf8')]] : []));
-pack('lib.json.bin', Buffer.from(JSON.stringify(Object.fromEntries(files(join(antt, 'lib/src'))))));
+// `native` is the part about the computer's own numbers and lists, which `omega`, `grind` and Rattle's contracts need.
+const library = [...files(join(antt, 'lib/src')), ...files(join(antt, 'lib/native/src')).map(([p, t]) => [`native:${p}`, t])];
+pack('lib.json.bin', Buffer.from(JSON.stringify(Object.fromEntries(library))));
 
 // Licences: AnTT's own, those of the work it follows or contains, and those of the crates compiled into it.
 const parts = [];

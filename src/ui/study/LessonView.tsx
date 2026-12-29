@@ -39,6 +39,8 @@ const LessonTerm = lazy(() => hol().then((m) => ({ default: m.LessonTerm })));
 const LessonHol = lazy(() => hol().then((m) => ({ default: m.LessonHol })));
 const LessonHolProof = lazy(() => hol().then((m) => ({ default: m.LessonHolProof })));
 const LessonAntt = lazy(() => hol().then((m) => ({ default: m.LessonAntt })));
+const LessonCrate = lazy(() => import('../rattle/Lesson').then((m) => ({ default: m.LessonCrate })));
+const LessonSprigs = lazy(() => import('../sprig/Lesson').then((m) => ({ default: m.LessonSprigs })));
 const LessonOs = lazy(() => import('../os/Lesson').then((m) => ({ default: m.LessonOs })));
 const LessonModel = lazy(() => import('../prob/Models').then((m) => ({ default: m.LessonModel })));
 
@@ -176,6 +178,20 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}><LessonOs b={b} /></Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('sprig' in b || 'stem' in b || 'parsed' in b || 'three' in b || 'heap' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}><LessonSprigs b={b} /></Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if ('crate' in b)
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}><LessonCrate {...b} /></Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

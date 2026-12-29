@@ -1790,6 +1790,88 @@ section('Higher-order logic and types (phone)', async () => {
   await c.close();
 });
 
+section('Rattle (phone)', async () => {
+  const { c, p } = await seededPhone('rattle', ['moving/used-after', 'moving/chain', 'ensures/smaller', 'never-crashes/ends-in-consonant'].map((x) => `rattle/${x}`), scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).first().click();
+  const right = (timeout = 30_000) => feedback.getByText(/Right\./).first().waitFor({ timeout });
+  const next = async () => { await p.getByRole('button', { name: /Good|Hard|Again/ }).first().click(); await p.waitForTimeout(150); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+  const cardOf = (id) => JSON.parse(readFileSync('content/rattle/course.json', 'utf8')).decks.flatMap((d) => d.cards).find((k) => k.id === `rattle/${id}`);
+
+  // Tap the place that the compiler refuses.
+  const spots = cardOf('moving/used-after');
+  await p.locator('[data-spot]').first().waitFor();
+  const places = await p.locator('[data-spot]').count();
+  const wrong = [...Array(places).keys()].find((n) => !spots.right.includes(n));
+  await p.locator(`[data-spot="${wrong}"]`).click();
+  await press('Check');
+  await problem.waitFor();
+  for (const n of spots.right) await p.locator(`[data-spot="${n}"]`).click();
+  await press('Check');
+  await right();
+  await shot(p, '154-spots-phone');
+  await fits('a program with places to tap');
+  check(true, 'the line that the compiler refuses is found by tapping');
+  await next();
+
+  // What does it print?
+  await p.getByTestId('output-input').fill(cardOf('moving/chain').answer);
+  await press('Check');
+  await right();
+  await next();
+
+  // A contract: one that promises too little, then a right one.
+  const promise = cardOf('ensures/smaller');
+  const antt = p.getByTestId('antt-input');
+  await antt.fill(promise.others[0].answer.join('\n'));
+  await press('Check');
+  await problem.waitFor({ timeout: 90_000 });
+  await shot(p, '155-promise-phone');
+  await fits('a contract that promises too little');
+  await antt.fill(promise.solution.join('\n'));
+  await press('Check');
+  await right(60_000);
+  check(true, 'a contract is judged by proof: too little is told apart from right');
+  await next();
+
+  // A program: without a runner the learner compares it.
+  const program = cardOf('never-crashes/ends-in-consonant');
+  await p.getByTestId('rattle-input').fill(program.start.join('\n').replace('fn ends', 'fn other'));
+  await p.getByText('This line has to stay as it is').waitFor();
+  await p.getByTestId('rattle-input').fill(program.solution.join('\n'));
+  await press('Compare it myself');
+  await p.getByTestId('card-back').getByText('Yours is right if:').waitFor();
+  await shot(p, '156-rattle-program-phone');
+  await fits('a whole Rattle program');
+  check(true, 'a Rattle program is compared with the app’s own when there’s no runner');
+  await p.getByRole('button', { name: /Good/ }).first().click();
+  await p.waitForTimeout(200);
+
+  // The Lab, with the network off: a statement that's false, with the numbers that show it, and a true one.
+  await p.goto(URL);
+  await c.setOffline(true);
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Rattle', exact: true }).click();
+  const out = p.getByTestId('antt-out');
+  await p.getByTestId('antt-input').fill('grows : (n : ℕ) → n + 1 < 256\ngrows n = omega');
+  await press('Check');
+  await out.getByText(/255/).first().waitFor({ timeout: 90_000 });
+  await shot(p, '157-lab-rattle-phone');
+  await p.getByTestId('antt-input').fill('grows : (n : ℕ) → n < 255 → n + 1 < 256\ngrows n h = omega');
+  await press('Check');
+  await out.getByText(/AnTT accepts all of it/).waitFor({ timeout: 90_000 });
+  await p.getByRole('tab', { name: 'A program', exact: true }).click();
+  await p.getByRole('button', { name: 'Copy for Rattle' }).waitFor();
+  await fits('the Lab with Rattle');
+  check(true, 'the Lab proves things about Rattle programs offline and shows numbers when they’re false');
+  await c.close();
+});
+
 section('Operating systems (phone)', async () => {
   const { c, p } = await seededPhone('os', ['cutting-in/rr-two', 'not-a-place/fork-address', 'pages/page-1', 'full/fifo-1', 'races/lose-one', 'locks/count-lock', 'finding/read-top', 'own-heap/round'].map((x) => `os/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

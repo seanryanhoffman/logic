@@ -792,6 +792,8 @@ pre.commands.sql { white-space: pre-wrap; overflow-wrap: anywhere; }
 .asks-in .yes, .tag.yes { color: var(--green); }
 .asks-in .no, .tag.no { color: var(--warm); }
 .tag { font: 13px var(--sans, system-ui); margin-left: 8px; }
+.card > .tag { margin-left: 0; margin-right: 12px; }
+.tag.about { color: var(--muted); }
 .lines.prose button { font: inherit; white-space: normal; display: grid; grid-template-columns: auto 1fr; gap: 10px; }
 .lines.prose.pool button { grid-template-columns: 1fr; }
 .proof-steps { padding-left: 1.4rem; }
@@ -936,3 +938,56 @@ ol.moves li { padding: 2px 0; }
 .wrongs { margin: 12px 0; }
 .c-test { margin-top: 10px; }
 .lab h2.more { margin-top: 28px; }
+
+/* Rattle (Course 15): places in a program that can be tapped, and what a contract is asked. */
+pre.commands + .front { margin-top: 12px; }
+pre.spots { line-height: 2; }
+button.spot { display: inline; min-height: 0; margin: 0; padding: 2px 4px; border: 1px dashed var(--muted2); border-radius: 5px; background: none; color: inherit; font: inherit; text-align: left; white-space: pre-wrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+button.spot.on { border: 1px solid var(--accent); background: rgba(90, 170, 232, 0.16); }
+button.spot.right { border: 1px solid var(--good); background: rgba(90, 200, 130, 0.14); opacity: 1; }
+button.spot.wrong { border: 1px solid var(--red); text-decoration: line-through; opacity: 1; }
+button.spot.dim { opacity: 0.75; }
+ul.asks { margin: 8px 0; padding-left: 1.2em; color: var(--ink2); }
+ul.asks li + li { margin-top: 3px; }
+
+/* ---------- compilers (Course 16) ---------- */
+.stem-state { display: flex; gap: 16px; align-items: flex-end; margin: 4px 0 8px; }
+.stem-state .twig-state { flex: 1; min-width: 0; }
+.pile { flex: 0 0 5.5rem; text-align: center; }
+.pile ul { list-style: none; margin: 0; padding: 4px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; min-height: 8.6rem; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 8px 8px; }
+.pile li { padding: 3px 6px; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); font: 600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.pile li:first-child:not(.empty) { border-color: var(--gold); }
+.pile li.empty { background: none; border-style: dashed; color: var(--muted2); font-weight: 400; }
+.pile > span { font-size: 11px; color: var(--muted); }
+.mistake { margin: 8px 0; padding-left: 12px; border-left: 2px solid var(--warm); }
+.mistake p { margin: 2px 0; }
+.mistake pre.at { margin: 2px 0; overflow-x: auto; font-size: 13.5px; line-height: 1.25; color: var(--ink2); background: none; border: 0; padding: 0; }
+.taps.still .word { padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); font: 13.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.taps.still .word.key { color: var(--gold); }
+.taps.still .word.name { color: var(--accent); }
+.taps.still .word.num, .taps.still .word.char, .taps.still .word.text { color: var(--good); }
+.twig-program.three, .twig-program.fill { max-height: none; }
+.twig-program.three li, .twig-program.fill li { align-items: center; min-height: 28px; }
+.twig-program .needs { margin-left: auto; padding-left: 12px; color: var(--accent); font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: right; }
+.twig-program .needs.ok { color: var(--good); }
+.twig-program li.asked { border-left-color: var(--accent); background: rgba(90, 170, 232, 0.08); }
+.twig-program.fill input { margin-left: auto; width: 8.5rem; min-height: 36px; padding: 4px 8px; font-size: 16px; }
+.row-taps { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.row-taps > :first-child { flex: 0 0 5.6rem; }
+.row-taps > .name { flex-basis: 3.2rem; }
+.row-taps .taps { flex: 1; margin: 0; }
+.heap-svg { display: block; }
+.heap-svg .edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.heap-svg marker path { fill: var(--muted); }
+.heap-svg text { text-anchor: middle; font: 600 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: var(--ink); }
+.heap-svg .root text { fill: var(--gold); }
+.heap-svg .thing rect { fill: var(--panel2); stroke: var(--line); stroke-width: 1.5; }
+.heap-svg .thing[role='button'] { cursor: pointer; }
+.heap-svg .thing:focus-visible { outline: none; }
+.heap-svg .thing:focus-visible rect { stroke-width: 3; stroke: var(--accent); }
+.heap-svg .on rect { stroke: var(--accent); fill: rgba(90, 170, 232, 0.2); }
+.heap-svg .right rect { stroke: var(--good); fill: rgba(90, 200, 130, 0.14); }
+.heap-svg .wrong rect { stroke: var(--red); stroke-dasharray: 4 3; }
+.heap-svg .count { font-size: 11px; fill: var(--gold); }
+.failed-test .label { margin: 10px 0 2px; }
+.hidden-submit { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }

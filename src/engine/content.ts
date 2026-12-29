@@ -19,6 +19,13 @@ import { splitCondition } from '../prob/worlds';
 import { argumentClauses, buildErrors, expressErrors, isSetFact, namedSets, refutation, resolveErrors, setErrors, stepsErrors } from '../meta/cards';
 import { evaluate as setValue, wrong as setWrong } from '../meta/sets';
 import { trueOf } from '../logic/arithmetic';
+import { bracketsErrors, heapErrors, liveErrors, shareErrors, sprigBlockErrors, sprigErrors, stackErrors, stemErrors } from '../sprig/cards';
+import { parseExpr } from '../sprig/read';
+import { readStem } from '../sprig/stem';
+import { readThree } from '../sprig/three';
+import { crateBlockErrors, rattleErrors, runsErrors } from '../rattle/cards';
+import { promiseErrors } from '../rattle/promise';
+import { spotsErrors } from '../rattle/spots';
 import { diskErrors, evictErrors, raceErrors, scheduleErrors, syncErrors, translateErrors, wrongRun } from '../os/cards';
 import { copyOf, format, halfway, perform } from '../os/disk';
 import { translate, visits } from '../os/pages';
@@ -80,6 +87,7 @@ export function validateCourses(courses: readonly unknown[]): string[] {
         if (!(CARD_KINDS as readonly string[]).includes(card?.kind)) errors.push(`${kw}: unknown kind "${String(card?.kind)}"`);
         else errors.push(...checkCard(card).map((e) => `${kw}: ${e}`));
         if (card?.notes !== undefined && typeof card.notes !== 'string') errors.push(`${kw}: notes must be text`);
+        if (card?.kicker !== undefined && (typeof card.kicker !== 'string' || !card.kicker || card.kicker.length > 40)) errors.push(`${kw}: kicker must be a short text`);
       });
     });
   });
@@ -186,6 +194,13 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('visits' in b) return at(!lines(b.visits) ? ['needs the pages that are used'] : tried(() => { for (const r of b.rules ?? [b.rule]) visits(b.visits, b.frames, r); }));
     if ('threads' in b) return at(tried(() => { const t = explore(threadProgram({ shared: b.shared, threads: b.threads }), { ends: b.ends, always: b.always }).trouble; if (t?.k === 'error' || t?.k === 'toomany') throw new Error(t.k === 'error' ? t.message : 'too many orders to try'); }));
     if ('disk' in b) return at(tried(() => { const d = format(b.disk); for (const w of b.works) { const c = copyOf(d); perform(c, w); } if (b.arrived) halfway(d, b.works[0]!, b.arrived); }));
+    if ('crate' in b) return at(crateBlockErrors(b));
+    // Course 16.
+    if ('sprig' in b) return at(sprigBlockErrors(b));
+    if ('stem' in b) return at(readStem(b.stem.join('\n')).errors.map((x) => x.message));
+    if ('parsed' in b) return at(tried(() => { parseExpr(b.parsed); }));
+    if ('three' in b) return at(readThree(b.three.join('\n')).bad.map((n) => `can’t read line ${n}`));
+    if ('heap' in b) return at(tried(() => { for (const x of heapErrors({ id: '', kind: 'heap', prompt: '', heap: b.heap, ask: 'moved' })) throw new Error(x); }));
     if ('table' in b) {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;
@@ -633,6 +648,20 @@ function checkCard(card: CardDef): string[] {
         e.push(...tried(() => { for (const x of syncErrors(card)) throw new Error(x); }));
         break;
       case 'disk': e.push(...tried(() => { for (const x of diskErrors(card)) throw new Error(x); })); break;
+      // Course 15. The proofs are run in tests/rattle-course.test.ts.
+      case 'promise': e.push(...promiseErrors(card)); break;
+      case 'spots': e.push(...spotsErrors(card)); break;
+      case 'runs': e.push(...runsErrors(card)); break;
+      case 'rattle': e.push(...rattleErrors(card)); break;
+      // Course 16. Everything is worked out by src/sprig/, solutions and wrong answers included.
+      case 'sprig': case 'stem': case 'heap':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...tried(() => { for (const x of card.kind === 'sprig' ? sprigErrors(card) : card.kind === 'stem' ? stemErrors(card) : heapErrors(card)) throw new Error(x); }));
+        break;
+      case 'stack': e.push(...tried(() => { for (const x of stackErrors(card)) throw new Error(x); })); break;
+      case 'brackets': e.push(...tried(() => { for (const x of bracketsErrors(card)) throw new Error(x); })); break;
+      case 'live': e.push(...tried(() => { for (const x of liveErrors(card)) throw new Error(x); })); break;
+      case 'share': e.push(...tried(() => { for (const x of shareErrors(card)) throw new Error(x); })); break;
       case 'worlds':
         e.push(...worldsCardErrors(card));
         break;

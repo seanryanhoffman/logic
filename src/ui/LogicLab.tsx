@@ -13,13 +13,15 @@ import type { LangDraft } from './automata/MachineLab';
 import type { MetaDraft } from './meta/MetaLab';
 import type { TypesDraft } from './hol/TypesLab';
 import type { SystemsDraft } from './os/SystemsLab';
+import type { RattleDraft } from './rattle/RattleLab';
+import type { SprigDraft } from './sprig/SprigLab';
 import type { ModalDraft } from './modal/ModalLab';
 import { KeyboardProvider, LogicInput } from './logic/keyboard';
 import { ProofEditor } from './logic/ProofEditor';
 import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
 
-type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'javascript' | 'sql' | 'computer' | 'machines' | 'metalogic' | 'worlds' | 'types' | 'systems' | 'probability' | 'linux';
-const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['javascript', 'JavaScript'], ['sql', 'SQL'], ['computer', 'Computer'], ['machines', 'Machines'], ['metalogic', 'Metalogic'], ['worlds', 'Worlds'], ['types', 'Types'], ['systems', 'Systems'], ['probability', 'Probability'], ['linux', 'Linux']];
+type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'javascript' | 'sql' | 'computer' | 'machines' | 'metalogic' | 'worlds' | 'types' | 'systems' | 'rattle' | 'compiler' | 'probability' | 'linux';
+const TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['javascript', 'JavaScript'], ['sql', 'SQL'], ['computer', 'Computer'], ['machines', 'Machines'], ['metalogic', 'Metalogic'], ['worlds', 'Worlds'], ['types', 'Types'], ['systems', 'Systems'], ['rattle', 'Rattle'], ['compiler', 'Compiler'], ['probability', 'Probability'], ['linux', 'Linux']];
 
 // The sandbox (v86 and xterm) is large, so it loads only when the Linux tab is opened.
 const SandboxTerminal = lazy(() => import('../sandbox/SandboxTerminal').then((m) => ({ default: m.SandboxTerminal })));
@@ -31,6 +33,8 @@ const MetaLab = lazy(() => import('./meta/MetaLab').then((m) => ({ default: m.Me
 const ModalLab = lazy(() => import('./modal/ModalLab').then((m) => ({ default: m.ModalLab })));
 const TypesLab = lazy(() => import('./hol/TypesLab').then((m) => ({ default: m.TypesLab })));
 const SystemsLab = lazy(() => import('./os/SystemsLab').then((m) => ({ default: m.SystemsLab })));
+const SprigLab = lazy(() => import('./sprig/SprigLab').then((m) => ({ default: m.SprigLab })));
+const RattleLab = lazy(() => import('./rattle/RattleLab').then((m) => ({ default: m.RattleLab })));
 const MachineLab = lazy(() => import('./automata/MachineLab').then((m) => ({ default: m.MachineLab })));
 const SqlLab = lazy(() => import('./sql/SqlLab').then((m) => ({ default: m.SqlLab })));
 const PrologLab = lazy(() => import('./prolog/PrologLab').then((m) => ({ default: m.PrologLab })));
@@ -53,6 +57,8 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
   const [modal, setModal] = useState<ModalDraft | null>(null);
   const [types, setTypes] = useState<TypesDraft | null>(null);
   const [systems, setSystems] = useState<SystemsDraft | null>(null);
+  const [rattle, setRattle] = useState<RattleDraft | null>(null);
+  const [sprig, setSprig] = useState<SprigDraft | null>(null);
   const [query, setQuery] = useState<SqlDraft | null>(null);
   const [problem, setProblem] = useState<Problem | undefined>(undefined);
 
@@ -66,7 +72,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, machines and grammars, calculate with sets, let a prover work, draw worlds and ask what’s true in them, work out λ-terms and prove things in AnTT, work with chances, write C and look inside an operating system, or try things on the practice Linux computer.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, machines and grammars, calculate with sets, let a prover work, draw worlds and ask what’s true in them, work out λ-terms and prove things in AnTT, work with chances, write C and look inside an operating system, write contracts and prove them, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {TABS.map(([t, name]) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
@@ -122,6 +128,8 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
         {tab === 'worlds' && <Suspense fallback={<p className="muted small">Loading…</p>}><ModalLab value={modal} onChange={setModal} /></Suspense>}
         {tab === 'types' && <Suspense fallback={<p className="muted small">Loading…</p>}><TypesLab value={types} onChange={setTypes} /></Suspense>}
         {tab === 'systems' && <Suspense fallback={<p className="muted small">Loading…</p>}><SystemsLab value={systems} onChange={setSystems} /></Suspense>}
+        {tab === 'rattle' && <Suspense fallback={<p className="muted small">Loading…</p>}><RattleLab value={rattle} onChange={setRattle} /></Suspense>}
+        {tab === 'compiler' && <Suspense fallback={<p className="muted small">Loading…</p>}><SprigLab value={sprig} onChange={setSprig} /></Suspense>}
         {tab === 'javascript' && <Suspense fallback={<p className="muted small">Loading…</p>}><JsLab value={web} onChange={setWeb} /></Suspense>}
         {tab === 'probability' && <Suspense fallback={<p className="muted small">Loading…</p>}><ProbLab /></Suspense>}
         {tab === 'linux' && (

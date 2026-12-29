@@ -1,0 +1,781 @@
+[
+ {
+  "id": "rattle/first-program",
+  "title": "A first Rattle program",
+  "summary": "A program is built first and run afterwards; it begins at main.",
+  "decks": [
+   "first-program"
+  ],
+  "needs": [
+   "os/first-c",
+   "os/five-mistakes"
+  ]
+ },
+ {
+  "id": "rattle/sizes",
+  "title": "Whole numbers with a size",
+  "summary": "Every number has a type that says how big it can get, and going over is a mistake.",
+  "decks": [
+   "sizes"
+  ],
+  "needs": [
+   "rattle/first-program",
+   "computers/negative",
+   "os/sizes"
+  ]
+ },
+ {
+  "id": "rattle/expressions",
+  "title": "Expressions",
+  "summary": "An if and a block have a value, and a function gives back the value it ends with.",
+  "decks": [
+   "expressions"
+  ],
+  "needs": [
+   "rattle/sizes",
+   "python/defining"
+  ]
+ },
+ {
+  "id": "rattle/again",
+  "title": "Loops in Rattle",
+  "summary": "for goes through things, while goes on as long as something is true, loop goes on until break.",
+  "decks": [
+   "again"
+  ],
+  "needs": [
+   "rattle/expressions",
+   "os/choices-loops"
+  ]
+ },
+ {
+  "id": "rattle/structs",
+  "title": "Structs and impl",
+  "summary": "A struct puts values together, and an impl block holds the functions that belong to it.",
+  "decks": [
+   "structs"
+  ],
+  "needs": [
+   "rattle/again",
+   "os/structs"
+  ]
+ },
+ {
+  "id": "rattle/text-lists",
+  "title": "Vec and String",
+  "summary": "A Vec is a list that grows, a String is a text that grows, and both live on the heap.",
+  "decks": [
+   "text-lists"
+  ],
+  "needs": [
+   "rattle/structs",
+   "os/the-heap",
+   "os/text-bytes"
+  ]
+ },
+ {
+  "id": "rattle/compiler-says",
+  "title": "Reading the compiler’s messages",
+  "summary": "A message has a place, a reason, and mostly a way out.",
+  "decks": [
+   "compiler-says"
+  ],
+  "needs": [
+   "rattle/text-lists"
+  ]
+ },
+ {
+  "id": "rattle/moving",
+  "title": "Ownership and moving",
+  "summary": "Every value has exactly one owner, and giving it away means not having it any more.",
+  "decks": [
+   "moving"
+  ],
+  "needs": [
+   "rattle/text-lists",
+   "os/the-heap",
+   "os/five-mistakes"
+  ]
+ },
+ {
+  "id": "rattle/copying",
+  "title": "Copy and clone",
+  "summary": "Small values are copied without a word; for the others you say clone.",
+  "decks": [
+   "copying"
+  ],
+  "needs": [
+   "rattle/moving"
+  ]
+ },
+ {
+  "id": "rattle/dropping",
+  "title": "Dropping",
+  "summary": "At the closing bracket everything that’s still owned there is given back, the newest first.",
+  "decks": [
+   "dropping"
+  ],
+  "needs": [
+   "rattle/copying",
+   "os/the-stack"
+  ]
+ },
+ {
+  "id": "rattle/lending",
+  "title": "Shared references",
+  "summary": "A reference lets others look at a value without owning it.",
+  "decks": [
+   "lending"
+  ],
+  "needs": [
+   "rattle/dropping",
+   "os/addresses"
+  ]
+ },
+ {
+  "id": "rattle/lending-to-change",
+  "title": "Mutable references",
+  "summary": "Whoever may change a value has it all alone for that time.",
+  "decks": [
+   "lending-to-change"
+  ],
+  "needs": [
+   "rattle/lending",
+   "os/races"
+  ]
+ },
+ {
+  "id": "rattle/slices",
+  "title": "Slices",
+  "summary": "A slice is a reference to several things in a row, together with their number.",
+  "decks": [
+   "slices"
+  ],
+  "needs": [
+   "rattle/lending-to-change",
+   "os/arrays-memory"
+  ]
+ },
+ {
+  "id": "rattle/how-long",
+  "title": "Lifetimes",
+  "summary": "A reference may not live longer than what it points to; where the compiler can’t tell, you say which input it comes from.",
+  "decks": [
+   "how-long"
+  ],
+  "needs": [
+   "rattle/slices"
+  ]
+ },
+ {
+  "id": "rattle/five-again",
+  "title": "Memory safety by ownership",
+  "summary": "Each of C’s five memory mistakes is refused or stopped by one of the rules.",
+  "decks": [
+   "five-again"
+  ],
+  "needs": [
+   "rattle/how-long",
+   "os/five-mistakes"
+  ]
+ },
+ {
+  "id": "rattle/one-of-several",
+  "title": "Enums and match",
+  "summary": "An enum is one of several shapes, each with its own values, and match deals with every one of them.",
+  "decks": [
+   "one-of-several"
+  ],
+  "needs": [
+   "rattle/five-again",
+   "python/patterns",
+   "hol/pairs-choices"
+  ]
+ },
+ {
+  "id": "rattle/maybe-nothing",
+  "title": "Option",
+  "summary": "Something that may be missing has a type of its own, so nobody can forget to ask.",
+  "decks": [
+   "maybe-nothing"
+  ],
+  "needs": [
+   "rattle/one-of-several"
+  ]
+ },
+ {
+  "id": "rattle/going-wrong",
+  "title": "Result and the question mark",
+  "summary": "What can fail gives back either a value or a reason, and ? hands the reason on.",
+  "decks": [
+   "going-wrong"
+  ],
+  "needs": [
+   "rattle/maybe-nothing",
+   "python/exceptions"
+  ]
+ },
+ {
+  "id": "rattle/traits",
+  "title": "Traits",
+  "summary": "A trait is a list of functions that a type can promise to have.",
+  "decks": [
+   "traits"
+  ],
+  "needs": [
+   "rattle/going-wrong",
+   "python/classes"
+  ]
+ },
+ {
+  "id": "rattle/any-type",
+  "title": "Generics",
+  "summary": "A function can work for every type that has the traits it needs.",
+  "decks": [
+   "any-type"
+  ],
+  "needs": [
+   "rattle/traits",
+   "hol/find-type"
+  ]
+ },
+ {
+  "id": "rattle/closures",
+  "title": "Closures",
+  "summary": "A closure is a small function that can use the variables around it.",
+  "decks": [
+   "closures"
+  ],
+  "needs": [
+   "rattle/any-type",
+   "hol/no-name",
+   "python/functions-as-values"
+  ]
+ },
+ {
+  "id": "rattle/iterators",
+  "title": "Iterators",
+  "summary": "An iterator hands out things one by one, and small tools can be put behind one another.",
+  "decks": [
+   "iterators"
+  ],
+  "needs": [
+   "rattle/closures",
+   "python/comprehensions"
+  ]
+ },
+ {
+  "id": "rattle/plain-rattle",
+  "title": "Plain Rattle",
+  "summary": "Without the dialect, a program that might overflow or read outside a list isn’t built until that’s ruled out.",
+  "decks": [
+   "plain-rattle"
+  ],
+  "needs": [
+   "rattle/iterators",
+   "hol/antt-first"
+  ]
+ },
+ {
+  "id": "rattle/sums-owe",
+  "title": "Arithmetic obligations",
+  "summary": "Every operator that can go wrong owes the proof that it doesn’t, or you use one that can’t.",
+  "decks": [
+   "sums-owe"
+  ],
+  "needs": [
+   "rattle/plain-rattle",
+   "rattle/sizes"
+  ]
+ },
+ {
+  "id": "rattle/places-owe",
+  "title": "Index obligations",
+  "summary": "v[i] owes the proof that i is less than the length.",
+  "decks": [
+   "places-owe"
+  ],
+  "needs": [
+   "rattle/sums-owe",
+   "rattle/slices"
+  ]
+ },
+ {
+  "id": "rattle/cannot-drop",
+  "title": "Linear types",
+  "summary": "In plain Rattle a value must be used up, unless its type says that it may be dropped.",
+  "decks": [
+   "cannot-drop"
+  ],
+  "needs": [
+   "rattle/places-owe",
+   "rattle/dropping"
+  ]
+ },
+ {
+  "id": "rattle/panic-or-forever",
+  "title": "Partial and total",
+  "summary": "A function that isn’t marked may still panic or run for ever; total rules out both.",
+  "decks": [
+   "panic-or-forever"
+  ],
+  "needs": [
+   "rattle/cannot-drop",
+   "automata/halting"
+  ]
+ },
+ {
+  "id": "rattle/ensures",
+  "title": "Ensures",
+  "summary": "An ensures clause says in logic what’s true of the result, and Rattle wants it proved.",
+  "decks": [
+   "ensures"
+  ],
+  "needs": [
+   "rattle/panic-or-forever",
+   "hol/antt-spec",
+   "metalogic/expressing"
+  ]
+ },
+ {
+  "id": "rattle/requires",
+  "title": "Requires",
+  "summary": "A requires clause is a condition that every caller has to prove.",
+  "decks": [
+   "requires"
+  ],
+  "needs": [
+   "rattle/ensures",
+   "rattle/sums-owe"
+  ]
+ },
+ {
+  "id": "rattle/clause-values",
+  "title": "Mathematical values",
+  "summary": "In a clause a u8 is a natural number and a Vec is a list; there’s no memory and no overflow.",
+  "decks": [
+   "clause-values"
+  ],
+  "needs": [
+   "rattle/requires",
+   "hol/antt-lists"
+  ]
+ },
+ {
+  "id": "rattle/before-after",
+  "title": "Old and new",
+  "summary": "For a value that’s lent out for changing, the contract speaks of how it was and how it will be.",
+  "decks": [
+   "before-after"
+  ],
+  "needs": [
+   "rattle/clause-values",
+   "rattle/lending-to-change"
+  ]
+ },
+ {
+  "id": "rattle/own-words",
+  "title": "Specs",
+  "summary": "What a clause needs is defined in specs, as short and plain as possible.",
+  "decks": [
+   "own-words"
+  ],
+  "needs": [
+   "rattle/before-after",
+   "hol/antt-cases"
+  ]
+ },
+ {
+  "id": "rattle/too-little",
+  "title": "Weak specifications",
+  "summary": "A promise that’s kept by wrong programs too is too weak; look for a silly program that would keep it.",
+  "decks": [
+   "too-little"
+  ],
+  "needs": [
+   "rattle/own-words"
+  ]
+ },
+ {
+  "id": "rattle/cannot-keep",
+  "title": "Vacuous contracts",
+  "summary": "If a requires can never be met, the function may promise anything, and nobody can call it.",
+  "decks": [
+   "cannot-keep"
+  ],
+  "needs": [
+   "rattle/too-little",
+   "fol/fol-validity"
+  ]
+ },
+ {
+  "id": "rattle/goal-known",
+  "title": "Goals and facts",
+  "summary": "For each promise Rattle gives a goal, and a list of facts that hold at this point in the program.",
+  "decks": [
+   "goal-known"
+  ],
+  "needs": [
+   "rattle/cannot-keep",
+   "hol/antt-holes"
+  ]
+ },
+ {
+  "id": "rattle/searches",
+  "title": "Omega and grind",
+  "summary": "Omega decides sums and comparisons; grind also puts equations, cases and lemmas together.",
+  "decks": [
+   "searches"
+  ],
+  "needs": [
+   "rattle/goal-known",
+   "hol/antt-search"
+  ]
+ },
+ {
+  "id": "rattle/counterexample",
+  "title": "Counterexamples",
+  "summary": "Values for which a goal fails show either a hole in the program or a fact that’s missing.",
+  "decks": [
+   "counterexample"
+  ],
+  "needs": [
+   "rattle/searches"
+  ]
+ },
+ {
+  "id": "rattle/branches",
+  "title": "Cases",
+  "summary": "Where the program branched, the proof branches too: one proof for each way.",
+  "decks": [
+   "branches"
+  ],
+  "needs": [
+   "rattle/counterexample",
+   "hol/antt-cases"
+  ]
+ },
+ {
+  "id": "rattle/lemmas",
+  "title": "Lemmas about lists",
+  "summary": "What holds for lists of every length needs an induction, and then helps the search as a lemma.",
+  "decks": [
+   "lemmas"
+  ],
+  "needs": [
+   "rattle/branches",
+   "hol/antt-induction",
+   "hol/antt-lists"
+  ]
+ },
+ {
+  "id": "rattle/stated-once",
+  "title": "Facts in the body",
+  "summary": "With prove! you state a fact in the middle of the program, and every later goal can use it.",
+  "decks": [
+   "stated-once"
+  ],
+  "needs": [
+   "rattle/lemmas"
+  ]
+ },
+ {
+  "id": "rattle/stays-true",
+  "title": "Loop invariants",
+  "summary": "An invariant is a statement that’s true every time the loop comes back to its beginning.",
+  "decks": [
+   "stays-true"
+  ],
+  "needs": [
+   "rattle/stated-once",
+   "algorithms/invariants"
+  ]
+ },
+ {
+  "id": "rattle/start-keep-end",
+  "title": "Three proofs for a loop",
+  "summary": "An invariant has to hold at the start, survive a round, and give the promise at the end.",
+  "decks": [
+   "start-keep-end"
+  ],
+  "needs": [
+   "rattle/stays-true",
+   "hol/antt-induction"
+  ]
+ },
+ {
+  "id": "rattle/finding",
+  "title": "Finding invariants",
+  "summary": "Take the promise and replace something fixed by the variable that runs; then add the limits.",
+  "decks": [
+   "finding"
+  ],
+  "needs": [
+   "rattle/start-keep-end"
+  ]
+ },
+ {
+  "id": "rattle/through-list",
+  "title": "Invariants over lists",
+  "summary": "What’s been built so far, plus what the specification makes of the rest, is the result.",
+  "decks": [
+   "through-list"
+  ],
+  "needs": [
+   "rattle/finding",
+   "rattle/lemmas"
+  ]
+ },
+ {
+  "id": "rattle/getting-there",
+  "title": "Measures",
+  "summary": "A number that falls in every round and can’t fall below nought shows that a loop ends.",
+  "decks": [
+   "getting-there"
+  ],
+  "needs": [
+   "rattle/through-list",
+   "algorithms/growth"
+  ]
+ },
+ {
+  "id": "rattle/calls-itself",
+  "title": "Recursion in Rattle",
+  "summary": "A function that calls itself has its contract for an invariant, and its size for a measure.",
+  "decks": [
+   "calls-itself"
+  ],
+  "needs": [
+   "rattle/getting-there",
+   "python/recursion"
+  ]
+ },
+ {
+  "id": "rattle/binary-search",
+  "title": "Binary search proved",
+  "summary": "Everything left of low is smaller and everything from high on is bigger, and so nothing is missed.",
+  "decks": [
+   "binary-search"
+  ],
+  "needs": [
+   "rattle/calls-itself",
+   "algorithms/halving"
+  ]
+ },
+ {
+  "id": "rattle/fact-field",
+  "title": "Type invariants",
+  "summary": "A ghost field states what’s true of every value of a type; whoever makes one has to prove it.",
+  "decks": [
+   "fact-field"
+  ],
+  "needs": [
+   "rattle/binary-search",
+   "rattle/structs"
+  ]
+ },
+ {
+  "id": "rattle/seen-from-outside",
+  "title": "Models",
+  "summary": "A model says which mathematical value stands for a value of the type in every contract.",
+  "decks": [
+   "seen-from-outside"
+  ],
+  "needs": [
+   "rattle/fact-field",
+   "rattle/clause-values"
+  ]
+ },
+ {
+  "id": "rattle/trait-laws",
+  "title": "Specified traits",
+  "summary": "A trait can say not only which functions a type has, but what they have to do.",
+  "decks": [
+   "trait-laws"
+  ],
+  "needs": [
+   "rattle/seen-from-outside",
+   "rattle/traits"
+  ]
+ },
+ {
+  "id": "rattle/promise-any",
+  "title": "Generic contracts",
+  "summary": "A contract for a generic function speaks through the ghost members of its bounds.",
+  "decks": [
+   "promise-any"
+  ],
+  "needs": [
+   "rattle/trait-laws",
+   "rattle/any-type"
+  ]
+ },
+ {
+  "id": "rattle/a-stack",
+  "title": "A verified data structure",
+  "summary": "A stack’s model is a list, and push and pop are each one short sentence about it.",
+  "decks": [
+   "a-stack"
+  ],
+  "needs": [
+   "rattle/promise-any",
+   "algorithms/stacks"
+  ]
+ },
+ {
+  "id": "rattle/raw-pointers",
+  "title": "Raw pointers",
+  "summary": "A raw pointer is a bare address: no owner, no loan, and nobody checks whether it’s any good.",
+  "decks": [
+   "raw-pointers"
+  ],
+  "needs": [
+   "rattle/a-stack",
+   "os/addresses"
+  ]
+ },
+ {
+  "id": "rattle/unsafe-means",
+  "title": "Unsafe",
+  "summary": "Unsafe doesn’t mean wrong; it means that here a human vouches for what the compiler can’t see.",
+  "decks": [
+   "unsafe-means"
+  ],
+  "needs": [
+   "rattle/raw-pointers"
+  ]
+ },
+ {
+  "id": "rattle/owning-a-place",
+  "title": "Assertions about memory",
+  "summary": "A statement like “at p stands v” means two things: what’s there, and that this place is yours.",
+  "decks": [
+   "owning-a-place"
+  ],
+  "needs": [
+   "rattle/unsafe-means",
+   "hol/property-variables"
+  ]
+ },
+ {
+  "id": "rattle/the-star",
+  "title": "Separating conjunction",
+  "summary": "P ∗ Q means both, in two separate pieces of memory, so what happens in one leaves the other alone.",
+  "decks": [
+   "the-star"
+  ],
+  "needs": [
+   "rattle/owning-a-place"
+  ]
+ },
+ {
+  "id": "rattle/swap-by-hand",
+  "title": "Proving a swap",
+  "summary": "Each write turns one possession into another while the rest stays in its frame.",
+  "decks": [
+   "swap-by-hand"
+  ],
+  "needs": [
+   "rattle/the-star"
+  ]
+ },
+ {
+  "id": "rattle/three-readings",
+  "title": "Bits, values, meanings",
+  "summary": "The same bytes can be read as bits, as a value of a type and as a mathematical object.",
+  "decks": [
+   "three-readings"
+  ],
+  "needs": [
+   "rattle/swap-by-hand",
+   "rattle/seen-from-outside",
+   "computers/negative"
+  ]
+ },
+ {
+  "id": "rattle/what-proved-means",
+  "title": "The trusted base",
+  "summary": "A verdict says that the machine code keeps main’s contract, if the contract is right and the base below it is sound.",
+  "decks": [
+   "what-proved-means"
+  ],
+  "needs": [
+   "rattle/three-readings",
+   "hol/antt-trust",
+   "metalogic/minds"
+  ]
+ },
+ {
+  "id": "rattle/word-kinds",
+  "title": "Lojban word shapes",
+  "summary": "You can tell from a Lojban word’s letters alone which kind of word it is.",
+  "decks": [
+   "word-kinds"
+  ],
+  "needs": [
+   "rattle/what-proved-means",
+   "lojban/word-shapes"
+  ]
+ },
+ {
+  "id": "rattle/shapes-in-antt",
+  "title": "Specifying by a function",
+  "summary": "A specification can be a small, obvious function that nobody ever runs.",
+  "decks": [
+   "shapes-in-antt"
+  ],
+  "needs": [
+   "rattle/word-kinds",
+   "rattle/own-words"
+  ]
+ },
+ {
+  "id": "rattle/never-crashes",
+  "title": "Taking slices apart",
+  "summary": "With slice patterns a program looks at letters without an index that could be wrong.",
+  "decks": [
+   "never-crashes"
+  ],
+  "needs": [
+   "rattle/shapes-in-antt",
+   "rattle/slices",
+   "rattle/calls-itself"
+  ]
+ },
+ {
+  "id": "rattle/proof-about-roots",
+  "title": "Program meets specification",
+  "summary": "The contract says that a fast program and an obvious specification always give the same answer.",
+  "decks": [
+   "proof-about-roots"
+  ],
+  "needs": [
+   "rattle/never-crashes",
+   "rattle/branches"
+  ]
+ },
+ {
+  "id": "rattle/whole-dictionary",
+  "title": "Proof and test together",
+  "summary": "A proof ties the program to its specification; a test ties the specification to the world.",
+  "decks": [
+   "whole-dictionary"
+  ],
+  "needs": [
+   "rattle/proof-about-roots",
+   "lojban/lujvo"
+  ]
+ },
+ {
+  "id": "rattle/what-next",
+  "title": "The finished classifier",
+  "summary": "The whole program, and how to go on from here.",
+  "decks": [
+   "what-next"
+  ],
+  "needs": [
+   "rattle/whole-dictionary",
+   "rattle/a-stack"
+  ]
+ }
+]
