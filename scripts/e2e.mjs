@@ -49,7 +49,9 @@ function watch(page) {
 
 // A fresh phone whose log already holds a review (two days ago, rated Easy) of every bundled card
 // except `unseen`, so a session starts straight at the cards under test.
-const COURSE_FILES = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => join('content', d.name, 'course.json'));
+// A `!` line in src/content.ts keeps an unfinished course out of the app.
+const isDraft = (id) => readFileSync('src/content.ts', 'utf8').includes(`!../content/${id}/`);
+const COURSE_FILES = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory() && !isDraft(d.name)).map((d) => join('content', d.name, 'course.json'));
 const courseCards = () => COURSE_FILES.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).decks.flatMap((d) => d.cards));
 
 /** A phone on which every card but `unseen` was studied two days ago; the `due` ones are due again. */
@@ -1790,7 +1792,7 @@ section('Higher-order logic and types (phone)', async () => {
   await c.close();
 });
 
-section('Rattle (phone)', async () => {
+if (!isDraft('rattle')) section('Rattle (phone)', async () => {
   const { c, p } = await seededPhone('rattle', ['moving/used-after', 'moving/chain', 'ensures/smaller', 'never-crashes/ends-in-consonant'].map((x) => `rattle/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);
   await p.reload();

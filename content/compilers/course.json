@@ -9830,7 +9830,7 @@
     {
      "h": "Or none at all"
     },
-    "Rust and Rattle go a fourth way. The compiler finds out beforehand when each thing dies: when its owner does. You know the rules from Course 15. No collector runs, nothing is counted, and there are no pauses. The price is paid by the programmer, who has to arrange the program so that the compiler can follow it.",
+    "Rust and Rattle go a fourth way. The compiler finds out beforehand when each thing dies: when its owner does. Course 15 is about its rules. No collector runs, nothing is counted, and there are no pauses. The price is paid by the programmer, who has to arrange the program so that the compiler can follow it.",
     {
      "grid": [
       [

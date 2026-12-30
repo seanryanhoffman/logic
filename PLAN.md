@@ -142,11 +142,13 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 ## M24 DETAILS
 
-*The language.* `src/sprig/` is a whole compiler for Sprig: `read.ts` (words and tree, with messages that say where and what), `check.ts` (names and worked-out types), `run.ts` (the interpreter that says what a program means), `stem.ts` (the stack machine), `totwig.ts` (down to Twig, the computer of Course 8), `window.ts` and `three.ts` (fewer steps, and names in registers), `heap.ts` (garbage), `spati.ts` (a second language, in Lojban, with the same tree). All five ways to run a program have to agree: `tests/sprig.test.ts` tries them on random programs, and `tests/spati.test.ts` puts random Spati programs before camxes.
+*Drafts.* A course that isn't finished is kept out of the app by a `!` line in `src/content.ts`. Its Lab tab and its browser test go with it; its unit tests still run. Rattle (M23) is one until its results come from the real compiler.
+
+*The language.* `src/sprig/` is a whole compiler for Sprig: `read.ts` (words and tree, with messages that say where and what), `check.ts` (names and worked-out types), `run.ts` (the interpreter that says what a program means), `stem.ts` (the stack machine), `totwig.ts` (down to Twig, the computer of Course 8), `window.ts` and `three.ts` (fewer steps, and names in registers), `heap.ts` (garbage), `spati.ts` (a second language, in Lojban, with the same tree). All five ways to run a program have to agree: `tests/sprig.test.ts` tries them on random programs, and `tests/spati.test.ts` puts random Spati programs, also slightly spoiled ones, before camxes and compares how both group a number (`tests/camxesSums.ts`).
 
 *New card kinds.* `sprig` (write a program, in Sprig or Spati), `stem` (write for the stack machine), `stack` (say what's on the stack), `brackets` (put them where the grammar does), `live` (which values are still needed), `share` (share out registers) and `heap` (what's garbage, and in which order things move). `cards.ts` judges them all.
 
-*The course.* `content/compilers/course.json`: 61 lessons and 358 cards in eleven units. The project is the compiler itself, in Python; its finished parts are in `content/python/files/` (`sprig_*.py`, `stem_*.py`, `twig_*.py`, `spati_*.py`), with forty test programs in `programs.json` (`scripts/build-sprig-files.mjs`). `tests/compilers-course-*.test.ts` run every program of the course.
+*The course.* `content/compilers/course.json`: 61 lessons and 357 cards in eleven units. The project is the compiler itself, in Python; its finished parts are in `content/python/files/` (`sprig_*.py`, `stem_*.py`, `twig_*.py`, `spati_*.py`), with forty test programs in `programs.json` (`scripts/build-sprig-files.mjs`). `tests/compilers-course-*.test.ts` run every program of the course.
 
 *The Lab.* A Compiler tab: Sprig, Spati or the stack machine, every stage of a program, and how many steps each way takes.
 
