@@ -46,8 +46,8 @@ def words(text):
             quote = None
         for part in apart(word) or [word]:
             last = out[-1] if joins else None
-            joins = True
-            if part in DIGITS and last and last[0] in ("num", "name"):
+            joins = part != "dau"
+            if part in DIGITS and joins and last and last[0] in ("num", "name"):
                 more = DIGITS[part] if last[0] == "num" else part
                 out[-1] = (last[0], last[1] + more, last[2])
             elif part in DIGITS:

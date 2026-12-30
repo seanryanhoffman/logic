@@ -73,14 +73,14 @@ export function check(p: Program): Checked {
         }
         case 'list': {
           const of = gap();
-          e.items.forEach((x) => { const t = expr(x); if (!same(of, t)) bad(`All things in a list have to be of one type. The ones before are ${an(of)}, this is ${an(t)}.`, x.at); });
+          e.items.forEach((x) => { const t = value(x); if (!same(of, t)) bad(`All things in a list have to be of one type. The ones before are ${an(of)}, this is ${an(t)}.`, x.at); });
           return { t: 'list', of };
         }
         case 'un': wants(e.a, e.op === '-' ? INT : BOOL, `What stands behind \`${e.op}\``); return e.op === '-' ? INT : BOOL;
         case 'bin': {
           if (e.op === 'and' || e.op === 'or') { for (const x of [e.a, e.b]) wants(x, BOOL, `Each side of \`${e.op}\``); return BOOL; }
           if (e.op === '==' || e.op === '!=') {
-            const [x, y] = [expr(e.a), expr(e.b)];
+            const [x, y] = [value(e.a), value(e.b)];
             if (!same(x, y)) bad(`This compares ${an(x)} with ${an(y)}.`, e.at);
             simple.push({ type: x, at: e.at, what: `\`${e.op}\` compares only numbers, or true and false` });
             return BOOL;
@@ -103,7 +103,7 @@ export function check(p: Program): Checked {
           }
           if (known.inputs.length !== e.args.length) bad(`\`${e.f}\` takes ${count(known.inputs.length)}, and here ${e.args.length === 1 ? 'is' : 'are'} ${e.args.length || 'none'}.`, e.at);
           e.args.forEach((x, i) => {
-            const t = expr(x);
+            const t = value(x);
             const w = known.inputs[i];
             if (w && !same(w, t)) bad(`Input ${i + 1} of \`${e.f}\` has to be ${an(w)}, and this is ${an(t)}.`, x.at);
             if (e.f === 'print') simple.push({ type: t, at: x.at, what: '`print` prints only numbers, and true and false. For a text there’s `write`', print: e });
@@ -115,7 +115,7 @@ export function check(p: Program): Checked {
     const value = (e: Expr): Type => {
       const t = expr(e);
       if (real(t).t === 'none') bad(`\`${e.k === 'call' ? e.f : 'this'}\` gives nothing back, so there’s no value here.`, e.at);
-      return t;
+      return real(t).t === 'none' ? gap() : t;
     };
     for (const s of stmts) {
       switch (s.k) {

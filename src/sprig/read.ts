@@ -97,6 +97,7 @@ export function parse(text: string, errors?: SprigError[]): Program {
   const unread = new Set(errors?.map((e) => e.at.line));
   let i = 0;
   let hidden = 0;
+  let adrift = false;
   const now = () => words[i]!;
   const is = (t: string) => now().text === t && (now().kind === 'sign' || now().kind === 'key');
   const next = () => (now().kind === 'end' ? now() : words[i++]!);
@@ -171,6 +172,11 @@ export function parse(text: string, errors?: SprigError[]): Program {
     const out: Stmt[] = [];
     while (!is('}')) {
       if (now().kind === 'end') fail('This curly bracket is never closed.', open.at);
+      // A function at the edge of the text begins outside, so a bracket is missing above. That's one mistake, however many blocks are open.
+      if (is('fn') && now().at.col === 1) {
+        if (!adrift) { adrift = true; const e = new SprigError('This curly bracket isn’t closed before the next function begins.', open.at); if (!errors) throw e; errors.push(e); }
+        return out;
+      }
       careful(() => out.push(...statement()));
     }
     next();
@@ -189,7 +195,7 @@ export function parse(text: string, errors?: SprigError[]): Program {
       return [{ k: 'let', name: n.text, e, at }];
     }
     if (is('if')) return [choice()];
-    if (is('while')) { next(); const c = expr(0); return [{ k: 'while', c, body: block(' to begin the loop'), at }]; }
+    if (is('while')) { next(); const c = condition(); return [{ k: 'while', c, body: block(' to begin the loop'), at }]; }
     if (is('for')) return loop();
     if (is('return')) {
       next();
@@ -213,9 +219,14 @@ export function parse(text: string, errors?: SprigError[]): Program {
     if (e.k !== 'call') fail('This value is worked out, but nothing is done with it.', e.at);
     return [{ k: 'do', e, at: e.at }];
   }
+  function condition(): Expr {
+    const c = expr(0);
+    if (is('=')) fail('`=` gives a name a new value. To compare, write `==`.');
+    return c;
+  }
   function choice(): Stmt {
     const at = next().at;
-    const c = expr(0);
+    const c = condition();
     const yes = block(' after the condition');
     if (!is('else')) return { k: 'if', c, yes, no: null, at };
     next();
@@ -268,7 +279,7 @@ export function parse(text: string, errors?: SprigError[]): Program {
   const out: Program = { fns: [], main: [] };
   while (now().kind !== 'end') {
     careful(() => {
-      if (is('fn')) out.fns.push(fn());
+      if (is('fn')) { adrift = false; out.fns.push(fn()); }
       else if (is('}')) fail('This curly bracket closes nothing.');
       else out.main.push(...statement());
     });

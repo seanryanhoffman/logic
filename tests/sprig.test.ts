@@ -157,3 +157,14 @@ describe('memory', () => {
     expect(moved(h)).toEqual(['a', 'd', 'b', 'c']);
   });
 });
+
+describe('what the checker and the reader say', () => {
+  const says = (t: string) => understand(t).errors.map((e) => `${e.at.line}: ${e.message}`);
+  it('lets nothing stand where a value has to be', () => {
+    for (const t of ['let x = [print(1)];', 'let y = list(2, print(1));', 'fn f(a) { return a; } f(print(1));', 'print(print(1));', 'let x = [1]; x[0] = print(1);']) expect(says(t), t).toEqual(['1: `print` gives nothing back, so there’s no value here.']);
+  });
+  it('says it once if a bracket is missing above some functions', () => {
+    expect(says('fn a() {\n  if true {\n    print(1);\n}\nfn b() { print(2); }\nfn c() { print(3); }\nb();')).toEqual(['1: This curly bracket isn’t closed before the next function begins.']);
+  });
+  it('knows the usual slip in a condition', () => expect(says('let n = 3; if n = 3 { print(1); }')).toEqual(['1: `=` gives a name a new value. To compare, write `==`.']));
+});

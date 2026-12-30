@@ -108,16 +108,18 @@ export function parseSpati(text: string, errors?: SprigError[]): Program {
     const n: Expr = { k: 'num', n: Number(s), at };
     return minus ? { k: 'un', op: '-', a: n, at } : n;
   }
+  /** `ni'u` and `dau` are digits to Lojban, so they'd stick to a letter or number that isn't closed. */
+  const close = () => { if (is("ni'u", 'dau') || digit(now().text)) fail(`Put \`boi\` before \`${now().raw}\`. Otherwise it still belongs to \`${words[i - 1]!.raw}\`.`); may('boi'); };
   function one(): Expr {
     const at = now().at;
-    if (digit(now().text) || is('dau', "ni'u")) { const e = number(); may('boi'); return e; }
-    if (letter(now().text)) { const n = name(); may('boi'); return { k: 'name', ...n }; }
+    if (digit(now().text) || is('dau', "ni'u")) { const e = number(); close(); return e; }
+    if (letter(now().text)) { const n = name(); close(); return { k: 'name', ...n }; }
     if (is('vei')) { next(); const e = mekso(); may("ve'o"); return e; }
-    if (is("mo'e")) { next(); want('lo', ' after `mo\'e`'); want('batke', ' after `lo`'); may('ku'); may("te'u"); return { k: 'call', f: 'key', args: [], at }; }
+    if (is("mo'e")) { next(); want('lo', ' after `mo\'e`'); want('batke', ' after `lo`'); may('ku'); const open = !is("te'u"); may("te'u"); if (open && is('goi')) fail('Before `goi` close the button with `te\'u`. Otherwise the name would be the button’s, not the number’s.'); return { k: 'call', f: 'key', args: [], at }; }
     may("pe'o");
     if (is("va'a")) {
       next();
-      const a = some();
+      const a = some("`va'a`");
       if (a.length > 1) fail('`va\'a` turns the sign of one number. Close it with `ku\'e` before the next one.', at);
       return { k: 'un', op: '-', a: a[0]!, at };
     }
@@ -130,17 +132,19 @@ export function parseSpati(text: string, errors?: SprigError[]): Program {
       if (!closed) fail(`Close the function’s name with \`${is("va'a", "ma'o", "pe'o") ? "te'u" : 'boi'}\`: \`ma'o ${words.slice(words.findIndex((w) => w.at === f.at), i).map((w) => w.raw).join(' ')} ${is("va'a", "ma'o", "pe'o") ? "te'u" : 'boi'} …\``, f.at);
       // To Lojban these are signs like plus, so `fy boi va'a xy` would be one expression.
       if (closed === 'boi' && is("va'a", "ma'o", "pe'o")) fail(`Before \`${now().raw}\` the function’s name has to be closed with \`te'u\` instead of \`boi\`.`, words[i - 1]!.at);
-      const args = some();
+      const args = some('the inputs of `' + f.name + '`');
       if (args.length > MOST) fail(`A function takes at most ${MOST} inputs.`, f.at);
       return { k: 'call', f: f.name, args, at };
     }
     if (!ended() && !known(now().text) && now().text !== '"') strange();
     return fail(`Here a number should stand, not ${shown()}.`);
   }
-  /** Everything up to `ku'e`, or as long as there's more. */
-  function some(): Expr[] {
+  /** Everything up to `ku'e`, or as long as there's more. To Lojban a sign may begin an expression too (`su'i pa` is one),
+   *  so before a sign only `ku'e` can end the row. */
+  function some(what: string): Expr[] {
     const out = [one()];
     while (operand()) out.push(one());
+    if (is(...Object.keys(OPS), "na'u", "fe'i")) fail(`Close ${what} with \`ku'e\` before \`${now().raw}\`. Otherwise Lojban takes \`${now().raw} …\` as one more input.`);
     may("ku'e");
     return out;
   }
@@ -216,12 +220,14 @@ export function parseSpati(text: string, errors?: SprigError[]): Program {
     const out: Stmt[] = [];
     while (!is("tu'u")) {
       if (ended()) fail('This `tu\'e` is never closed with `tu\'u`.', open.at);
-      if (is(...FRESH)) { next(); continue; }
+      if (is(...FRESH)) { fresh(); continue; }
       careful(() => { out.push(sentence()); stop(); });
     }
     next();
     return out;
   }
+  /** `ni'o` begins a new paragraph and does the work of `.i`. */
+  const fresh = () => { if (next().text === "ni'o" && is('i')) careful(() => fail('After `ni\'o` there’s no `.i`. It begins the sentence by itself.')); };
   /** Sentences are told apart by `.i`. */
   const stop = () => { if (!ended() && !is(...FRESH, "tu'u")) { if (!known(now().text)) strange(); fail(`Before the next sentence \`.i\` is missing. Here’s ${shown()}.`); } };
   const say = (f: string, args: Expr[], at: At): Stmt => ({ k: 'do', e: { k: 'call', f, args, at }, at });
@@ -275,7 +281,7 @@ export function parseSpati(text: string, errors?: SprigError[]): Program {
       next();
       return { k: 'let', name: name().name, e, at };
     }
-    may('cu');
+    if (is('cu')) { next(); if (!is('binxo', 'danfu')) fail(`After \`cu\`, \`binxo\` or \`danfu\` should stand, not ${shown()}.`); }
     if (is('binxo')) {
       if (!bare || e.k !== 'name') fail('Only a name can get a new value, and it stands without `li`.', at);
       next();
@@ -315,7 +321,7 @@ export function parseSpati(text: string, errors?: SprigError[]): Program {
   }
   const out: Program = { fns: [], main: [] };
   while (!ended()) {
-    if (is(...FRESH)) { next(); continue; }
+    if (is(...FRESH)) { fresh(); continue; }
     careful(() => {
       if (is("tu'u")) { const at = next().at; fail('This `tu\'u` closes nothing.', at); }
       const f = fn();

@@ -75,6 +75,8 @@ class Reader(Words):
             out.append(self.value())
             if not self.sees(end):
                 self.want(",")
+                if self.sees(end):
+                    raise Mistake(self.line, "a value should stand after the comma")
         self.take()
         return out
 

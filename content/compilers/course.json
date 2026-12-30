@@ -55,7 +55,7 @@
    "title": "What a compiler does",
    "unit": 1,
    "lesson": [
-    "In Course 8 you built a computer out of one kind of gate. It’s called Twig, and it understands sixteen instructions. Each of them is a number of sixteen bits, and nothing else means anything to it. In the last units of that course you wrote programs for it by hand, and you’ll remember what that’s like: adding three numbers up takes a plan, and a loop takes a drawing.",
+    "In Course 8 you built a computer out of one kind of gate. It’s called Twig, and it understands sixteen kinds of instructions. Each instruction is a number of sixteen bits, and nothing else means anything to it. In the last units of that course you wrote programs for it by hand, and you’ll remember what that’s like: adding three numbers up takes a plan, and a loop takes a drawing.",
     "Nobody writes a big program like that. We write `let sum = sum + i;`, or something like it, and some other program turns it into what the machine understands. That other program is a *compiler*. In this course you write one, from the first letter to the last instruction.",
     "It has a language of its own to work with, called *Sprig*. It’s small, but it’s a real language: numbers, true and false, choices, loops, functions, lists. This is a program in Sprig. Below it stands what it prints, and you can change it and run it again.",
     {
@@ -94,7 +94,7 @@
      "kind": "choice",
      "prompt": "A compiler for Twig works on your laptop. The program it’s given lights a dot on Twig’s screen. What happens while it’s being compiled?",
      "choices": [
-      "The dot is lit on the laptop’s screen.",
+      "The dot is lit on the laptop’s screen instead of on Twig’s.",
       "The dot is lit, because the compiler has to try the program out.",
       "Nothing is lit. The compiler only writes instructions."
      ],
@@ -143,9 +143,9 @@
      "kind": "choice",
      "prompt": "What do a compiler for Sprig and a translator from English to French have in common, and what not?",
      "choices": [
-      "Nothing: a compiler doesn’t care about meaning.",
-      "Both keep the meaning. But what a Sprig program means is laid down exactly, so whether the compiler was right can be checked.",
-      "Both keep the wording and only change the letters."
+      "Both keep the wording and the order, and change only the letters.",
+      "Both keep the meaning, but only the compiler’s work can be checked exactly.",
+      "Neither needs the meaning, as long as the dictionary is big enough."
      ],
      "answer": 1,
      "explain": "A Sprig program has exactly one meaning for each input. That makes a compiler something you can test, and even something you can prove right. Unit 8 does both."
@@ -169,11 +169,12 @@
      ],
      "out": "-10\n9\n-8\n-7\n6\n-5\n-4\n3\n-2\n-1"
     },
-    "What stands behind `//` is for people and gets skipped. Words are `and`, `or` and `not`, as in Python. `/` divides and rounds down, `%` gives the rest.",
+    "After a curly bracket that closes a block there’s no semicolon.",
+    "What stands behind `//` is for people and gets skipped. Careful if you come from Python: there `//` divides. In Sprig dividing is `/`, and it rounds down. `%` gives the rest. `and`, `or` and `not` are as in Python.",
     {
      "h": "Numbers of sixteen bits"
     },
-    "Sprig’s numbers are Twig’s numbers: sixteen bits, from -32768 to 32767. If something gets bigger it comes out at the other end. You know that from Course 8. No mistake is reported, just as there.",
+    "Sprig’s numbers are Twig’s numbers: sixteen bits, from -32768 to 32767. If something gets bigger it comes out at the other end. You know that from Course 8. No mistake is reported, just as there. (One oddity: the smallest number can’t be written down directly, since 32768 is too big already before the minus gets its turn. Write `-32767 - 1`.)",
     {
      "sprig": [
       "print(32767 + 1);",
@@ -205,6 +206,20 @@
       "for i in 1..5 { print(i * i); }"
      ],
      "out": "1\n4\n9\n16"
+    },
+    "An `if` may have several branches: after `else` another `if` can follow. A block may also stand by itself, with names that exist only in it. And in a function that gives nothing back, `return;` alone ends it early.",
+    {
+     "sprig": [
+      "fn tell(n) {",
+      "  if n < 0 { write(\"below\"); return; }",
+      "  if n == 0 { write(\"nought\"); }",
+      "  else if n < 10 { write(\"small\"); }",
+      "  else { write(\"big\"); }",
+      "}",
+      "tell(7);",
+      "{ let n = -5; tell(n); }"
+     ],
+     "out": "smallbelow"
     },
     "No types are written down anywhere. Sprig has them all the same: a number isn’t a truth value, and `if 1` is refused. How the compiler finds that out by itself is the subject of Unit 4."
    ],
@@ -764,37 +779,37 @@
      "kind": "choice",
      "prompt": "After which stage are the remarks behind `//` gone?",
      "choices": [
-      "Never: they’re kept as instructions that do nothing.",
-      "After the words: they’re skipped there and never reach the tree.",
+      "Never. They’re kept as instructions that do nothing.",
+      "After the words. They’re skipped there.",
       "After the tree, which leaves them out."
      ],
      "answer": 1,
-     "explain": "The first stage sees them and throws them away, like blanks."
+     "explain": "The first stage sees them and throws them away, like blanks. They never reach the tree."
     },
     {
      "id": "compilers/stages/gone-2",
      "kind": "choice",
      "prompt": "Why does the tree have no brackets?",
      "choices": [
-      "Its shape already says what belongs together, and that’s all that brackets are for.",
-      "Twig has no instruction for brackets.",
+      "Its shape already says what belongs together.",
+      "Twig has no instruction for brackets, so they’d be lost.",
       "They’re put back in when the program runs."
      ],
      "answer": 0,
-     "explain": "`(1 + 2) * 3` is a product whose left side is a sum. `1 + 2 * 3` is a sum whose right side is a product. Two different trees, and no brackets needed."
+     "explain": "That’s all that brackets are for. `(1 + 2) * 3` is a product whose left side is a sum. `1 + 2 * 3` is a sum whose right side is a product. Two different trees, and no brackets needed."
     },
     {
      "id": "compilers/stages/which-stage",
      "kind": "choice",
      "prompt": "`let ready = 5 + true;`: which stage notices that something is wrong?",
      "choices": [
-      "Cutting it into words.",
-      "Building the tree.",
-      "The assembler.",
-      "The check. The words are fine and so is the grammar."
+      "The cutting into words.",
+      "The building of the tree.",
+      "The assembler, at the very end.",
+      "The check of names and types."
      ],
      "answer": 3,
-     "explain": "As a sentence it’s built correctly. It just makes no sense, like “the number five sleeps loudly”."
+     "explain": "The words are fine, and as a sentence it’s built correctly. It just makes no sense, like “the number five sleeps loudly”."
     },
     {
      "id": "compilers/stages/parts",
@@ -811,11 +826,11 @@
      "choices": [
       "A whole new compiler.",
       "A new front end.",
-      "Only a new way to cut words.",
-      "A new back end. Words, tree and check stay as they are."
+      "A new way to cut words, and nothing else.",
+      "A new back end."
      ],
      "answer": 3,
-     "explain": "The front end knows nothing about the machine."
+     "explain": "Words, tree and check stay as they are. The front end knows nothing about the machine."
     }
    ]
   },
@@ -824,7 +839,7 @@
    "title": "Do it or translate it",
    "unit": 1,
    "lesson": [
-    "There’s a second way to run a program, and it needs no machine code at all. Once there’s a tree, another program can walk through it and simply do what stands there: come to a sum, work out both sides, add. That’s an *interpreter*. Python, as you know it, works about like that.",
+    "There’s a second way to run a program, and it needs no machine code at all. Once there’s a tree, another program can walk through it and simply do what stands there: come to a sum, work out both sides, add. That’s an *interpreter*. Python looks from outside as if it worked like that. What it really does comes further down.",
     "An interpreter does the work now. A compiler writes down what’s to be done, and goes home. The difference is like that between a guide who goes with you and a description of the way.",
     {
      "h": "What it costs"
@@ -864,12 +879,12 @@
      "kind": "choice",
      "prompt": "Why is a program slower in an interpreter that walks through the tree?",
      "choices": [
-      "It finds out anew each time what kind of node this is, even in a loop where it’s the same node a thousand times.",
-      "It has to cut the text into words again each time.",
-      "It can’t use the processor."
+      "It finds out again in every round what kind of node this is.",
+      "It cuts the text into words again in every round.",
+      "It writes instructions first, and throws them away after each round."
      ],
      "answer": 0,
-     "explain": "The text is only read once. What costs time is looking at the tree and deciding, over and over."
+     "explain": "The text is only read once. What costs time is looking at the tree and deciding, over and over, even if it’s the same node a thousand times."
     },
     {
      "id": "compilers/two-ways/which-1",
@@ -877,30 +892,30 @@
      "prompt": "You write a language in which people set up filters for their mail, one line each. A filter runs once per mail. What do you write first?",
      "choices": [
       "A compiler to machine code, since filters have to be fast.",
-      "Neither is possible for something this small.",
-      "An interpreter: little work, good messages, and speed doesn’t matter here."
+      "Neither. A language this small can’t have one.",
+      "An interpreter, since speed hardly matters here."
      ],
      "answer": 2,
-     "explain": "Very many small languages have an interpreter and never need more."
+     "explain": "It’s little work and can give good messages. Very many small languages have an interpreter and never need more."
     },
     {
      "id": "compilers/two-ways/which-2",
      "kind": "choice",
      "prompt": "You need to run a program on a tiny chip with hardly any memory. What’s the point of a compiler there?",
      "choices": [
-      "Without a compiler the chip has no memory.",
-      "Only the finished instructions have to fit on the chip. The compiler stays on your laptop.",
-      "The compiler runs faster on a small chip."
+      "The compiler itself runs faster on a small chip than on a big one.",
+      "Only the finished instructions have to fit on the chip.",
+      "The compiler makes more memory for the chip."
      ],
      "answer": 1,
-     "explain": "An interpreter would have to be on the chip together with the tree of the program."
+     "explain": "The compiler stays on your laptop. An interpreter would have to be on the chip, together with the tree of the program."
     },
     {
      "id": "compilers/two-ways/python",
      "kind": "choice",
      "prompt": "What does Python do with a program?",
      "choices": [
-      "It translates it into instructions for a stack machine, and then interprets those.",
+      "It translates it for a stack machine, and then interprets that.",
       "It walks through the text line by line and never looks ahead.",
       "It turns it into instructions of the processor before it begins."
      ],
@@ -912,9 +927,9 @@
      "kind": "choice",
      "prompt": "Why does this course write an interpreter first although it’s about a compiler?",
      "choices": [
-      "It lays down what a program means, and the compiler can be checked against it.",
-      "The compiler calls the interpreter to do the sums.",
-      "Twig can only run interpreters."
+      "It says what a program means, and that’s what the compiler is measured by.",
+      "The finished compiler calls the interpreter whenever there are sums to be done.",
+      "Twig can run interpreters, but no compiled programs."
      ],
      "answer": 0,
      "explain": "If compiled programs print something else than the interpreter, one of the two is wrong."
@@ -954,7 +969,16 @@
     {
      "h": "How it’s done"
     },
-    "You know the tool: a pattern that says what a word looks like, one line for each kind. `m.lastgroup` tells which of them has matched. This is the heart of the finished file. The rest is counting lines.",
+    "You know the tool: a pattern that says what a word looks like, one line for each kind. Three things may be new. `(?P<num>…)` gives a piece of the pattern a name. `m.lastgroup` tells the name of the piece that has matched. And `re.VERBOSE` lets you spread the pattern over several lines: blanks in it count for nothing.",
+    {
+     "python": [
+      "import re",
+      "m = re.match(r\"(?P<num>\\d+)|(?P<name>\\w+)\", \"abc 1\")",
+      "print(m.lastgroup, m[0], m.end())"
+     ],
+     "out": "name abc 3"
+    },
+    "This is the heart of the finished file. The rest is counting lines.",
     {
      "code": [
       "WORD = re.compile(r\"\"\"",
@@ -1072,21 +1096,21 @@
      "kind": "choice",
      "prompt": "Why does `letx=5;` not give x the value 5?",
      "choices": [
-      "`letx` is one word, a name. So this gives a name called letx a new value.",
-      "Because blanks around `=` are missing.",
-      "Because x has to stand in brackets."
+      "`letx` is one word, so this isn’t a `let` at all.",
+      "There have to be blanks around the `=` as well.",
+      "After `let`, x has to stand in brackets if there’s no blank."
      ],
      "answer": 0,
-     "explain": "Blanks aren’t needed between a name and a sign, but between two words made of letters they are."
+     "explain": "So Sprig looks for a name called `letx`, and complains that there’s none. Blanks aren’t needed between a name and a sign, but between two words made of letters they are."
     },
     {
      "id": "compilers/words/end-word",
      "kind": "choice",
      "prompt": "What’s the word `(\"end\", \"\", line)` at the end of the list good for?",
      "choices": [
-      "Whoever reads the words can always look at the next one, without asking first whether there is one.",
-      "It tells Twig to stop.",
-      "It’s printed at the end of the program."
+      "With it, there’s always a next word to look at.",
+      "It tells Twig where the finished program has to stop.",
+      "It says how many lines the whole text has."
      ],
      "answer": 0,
      "explain": "Otherwise the check “is there anything left?” would be needed in dozens of places, and be missing in one of them."
@@ -1098,7 +1122,7 @@
    "title": "Who binds how tightly",
    "unit": 2,
    "lesson": [
-    "`2 + 3 * 4` means `2 + (3 * 4)`, because `*` binds more tightly than `+`. In Course 10 you put that into the grammar, with a rule for each step: sums are made of products, products of single things. For Sprig that would be six rules, and six functions that all look the same.",
+    "`2 + 3 * 4` means `2 + (3 * 4)`, because `*` binds more tightly than `+`. In Course 10 you put that into the grammar, with a rule for each step: sums are made of products, products of single things. For Sprig that would be seven rules, and most of the functions would look the same.",
     "There’s a shorter way. Give each sign a number for how tightly it binds, and write *one* function that’s told a least strength. It reads one thing. Then, as long as the next sign is at least that strong, it takes the sign and what’s right of it.",
     {
      "grid": [
@@ -1147,6 +1171,7 @@
      ]
     },
     "Everything is in the last line but one. What stands to the right of the sign is read by the same function, but with a higher demand: only signs that bind *more* tightly may still belong to it. In `2 + 3 * 4` the call for the right side of `+` asks for at least 6, and `*` has that. In `2 * 3 + 4` the call for the right side of `*` asks for 7. `+` doesn’t have that, so it stays outside and is found by the first call.",
+    "`not` and the minus in front come *before* their value, so `first` reads them. It takes the word and calls `value(r, 3)` or `value(r, 7)` for what follows.",
     {
      "h": "Why plus one?"
     },
@@ -1255,9 +1280,9 @@
      "kind": "choice",
      "prompt": "You add `**` for powers, and `2 ** 3 ** 2` is to mean `2 ** (3 ** 2)`. What do you change?",
      "choices": [
-      "For this sign the right side is read with its own strength, without the `+ 1`.",
+      "Its right side is read without the `+ 1`.",
       "It gets a lower strength than `+`.",
-      "The right side is read with strength 0."
+      "Its right side is read with strength 0."
      ],
      "answer": 0,
      "explain": "Then a second `**` is allowed into the right side. With strength 0 a following `+` would get in too."
@@ -1282,7 +1307,7 @@
     {
      "h": "The one that doesn’t say"
     },
-    "`x[i + 1] = 5;` and `show(5);` both begin with a name. Which is it? You could look ahead for a `=`, but it may be far away. The trick: read a value first, whatever it is. If a `=` follows, what you’ve just read must be something that can take a new value, a name or a place in a list. If not, it’s a call.",
+    "`x[i + 1] = 5;` and `show(5);` both begin with a name. Which is it? You could look ahead for a `=`, but it may be far away. The trick: read a value first, whatever it is. If a `=` follows, what you’ve just read must be something that can take a new value, a name or a place in a list. If not, it has to be a call.",
     "So `3 = x;` is read quite far before anybody complains: *only a name or a place in a list can get a new value.* That’s a better message than “unexpected =”.",
     {
      "h": "A loop that isn’t there"
@@ -1301,7 +1326,7 @@
      ]
     },
     "This is called *sugar*: it makes life sweeter, and it’s gone as soon as the program has been read. All later stages have one kind of loop to deal with instead of two. `end` is given a name with a blank in it, `i end`, so that it can never meet a name of yours.",
-    "Notice what that lays down: `n` is worked out once, before the loop. If n changes inside, the loop doesn’t care.",
+    "Notice what that lays down: `n` is worked out once, before the loop. If n changes inside, the loop doesn’t care. And it lays down a trap: in `let i = 5; for i in 0..i { … }` the loop never goes round. The new i exists already when the end is worked out, and it’s 0.",
     {
      "sprig": [
       "let n = 3;",
@@ -1377,7 +1402,7 @@
     {
      "id": "compilers/statements/row",
      "kind": "code",
-     "prompt": "Write `row(r, end)`, which reads what stands between brackets: values with commas between them, up to the word `end`, which it takes too. There may be none at all.",
+     "prompt": "Write `row(r, end)`, which reads what stands between brackets: values with commas between them, up to the word `end`, which it takes too. There may be none at all. If a comma has no value behind it, raise a `Mistake(r.line, …)` with a message of your own.",
      "given": [
       "from sprig_words import Mistake, Words",
       "",
@@ -1396,7 +1421,7 @@
       "    row(r, \")\")",
       "    return r.text"
      ],
-     "hint": "As long as the end isn’t next: a value, and then a comma unless the end follows.",
+     "hint": "As long as the end isn’t next: a value, and then a comma unless the end follows. After a comma, the end may not follow.",
      "files": {
       "sprig_words.py": "@sprig_words.py"
      },
@@ -1422,6 +1447,10 @@
        "gives": "True"
       },
       {
+       "ask": "refuses(\"a, )\")",
+       "gives": "True"
+      },
+      {
        "ask": "rest(\"a, b) c\")",
        "gives": "'c'"
       }
@@ -1433,6 +1462,8 @@
       "        out.append(value(r))",
       "        if not r.sees(end):",
       "            r.want(\",\")",
+      "            if r.sees(end):",
+      "                raise Mistake(r.line, \"a value should stand after the comma\")",
       "    r.take()",
       "    return out"
      ]
@@ -1454,7 +1485,7 @@
      "kind": "sprig",
      "prompt": "Print the numbers from 1 to n whose square ends in 6, without `for`. n is given.",
      "given": [
-      "let n = 30;"
+      "let n = 26;"
      ],
      "start": [
       "let i = 1;"
@@ -1476,6 +1507,13 @@
        "  if i * i % 10 == 6 { print(i); }",
        "  i = i + 1;",
        "}"
+      ],
+      [
+       "let i = 1;",
+       "while i < n {",
+       "  if i * i % 10 == 6 { print(i); }",
+       "  i = i + 1;",
+       "}"
       ]
      ],
      "without": [
@@ -1485,7 +1523,7 @@
     {
      "id": "compilers/statements/once",
      "kind": "choice",
-     "prompt": "What does this print? `let x = [1, 2]; let n = 1; for i in 0..n { n = n + 1; print(n); }`",
+     "prompt": "What does this print? `let n = 1; for i in 0..n { n = n + 1; print(n); }`",
      "choices": [
       "1",
       "2",
@@ -1499,8 +1537,8 @@
      "kind": "choice",
      "prompt": "`if a { … } else if b { … } else { … }` has no rule of its own in Sprig’s tree. What becomes of it?",
      "choices": [
-      "A list of conditions and a list of blocks.",
-      "An `if` whose other branch holds a single statement, another `if`.",
+      "A list of conditions and a list of blocks that belong to them.",
+      "An `if` in the other branch of the first one.",
       "Three separate ifs, one after another."
      ],
      "answer": 1,
@@ -1529,7 +1567,7 @@
      "list": [
       "*Say it in the writer’s words.* “Expected token SEMI, got IDENT” is about the compiler. “Here a semicolon is missing” is about the program.",
       "*Point at where it can be mended.* If something is missing, that’s behind the last word before it. If a bracket is never closed, it’s the bracket that was opened, not the end of the program, where it’s noticed.",
-      "*Don’t guess aloud.* If there’s a likely fix, offer it: “Do you mean `count`?” But say what’s known first, and never change the program behind anybody’s back."
+      "*Say what you know before what you guess.* If there’s a likely fix, offer it after that: “There’s no `cuont` here. Do you mean `count`?” And never change the program behind anybody’s back."
      ]
     },
     {
@@ -1539,7 +1577,7 @@
      ],
      "error": "There’s no `cuont` here. Do you mean `count`?"
     },
-    "The second name is found with something you built in Course 6: how far apart are two words? Here a very simple form is enough: one letter wrong, missing, too many, or two swapped.",
+    "The name it suggests is found with something you built in Course 6: how far apart are two words? Here a very simple form is enough: one letter wrong, missing or too many. Two neighbours swapped count as one slip here too, since that’s a common typing mistake.",
     {
      "h": "What it costs"
     },
@@ -1569,12 +1607,12 @@
      "kind": "choice",
      "prompt": "Somebody writes `if n = 3 { … }`. Which message helps most?",
      "choices": [
-      "“Syntax error in line 4.”",
-      "“Expected { but found =.”",
-      "“`=` gives a name a new value. To compare, write `==`.”"
+      "“Syntax error in line 4, column 6: this isn’t a valid condition.”",
+      "“Expected one of { == != < <= > >= and or but found =.”",
+      "“To compare, write `==`. `=` gives a name a new value.”"
      ],
      "answer": 2,
-     "explain": "It says what was written, what that means, and what was probably meant."
+     "explain": "It says what was written, what that means, and what was probably meant. Sprig’s compiler says something very like it."
     },
     {
      "id": "compilers/say-wrong/mean",
@@ -1690,7 +1728,7 @@
      "h": "Echoes"
     },
     "The danger is the opposite one. If the reader goes on at the wrong place, it finds mistakes that aren’t there, and one missing bracket makes twenty messages. Then people learn to read only the first, and the rest was for nothing.",
-    "So every compiler has tricks to keep quiet. Skip whole blocks in brackets as one piece. Don’t report twice at the same place. And if the reader finds anything at all, don’t go on to the check of names and types: on half a tree it would only find echoes. Sprig’s compiler does all three."
+    "So every compiler has tricks to keep quiet. Skip whole blocks in brackets as one piece. Don’t report twice at the same place. And if the reader finds anything at all, don’t go on to the check of names and types: on half a tree it would only find echoes. Sprig’s compiler does all three, and still echoes sometimes."
    ],
    "cards": [
     {
@@ -1806,36 +1844,36 @@
      "kind": "choice",
      "prompt": "Why is a mistake raised as an exception, and not given back as a value?",
      "choices": [
-      "Otherwise the line would be lost.",
-      "It has to get out of many functions inside each other at once, up to the one that knows where to go on.",
-      "Exceptions are faster than `return`."
+      "Exceptions are faster than many `return`s one after another.",
+      "It has to get out of many functions at once.",
+      "Otherwise the number of the line would be lost."
      ],
      "answer": 1,
-     "explain": "Every function in between would have to look at what it got back and hand it on."
+     "explain": "Only one of them, far above, knows where to go on. Without the exception every function in between would have to look at what it got back and hand it on."
     },
     {
      "id": "compilers/go-on/echo",
      "kind": "choice",
      "prompt": "A compiler reports 37 mistakes, and they all go away when you add one bracket. What has happened?",
      "choices": [
-      "After the first mistake it went on at a wrong place, and the rest were echoes.",
+      "The first was a real mistake, the other 36 were echoes.",
       "There were 37 mistakes, and the bracket mended them all.",
-      "It counted each line of the program as a mistake."
+      "It counted each line below the bracket as a mistake."
      ],
      "answer": 0,
-     "explain": "That’s why it’s good advice to mend the first one first, and then run the compiler again."
+     "explain": "After the first one the reader went on at a wrong place. That’s why it’s good advice to mend the first one first, and then run the compiler again."
     },
     {
      "id": "compilers/go-on/no-check",
      "kind": "choice",
      "prompt": "The reader has found a mistake. Why does Sprig’s compiler not check the types any more?",
      "choices": [
-      "Types can only be wrong if the grammar is right everywhere.",
-      "To save time.",
-      "Part of the tree is missing. It would complain about names whose `let` it never got to read."
+      "If the grammar is wrong, the types are always right.",
+      "It has no time left. Reading takes the longest of all stages.",
+      "Part of the tree is missing, so it would find echoes."
      ],
      "answer": 2,
-     "explain": "Each of those complaints would be an echo."
+     "explain": "It would complain about names whose `let` it never got to read."
     },
     {
      "id": "compilers/go-on/mend",
@@ -1877,7 +1915,7 @@
       "    …"
      ]
     },
-    "Short as it is, this function is the most important thing about Sprig. Whoever wants to know what `+` means in Sprig finds the answer here: work out the left side, then the right side, add, and keep sixteen bits. Every compiler for Sprig has to agree with it. A program like this is called a *definition by interpreter*.",
+    "Short as it is, this function is the most important thing about Sprig. Whoever wants to know what `+` means in Sprig finds the answer here: work out the left side, then the right side, add, and keep sixteen bits. Every compiler for Sprig has to agree with it. An interpreter that’s meant to lay down a language is called a *definitional interpreter*, a name that John Reynolds gave it in 1972.",
     {
      "h": "Small questions that need an answer"
     },
@@ -1885,7 +1923,7 @@
     {
      "list": [
       "*What if it gets too big?* Sprig keeps the lowest sixteen bits and reads them as a number with a sign, since that’s what Twig does. Python’s numbers grow without end, so the interpreter has to cut them itself. That’s `wrap`.",
-      "*Which way does `/` round?* Down. `-7 / 2` is -4, as in Python. In C and JavaScript’s whole numbers it’s -3. Neither is wrong, but it has to be laid down.",
+      "*Which way does `/` round?* Down. `-7 / 2` is -4, like `-7 // 2` in Python. In C it’s -3. Neither is wrong, but it has to be laid down.",
       "*Which side comes first?* The left one. That matters as soon as a side does something, such as printing.",
       "*And what if a value isn’t needed?*"
      ]
@@ -2330,7 +2368,7 @@
    "title": "Doing one statement after another",
    "unit": 3,
    "lesson": [
-    "An expression has a value. A statement *does* something: gives a name a new value, prints, or decides which other statements get their turn. So the interpreter has two functions, `value` for expressions and `do` for statements, and only the second changes anything.",
+    "An expression has a value. A statement *does* something: gives a name a new value, prints, or decides which other statements get their turn. So the interpreter has two functions: `value`, which gives something back, and `do`, which doesn’t. (A call is an expression too, so `value` can end up doing things: it runs the function’s body.)",
     {
      "code": [
       "def do(s, scope):",
@@ -2376,7 +2414,7 @@
      "id": "compilers/doing/statement",
      "kind": "basic",
      "front": "What’s the difference between an expression and a statement?",
-     "back": "An expression has a value. A statement changes something: a name, a list, the screen, or what happens next."
+     "back": "An expression is worth something, so it can be part of a bigger one. A statement gives nothing back. It’s there for what it changes: a name, a list, the screen, or what happens next."
     },
     {
      "id": "compilers/doing/do",
@@ -2439,9 +2477,9 @@
      "kind": "choice",
      "prompt": "The interpreter does Sprig’s `while` with Python’s `while`. What does it not explain?",
      "choices": [
-      "How often the condition is worked out.",
-      "What happens if the condition is false at once.",
-      "How a machine that has no loops, only jumps, gets a loop done."
+      "How often the condition is worked out, and at what moment.",
+      "What happens if the condition is false right at the beginning.",
+      "How a machine that has only jumps gets a loop done."
      ],
      "answer": 2,
      "explain": "The other two can be read off it: before each round, and nothing at all."
@@ -2543,7 +2581,7 @@
     {
      "h": "How deep?"
     },
-    "Each waiting call takes some memory. So Sprig allows a thousand of them inside one another and then stops. Without that a function that never stops calling itself would sooner or later write over something else.",
+    "Each waiting call takes some memory. So the app allows a thousand of them inside one another and then stops. (The version in your Python file has no count of its own: there Python’s limit strikes first.) Without any limit, a function that never stops calling itself would sooner or later write over something else on Twig.",
     {
      "sprig": [
       "fn f(n) { return f(n + 1); }",
@@ -2603,24 +2641,24 @@
      "kind": "choice",
      "prompt": "`let n = 3; print(f(n + 1)); fn f(n) { return n * 2; }` What’s printed, and why?",
      "choices": [
-      "Nothing: n can’t exist twice.",
-      "8: the input is worked out outside, where n is 3, and inside n is 4.",
-      "6: n is 3 everywhere."
+      "Nothing. There can’t be two names n in one program.",
+      "8. Outside n is 3, inside it’s 4.",
+      "6. There’s only one n, and it’s 3."
      ],
      "answer": 1,
-     "explain": "The two n’s have nothing to do with each other."
+     "explain": "The input is worked out outside. The two n’s have nothing to do with each other."
     },
     {
      "id": "compilers/calls/dynamic",
      "kind": "choice",
      "prompt": "Suppose a function could see the names of whoever calls it. What would be bad about that?",
      "choices": [
-      "All names would have to be different.",
-      "You couldn’t say what the function does by reading it. It would depend on names at places that you can’t see.",
-      "Functions couldn’t call themselves any more."
+      "Functions couldn’t call themselves any more.",
+      "You couldn’t tell what it does by reading it.",
+      "All names in a program would have to differ from each other."
      ],
      "answer": 1,
-     "explain": "Lisp worked like that in its early years. It’s called dynamic scope, and hardly any new language has it as its rule."
+     "explain": "It would depend on names at places that you can’t see. Lisp worked like that in its early years. It’s called dynamic scope, and hardly any new language has it as its rule."
     },
     {
      "id": "compilers/calls/order",
@@ -2698,7 +2736,7 @@
      ],
      "out": "1"
     },
-    "At `return i;` the interpreter is inside `do` for the return, inside `block` for the branch, inside `do` for the `if`, inside `block` for the round, inside `do` for the loop, inside `block` for the function. All of these have to stop what they’re doing, right now, and the loop must not go on to its next round.",
+    "At `return i;` the interpreter is inside `do` for the return, inside `block` for the branch, inside `do` for the `if`, inside `block` for the round, inside `do` for the loop, inside `block` for the function. (In fact there are a few more, since the `for` is a `while` in a block by now.) All of these have to stop what they’re doing, right now, and the loop must not go on to its next round.",
     "You’ve met this before: a mistake deep down in the parser that only somebody far above can deal with. The same tool helps. `return` raises an exception that carries the value, and the call catches it.",
     {
      "code": [
@@ -2845,21 +2883,21 @@
      "kind": "choice",
      "prompt": "Somebody writes `do` so that for a `return` it simply does `return value(…)`. What happens in `while true { return 5; }`?",
      "choices": [
-      "Only `do` for the return ends. The loop knows nothing of it and goes on for ever.",
-      "The function returns 5, as it should.",
-      "Python reports an error."
+      "Only this one `do` ends, and the loop goes on for ever.",
+      "The function returns 5, as it should, since the loop is left as well.",
+      "Python reports a `return` in the wrong place."
      ],
      "answer": 0,
-     "explain": "Python’s `return` leaves one Python function, and around it there are several more."
+     "explain": "Python’s `return` leaves one Python function, and around it there are several more. (Sprig’s check would refuse a function that ends with this loop and has no `return` behind it. It doesn’t know that `while true` never ends by itself.)"
     },
     {
      "id": "compilers/returning/all-ways",
      "kind": "choice",
      "prompt": "Why does Sprig refuse a function in which some way through ends without `return` while another returns a number?",
      "choices": [
-      "Because every function has to return something.",
-      "Because `return` may stand only at the end.",
-      "The caller would get no value then, though it counts on one."
+      "Every function in Sprig has to give something back.",
+      "`return` may stand only once in a function, right at the end.",
+      "The caller counts on a value, and sometimes there’d be none."
      ],
      "answer": 2,
      "explain": "A function that never gives anything back is fine. One that does so only sometimes isn’t."
@@ -2894,7 +2932,7 @@
    "title": "Functions that remember",
    "unit": 3,
    "lesson": [
-    "In Sprig functions stand at the top, and they see nothing from outside. In Python they can stand inside others, be handed around and be used later. What does the interpreter need for that? Surprisingly little, but it’s an idea worth having.",
+    "You know this from JavaScript in Course 9, where it was called a *closure*. Here you see how it’s made. In Sprig functions stand outside everything else, never inside one another, and they see nothing from outside. In Python they can stand inside others, be handed around and be used later. What does the interpreter need for that? Surprisingly little, but it’s an idea worth having.",
     {
      "python": [
       "def adder(n):",
@@ -2908,7 +2946,7 @@
      ],
      "out": "8\n103"
     },
-    "When `five(3)` is called, `adder` has long ended. Its scope, with n = 5 in it, should be gone. But `add` still needs it. So the function that `adder` gives back can’t be only its text. It’s the text *together with the scope in which it was made*. That pair is called a *closure*.",
+    "When `five(3)` is called, `adder` has long ended. Its scope, with n = 5 in it, should be gone. But `add` still needs it. So the function that `adder` gives back can’t be only its text. It’s the text *together with the scope in which it was made*. That pair is the closure.",
     {
      "h": "In the interpreter"
     },
@@ -2929,7 +2967,7 @@
     {
      "h": "What it costs"
     },
-    "With that, scopes don’t come and go like plates on a stack any more. One that’s still needed by a function has to stay, for as long as anybody has that function. So it can’t lie on a stack. It needs a place in memory that’s cleared up later, and somebody who does the clearing up. That’s why languages with functions that remember nearly always have a garbage collector, and why Sprig hasn’t got them: Twig would need one too. Unit 9 shows how one works."
+    "With that, scopes don’t come and go like plates on a stack any more. One that’s still needed by a function has to stay, for as long as anybody has that function. So it can’t lie on a stack. It needs a place in memory that’s cleared up later, and somebody who does the clearing up. That’s why languages with functions that remember mostly have a garbage collector. (Rust manages without one, because its owners say when a scope may go.) And it’s why Sprig hasn’t got them: Twig would need one too. Unit 9 shows how one works."
    ],
    "cards": [
     {
@@ -2939,25 +2977,26 @@
      "back": "A function together with the scope in which it was made. So it can use names from there, even later and somewhere else."
     },
     {
-     "id": "compilers/remembering/counter",
+     "id": "compilers/remembering/shared",
      "kind": "output",
-     "explain": "Each call of `counter` makes a scope of its own. a and b remember different ones.",
+     "explain": "`put` and `ask` were made in the same call, so they carry the *same* scope, and what one changes the other sees. The second call made a scope of its own.",
      "program": [
-      "def counter():",
-      "    n = 0",
-      "    def up():",
-      "        nonlocal n",
-      "        n = n + 1",
-      "        return n",
-      "    return up",
+      "def account(money):",
+      "    def put(n):",
+      "        nonlocal money",
+      "        money = money + n",
+      "    def ask():",
+      "        return money",
+      "    return put, ask",
       "",
-      "a = counter()",
-      "b = counter()",
-      "a()",
-      "a()",
-      "print(a(), b())"
+      "put, ask = account(10)",
+      "other_put, other_ask = account(10)",
+      "put(5)",
+      "other_put(100)",
+      "put(1)",
+      "print(ask(), other_ask())"
      ],
-     "answer": "3 1"
+     "answer": "16 110"
     },
     {
      "id": "compilers/remembering/make-and-call",
@@ -3033,9 +3072,9 @@
      "kind": "choice",
      "prompt": "Why can’t the scopes be thrown away in the order in which the calls end, if functions remember?",
      "choices": [
-      "Because calls don’t end in order any more.",
-      "Because scopes are too big for a stack.",
-      "A function that’s still in use may need the scope of a call that ended long ago."
+      "With functions that remember, calls don’t end in order any more.",
+      "Scopes with functions in them are too big for a stack.",
+      "A name may still be needed long after its call has ended."
      ],
      "answer": 2,
      "explain": "The calls still end one after another. But their names may be needed for longer."
@@ -3045,12 +3084,12 @@
      "kind": "choice",
      "prompt": "Sprig has no functions that remember. What does its compiler gain by that?",
      "choices": [
-      "All names of a call can lie on a stack and vanish when it ends.",
-      "Programs in Sprig can’t have mistakes.",
-      "It needs no scopes at all."
+      "When a call ends, all its names can go.",
+      "Functions can’t have mistakes in them any more.",
+      "It needs no scopes at all, neither for blocks nor for functions."
      ],
      "answer": 0,
-     "explain": "That’s what you’ll build in Units 5 and 6."
+     "explain": "So they can lie on a stack. That’s what you’ll build in Units 5 and 6."
     }
    ]
   },
@@ -3069,7 +3108,7 @@
      ],
      "error": "There’s no `resutl` here."
     },
-    "It walks like the interpreter, with the same chain of scopes. Only two things are different. It goes into *both* branches of an `if`, since it doesn’t know which will be taken. And it goes through a loop *once*, since the text is the same in each round.",
+    "It walks like the interpreter, with the same chain of scopes. Three things are different. It goes into *both* branches of an `if`, since it doesn’t know which will be taken. It goes through a loop *once*, since the text is the same in each round. And it goes through each function once, called or not.",
     {
      "h": "It can do more"
     },
@@ -3081,7 +3120,7 @@
      "id": "compilers/which-name/both",
      "kind": "basic",
      "front": "How does a check walk through the tree differently from an interpreter?",
-     "back": "It goes into both branches of an `if` and through each loop once, and it works out no values."
+     "back": "It goes into both branches of an `if`, through each loop once and through each function once, called or not. And it works out no values."
     },
     {
      "id": "compilers/which-name/finds",
@@ -3234,7 +3273,7 @@
     {
      "h": "Why so strict?"
     },
-    "Python lets you write `if n`, and JavaScript even `true + 1`. Each such leniency is a guess at what was meant. Sprig doesn’t guess. That’s a choice, not a law. What you get for it: when the program runs, *nothing* has to be checked any more. An addition is a single `add`, because it’s certain that two numbers are there. A Python interpreter has to look at both things in each addition before it knows what to do."
+    "Python lets you write `if n`, and even `True + 1`, which is 2. JavaScript goes further: `\"3\" * 2` is 6. Each such leniency is a guess at what was meant. Sprig doesn’t guess. That’s a choice, not a law. What you get for it: when the program runs, no *type* has to be looked at any more. (Whether a place is in the list, or a divisor is nought, still has to be.) An addition is a single `add`, because it’s certain that two numbers are there. A Python interpreter has to look at both things in each addition before it knows what to do."
    ],
    "cards": [
     {
@@ -3285,9 +3324,9 @@
      "kind": "choice",
      "prompt": "Why can a compiled Sprig program add with a single instruction, while Python looks at both values first?",
      "choices": [
-      "The check has shown beforehand that two numbers are there, each time.",
-      "Python’s numbers are written in decimal.",
-      "Sprig’s compiler leaves mistakes to the user."
+      "The check has shown beforehand that both are numbers.",
+      "Python’s numbers are written in decimal, Twig’s in binary.",
+      "Sprig’s compiler leaves such mistakes to the user."
      ],
      "answer": 0,
      "explain": "In Python, `a + b` may be numbers in this round and texts in the next."
@@ -3508,12 +3547,12 @@
      "kind": "choice",
      "prompt": "`(1 + true) < 5`: what does the checker say the whole is, after it has complained about the `+`?",
      "choices": [
-      "bool. A comparison always gives one, and so it finds no mistakes that aren’t there.",
-      "Nothing: it has to stop at the first mistake.",
-      "int, because of the 1."
+      "bool, because every comparison is one.",
+      "int, because of the 1.",
+      "Nothing. It has to stop at the first mistake."
      ],
      "answer": 0,
-     "explain": "Going on well is as important here as it was in the reader."
+     "explain": "So it finds no mistakes that aren’t there. Going on well is as important here as it was in the reader."
     }
    ]
   },
@@ -3560,7 +3599,7 @@
     {
      "h": "One type, not many"
     },
-    "In Sprig each function gets one type. If `pick` is called with numbers in one place and with lists in another, that’s refused. Other languages are more generous: they notice that `pick` doesn’t care, and let it work for each type. That’s the `{A : Type}` you know from AnTT. The compiler has more to do then, and Sprig is meant to stay small."
+    "In Sprig each function that you write gets one type. If `pick` is called with numbers in one place and with lists in another, that’s refused. Only the ready-made ones, such as `len`, are more generous. Other languages allow it for all: they notice that `pick` doesn’t care, and let it work for each type. That’s the `{A : Type}` you know from AnTT. The compiler has more to do then, and Sprig is meant to stay small."
    ],
    "cards": [
     {
@@ -3727,9 +3766,9 @@
      "kind": "choice",
      "prompt": "`fn f(a) { print(a + 1); print(len(a)); }` Why is it refused?",
      "choices": [
-      "`print` can’t print a sum.",
-      "The first line makes a an int, the second needs a list.",
-      "a isn’t used anywhere else."
+      "a isn’t used anywhere outside of these two lines.",
+      "One line needs a number, the other a list.",
+      "`print` can’t print a sum with a gap in it."
      ],
      "answer": 1,
      "explain": "The gap of a is filled at `a + 1`. After that only an int fits there."
@@ -3740,11 +3779,11 @@
      "prompt": "`fn f(a) { return 1; }` is called nowhere. What’s the type of a?",
      "choices": [
       "int, because the function gives back an int.",
-      "The program is refused.",
-      "Nobody knows. The gap stays open, and it does no harm."
+      "Nobody knows, and so the program is refused.",
+      "Nobody knows, and that does no harm."
      ],
      "answer": 2,
-     "explain": "Nothing is done with a, so any type would do."
+     "explain": "The gap stays open. Nothing is done with a, so any type would do."
     }
    ]
   },
@@ -3767,7 +3806,7 @@
      "out": "25",
      "error": "This divides by nought."
     },
-    "Both are ints, so the checker has no objection. That a number isn’t nought, that a place is in the list, that a loop ends: Sprig’s types say nothing about it. There are types that can say that. In AnTT you’ve written some, and Rattle’s contracts are of this kind. But then the programmer has to prove things, and that takes more work than the whole program.",
+    "Both are ints, so the checker has no objection. That a number isn’t nought, that a place is in the list, that a loop ends: Sprig’s types say nothing about it. There are types that can say that. In AnTT you’ve written some, and Rattle’s contracts are of this kind. But then the programmer has to prove things, and that often takes more work than the program itself.",
     {
      "h": "What it refuses in vain"
     },
@@ -3825,24 +3864,24 @@
      "kind": "choice",
      "prompt": "A checker is to refuse no good program and to let no bad one through, for a language with loops, and it must always end. Can it be written?",
      "choices": [
-      "No, since it would have to decide whether a program ever gets to a certain place.",
+      "No, it would have to solve the halting problem.",
       "Yes, but nobody has taken the trouble so far.",
-      "Yes, if the computer is fast enough."
+      "Yes, if the computer is fast enough and has enough memory."
      ],
      "answer": 0,
-     "explain": "With that you could decide whether a program halts, and that’s impossible."
+     "explain": "It would have to decide whether a program ever gets to a certain place. With that you could decide whether a program halts, and that’s impossible."
     },
     {
      "id": "compilers/promise/direction",
      "kind": "choice",
-     "prompt": "Two checkers: A sometimes refuses good programs, B sometimes lets bad ones through. Which one may leave out all checks at run time?",
+     "prompt": "Checker A never lets a bad program through, but refuses some good ones. Checker B never refuses a good one, but lets some bad ones through. After which one can a program run without any further checks for these mistakes?",
      "choices": [
-      "Only B.",
-      "Both, if they’re wrong only rarely.",
-      "Only A. What it lets through is certainly fine."
+      "Only after B.",
+      "After both, if they’re wrong only rarely.",
+      "Only after A."
      ],
      "answer": 2,
-     "explain": "B is useful as well: programs that hunt for mistakes in old code work like that. But it promises nothing."
+     "explain": "What A lets through is certainly fine. B is useful as well: programs that hunt for mistakes in old code work like that. But it promises nothing."
     },
     {
      "id": "compilers/promise/accept",
@@ -3950,6 +3989,7 @@
       ]
      ]
     },
+    "For lists there are a few more: `list` and `make` to make one, `at`, `put` and `len`. And `truth` prints a 1 or a 0 as `true` or `false`. The compiler knows from the check which way of printing it needs.",
     "Truth values are gone here. True is 1 and false is 0. We can afford that because the check was before: no 1 that means *true* ever meets an `add`.",
     "Machines like this one aren’t only for practice. Python runs on one, so does Java, and what your browser runs under the name WebAssembly is one too."
    ],
@@ -3999,32 +4039,63 @@
     {
      "id": "compilers/stack/calc",
      "kind": "stem",
-     "prompt": "Print (7 - 2) · (3 + 4).",
+     "prompt": "Print (a - 2) · (3 + b). a is in slot 0, b in slot 1, and `get 0` puts a on the stack.",
      "start": [
       ""
      ],
      "solution": [
-      "push 7",
+      "get 0",
       "push 2",
       "sub",
       "push 3",
-      "push 4",
+      "get 1",
       "add",
       "mul",
       "print"
      ],
      "tests": [
-      {}
+      {
+       "slots": [
+        7,
+        4
+       ]
+      },
+      {
+       "slots": [
+        1,
+        10
+       ]
+      },
+      {
+       "slots": [
+        0,
+        0
+       ]
+      }
+     ],
+     "names": [
+      "a",
+      "b"
      ],
      "others": [
       [
-       "push 7",
+       "get 0",
        "push 2",
        "sub",
        "push 3",
        "mul",
-       "push 4",
+       "get 1",
        "add",
+       "print"
+      ],
+      [
+       "push 2",
+       "get 0",
+       "sub",
+       "push 3",
+       "get 1",
+       "add",
+       "mul",
        "print"
       ]
      ],
@@ -4076,10 +4147,10 @@
      "choices": [
       "By one thing for each number in it.",
       "Not at all.",
-      "By exactly one thing, the result."
+      "By exactly one thing."
      ],
      "answer": 2,
-     "explain": "This rule holds for each part as well, and that’s why the parts fit together."
+     "explain": "The result lies there. This rule holds for each part as well, and that’s why the parts fit together."
     }
    ]
   },
@@ -4283,12 +4354,12 @@
      "kind": "choice",
      "prompt": "Which of these needs more room on the stack while it runs?",
      "choices": [
-      "`1 + (2 + (3 + 4))`: all four numbers lie there before the first `add`.",
+      "`1 + (2 + (3 + 4))`",
       "`((1 + 2) + 3) + 4`",
       "Both need the same."
      ],
      "answer": 0,
-     "explain": "In the other one two at a time get added, so never more than two lie there."
+     "explain": "All four numbers lie there before the first `add`. In the other one two at a time get added, so never more than two lie there."
     },
     {
      "id": "compilers/expressions/greater",
@@ -4307,12 +4378,12 @@
      "kind": "choice",
      "prompt": "Couldn’t it write b, then a, then `less`, and save the `swap`?",
      "choices": [
-      "Yes, always. It’s the same.",
-      "No, `less` needs the `swap`.",
-      "Only if working out a and b does nothing else. If both are calls that print, they’d print in the wrong order."
+      "Yes, always. The result is the same.",
+      "No, `less` only works after a `swap`.",
+      "Only if nobody can notice the other order."
      ],
      "answer": 2,
-     "explain": "Sprig lays down that the left side comes first. A clever compiler can look whether that matters here."
+     "explain": "Sprig lays down that the left side comes first. If both are calls that print, they’d print in the wrong order. A clever compiler can look whether that matters here."
     }
    ]
   },
@@ -4496,12 +4567,12 @@
      "kind": "choice",
      "prompt": "`tick(3);` calls a function that gives back a number, and nobody uses it. What does the compiler write behind the call?",
      "choices": [
-      "`set`, so that it’s kept in a slot.",
-      "`pop`, so that the result doesn’t stay lying there.",
-      "Nothing. What’s left over does no harm."
+      "Nothing. What’s left over does no harm.",
+      "`pop`, which throws the result away.",
+      "`set`, which keeps it in a slot of its own."
      ],
      "answer": 1,
-     "explain": "In a loop with ten thousand rounds, ten thousand numbers would pile up."
+     "explain": "Otherwise, in a loop with ten thousand rounds, ten thousand numbers would pile up."
     }
    ]
   },
@@ -4834,12 +4905,12 @@
      "kind": "choice",
      "prompt": "What’s the `dup` in `a and b` for?",
      "choices": [
-      "So that a is worked out twice.",
-      "It keeps a place free for b.",
-      "`unless` takes its number away. A copy has to stay behind as the result, in case a is false."
+      "It works out a a second time, in case a has changed.",
+      "It keeps a place free on the stack, where b goes later.",
+      "It keeps a copy as the result, in case a is false."
      ],
      "answer": 2,
-     "explain": "If a is true the copy is thrown away, and b takes its place."
+     "explain": "`unless` takes its number away. If a is true the copy is thrown away, and b takes its place."
     }
    ]
   },
@@ -4903,9 +4974,9 @@
      "kind": "choice",
      "prompt": "Why can the compiler treat `f(2) + 1` just like `x + 1`?",
      "choices": [
-      "Because functions are worked out before the program runs.",
-      "It can’t: calls need a place of their own first.",
-      "A call leaves one thing on the stack, just like any other expression."
+      "Functions are worked out before the program begins to run.",
+      "It can’t. A call has to stand in a statement of its own.",
+      "It leaves one thing on the stack, as every expression does."
      ],
      "answer": 2,
      "explain": "Every expression keeps the same promise, and a call is one."
@@ -5079,7 +5150,7 @@
      ]
     },
     "Mind the line with the two `pop`s: the top comes first, and that’s b.",
-    "This is an interpreter as well! But look at what it interprets. No tree with branches any more, only a row of simple orders. It needs no scopes, no exceptions for `return`, no calls of itself. That’s why such a machine runs faster than a walk through the tree, and it’s exactly how Python does it.",
+    "This is an interpreter as well! But look at what it interprets. No tree with branches any more, only a row of simple orders. It needs no scopes, no exceptions for `return`, no calls of itself. That’s why such a machine *can* be faster than a walk through the tree, if it’s written in a language close to the processor, as Python’s own is, in C. Ours is written in Python, where each small order costs about as much as a node of the tree, so it isn’t faster.",
     {
      "h": "The first compiler that’s whole"
     },
@@ -5119,7 +5190,7 @@
     {
      "id": "compilers/stem-machine/is-one",
      "kind": "basic",
-     "front": "A stack machine written in Python is an interpreter too. Why is it faster than one that walks through the tree?",
+     "front": "A stack machine written in Python is an interpreter too. Why can it be made faster than one that walks through the tree?",
      "back": "What it interprets is simpler: a row of small orders. Which name is meant and where a loop ends has already been settled."
     },
     {
@@ -5155,6 +5226,14 @@
       {
        "ask": "run([(\"push\", 5), (\"unless\", 3), (\"stop\",), (\"push\", 1), (\"print\",), (\"stop\",)])",
        "gives": "[]"
+      },
+      {
+       "ask": "run([(\"push\", 1), (\"push\", 2), (\"print\",), (\"print\",), (\"stop\",)])",
+       "gives": "[2, 1]"
+      },
+      {
+       "ask": "run([(\"push\", 5), (\"push\", 1), (\"unless\", 4), (\"print\",), (\"stop\",)])",
+       "gives": "[5]"
       }
      ],
      "solution": [
@@ -5246,7 +5325,7 @@
     {
      "id": "compilers/stem-machine/agree",
      "kind": "code",
-     "prompt": "Write `disagree(programs)`: the numbers of the programs for which `walk(text)` and `run(stem(text))` don’t print the same. Each program is a dictionary with the key `\"text\"`. `walk` is the interpreter, `stem` and `run` are the compiler and its machine.",
+     "prompt": "Write `disagree(programs)`: the places in the list, counted from 0, of the programs for which `walk(text)` and `run(stem(text))` don’t print the same. Each program is a dictionary with the key `\"text\"`. `walk` is the interpreter, `stem` and `run` are the compiler and its machine.",
      "given": [
       "import json",
       "from sprig_run import run as walk_right",
@@ -5296,24 +5375,24 @@
      "kind": "choice",
      "prompt": "The interpreter needed an exception for `return`. Why doesn’t the machine?",
      "choices": [
-      "It uses `stop` instead.",
-      "Because functions can’t return from a loop here.",
-      "There are no blocks and loops around it any more. It sets where to go on, and that’s all."
+      "It uses `stop` instead, which ends everything at once.",
+      "In Stem a function can’t return from inside a loop.",
+      "There’s nothing around it that would have to be left."
      ],
      "answer": 2,
-     "explain": "What was nested in the tree is only a row with jumps now."
+     "explain": "What was nested in the tree is only a row with jumps now. The machine sets where to go on, and that’s all."
     },
     {
      "id": "compilers/stem-machine/wrong-both",
      "kind": "choice",
      "prompt": "Interpreter and compiled program agree on all forty programs. What do you know?",
      "choices": [
-      "That the compiler is right.",
-      "That the interpreter is right.",
-      "That they agree on these forty. Both could still be wrong in the same way, or differ on others."
+      "That the compiler is right, for all programs.",
+      "That the interpreter is right, for these forty.",
+      "Only that they agree on these forty."
      ],
      "answer": 2,
-     "explain": "It’s good evidence and no proof. Unit 8 is about the difference."
+     "explain": "Both could still be wrong in the same way, or differ on other programs. It’s good evidence and no proof. Unit 8 is about the difference."
     }
    ]
   },
@@ -5323,6 +5402,7 @@
    "unit": 6,
    "lesson": [
     "Twig has registers and memory, but no stack. Nothing in it knows what `push` means. So the compiler has to make a stack out of what’s there. You did that by hand in Course 8.",
+    "Careful, though: there r7 was the stack and r6 the way back, and the stack grew downwards. Our compiler does it the other way round. r6 is the stack, r7 the way back, and it grows upwards. Either is fine, as long as everybody keeps to it.",
     "A stack is a piece of memory plus a number that says how far it’s filled. That number gets a register for itself, r6. It always holds the address of the *first free place*. The compiler keeps its hands off it otherwise.",
     {
      "code": [
@@ -5436,13 +5516,13 @@
      "given": [
       {
        "regs": {
-        "r6": 102
+        "r6": 103
        },
        "mem": {
         "100": [
+         4,
          7,
-         9,
-         50
+         9
         ]
        }
       },
@@ -5481,10 +5561,11 @@
      "given": [
       {
        "regs": {
-        "r6": 102
+        "r6": 103
        },
        "mem": {
         "100": [
+         4,
          7,
          9
         ]
@@ -5510,24 +5591,24 @@
      "kind": "choice",
      "prompt": "After a pop the old value is still in memory. Is that a mistake?",
      "choices": [
-      "Yes, the next pop would find it again.",
-      "No. It lies above r6, and the next push writes over it.",
-      "Yes, it has to be set to 0."
+      "Yes, it should be set to 0, to be safe.",
+      "No, what lies above r6 counts for nothing.",
+      "Yes, the next pop would find it again."
      ],
      "answer": 1,
-     "explain": "What counts is only what’s below r6."
+     "explain": "The next push writes over it."
     },
     {
      "id": "compilers/stack-in-memory/contract",
      "kind": "choice",
      "prompt": "Why does it have to be settled beforehand which registers a call may change?",
      "choices": [
-      "Because Twig stops if a register is used twice.",
-      "So that the program gets shorter.",
-      "Caller and function are translated separately. Neither sees what the other keeps in registers."
+      "Twig stops if two functions use the same register.",
+      "With fewer registers in use, the program gets shorter.",
+      "Neither side sees what the other keeps in registers."
      ],
      "answer": 2,
-     "explain": "With the contract, each side knows what it may count on."
+     "explain": "Caller and function are translated separately. With the contract, each side knows what it may count on."
     }
    ]
   },
@@ -5581,7 +5662,7 @@
       "twig"
      ]
     },
-    "The first line of Stem became two, others seven. Look at the middle: the 4 is put on the stack and taken off in the very next line. That’s silly, and everybody sees it. The compiler doesn’t, since it only ever looks at one instruction. We leave it like that for now. First it should be *right*, then *fast*. Unit 7 is about nothing else.",
+    "`push 3` became three lines and `add` seven. What stands above `main:` only sets up the stack and the place for lists. Look at the middle: the 4 is put on the stack and taken off in the very next line. That’s silly, and everybody sees it. The compiler doesn’t, since it only ever looks at one instruction. We leave it like that for now. First it should be *right*, then *fast*. Unit 7 is about nothing else.",
     {
      "h": "Numbers that don’t fit"
     },
@@ -5780,12 +5861,12 @@
      "kind": "choice",
      "prompt": "The result is plainly wasteful. Why begin like that all the same?",
      "choices": [
-      "Because Twig is so fast that it doesn’t matter.",
-      "Because it can’t be made better later.",
-      "Each pattern can be checked by itself, and if each is right, so is any row of them."
+      "Twig is so fast that nobody will ever notice.",
+      "Once it’s translated, it can’t be made better any more.",
+      "Each pattern can be checked by itself."
      ],
      "answer": 2,
-     "explain": "Compilers that try to be clever everywhere from the start are the ones with the strangest mistakes."
+     "explain": "And if each is right, so is any row of them. Compilers that try to be clever everywhere from the start are the ones with the strangest mistakes."
     }
    ]
   },
@@ -5795,7 +5876,15 @@
    "unit": 6,
    "lesson": [
     "In Stem `call` made a frame, and you didn’t have to know how. On Twig somebody has to do it, with `store` and `load`. Let’s follow a call of a function with two inputs and one more slot.",
-    "The caller has put both inputs on the stack. Then it jumps, and `jump r7, r1` puts the way back into r7. Now the function begins. It writes the frame right behind the inputs:",
+    "The caller puts both inputs on the stack. Then it calls:",
+    {
+     "code": [
+      "  set r1, <f",
+      "  high r1, >f",
+      "  jump r7, r1"
+     ]
+    },
+    "`<f` is the lower half of the address of f, `>f` the upper half. Both are needed because `set` has no room for a whole address. `jump r7, r1` goes there and puts the way back into r7. Now the function begins. It writes the frame right behind the inputs:",
     {
      "grid": [
       [
@@ -5838,7 +5927,7 @@
      ],
      "note": "What the compiler writes at the beginning of a function. It’s often called the prologue."
     },
-    "The inputs aren’t moved at all. They lie where the caller has put them, and r5 is set so that they’re slots 0 and 1. That’s neat: putting on inputs *is* already half the frame.",
+    "The inputs aren’t moved at all. They lie where the caller has put them, and r5 is set so that they’re slots 0 and 1. That’s neat: putting on inputs *is* already half the frame. (Slot 2 isn’t set to 0 here, as Stem does it. It needn’t be: a `let` always writes before anybody reads.)",
     {
      "h": "And back"
     },
@@ -5858,7 +5947,7 @@
     {
      "h": "Why r7 has to be saved"
     },
-    "If f calls another function, `jump r7, …` writes a new way back into r7. The old one would be lost, and f would return into itself, over and over again. The same goes for r5. So both go into the frame. That’s the only reason why a function can call itself.",
+    "If f calls another function, `jump r7, …` writes a new way back into r7. The old one would be lost, and f would return into itself, over and over again. The same goes for r5. So both go into the frame. Without that no function could call another one, let alone itself.",
     {
      "h": "Too deep"
     },
@@ -5986,24 +6075,24 @@
      "kind": "choice",
      "prompt": "A function that calls no other one: does it have to save r7?",
      "choices": [
-      "No, nobody changes it. A clever compiler leaves it out for such functions.",
-      "Yes, otherwise it can’t return.",
+      "No, nobody changes r7 in the meantime.",
+      "Yes, otherwise it couldn’t find the way back.",
       "Yes, because r5 has to be saved too."
      ],
      "answer": 0,
-     "explain": "Functions like these are called *leaves*. In the tree of calls nothing hangs below them."
+     "explain": "A clever compiler leaves it out for such functions. They’re called *leaves*: in the tree of calls nothing hangs below them."
     },
     {
      "id": "compilers/frames/inputs-stay",
      "kind": "choice",
      "prompt": "Why does the caller put the inputs on the stack, and not into registers?",
      "choices": [
-      "It’s simple: any number of them fits, and they’re already where the function’s slots are to be.",
-      "Registers can’t be changed during a call.",
-      "The stack is faster than registers."
+      "They’re already where the function’s slots are to be.",
+      "Registers can’t be changed any more during a call.",
+      "On Twig, the stack is faster to reach than a register."
      ],
      "answer": 0,
-     "explain": "Most real conventions do use registers for the first few inputs, because that’s faster. Then the function has to save them itself, if need be."
+     "explain": "It’s simple, and any number of them fits. Most real conventions do use registers for the first few inputs, because that’s faster. Then the function has to save them itself, if need be."
     }
    ]
   },
@@ -6130,7 +6219,7 @@
       "  copy r1, r3",
       "  jump r7"
      ],
-     "hint": "`<mul` and `>mul` are the lower and the upper half of the routine’s address. `jump r7, r3` goes to r3 and notes the way back in r7."
+     "hint": "`<mul` and `>mul` are the lower and the upper half of the routine’s address. `jump r7, r3` goes to r3 and notes the way back in r7. The `jz r0, 0` jumps to itself: stop."
     },
     {
      "id": "compilers/multiply/mul",
@@ -6160,6 +6249,10 @@
       {
        "ask": "mul(3, 30000)",
        "gives": "90000"
+      },
+      {
+       "ask": "mul(3, 10**12)",
+       "gives": "3000000000000"
       }
      ],
      "solution": [
@@ -6237,13 +6330,13 @@
      "kind": "choice",
      "prompt": "Where does the check that nobody divides by 0 come from?",
      "choices": [
-      "Twig stops by itself.",
+      "Twig does it, and stops by itself.",
       "The programmer has to write an `if`.",
-      "The type checker has made sure of it.",
-      "The compiler brings it along, in the routine for dividing."
+      "The type checker has made sure of it beforehand.",
+      "The routine for dividing does it."
      ],
      "answer": 3,
-     "explain": "In some languages nobody checks, and then anything may happen."
+     "explain": "The compiler brings it along. In some languages nobody checks, and then anything may happen."
     }
    ]
   },
@@ -6302,7 +6395,7 @@
      "h": "Is there such a place?"
     },
     "`x[5]` is at the address of x, plus 1, plus 5. For a list of three that’s somewhere behind it, in the middle of something else. Reading there gives nonsense, and *writing* there destroys something that has nothing to do with it, and it’s noticed much later. In C exactly this has been one of the commonest ways into other people’s computers for decades.",
-    "So the routine compares first: is the place at least 0, and less than the length? That’s what the length is stored for. It takes four instructions at each access."
+    "So the routine compares first: is the place at least 0, and less than the length? That’s what the length is stored for. It takes five instructions at each access."
    ],
    "cards": [
     {
@@ -6532,12 +6625,13 @@
      "kind": "choice",
      "prompt": "A trick: compare only once, but read the place as a number without a sign. Then -1 is 65535. What does that save?",
      "choices": [
-      "The length needn’t be stored any more.",
-      "Nothing, since Twig has no numbers without signs.",
-      "The second comparison: what’s below 0 is too big now, and fails the first one."
+      "Nothing. It’s only another way to write the same.",
+      "The comparison with 0.",
+      "The comparison with the length.",
+      "The place in memory where the length is stored."
      ],
-     "answer": 2,
-     "explain": "Processors that can compare both ways do just that. Twig’s `less` always reads the sign."
+     "answer": 1,
+     "explain": "What’s below 0 is too big now, and fails the first comparison. Processors that can compare both ways do just that. Twig’s `less` always reads the sign."
     }
    ]
   },
@@ -6546,7 +6640,7 @@
    "title": "All of it together",
    "unit": 6,
    "lesson": [
-    "All parts are there. In Python the whole compiler is five short files, and one line puts them in a row: `to_twig(to_stem(check(tree(text))))`. From here to the wires nothing is missing any more. In Course 8 you built a computer from NAND gates, and an assembler that turns `add r1, r1, r2` into sixteen bits. Now there’s a language on top.",
+    "All parts are there. In Python the whole compiler is five files and one with the routines, and one line puts them in a row: `to_twig(to_stem(tree(text)))`. (`to_stem` runs the check first, and stops if anything is wrong.) From here to the wires nothing is missing any more. In Course 8 you built a computer from NAND gates, and an assembler that turns `add r1, r1, r2` into sixteen bits. Now there’s a language on top.",
     {
      "python": [
       "text = \"\"\"",
@@ -6591,6 +6685,7 @@
       "near:"
      ]
     },
+    "r7 may be used for that, because the function has put its way back into the frame.",
     "But that makes the program longer, and so another jump that just fitted may not fit any more. So the compiler goes over it again and again until nothing changes. It has to end some time: a jump that’s been made long never gets short again.",
     {
      "h": "How good is it?"
@@ -6624,7 +6719,7 @@
       ]
      ]
     },
-    "Four to five steps on Twig for each on the stack machine. Of course the columns can’t be compared directly: a step on the tree is a big piece of work for Python, and one on Twig is a single instruction. The question is how many of these thousands of instructions are really needed. The next unit begins with that."
+    "About four to five and a half steps on Twig for each on the stack machine. Of course the columns can’t be compared directly: a step on the tree is a big piece of work for Python, and one on Twig is a single instruction. The question is how many of these thousands of instructions are really needed. The next unit begins with that."
    ],
    "cards": [
     {
@@ -6722,6 +6817,10 @@
       {
        "ask": "far(\"jz\", \"r1\", \"end\", 3)[-1]",
        "gives": "'near3:'"
+      },
+      {
+       "ask": "far(\"jnz\", \"r4\", \"loop\", 2)[:2]",
+       "gives": "['jz r4, near2', 'set r7, <loop']"
       }
      ],
      "solution": [
@@ -6735,9 +6834,9 @@
      "kind": "choice",
      "prompt": "Why does the compiler have to go over the jumps several times?",
      "choices": [
-      "Each long jump makes the program longer, and so others may become too far.",
-      "The first time it only counts the labels.",
-      "Because Twig runs the program several times."
+      "A jump made long can push others too far apart.",
+      "The first time it only counts the labels, as the assembler does.",
+      "Twig runs the program several times, and each time counts."
      ],
      "answer": 0,
      "explain": "And it ends, because the number of long jumps can only grow, and there are only so many jumps."
@@ -6747,28 +6846,28 @@
      "kind": "choice",
      "prompt": "A program is translated and starts running on Twig. Which of these is still there?",
      "choices": [
-      "Only instructions and numbers. Names, types and the tree are gone.",
+      "The instructions, and nothing else.",
       "The tree, so that the program can be checked.",
-      "The names, but not the types."
+      "The names, but not their types."
      ],
      "answer": 0,
-     "explain": "That’s the difference to an interpreter: all that work is over before the first step."
+     "explain": "Names, types and the tree are gone. That’s the difference to an interpreter: all that work is over before the first step."
     },
     {
-     "id": "compilers/whole/collatz",
+     "id": "compilers/whole/ones",
      "kind": "sprig",
-     "prompt": "Write `steps(n)`: how often you have to do this until you reach 1. If n is even, halve it, otherwise take 3n + 1. For 6 it’s 8.",
+     "prompt": "Write `ones(n)`: how many ones n has when it’s written in binary, for n from 0 on. 13 is 1101, so for 13 it’s 3. Then your compiler has turned a program about bits into bits.",
      "start": [
-      "fn steps(n) {",
+      "fn ones(n) {",
       "  ",
       "}"
      ],
      "solution": [
-      "fn steps(n) {",
+      "fn ones(n) {",
       "  let count = 0;",
-      "  while n != 1 {",
-      "    if n % 2 == 0 { n = n / 2; } else { n = 3 * n + 1; }",
-      "    count = count + 1;",
+      "  while n > 0 {",
+      "    count = count + n % 2;",
+      "    n = n / 2;",
       "  }",
       "  return count;",
       "}"
@@ -6776,17 +6875,31 @@
      "tests": [
       {
        "with": [
-        "print(steps(6));"
+        "print(ones(13));",
+        "print(ones(0));"
        ]
       },
       {
        "with": [
-        "print(steps(1));",
-        "print(steps(97));"
+        "print(ones(255));",
+        "print(ones(256));",
+        "print(ones(1));"
        ]
       }
      ],
-     "explain": "Whether this ends for every n, nobody knows to this day. Your compiler translates it all the same."
+     "others": [
+      [
+       "fn ones(n) {",
+       "  let count = 0;",
+       "  while n > 1 {",
+       "    count = count + n % 2;",
+       "    n = n / 2;",
+       "  }",
+       "  return count;",
+       "}"
+      ]
+     ],
+     "hint": "`n % 2` is the last digit in binary, `n / 2` is the number without it."
     }
    ]
   },
@@ -6900,9 +7013,9 @@
      "kind": "choice",
      "prompt": "Can the compiler make 0 out of `f(x) * 0`?",
      "choices": [
-      "Yes, everything times 0 is 0.",
-      "No, since f(x) could be a big number.",
-      "Only if it knows that f does nothing else, and that it ends."
+      "Yes, because everything times 0 is 0, whatever f(x) may be.",
+      "No, because f(x) could be too big for sixteen bits.",
+      "Only if it knows what f does besides, and that it ends."
      ],
      "answer": 2,
      "explain": "f may print, change a list, or never end. The program before and after must not differ in that."
@@ -6936,12 +7049,12 @@
      "kind": "choice",
      "prompt": "The compiler runs on a big computer and translates for a small one with sixteen bits. How has it to reckon when folding?",
      "choices": [
-      "As exactly as it can.",
-      "It doesn’t matter, if the result is small.",
-      "Like the small one, for the result has to be what the program would have got there."
+      "As exactly as the big computer can.",
+      "Any way it likes, as long as the numbers are small.",
+      "Like the small one, with sixteen bits."
      ],
      "answer": 2,
-     "explain": "If it reckoned otherwise, a program would print something else as soon as the compiler improved it."
+     "explain": "The result has to be what the program would have got there. If it reckoned otherwise, a program would print something else as soon as the compiler improved it."
     }
    ]
   },
@@ -6986,7 +7099,7 @@
      ],
      "note": "Steps on Twig."
     },
-    "With a hundred lines of Python the programs run two to four times as fast. This is called *peephole optimising*, after the peephole in a door.",
+    "With a hundred lines of Python the programs run nearly two to nearly four times as fast. This is called *peephole optimising*, after the peephole in a door.",
     {
      "h": "Is there anything between?"
     },
@@ -7142,20 +7255,20 @@
      "prompt": "Between `addi r6, r6, 1` and `addi r6, r6, -1` stands a label. May the window remove both?",
      "choices": [
       "Yes, if the label is in the same function.",
-      "No. Somebody could jump to the label and would miss the second line then.",
-      "Yes, a label isn’t an instruction."
+      "No, somebody could jump in between the two.",
+      "Yes, a label isn’t an instruction and doesn’t count."
      ],
      "answer": 1,
-     "explain": "In between, the program can be entered from outside."
+     "explain": "Whoever jumps to the label would miss the second line then."
     },
     {
      "id": "compilers/small-window/back",
      "kind": "choice",
      "prompt": "Why does the window go back a few lines after each hit?",
      "choices": [
-      "To check that the replacement was right.",
-      "Because the lines have moved down.",
-      "What stands next to each other now may fit a rule that didn’t fit before."
+      "It has to check that the replacement was right.",
+      "The lines below have moved up, so it has lost its place.",
+      "Two lines that are neighbours only now may fit a rule."
      ],
      "answer": 2,
      "explain": "For `up up down down` only the inner two fit at first."
@@ -7203,7 +7316,7 @@
      ],
      "show": "blocks"
     },
-    "Draw an arrow from each piece to those that may come after it, and the program is a graph. You see at once: the loop is a circle, and the piece that lies on no way from the start will never run. From here on the compiler asks questions about graphs, and you know from Course 6 how to answer those.",
+    "Draw an arrow from each piece to those that may come after it, and the program is a graph. You see at once: the loop is a circle, and a piece that lies on no way from the start would never run. From here on the compiler asks questions about graphs, and you know from Course 6 how to answer those.",
     {
      "h": "Where the work is"
     },
@@ -7273,12 +7386,13 @@
      "kind": "choice",
      "prompt": "In a loop stands `k = a * b`. When may the compiler move it out in front of the loop?",
      "choices": [
-      "If k isn’t used in the loop.",
-      "If neither a nor b is changed in the loop, nor k anywhere else in it, and it does no harm if the loop isn’t entered at all.",
-      "Always, if the loop is entered at least once."
+      "If a and b are both known numbers, and never otherwise.",
+      "If nobody could notice, whatever way the program takes.",
+      "Always, if the loop is entered at least once.",
+      "If k isn’t used anywhere in the loop."
      ],
      "answer": 1,
-     "explain": "A division in place of the product would be a harm: it could stop the program, though the loop never runs."
+     "explain": "So a and b may not change in the loop. k may not get another value in it, nor be read before this line, nor be needed afterwards if the loop isn’t entered at all. And a division in place of the product would be a harm of its own: it could stop the program, though the loop never runs."
     },
     {
      "id": "compilers/pieces/reached",
@@ -7317,12 +7431,12 @@
      "kind": "choice",
      "prompt": "Why do compilers give each intermediate result a name instead of leaving it on a stack?",
      "choices": [
-      "So that people can read the result.",
-      "Then it can be used again, moved or put into a register. On a stack only the top can be reached.",
-      "Names take less memory."
+      "People have to be able to read the result.",
+      "On a stack, only the top can be reached.",
+      "Names take less memory than a stack."
      ],
      "answer": 1,
-     "explain": "The stack is a good form to make quickly, and a bad one to improve."
+     "explain": "What has a name can be used again, moved or put into a register. The stack is a good form to make quickly, and a bad one to improve."
     }
    ]
   },
@@ -7376,7 +7490,7 @@
     {
      "h": "What else it’s good for"
     },
-    "If a name isn’t needed after the very line that makes it, nobody will ever read it. Then the line can go, if it does nothing else. And if a name is needed before the first line, it’s being used before it has a value: a mistake in the program, and compilers warn about it."
+    "If a name isn’t needed after the very line that makes it, nobody will ever read it. Then the line can go, if it does nothing else. And if a name that isn’t an input is needed before the first line, there’s a way on which it’s read before it has a value. Compilers warn about that. (n in the example is an input: it comes from outside.)"
    ],
    "cards": [
     {
@@ -7435,11 +7549,11 @@
       "return p"
      ],
      "after": [
-      2,
-      5,
-      6
+      1,
+      6,
+      8
      ],
-     "explain": "After line 6 it goes back up, and there both are read."
+     "explain": "After line 1 p isn’t needed: it gets a new value in the next line. After line 6 it goes back up, and there both are read."
     },
     {
      "id": "compilers/still-needed/back",
@@ -7479,11 +7593,11 @@
      "prompt": "x is needed on one way after a jump and not on the other. Is x needed at the jump?",
      "choices": [
       "No, only if it’s needed on both.",
-      "It depends on the numbers.",
-      "Yes. The compiler can’t know which way it will go, and has to be on the safe side."
+      "That depends on which way is taken more often.",
+      "Yes, because it may go that way."
      ],
      "answer": 2,
-     "explain": "If x is kept in vain, that costs a register. If it’s thrown away in vain, the program is wrong."
+     "explain": "The compiler can’t know which way it will be, and has to be on the safe side. If x is kept in vain, that costs a register. If it’s thrown away in vain, the program is wrong."
     }
    ]
   },
@@ -7520,7 +7634,7 @@
      "h": "If there aren’t enough"
     },
     "If only dots with many lines are left, take out one of them and hope. When it’s put back, there may still be a colour free by luck. If not, this name has to live in memory, in a slot on the stack, as all of them did before. That’s called *spilling*. The compiler takes one that’s seldom used, and not in the innermost loop.",
-    "How much does it bring? The app’s compiler gives the names of each function registers in this way:",
+    "How much does it bring? The app’s compiler gives the names of each function registers in this way, and besides it uses the improvements from the lessons before:",
     {
      "grid": [
       [
@@ -7550,7 +7664,7 @@
      ],
      "note": "Steps on Twig."
     },
-    "The sum gains most: everything in its loop fits into registers. The primes hardly gain, since nearly all their time goes into dividing."
+    "The sum gains most: everything in its loop fits into registers. The primes hardly gain. More than half of their time goes into the routines for lists and for printing, which stay as they are, and around each call of one the registers have to be put aside."
    ],
    "cards": [
     {
@@ -7643,12 +7757,12 @@
      "kind": "choice",
      "prompt": "You have 4 registers. A name clashes with 3 others. Why can it be put aside for the moment?",
      "choices": [
-      "Because it’s seldom used.",
-      "Because it will be put into memory.",
-      "The three can take at most three registers. One is left in any case."
+      "A name with few neighbours is seldom used.",
+      "It will be put into memory anyway, like all the others.",
+      "Three neighbours can’t take all four registers."
      ],
      "answer": 2,
-     "explain": "That’s the whole trick: the harmless ones come last."
+     "explain": "One is left in any case. That’s the whole trick: the harmless ones come last."
     }
    ]
   },
@@ -7657,7 +7771,7 @@
    "title": "How far should you go?",
    "unit": 7,
    "lesson": [
-    "There’s always one more improvement. Is there a point where it’s perfect? No, and that can be proved. A perfect compiler would translate each program into the shortest one that does the same. For a program that never ends and prints nothing, that would be a single instruction that jumps to itself. So you’d only have to look at the result to know whether a program ends. That can’t be decided, as you know from Course 10. So for each compiler there’s a better one. Compiler builders call this the *full employment theorem*.",
+    "There’s always one more improvement. Is there a point where it’s perfect? No, and that can be proved. A perfect compiler would translate each program into the shortest one that does the same. Take programs that print nothing. On Stem, the shortest one that ends is a lone `stop`, and the shortest one that never ends is a label and a jump back to it. A perfect compiler would have to give one or the other. So you’d only have to look at the result to know whether a program ends. That can’t be decided, as you know from Course 10. So for each compiler there’s a better one. Compiler builders call this the *full employment theorem*.",
     {
      "h": "What it costs"
     },
@@ -7677,7 +7791,7 @@
      ],
      "out": "5050\n5050"
     },
-    "All our work made the loop about eight times as fast. The formula is faster yet, and it stays as fast for n = 10,000. No compiler of ours finds it. (Some big ones do find this very one, by the way.) What you learned in Course 6 still holds: first the right method, then the compiler, and only then your own tricks.",
+    "All our work made the loop about eight times as fast. The formula is faster yet, and takes the same few steps for every n. But mind the sixteen bits: from n = 181 on, `n * (n + 1)` gets too big, and the halving comes too late. The loop is right up to 255. So a compiler may not simply put this formula in the loop’s place, and ours doesn’t find it anyway. (Some big ones do find it, and work it out with more bits.) What you learned in Course 6 still holds: first the right method, then the compiler, and only then your own tricks.",
     "And don’t do by hand what the compiler does anyway. Whether you write `x + x` or `2 * x` is up to you. Write what’s easier to read."
    ],
    "cards": [
@@ -7685,7 +7799,7 @@
      "id": "compilers/how-much/employment",
      "kind": "basic",
      "front": "Why is there no perfect optimising compiler?",
-     "back": "It would have to turn each endless silent program into the shortest one of its kind, and so decide whether a program ends. That’s impossible."
+     "back": "It would have to turn each silent program that never ends into the shortest one of that kind, and each that ends into a lone stop. So it would decide whether a program ends, and that’s impossible."
     },
     {
      "id": "compilers/how-much/levels",
@@ -7693,23 +7807,23 @@
      "prompt": "You’re looking for a mistake in your program and run it every minute. Which switch?",
      "choices": [
       "The one for the most, since the program then runs fastest.",
-      "It makes no difference.",
-      "The one for little optimising: it translates quickly, and lines and names stay recognisable."
+      "It makes no difference, as long as the compiler is right.",
+      "The one for little optimising."
      ],
      "answer": 2,
-     "explain": "For the finished program it’s the other way round. It’s translated once and run often."
+     "explain": "It translates quickly, and lines and names stay recognisable. For the finished program it’s the other way round: it’s translated once and run often."
     },
     {
      "id": "compilers/how-much/method",
      "kind": "choice",
      "prompt": "A program looks through a list of 20,000 names for each of 20,000 questions, and is too slow. What helps most?",
      "choices": [
-      "Another method, such as a dictionary or a sorted list.",
-      "A better compiler.",
+      "A dictionary, or a sorted list.",
+      "A compiler that improves more.",
       "Fewer names for intermediate results."
      ],
      "answer": 0,
-     "explain": "The compiler makes it perhaps three times as fast. The method makes it thousands of times as fast."
+     "explain": "The compiler makes it perhaps three times as fast. Another method makes it thousands of times as fast."
     },
     {
      "id": "compilers/how-much/formula",
@@ -7750,7 +7864,8 @@
       "for",
       "while"
      ],
-     "hint": "Pair the first with the last, the second with the last but one: each pair is a + b."
+     "hint": "Pair the first with the last, the second with the last but one: each pair is a + b.",
+     "explain": "With big numbers it goes wrong sooner than the loop does: the product gets too big for sixteen bits before it’s halved."
     },
     {
      "id": "compilers/how-much/faster",
@@ -7765,12 +7880,12 @@
      "kind": "choice",
      "prompt": "Why is a mistake in an improvement so nasty?",
      "choices": [
-      "The compiler stops with a message.",
-      "Your program is right, but what runs isn’t, and it often shows only with the improvement switched on.",
-      "It makes the program slower."
+      "It makes the program slower, and nobody knows why.",
+      "You look for it in your own program, where there’s none.",
+      "The compiler stops with a message that nobody understands."
      ],
      "answer": 1,
-     "explain": "You look for the mistake in your own program, for days, and there’s none."
+     "explain": "Your program is right, but what runs isn’t. And it often shows only with the improvement switched on."
     }
    ]
   },
@@ -7781,10 +7896,8 @@
    "lesson": [
     "Your compiler works on forty programs. Is it right? Before you can answer you have to know what the question means. A compiler that turns every program into one that prints 7 is certainly wrong. But against what is it measured?",
     "Against the *meaning* of the language. For Sprig we’ve laid it down: it’s the interpreter from Unit 3, the walk through the tree. Then the sentence is:",
-    {
-     "h": "For every program p and every input"
-    },
-    "running compile(p) on Twig prints the same as walking through the tree of p.",
+    "*For every program p and every input, running compile(p) on Twig prints the same as walking through the tree of p.*",
+    "The only input that a Sprig program has is the key that’s held down.",
     "Two programs, a compiler and an interpreter, and between them an equals sign. That’s a sentence one can test, and also one that can be proved. You’ll do both.",
     {
      "h": "The small print"
@@ -7793,7 +7906,7 @@
      "list": [
       "*What counts as the same?* What’s printed, and in which order. Not how long it takes, nor what’s in the registers. Otherwise no improvement would ever be allowed.",
       "*And if the program goes wrong?* In Sprig a division by 0 stops with a message, on the tree and on Twig. So the message belongs to what has to agree.",
-      "*And if it runs out of memory?* On a machine with 64K memory any program may do that at some time. Here you have to allow the compiled one to give up earlier."
+      "*And if it runs out of room?* Any program may do that at some time, and each way of running it has a limit of its own. The tree stops after a thousand calls inside one another. Twig stops when its stack is full, which may be earlier or later. So the sentence speaks only about runs in which nobody hits such a limit."
      ]
     },
     {
@@ -7813,24 +7926,25 @@
      "kind": "choice",
      "prompt": "An improved program prints the same but uses other registers and takes half the time. Has the compiler done something wrong?",
      "choices": [
-      "No. Only what can be seen from outside has to agree.",
-      "Yes, everything has to stay the same.",
-      "Yes, unless the programmer has agreed."
+      "No, nobody can see that from outside.",
+      "Yes, a translation has to keep everything as it was.",
+      "Yes, unless the programmer has agreed to it."
      ],
      "answer": 0,
-     "explain": "If the registers had to agree too, nothing could ever be improved."
+     "explain": "Only what can be seen from outside has to agree. If the registers had to agree too, nothing could ever be improved."
     },
     {
      "id": "compilers/right/undefined",
      "kind": "choice",
      "prompt": "In C, what may happen if a program reads place 10 of a list of three?",
      "choices": [
-      "The program has to stop with a message.",
-      "It always gives 0.",
-      "Anything. The language’s definition lays down nothing for this case."
+      "It always gets a 0.",
+      "It gets the last value of the list.",
+      "Anything at all.",
+      "It stops with a message."
      ],
      "answer": 2,
-     "explain": "That’s what *undefined behaviour* means. Sprig stops with a message."
+     "explain": "The language’s definition lays down nothing for this case. That’s what *undefined behaviour* means. Sprig stops with a message."
     },
     {
      "id": "compilers/right/no-meaning",
@@ -7869,6 +7983,11 @@
        "}",
        "print(say(2) + say(1));"
       ]
+     ],
+     "uses": [
+      "fn",
+      "return",
+      "+"
      ]
     }
    ]
@@ -7909,7 +8028,7 @@
     {
      "h": "How we’ve done it"
     },
-    "This app’s compiler was tested in the same way: thousands of random programs, on the tree, on the stack machine and on Twig at each stage. The forty programs in your file are from there."
+    "This app’s compiler was tested in the same way: thousands of random programs, on the tree, on the stack machine and on Twig at each stage. Most of the forty programs in your file are from there."
    ],
    "cards": [
     {
@@ -7959,6 +8078,10 @@
       {
        "ask": "all_seen()",
        "gives": "['+', '-', 'x', 'y']"
+      },
+      {
+       "ask": "len({value(1, [\"x\", \"y\"]) for _ in range(300)})",
+       "gives": "8"
       }
      ],
      "solution": [
@@ -8067,12 +8190,12 @@
      "kind": "choice",
      "prompt": "Interpreter and compiler agree on a million random programs. What could still be wrong?",
      "choices": [
-      "Nothing any more.",
+      "Nothing any more. A million is enough.",
       "Only things that have nothing to do with the compiler.",
-      "Both could share a mistake, and there may be programs of a kind that the generator never makes."
+      "Both could have the same mistake."
      ],
      "answer": 2,
-     "explain": "If the generator never makes a list of lists, a million tests say nothing about them."
+     "explain": "And there may be programs of a kind that the generator never makes. If it never makes a list of lists, a million tests say nothing about them."
     },
     {
      "id": "compilers/random/halving",
@@ -8278,24 +8401,24 @@
      "kind": "choice",
      "prompt": "Why does `comp` get the code that comes afterwards as an input?",
      "choices": [
-      "Then nothing has to be joined, neither in the program nor in the proof.",
-      "Otherwise the stack would be too small.",
-      "AnTT has no way to join lists."
+      "Then no lists have to be joined.",
+      "Otherwise the stack would get too small.",
+      "AnTT has no way to join two lists."
      ],
      "answer": 0,
-     "explain": "With `++` you’d first have to prove what `run` does with two lists joined."
+     "explain": "Neither in the program nor in the proof. With `++` you’d first have to prove what `run` does with two lists joined."
     },
     {
      "id": "compilers/small-compiler/sentence-means",
      "kind": "choice",
      "prompt": "`run (comp e code) s ≡ run code (value e ∷ s)`. What does this say if `code` is empty?",
      "choices": [
-      "The stack is empty after the instructions for e.",
-      "Without any code e has no value.",
-      "After the instructions for e, the stack is as before, with the value of e on top."
+      "After the instructions for e, the stack is empty again.",
+      "Without any code behind it, e has no value.",
+      "After the instructions for e, its value lies on top."
      ],
      "answer": 2,
-     "explain": "`run [] …` gives back the stack as it is."
+     "explain": "`run [] …` gives back the stack as it is. And below the value the stack is as it was before."
     },
     {
      "id": "compilers/small-compiler/compcert",
@@ -8371,7 +8494,7 @@
     {
      "h": "What it doesn’t say"
     },
-    "The proof is about `value`, `run` and `comp` as they’re written there. If `value` doesn’t say what we mean by plus, that’s our mistake. If the real machine does something else than `run`, the proof doesn’t help. It has moved the question: from thirty lines of compiler to the few that say what language and machine *mean*."
+    "The proof is about `value`, `run` and `comp` as they’re written there. If `value` doesn’t say what we mean by plus, that’s our mistake. If the real machine does something else than `run`, the proof doesn’t help. And the numbers here are ℕ, without end: overflow isn’t in it at all. The proof has moved the question from the compiler to the lines that say what language and machine *mean*. In an example this small that’s no gain, since those are longer than the compiler. With a real compiler they’re only a small part of the whole."
    ],
    "cards": [
     {
@@ -8428,7 +8551,7 @@
     {
      "id": "compilers/its-proof/right-twice",
      "kind": "antt",
-     "prompt": "The language has got a new expression: `twice a`, with the instructions for a, then `dup`, then `add`. Write its line in the compiler and in the proof.",
+     "prompt": "The language has got a new expression: `twice a`, with the instructions for a, then `dup`, then `add`. Write its line in the compiler and in the proof. The `test` checks the compiler; leave it as it is.",
      "given": [
       "from std.Path use ◌≡◌, refl, ap, sym, ◌∙◌",
       "from std.Nat use ℕ, zero, suc, ◌+◌, ◌*◌",
@@ -8458,6 +8581,9 @@
       "comp (num n) code = push n ∷ code",
       "comp (twice a) code = ?",
       "",
+      "test : comp (twice (num 3)) [] ≡ [ push 3, dup, add ]",
+      "test = refl",
+      "",
       "right : (e : Expr) (code : List Instr) (s : List ℕ) → run (comp e code) s ≡ run code (value e ∷ s)",
       "right (num n) code s = refl",
       "right (twice a) code s = ?"
@@ -8467,11 +8593,15 @@
       "comp (num n) code = push n ∷ code",
       "comp (twice a) code = comp a (dup ∷ add ∷ code)",
       "",
+      "test : comp (twice (num 3)) [] ≡ [ push 3, dup, add ]",
+      "test = refl",
+      "",
       "right : (e : Expr) (code : List Instr) (s : List ℕ) → run (comp e code) s ≡ run code (value e ∷ s)",
       "right (num n) code s = refl",
       "right (twice a) code s = right a (dup ∷ add ∷ code) s"
      ],
      "wants": [
+      "test : comp (twice (num 3)) [] ≡ [ push 3, dup, add ]",
       "right : (e : Expr) (code : List Instr) (s : List ℕ) → run (comp e code) s ≡ run code (value e ∷ s)"
      ]
     },
@@ -8566,21 +8696,21 @@
      "kind": "choice",
      "prompt": "Why is the sentence proved for any stack and any code, though only the empty ones were wanted?",
      "choices": [
-      "The induction needs it: before b runs, something lies on the stack already, and behind a there’s more code.",
-      "It’s only shorter that way.",
-      "AnTT can’t deal with empty lists."
+      "For the empty ones alone the induction doesn’t work.",
+      "For the empty ones alone the proof would be longer.",
+      "AnTT can’t deal with empty lists in a proof."
      ],
      "answer": 0,
-     "explain": "If the sentence is too weak, the assumption is too weak as well."
+     "explain": "Before b runs, something lies on the stack already, and behind a there’s more code. If the sentence is too weak, the assumption is too weak as well."
     },
     {
      "id": "compilers/its-proof/trust-what",
      "kind": "choice",
      "prompt": "The proof is accepted. Which of these could still be wrong?",
      "choices": [
-      "The definitions of `value` and `run`: do they say what the language and the real machine do?",
-      "Some case for expressions of great depth.",
-      "The order of a and b in the compiler."
+      "Whether `value` and `run` say what we mean.",
+      "Whether it holds for expressions of great depth.",
+      "Whether a and b come in the right order."
      ],
      "answer": 0,
      "explain": "Depth and order are covered by the proof. What it’s about, you have to read for yourself."
@@ -8593,7 +8723,7 @@
    "unit": 8,
    "lesson": [
     "Proving a whole compiler right is years of work, and each change to it costs a new proof. There’s another way, and it’s an old idea: don’t trust whoever has done the work, *check what they hand in*. Solving a sudoku is hard, checking a solution is easy. You’ve seen that in Course 6.",
-    "For the registers, for instance: how the compiler gives them out is a clever, long-winded procedure full of tricks. But whether the result is right can be checked with ten lines: do two names that clash have the same register anywhere? If a mistake is in the clever part, the check notices and stops. Then you get no program rather than a wrong one.",
+    "For the registers, for instance: how the compiler gives them out is a clever, long-winded procedure full of tricks. But whether the result is right can be checked with ten lines: do two names that clash have the same register anywhere? (The list of clashes has to be right too, so a careful checker works that out for itself.) If a mistake is in the clever part, the check notices and stops. Then you get no program rather than a wrong one.",
     "CompCert does just that in some places. The clever part isn’t proved. A small checker looks at its result each time, and it’s only the checker that’s proved.",
     {
      "h": "The whole program"
@@ -8684,24 +8814,24 @@
      "kind": "choice",
      "prompt": "A compiler checks its output each time. Somebody speeds it up and makes a mistake. What happens?",
      "choices": [
-      "The proof of the compiler has to be done anew.",
-      "For programs where the mistake matters, the check fails, and there’s no output.",
+      "The proof of the whole compiler has to be done anew.",
+      "Some programs get no translation.",
       "Wrong programs come out until somebody notices."
      ],
      "answer": 1,
-     "explain": "It’s annoying, but nobody runs a wrong program."
+     "explain": "Where the mistake matters, the check fails. It’s annoying, but nobody runs a wrong program."
     },
     {
      "id": "compilers/checked-output/small-checker",
      "kind": "choice",
      "prompt": "What does the way with the checker depend on?",
      "choices": [
-      "That the checker is as clever as the compiler.",
-      "That the compiler seldom makes mistakes.",
-      "That checking is much simpler than doing. Then the checker is small, and you can trust it."
+      "The checker has to be as clever as the compiler.",
+      "The compiler has to make mistakes only very seldom.",
+      "Checking has to be much simpler than doing."
      ],
      "answer": 2,
-     "explain": "If the checker had to be as big as the compiler, nothing would be won."
+     "explain": "Then the checker is small, and you can trust it. If it had to be as big as the compiler, nothing would be won."
     },
     {
      "id": "compilers/checked-output/which-way",
@@ -8709,11 +8839,11 @@
      "prompt": "You’re writing a small compiler for yourself alone. What’s sensible?",
      "choices": [
       "Only a complete proof. Everything else is worthless.",
-      "Random programs and a comparison with an interpreter: an afternoon’s work, and it finds most mistakes.",
-      "Nothing. Compilers are always right."
+      "Random programs, compared with an interpreter.",
+      "Nothing. Compilers are right, or they wouldn’t run at all."
      ],
      "answer": 1,
-     "explain": "How much certainty you need depends on what hangs on it. For an aeroplane you’d choose differently."
+     "explain": "It’s an afternoon’s work, and it finds most mistakes. How much certainty you need depends on what hangs on it. For an aeroplane you’d choose differently."
     }
    ]
   },
@@ -8795,7 +8925,7 @@
     {
      "h": "What it needs from the compiler"
     },
-    "To follow the arrows, the collector has to know which of the numbers in memory are addresses. On Twig 300 may be a list or just the number 300. The compiler knows the types and can leave a note about each slot and each list. That’s one more thing that types are good for."
+    "To follow the arrows, the collector has to know which of the numbers in memory are addresses. On Twig 300 may be a list or just the number 300. The compiler knows the types and can leave notes about them. That’s one more thing that types are good for."
    ],
    "cards": [
     {
@@ -8905,24 +9035,24 @@
       ]
      },
      "ask": "swept",
-     "explain": "A, B and C lie in a ring, but x holds on to it. D, E and F only hold on to themselves."
+     "explain": "A, B and C lie in a ring, but x holds on to it. D and E hold on to each other, and E to A as well, but nobody can get at them. F only holds on to itself."
     },
     {
      "id": "compilers/garbage/cautious",
      "kind": "choice",
      "prompt": "A program has a list that it can still reach but will never use again. What does the collector do with it?",
      "choices": [
-      "It asks the programmer.",
-      "It keeps it. It can’t know that it won’t be used.",
+      "It asks the program whether it’s still needed.",
+      "It keeps it.",
       "It takes it away, since nobody needs it."
      ],
      "answer": 1,
-     "explain": "So memory can run full in spite of it, if a program holds on to everything. That’s a leak, too."
+     "explain": "It can’t know that the list won’t be used. So memory can run full in spite of it, if a program holds on to everything. That’s a leak, too."
     },
     {
      "id": "compilers/garbage/no-garbage",
      "kind": "sprig",
-     "prompt": "This makes a new list in each round and runs out of memory. Make the list once instead, outside. It must still print 0, 3, 6 and so on up to 297.",
+     "prompt": "This makes a new list in each round and runs out of memory. Make the list once instead, with `list`, outside the loop. It must still print 0, 3, 6 and so on up to 297.",
      "start": [
       "for i in 0..100 {",
       "  let x = list(300, i);",
@@ -8949,12 +9079,12 @@
      "kind": "choice",
      "prompt": "Why does a collector need the compiler’s help?",
      "choices": [
-      "It isn’t fast enough by itself.",
-      "Without it, it can’t find out how much memory there is.",
-      "It has to know which numbers in memory are addresses and which are just numbers."
+      "Without the compiler it would be too slow.",
+      "It can’t find out by itself how much memory there is.",
+      "An address looks just like any other number."
      ],
      "answer": 2,
-     "explain": "If it takes a number for an address, it keeps garbage. If it misses an address, it throws away something that’s needed."
+     "explain": "So somebody has to say which numbers in memory are addresses. If the collector takes a number for an address, it keeps garbage. If it misses an address, it throws away something that’s needed."
     }
    ]
   },
@@ -9000,7 +9130,7 @@
     {
      "h": "What’s good about it"
     },
-    "Memory is free at once, and at a moment that you can name. There are no pauses in which everything has to wait. Python does it like that, and so do Swift and the `Rc` in Rust and Rattle.",
+    "Memory is free at once, and at a moment that you can name. Nobody has to stop and search all of memory. Only an avalanche can take a while. Python does it like that, and so does Swift. Rust and Rattle have a kind of value for it called `Rc`, for things with several owners.",
     {
      "h": "What’s bad about it"
     },
@@ -9167,7 +9297,7 @@
       "    start()",
       "    for x in names:",
       "        let_go(x)",
-      "    return free, {x: n for x, n in count.items() if n}"
+      "    return sorted(free), {x: n for x, n in count.items() if n}"
      ],
      "starter": [
       "def let_go(x):",
@@ -9184,7 +9314,7 @@
       },
       {
        "ask": "after(\"C\", \"A\")",
-       "gives": "(['A', 'B', 'D', 'C'], {})"
+       "gives": "(['A', 'B', 'C', 'D'], {})"
       },
       {
        "ask": "after(\"P\")",
@@ -9200,7 +9330,7 @@
         "    start()",
         "    for x in names:",
         "        let_go(x)",
-        "    return free, {x: n for x, n in count.items() if n}"
+        "    return sorted(free), {x: n for x, n in count.items() if n}"
        ]
       }
      ],
@@ -9218,12 +9348,12 @@
      "kind": "choice",
      "prompt": "In Python two objects hold on to each other, and nobody else holds on to either. What happens?",
      "choices": [
-      "They’re freed at once.",
-      "They stay until the program ends.",
-      "Counting never frees them. Python’s second collector finds them some time later."
+      "They’re freed at once, since both counts are 0.",
+      "They stay in memory until the program ends.",
+      "A second collector finds them some time later."
      ],
      "answer": 2,
-     "explain": "It’s switched on by default and runs from time to time."
+     "explain": "Counting alone would never free them: each count is 1. The second collector is switched on by default and runs from time to time."
     },
     {
      "id": "compilers/counting/cost",
@@ -9321,7 +9451,7 @@
     {
      "id": "compilers/mark-sweep/mark",
      "kind": "code",
-     "prompt": "Write `mark(roots, holds)`: the set of all things that can be reached. `holds[x]` lists what x holds on to. Mind rings.",
+     "prompt": "Write `mark(roots, holds)`: the set of all things that can be reached. `holds[x]` lists what x holds on to. Mind rings, and mind that a chain may be 5000 things long.",
      "hint": "With a list of what’s left to do there’s no limit on how deep it goes.",
      "starter": [
       "def mark(roots, holds):",
@@ -9407,12 +9537,12 @@
      "kind": "choice",
      "prompt": "Why doesn’t a ring trouble mark and sweep?",
      "choices": [
-      "Because rings can’t come about there.",
-      "Because it breaks rings up before it marks.",
-      "Only what’s reached from the roots counts. Who holds on to whom among the garbage doesn’t matter."
+      "It breaks rings up before it begins to mark.",
+      "Where marking is used, rings can’t come about.",
+      "Nobody gets to the ring from the roots."
      ],
      "answer": 2,
-     "explain": "Counting asks “does anybody hold on to you?”, marking asks “does anybody get to you?”"
+     "explain": "Counting asks “does anybody hold on to you?”, marking asks “does anybody get to you?” Who holds on to whom among the garbage doesn’t matter."
     },
     {
      "id": "compilers/mark-sweep/living",
@@ -9668,12 +9798,12 @@
      "kind": "choice",
      "prompt": "What’s the note “moved to 512” at the old place good for?",
      "choices": [
-      "Whoever comes on another way finds the copy and doesn’t make a second one.",
+      "So that nobody copies the same thing twice.",
       "So that the program can still use the old place.",
-      "So that the garbage is found."
+      "So that the old place is found and cleaned up later."
      ],
      "answer": 0,
-     "explain": "Without it, a list with two names would become two lists, and changing one would no longer change the other."
+     "explain": "Whoever comes on another way finds the copy. Without the note, a list with two names would become two lists, and changing one would no longer change the other."
     },
     {
      "id": "compilers/moving/garbage-free",
@@ -9695,7 +9825,7 @@
    "unit": 9,
    "lesson": [
     "Each of the three ways is best at something. Real systems mix them, and use an observation that holds for nearly all programs: *most things die young*. A text is put together, printed and forgotten. A list lives for one round of the loop. But what has lasted for a while will probably last for long.",
-    "So the heap is divided by age. New things go into a small room, the nursery. When it’s full, only this is cleaned up, by copying: there’s hardly anything alive in it, so it’s quick. What has survived twice moves in with the old ones, and these are cleaned up seldom. That’s how it works in the browser that runs this app.",
+    "So the heap is divided by age. New things go into a small room, the nursery. When it’s full, only this is cleaned up, by copying: there’s hardly anything alive in it, so it’s quick. What has survived twice moves in with the old ones, and these are cleaned up seldom. That’s how it works in Chrome. Safari sorts by age too, but leaves everything where it is.",
     "One thing has to be watched: an old thing may hold on to a young one. So the program has to note each time when an address is written into an old thing. That’s called a *write barrier*, and the compiler puts it in.",
     {
      "h": "Or none at all"
@@ -9744,7 +9874,7 @@
     {
      "h": "And Sprig?"
     },
-    "Sprig’s compiler would have to add two things: a note for each frame, saying which slots hold lists, and a routine of about sixty lines that runs when there’s no room left. All the ideas for it are in this unit. If you like, that’s a good project for later."
+    "Sprig’s compiler would have to add three things. For each list a note saying whether it holds lists itself. For each frame a note saying which slots, and which values still waiting on the stack, are lists. And a routine of about sixty lines that runs when there’s no room left. All the ideas for it are in this unit. If you like, that’s a good project for later."
    ],
    "cards": [
     {
@@ -9758,12 +9888,12 @@
      "kind": "choice",
      "prompt": "Why does writing an address into an old thing have to be noted?",
      "choices": [
-      "Because old things mustn’t be changed.",
-      "So that old things are cleaned up sooner.",
-      "It may lead to a young thing, and the old ones aren’t looked through when only the young are cleaned up."
+      "Old things mustn’t be changed while cleaning up.",
+      "So that old things are cleaned up sooner than others.",
+      "It may be the only way to a young thing."
      ],
      "answer": 2,
-     "explain": "Otherwise the young thing would look like garbage."
+     "explain": "The old ones aren’t looked through when only the young are cleaned up. So the young thing would look like garbage."
     },
     {
      "id": "compilers/cost/fits-1",
@@ -9771,11 +9901,11 @@
      "prompt": "A program steers a brake and mustn’t pause for longer than a thousandth of a second. What’s a bad choice?",
      "choices": [
       "Owners that are known beforehand.",
-      "All memory handed out once at the start.",
-      "A collector that stops everything and marks all of memory."
+      "All memory handed out once, right at the start.",
+      "A collector that stops the program to mark."
      ],
      "answer": 2,
-     "explain": "In such programs one often forbids making anything new while running."
+     "explain": "Marking all of memory takes longer than that. In such programs one often forbids making anything new while running."
     },
     {
      "id": "compilers/cost/nursery",
@@ -9799,8 +9929,12 @@
        "gives": "['c']"
       },
       {
-       "ask": "minor(\"abc\", \"aZ\", H, \"\")",
+       "ask": "minor(\"abc\", \"aY\", H, \"\")",
        "gives": "['a', 'b']"
+      },
+      {
+       "ask": "minor(\"abc\", \"bY\", H, \"Z\")",
+       "gives": "['b', 'c']"
       },
       {
        "ask": "minor(\"abc\", \"\", H, \"\")",
@@ -9824,12 +9958,12 @@
      "kind": "choice",
      "prompt": "Rust has no collector. How does it know when to free memory?",
      "choices": [
-      "The programmer has to call `free`.",
-      "It frees everything when the program ends.",
-      "The compiler works out where the owner of each thing ends, and puts the freeing there."
+      "The programmer calls `free` at the right places.",
+      "It frees everything at once when the program ends.",
+      "The compiler sees where each owner ends."
      ],
      "answer": 2,
-     "explain": "Where several owners are needed there’s `Rc`, which counts."
+     "explain": "It puts the freeing there. Where several owners are needed there’s `Rc`, which counts."
     }
    ]
   },
@@ -9839,7 +9973,7 @@
    "unit": 10,
    "lesson": [
     "The compiler for C is written in C. The one for Rust is written in Rust, the one for Rattle in Rattle. At first that sounds like Baron Münchhausen, who pulls himself out of the swamp by his own hair. Who translated the first one?",
-    "Something else, and only once. Suppose you want to write Sprig’s compiler in Sprig itself. You have one in Python. Then it goes like this:",
+    "Something else, and only once. Suppose you want to write Sprig’s compiler in Sprig itself. (Sprig would need a way to read a text first. Let’s suppose it has one.) You have one in Python. Then it goes like this:",
     {
      "list": [
       "Write the compiler anew, in Sprig. Call this text S.",
@@ -9852,7 +9986,7 @@
     {
      "h": "A test for free"
     },
-    "A and B come from the same text S. But they were made by different compilers, so their instructions may differ: Python’s compiler perhaps writes three instructions where A writes two. What they *do* has to be the same, though. So if you now translate S with B, you get C, and C has to be the same as B, bit by bit: A and B both do what S says. If they aren’t, something’s wrong. Nearly all compilers of this kind are tested like that. It’s also a big program to try them on.",
+    "A and B come from the same text S. But they were made by different compilers, so their instructions may differ: Python’s compiler perhaps writes three instructions where A writes two. What they *do* has to be the same, though. So if you now translate S with B, you get C, and C has to be the same as B, bit by bit: A and B both do what S says. If B and C differ, something’s wrong. Many compilers of this kind are tested like that. It’s also a big program to try them on.",
     {
      "h": "Is it worth it?"
     },
@@ -9910,21 +10044,21 @@
      "kind": "choice",
      "prompt": "A was made by the old compiler, B by A, both from the same text S. Do A and B have to have the same instructions?",
      "choices": [
-      "No, and they may give different results too.",
-      "No, but they have to do the same. So what they make has to be the same.",
+      "No, and they may do different things too.",
+      "No, but they have to do the same.",
       "Yes, since they come from the same text."
      ],
      "answer": 1,
-     "explain": "A’s instructions were chosen by the old compiler, B’s by the new one."
+     "explain": "A’s instructions were chosen by the old compiler, B’s by the new one. But what A and B make has to be the same."
     },
     {
      "id": "compilers/itself/changed",
      "kind": "choice",
      "prompt": "You add a new kind of statement to Sprig’s compiler, written in Sprig. May the compiler’s own text use this statement at once?",
      "choices": [
-      "Yes, since it’s in the text already.",
-      "No, a compiler may never use what’s new.",
-      "No. The compiler that has to translate it doesn’t know it yet. First the new one has to exist."
+      "Yes, since it’s described in the text already.",
+      "No, a compiler’s own text may never use anything new.",
+      "No, first there has to be a compiler that knows it."
      ],
      "answer": 2,
      "explain": "First translate the version that only understands it. After that the next one may use it."
@@ -9934,12 +10068,12 @@
      "kind": "choice",
      "prompt": "All programs of a self-translating compiler get lost. Only its text is left. What then?",
      "choices": [
-      "The text can translate itself.",
+      "The text can translate itself, slowly.",
       "You only have to read it into the assembler.",
-      "You need some other way to run it once: an interpreter, an old version, or another compiler for the language."
+      "You need some other way to run it once."
      ],
      "answer": 2,
-     "explain": "That’s why people take good care of old versions. The next lesson but one shows what else hangs on it."
+     "explain": "An interpreter, an old version, or another compiler for the language. That’s why people take good care of old versions. The next lesson but one shows what else hangs on it."
     }
    ]
   },
@@ -9949,7 +10083,7 @@
    "unit": 10,
    "lesson": [
     "At the beginning there was no assembler and no compiler. Programs were numbers, and people worked them out on paper. If you put in an instruction, you had to put right all addresses behind it.",
-    "Grace Hopper found that the same pieces were copied over and over again, often with mistakes. In 1951 and 1952 she wrote a program that fetched such pieces from a tape and put them together. She called it a *compiler*, somebody who gathers things. Today we’d call what it did *linking*. But the word has stayed. Others worked on the same idea at that time, such as Corrado Böhm and Alick Glennie.",
+    "Grace Hopper found that the same pieces were copied over and over again, often with mistakes. In 1951 and 1952 she wrote a program that fetched such pieces from a tape and put them together. She called it a *compiler*, somebody who gathers things. Today we’d call what it did *linking*. But the word has stayed. What we call a compiler today, a program that translates a notation, was made at the same time by others: Corrado Böhm described one in 1951, and Alick Glennie had one running in 1952.",
     {
      "h": "“That will never be fast enough”"
     },
@@ -9972,24 +10106,24 @@
      "kind": "choice",
      "prompt": "Why did the first FORTRAN compiler, of 1957, already improve its programs?",
      "choices": [
-      "Because there were no interpreters yet.",
-      "Computer time was expensive, and people doubted that a machine could write programs as quick as those by hand.",
-      "Because otherwise they wouldn’t have been right."
+      "Without improving, its programs wouldn’t have been right.",
+      "Nobody believed that it could keep up with people.",
+      "There were no interpreters yet to compare it with."
      ],
      "answer": 1,
-     "explain": "Had its programs been much slower, everybody would have gone on writing by hand."
+     "explain": "Computer time was expensive. Had its programs been much slower than those written by hand, everybody would have gone on writing by hand."
     },
     {
      "id": "compilers/first/link",
      "kind": "choice",
      "prompt": "What would we call the work of Hopper’s first “compiler” today?",
      "choices": [
-      "Reading a tree by strength.",
       "Garbage collection.",
-      "Linking: putting finished pieces together and filling in the addresses."
+      "Reading a tree by strength.",
+      "Linking."
      ],
      "answer": 2,
-     "explain": "That step still exists. A big program is translated in many parts and joined at the end."
+     "explain": "It put finished pieces together and filled in the addresses. That step still exists. A big program is translated in many parts and joined at the end."
     },
     {
      "id": "compilers/first/grammar",
@@ -10018,7 +10152,7 @@
    "title": "Whom do you trust?",
    "unit": 10,
    "lesson": [
-    "In 1984 Ken Thompson, one of the makers of Unix, got the Turing Award. In his speech he described a trap that still makes people shudder.",
+    "Ken Thompson and Dennis Ritchie, the makers of Unix, got the Turing Award for 1983. In his speech, printed in 1984, Thompson described a trap that still makes people shudder.",
     "Suppose somebody changes the C compiler so that it notices when it’s translating the program that asks for passwords. Then it adds a back door: one secret password always works. The text of the login program is clean. But the change is in the compiler’s text, and there somebody would find it.",
     "So a second change: the compiler also notices when it’s translating *itself*. Then it puts in both changes. Now translate it once, and then *take the changes out of the text again*. From now on the text is clean. But the compiler’s program has the trap in it, and each time somebody translates the clean text with it, the trap gets into the new program too. It’s nowhere to be seen in any text.",
     "“You can’t trust code that you did not totally create yourself,” said Thompson. And reading the source doesn’t help.",
@@ -10029,8 +10163,8 @@
     {
      "h": "What helps"
     },
-    "David A. Wheeler showed a way to catch Thompson’s trap, *diverse double-compiling*. Take a second compiler, written by other people. Translate the suspicious compiler’s text with it. What comes out behaves as the text says. With that translate the text once more. If the suspicious one is honest, both have to be the same, bit by bit. For the trap to escape this, the second compiler would have to have the very same one.",
-    "And you can start smaller. The *bootstrappable builds* project builds a chain of ever bigger tools, and at its bottom is a program of 357 bytes. That’s so short that you can check it by hand. (To run the chain, a few finished helpers are still needed.) Rattle does it in a similar way: its first compiler goes through AnTT, whose checker is small and can be read."
+    "David A. Wheeler showed a way to catch Thompson’s trap, *diverse double-compiling*. Take a second compiler, written by other people. Translate the suspicious compiler’s text with it. What comes out behaves as the text says. With that translate the text once more. If the suspicious one is honest, what comes out now is the same as the suspicious program itself, bit by bit. For the trap to escape this, the second compiler would have to have the very same one.",
+    "And you can start smaller. The *bootstrappable builds* project builds a chain of ever bigger tools, and at its bottom is a program of 357 bytes. That’s so short that you can check it by hand. (To run the chain, a few finished helpers are still needed.) Rattle does something similar: its first compiler is written in AnTT and run by it, so no finished Rattle program is needed. But AnTT is translated by Rust’s compiler, and that one you have to trust again."
    ],
    "cards": [
     {
@@ -10078,33 +10212,33 @@
      "kind": "choice",
      "prompt": "You translate a compiler’s text with a second, foreign compiler, and the text again with the result. It’s the same as the suspicious program, bit by bit. What does that show?",
      "choices": [
-      "The suspicious program does what its text says, unless the foreign one has the same trap.",
-      "The compiler has no mistakes.",
-      "Both compilers have the same text."
+      "The suspicious one does what its text says.",
+      "The compiler has no mistakes any more.",
+      "Both compilers were made from the same text."
      ],
      "answer": 0,
-     "explain": "Mistakes that are in the text itself stay, of course. But those can be found by reading."
+     "explain": "Unless the foreign one has the same trap. Mistakes that are in the text itself stay, of course. But those can be found by reading."
     },
     {
      "id": "compilers/trust/read-source",
      "kind": "choice",
      "prompt": "Somebody has read all of a compiler’s source text and found nothing bad. Why isn’t that enough for Thompson?",
      "choices": [
-      "Because source texts can be forged while you read them.",
-      "What runs isn’t the text but the program, and that was made by an older compiler.",
-      "Because nobody can read so much text."
+      "Nobody can read that much text without a slip.",
+      "What runs was made by an older compiler.",
+      "Source texts can be forged while you read them."
      ],
      "answer": 1,
-     "explain": "What was in that older one can have been handed on."
+     "explain": "What runs isn’t the text but the program. What was in the older one can have been handed on."
     },
     {
      "id": "compilers/trust/xcode",
      "kind": "choice",
      "prompt": "What was the trick with the altered Xcode in 2015?",
      "choices": [
-      "It stole the source text of apps.",
+      "It stole the source text of the apps made with it.",
       "It made iPhones translate programs by themselves.",
-      "The tool put foreign code into the apps that people made with it."
+      "It put foreign code into the apps made with it."
      ],
      "answer": 2,
      "explain": "The makers of the apps had done nothing wrong in their own texts."
@@ -10121,18 +10255,19 @@
     {
      "h": "Guessing, and taking it back"
     },
-    "Something new comes in here that a compiler beforehand can’t do. In JavaScript `a + b` may be anything: numbers, texts, a mix. Sprig’s compiler knows the types. V8 doesn’t, but it has been watching: in the last thousand rounds they were always small whole numbers. So it *bets* on that. It writes one `add`, and before it a quick check that they’re still whole numbers. If the check fails, the fast version is thrown away, and it goes back to the slow one, in the middle of the loop.",
+    "Something new comes in here that a compiler beforehand can’t do. In JavaScript `a + b` may be anything: numbers, texts, a mix. Sprig’s compiler knows the types. V8 doesn’t, but it has been watching: in the last thousand rounds they were always small whole numbers. So it *bets* on that. It writes one `add`, and around it a few quick checks that they’re still small whole numbers. If a check fails, the fast version is thrown away, and it goes back to the slow one, in the middle of the loop.",
     {
      "code": [
       "check that a is a small whole number, otherwise go back",
       "check that b is a small whole number, otherwise go back",
-      "add"
+      "add",
+      "check that the sum is still small enough, otherwise go back"
      ]
     },
     {
      "h": "In the app"
     },
-    "You use one of these every day: this app is written in TypeScript, and your browser translates it as it runs. Python has had one since version 3.13 too, but only for trying out. It’s switched off unless you ask for it. At the end of 2026 it wasn’t settled whether it would stay.",
+    "You use one of these every day: this app is written in TypeScript, and your browser translates it as it runs. Python has had one since version 3.13 too, but only for trying out, and it’s switched off unless you ask for it. In June 2026 those who steer Python asked for a plan for its future within six months; otherwise it would have to go. In October its developers withdrew theirs: they didn’t have the time to look after it. So it may well be gone by the time you read this.",
     "There’s a price as well. A machine that writes programs in memory and then runs them is a fine target for attackers. That’s why JITs are among the most closely watched parts of a browser, and iPhones allow them only to a few chosen programs."
    ],
    "cards": [
@@ -10147,24 +10282,24 @@
      "kind": "choice",
      "prompt": "Why doesn’t the browser translate all of a page’s program thoroughly at the start?",
      "choices": [
-      "Most of it runs once or never. The translating would take longer than it saves.",
-      "Because it doesn’t know the text yet.",
-      "Because thorough translating makes programs wrong."
+      "It would take longer than it saves.",
+      "The browser doesn’t know the whole text yet.",
+      "Thorough translating makes some programs wrong."
      ],
      "answer": 0,
-     "explain": "It only finds out by counting which parts are worth it."
+     "explain": "Most of a page’s program runs once or never. Only by counting does it find out which parts are worth it."
     },
     {
      "id": "compilers/while-running/bet",
      "kind": "choice",
      "prompt": "A JIT has seen only whole numbers in `a + b` and writes an instruction for these. Then a text comes along. What happens?",
      "choices": [
-      "A check in front of it notices, and it goes back to the slow version that can deal with everything.",
-      "The text is added as if it were a number.",
-      "The program stops with an error."
+      "A check notices, and it goes back to the slow way.",
+      "The text is added as if it were a whole number.",
+      "The program stops, and the page shows an error."
      ],
      "answer": 0,
-     "explain": "The bet may be lost, but the result has to be right all the same."
+     "explain": "The bet may be lost, but the result has to be right all the same. The slow version can deal with everything."
     },
     {
      "id": "compilers/while-running/worth",
@@ -10205,12 +10340,12 @@
      "kind": "choice",
      "prompt": "Why would betting on types gain nothing in Sprig?",
      "choices": [
-      "Because Twig can’t compare.",
-      "Its compiler knows all types beforehand. There’s nothing to bet on.",
-      "Sprig’s programs are too short."
+      "Twig has no instruction for comparing types.",
+      "Its compiler knows all types beforehand.",
+      "Its programs are too short for that."
      ],
      "answer": 1,
-     "explain": "The less a language lays down beforehand, the more there is to find out while running."
+     "explain": "There’s nothing to bet on. The less a language lays down beforehand, the more there is to find out while running."
     }
    ]
   },
@@ -10236,7 +10371,7 @@
      ],
      "out": "RESUME\nLOAD_FAST_BORROW_LOAD_FAST_BORROW w, h\nBINARY_OP *\nLOAD_SMALL_INT\nBINARY_OP +\nRETURN_VALUE"
     },
-    "You can read that by now: put w and h on the stack, multiply, put a 1 on, add, return. The names are long, but `LOAD` always means “put on the stack”. The first of them loads two names at once, because two loads so often stand together: a small window found the pair. `BORROW` means that the garbage collector needn’t count this one, and `RESUME` is only a place where the machine looks whether somebody wants to interrupt.",
+    "You can read that by now: put w and h on the stack, multiply, put a 1 on, add, return. The names are long, but `LOAD` always means “put on the stack”. The first of them loads two names at once, because two loads so often stand together: a small window found the pair. `BORROW` means that Python needn’t raise the count for this one (Unit 9), and `RESUME` is only a place where the machine looks whether somebody wants to interrupt.",
     {
      "h": "One middle for all"
     },
@@ -10282,14 +10417,6 @@
      "back": "Each language only needs its front half and each processor only its back half. The improvements in the middle serve them all."
     },
     {
-     "id": "compilers/your-computer/halves",
-     "kind": "number",
-     "prompt": "6 languages for 5 kinds of processor: how many halves do you write with a common middle, instead of 30 whole compilers?",
-     "answer": "11",
-     "as": "number",
-     "explain": "6 front halves and 5 back halves."
-    },
-    {
      "id": "compilers/your-computer/dis",
      "kind": "output",
      "explain": "A subtraction is a `BINARY_OP` with a minus in Python’s machine, so nothing is called ADD. And a handful of instructions is enough.",
@@ -10315,12 +10442,12 @@
      "kind": "choice",
      "prompt": "Is Python an interpreter or a compiler?",
      "choices": [
-      "Only a compiler: it makes instructions for the processor.",
-      "Both: it translates into instructions for a stack machine and interprets these.",
-      "Only an interpreter: it goes through the text line by line."
+      "Only an interpreter, line by line.",
+      "Both, one after the other.",
+      "Only a compiler, for the processor."
      ],
      "answer": 1,
-     "explain": "That’s why a missing bracket in the last line shows before the first line has run."
+     "explain": "It translates into instructions for a stack machine and interprets these. That’s why a missing bracket in the last line shows before the first line has run."
     },
     {
      "id": "compilers/your-computer/same-front",
@@ -10342,11 +10469,8 @@
    "unit": 11,
    "lesson": [
     "Look at the stages once more: words, tree, check, stack machine, Twig. Which of them knows what a Sprig program *looks* like? Only the first two. After them there’s nothing but the tree. Whether the loop was written with `while` and curly brackets, the later stages can’t tell.",
-    "So whoever wants a second language only has to write a new beginning. The check, the improvements, the registers, all of that can stay. The parts up to the tree are called the *front end*, the rest is the *back end*.",
-    {
-     "h": "How the big ones do it"
-    },
-    "That’s why there are so many languages today. LLVM is a back end that others can use. Clang (for C and C++), Swift and Rust all put it behind their own front ends. Somebody makes LLVM better at sharing out registers, and all of them get faster. And if a new processor comes out, one new back end is enough for all of them.",
+    "So whoever wants a second language only has to write a new beginning. You know the *front end* (words, tree, check) and the *back end* from Unit 1. Of the front end, Spati needs new words and a new way to the tree. Even the check can stay, because it only looks at the tree. And so can the whole back end.",
+    "The many languages in front of LLVM do just that (Unit 10).",
     {
      "h": "Spati"
     },
@@ -10393,28 +10517,32 @@
     {
      "id": "compilers/another/ends",
      "kind": "basic",
-     "front": "What’s a compiler’s front end, and what’s its back end?",
-     "back": "The front end turns a text into a tree and finds mistakes in it. The back end turns the tree into instructions for a machine."
+     "front": "Spati is a new language with Sprig’s compiler behind it. What had to be written anew?",
+     "back": "Only what comes before the tree: cutting the text into words, and making the tree out of them."
     },
     {
-     "id": "compilers/another/parts",
-     "kind": "number",
-     "prompt": "There are 5 languages and 4 kinds of processor. If each pair gets its own compiler, that’s 20. How many parts do you need if every language has a front end and every processor a back end, with one tree in common?",
-     "answer": "9",
-     "as": "number",
-     "explain": "5 + 4. With each language more, it’s one part more, not four."
+     "id": "compilers/another/shared",
+     "kind": "choice",
+     "prompt": "Which part of the *front end* do Sprig and Spati share?",
+     "choices": [
+      "Cutting the text into words.",
+      "Making the tree out of words.",
+      "The check of names and types."
+     ],
+     "answer": 2,
+     "explain": "It only sees the tree, and that’s the same kind of tree for both."
     },
     {
      "id": "compilers/another/which-stage",
      "kind": "choice",
      "prompt": "Spati gets a new word for “while”. Which parts of the compiler have to change?",
      "choices": [
-      "All stages, since each deals with loops.",
-      "Only the reader. The tree for a loop stays as it is.",
-      "The reader and the stack machine."
+      "The reader and the stack machine.",
+      "Only the reader.",
+      "All stages, since each deals with loops."
      ],
      "answer": 1,
-     "explain": "The stages after the tree see `(\"while\", …)` and nothing else."
+     "explain": "The tree for a loop stays as it is. The stages after it see `(\"while\", …)` and nothing else."
     },
     {
      "id": "compilers/another/binxo",
@@ -10514,7 +10642,7 @@
     {
      "h": "Functions"
     },
-    "`ma'o fy boi ci` is f(3): `ma'o` makes a function out of a letter, and `boi` closes the letter off, so that the 3 doesn’t get stuck to it. Inputs simply follow one another, until `ku'e` says that’s all. If no further number follows, `ku'e` can go.",
+    "`ma'o fy boi ci` is f(3): `ma'o` makes a function out of a letter, and `boi` closes the letter off, so that the 3 doesn’t get stuck to it. Inputs simply follow one another, until `ku'e` says that’s all.",
     {
      "grid": [
       [
@@ -10526,16 +10654,16 @@
        "`f(x, 3)`"
       ],
       [
-       "`li ma'o fy boi xy su'i pa`",
+       "`li ma'o fy boi vei xy su'i pa`",
+       "`f(x + 1)`"
+      ],
+      [
+       "`li ma'o fy boi xy ku'e su'i pa`",
        "`f(x) + 1`"
       ],
       [
        "`li ma'o fy te'u ma'o gy boi xy ku'e ny`",
        "`f(g(x), n)`"
-      ],
-      [
-       "`li ma'o fy boi vei xy su'i pa`",
-       "`f(x + 1)`"
       ],
       [
        "`li ni'u mu`",
@@ -10544,10 +10672,18 @@
       [
        "`li va'a xy`",
        "`-x`"
+      ],
+      [
+       "`li va'a xy ku'e su'i pa`",
+       "`-x + 1`"
       ]
      ]
     },
-    "In the fourth line there’s `te'u` instead of `boi`. To Lojban a function is a sign, just as plus is one. So in `fy boi ma'o gy …` it sees an expression that goes on, and the end of the name gets lost. `te'u` closes it for good. Before `va'a` it’s the same. If you forget it, the reader tells you."
+    {
+     "h": "What can go, and what can’t"
+    },
+    "`ku'e` can go only where the whole number ends. Before another input it has to stand, or that would belong to the wrong function. Before a sign it has to stand too: to Lojban, `su'i pa` could be one more input, “plus 1”.",
+    "In the line with f(g(x), n) there’s `te'u` instead of `boi`. To Lojban a function is a sign, just as plus is one. So in `fy boi ma'o gy …` it sees an expression that goes on, and the end of the name gets lost. `te'u` closes it for good. Before `va'a` it’s the same. If you forget it, the reader tells you."
    ],
    "cards": [
     {
@@ -10575,7 +10711,7 @@
     {
      "id": "compilers/numbers-in-words/mekso",
      "kind": "code",
-     "prompt": "Write `mekso(r)`, which reads an expression from left to right. `one(r)` reads one thing, and `sign(r)` takes the next sign and gives it back as in Sprig (`\"+\"` and so on), or gives None if there isn’t any.",
+     "prompt": "Write `mekso(r)`, which reads an expression from left to right. `one(r)` reads one thing, and `sign_of(r)` takes the next sign and gives it back as in Sprig (`\"+\"` and so on), or gives None if there isn’t any.",
      "given": [
       "from spati_words import SpatiWords",
       "",
@@ -10589,7 +10725,7 @@
       "        return inside",
       "    return int(text) if kind == \"num\" else text",
       "",
-      "def sign(r):",
+      "def sign_of(r):",
       "    if r.text in SIGNS:",
       "        return SIGNS[r.take()[1]]",
       "",
@@ -10630,7 +10766,7 @@
      "solution": [
       "def mekso(r):",
       "    left = one(r)",
-      "    while (s := sign(r)) is not None:",
+      "    while (s := sign_of(r)) is not None:",
       "        left = (s, left, one(r))",
       "    return left"
      ]
@@ -10638,24 +10774,37 @@
     {
      "id": "compilers/numbers-in-words/formula",
      "kind": "sprig",
-     "prompt": "`xy` and `ny` are given. Write x + n · n, in one line and without `vei`.",
-     "given": [
-      "li re goi xy",
-      ".i li mu goi ny",
-      ".i"
-     ],
+     "prompt": "Write the function `fy` with the inputs `xy` and `ny`. Its answer is x + n · n, in one line and without `vei`.",
      "start": [
-      "ko ciska li xy"
+      "li ma'o fy boi xy boi ny zo'u tu'e",
+      "  li xy danfu",
+      "tu'u"
      ],
      "solution": [
-      "ko ciska li xy su'i ny bi'e pi'i ny"
+      "li ma'o fy boi xy boi ny zo'u tu'e",
+      "  li xy su'i ny bi'e pi'i ny danfu",
+      "tu'u"
      ],
      "tests": [
-      {}
+      {
+       "with": [
+        ".i ko ciska li ma'o fy boi re boi mu"
+       ]
+      },
+      {
+       "with": [
+        ".i ko ciska li ma'o fy boi ze boi no"
+       ]
+      },
+      {
+       "with": [
+        ".i ko ciska li ma'o fy boi no boi ci"
+       ]
+      }
      ],
      "others": [
       [
-       "ko ciska li xy su'i ny pi'i ny"
+       "li ma'o fy boi xy boi ny zo'u tu'e li xy su'i ny pi'i ny danfu tu'u"
       ]
      ],
      "tongue": "spati",
@@ -10669,12 +10818,12 @@
      "kind": "choice",
      "prompt": "Why doesn’t Spati use `fe'i` for dividing?",
      "choices": [
-      "`fe'i` would have to bind more tightly than plus.",
-      "`fe'i` means the exact result, and 7 / 2 isn’t a whole number. That wouldn’t be true Lojban.",
-      "The parser doesn’t know `fe'i`."
+      "The Lojban parser doesn’t know this word.",
+      "It would say something that isn’t so.",
+      "It would have to bind more tightly than plus."
      ],
      "answer": 1,
-     "explain": "A program that gives 3 for “seven divided by two” would say something false to a Lojban speaker."
+     "explain": "`fe'i` means the exact result, and 7 / 2 isn’t a whole number. A program that gives 3 for “seven divided by two” would say something false to a Lojban speaker."
     }
    ]
   },
@@ -10730,7 +10879,7 @@
      "tongue": "spati"
     },
     "`va'o nai ku`, “not under those conditions”, is the `else`. For comparing there are `zmadu` (is more than), `mleca` (is less than) and `du` (is the same as), and `na` in front turns each into its opposite. Two conditions are joined with `ge … gi …` for “and”, `ga … gi …` for “or”.",
-    "`ca'o` says that something goes on *while* something else is the case:",
+    "`ca'o` says that something goes on *while* something else is the case. (That the group is repeated until the condition fails is our rule. Lojban only says “while”.)",
     {
      "sprig": [
       "li ci goi ny",
@@ -10774,44 +10923,53 @@
      "kind": "choice",
      "prompt": "What’s the difference between `va'o lo nu …` and `ca'o lo nu …` in Spati?",
      "choices": [
-      "`va'o` does the group once if the condition holds, `ca'o` again and again as long as it holds.",
+      "`va'o` does the group once, `ca'o` again and again.",
       "`va'o` asks for a number, `ca'o` for a truth value.",
-      "`ca'o` is the `else` of `va'o`."
+      "`ca'o` is the `else` that belongs to `va'o`."
      ],
      "answer": 0,
-     "explain": "“Under the conditions” and “during”."
+     "explain": "“Under the conditions” and “during”. `ca'o` goes on as long as the condition holds."
     },
     {
      "id": "compilers/sentences/bigger",
      "kind": "sprig",
-     "prompt": "`xy` and `ny` are given. Write the bigger one of the two.",
-     "given": [
-      "li paze goi xy",
-      ".i li reci goi ny",
-      ".i"
-     ],
+     "prompt": "Write the function `gy` with the inputs `xy` and `ny`. Its answer is the bigger one of the two.",
      "start": [
-      "va'o lo nu li xy zmadu li ny zo'u tu'e",
+      "li ma'o gy boi xy boi ny zo'u tu'e",
       "",
       "tu'u"
      ],
      "solution": [
-      "va'o lo nu li xy zmadu li ny zo'u tu'e",
-      "  ko ciska li xy",
-      "tu'u",
-      ".i va'o nai ku zo'u tu'e",
-      "  ko ciska li ny",
+      "li ma'o gy boi xy boi ny zo'u tu'e",
+      "  va'o lo nu li xy zmadu li ny zo'u tu'e",
+      "    li xy danfu",
+      "  tu'u",
+      "  .i li ny danfu",
       "tu'u"
      ],
      "tests": [
-      {}
+      {
+       "with": [
+        ".i ko ciska li ma'o gy boi paze boi reci"
+       ]
+      },
+      {
+       "with": [
+        ".i ko ciska li ma'o gy boi reci boi paze"
+       ]
+      },
+      {
+       "with": [
+        ".i ko ciska li ma'o gy boi mu boi mu"
+       ]
+      }
      ],
      "others": [
       [
-       "va'o lo nu li xy zmadu li ny zo'u tu'e ko ciska li xy tu'u"
+       "li ma'o gy boi xy boi ny zo'u tu'e va'o lo nu li xy zmadu li ny zo'u tu'e li ny danfu tu'u .i li xy danfu tu'u"
       ],
       [
-       "va'o lo nu li xy zmadu li ny zo'u tu'e ko ciska li ny tu'u .i va'o nai ku zo'u tu'e ko ciska li xy tu'u"
+       "li ma'o gy boi xy boi ny zo'u tu'e li xy danfu tu'u"
       ]
      ],
      "tongue": "spati"
@@ -10866,14 +11024,14 @@
     {
      "id": "compilers/sentences/elidable",
      "kind": "choice",
-     "prompt": "In Lojban `ku'e` may be left out where nothing can go wrong. When does it have to stand after g’s inputs?",
+     "prompt": "`ku'e` closes a function’s inputs. When does it have to stand after g’s?",
      "choices": [
-      "Never, the reader finds out by itself.",
-      "When another number follows that isn’t meant for g, as in f(g(x), n).",
-      "Before each sign, as in g(x) + 1."
+      "Never. The reader always finds out by itself.",
+      "When another input or a sign follows.",
+      "Only when g has more than one input."
      ],
      "answer": 1,
-     "explain": "Without it, n would become a second input of g. A sign such as `su'i` ends the inputs by itself."
+     "explain": "As in f(g(x), n) and g(x) + 1. Without it, n would become a second input of g, and so would “plus 1”: to Lojban that’s an expression too. Only where the whole number ends can `ku'e` go."
     },
     {
      "id": "compilers/sentences/danfu",
@@ -11085,24 +11243,24 @@
      "kind": "choice",
      "prompt": "Why does Spati’s reader have to look three words ahead in one place?",
      "choices": [
-      "Because Lojban words are shorter than those of Sprig.",
-      "Because `.i` could also end the program.",
-      "`.i va'o` could begin the `else` or a new condition. Only the word after it settles that."
+      "Lojban’s words are shorter than those of Sprig.",
+      "`.i` could also stand at the end of the program.",
+      "`.i va'o` could begin two different things."
      ],
      "answer": 2,
-     "explain": "One could also have read `.i va'o` first and decided then. But looking ahead is easier here."
+     "explain": "The `else` or a new condition: only the word after it settles that. One could also have read `.i va'o` first and decided then. But looking ahead is easier here."
     },
     {
      "id": "compilers/same-tree/line-numbers",
      "kind": "choice",
      "prompt": "Spati’s tree has the line numbers in it too. Who needs them?",
      "choices": [
-      "The later stages, for their messages: “line 4: there’s no `xy` here”.",
+      "The later stages, for their messages.",
       "The stack machine, for its jumps.",
-      "Nobody, they’re only there to compare the trees."
+      "Nobody. They’re only there to compare the trees."
      ],
      "answer": 0,
-     "explain": "The checker is the same for both languages, and so it can speak about Spati programs too."
+     "explain": "As in “line 4: there’s no `xy` here”. The checker is the same for both languages, and so it can speak about Spati programs too."
     }
    ]
   },
@@ -11111,7 +11269,7 @@
    "title": "Is it really Lojban?",
    "unit": 11,
    "lesson": [
-    "The promise was: every program that Spati’s reader accepts is a Lojban text. But who says so? The reader was written for this course, and it only knows about sixty words, digits and letters aside. For Lojban itself there’s camxes, the parser that checks all Lojban in this app. It has the whole grammar. So we can ask it.",
+    "The promise was: every program that Spati’s reader accepts is a Lojban text. But who says so? The reader was written for this course, and it only knows about fifty words, digits and letters aside. For Lojban itself there’s camxes, the parser that checks all Lojban in this app. It has the whole grammar. So we can ask it.",
     "In Unit 8 you compared a compiler with an interpreter on random programs. The same thing helps here, but the question is a different one: *is there a text that our reader takes and camxes doesn’t?*",
     {
      "list": [
@@ -11145,16 +11303,18 @@
       ]
      ]
     },
-    "After a function’s name the word that closes it can’t be left out. Our reader had been too kind. Now it complains, and in the next 1600 random programs there was no difference any more.",
+    "In these places the word that closes the function’s name can’t be left out. Our reader had been too kind. Now it asks for that word everywhere.  In the next 1600 random programs there was no difference any more.",
     {
      "h": "And still not right"
     },
-    "It was wrong all the same. In this lesson’s first version `li ma'o fy boi va'a xy` stood in the table, as an example of what both take. But camxes, which checks all Lojban in this app, refused it: before `va'a` it has to be `te'u`. Why had 1600 random programs not shown that? Because the function that made them always wrote `te'u` and never `boi`. A random test only finds what it’s able to make. Now it makes both.",
+    "It was wrong all the same, twice over.  In this lesson’s first version `li ma'o fy boi va'a xy` stood in the table, as an example of what both take. But camxes, which checks all Lojban in this app, refused it: before `va'a` it has to be `te'u`. Why had 1600 random programs not shown that? Because the function that made them always wrote `te'u` and never `boi`. A random test only finds what it’s able to make. Now it makes both.",
+    "The third hole was worse. Both took `li va'a xy su'i pa`, but Spati read (−x) + 1, and Lojban reads something else: “the opposite of x and plus 1”, with two inputs. Whoever only asks “do both accept it?” doesn’t see that. You have to compare the *trees*. Since then the test does that too, and right away it found one more: in `xy ni'u ci` the `ni'u` sticks to the letter if no `boi` stands between them.",
     "That’s how it goes with real compilers as well. For JavaScript there’s a collection of tens of thousands of small programs, test262, that every browser is tried against. What the standard says in words, these programs say in deeds.",
     {
      "h": "Only one direction"
     },
-    "The other way round it doesn’t hold and shouldn’t: nearly all Lojban texts aren’t Spati programs. «mi prami do» is good Lojban, and Spati has nothing to do with it. Spati is a small part of Lojban, as the regular languages are a part of the context-free ones."
+    "The other way round it doesn’t hold and shouldn’t: nearly all Lojban texts aren’t Spati programs. «mi prami do» is good Lojban, and Spati has nothing to do with it. Spati is a small part of Lojban.",
+    "And one thing the reader leaves to you. What stands between `lu` and `li'u` has to be Lojban too. The reader doesn’t look at that; camxes does. Whoever writes `ko ciska lu hello li'u` has a program that runs, but no Lojban text."
    ],
    "cards": [
     {
@@ -11162,24 +11322,24 @@
      "kind": "choice",
      "prompt": "What’s meant to hold between Spati and Lojban?",
      "choices": [
-      "Both are the same, only with different parsers.",
-      "Every Spati program is a Lojban text, but not every Lojban text is a Spati program.",
+      "Both of these. Only the parsers are different.",
+      "Every Spati program is a Lojban text.",
       "Every Lojban text is a Spati program."
      ],
      "answer": 1,
-     "explain": "So only one of the two differences is a mistake."
+     "explain": "But not every Lojban text is a Spati program. So only one of the two differences is a mistake. (What stands between `lu` and `li'u` you have to watch yourself: the reader doesn’t look at it.)"
     },
     {
      "id": "compilers/two-judges/which-mistake",
      "kind": "choice",
      "prompt": "camxes refuses a text that Spati’s reader accepts. What’s wrong?",
      "choices": [
-      "Spati’s reader is too generous: it promised to take only Lojban.",
+      "Spati’s reader. It’s too generous.",
       "The text. It has to be written differently.",
-      "Nothing, the two are allowed to differ."
+      "Nothing. The two are allowed to differ."
      ],
      "answer": 0,
-     "explain": "If camxes takes something that Spati doesn’t know, that’s no mistake."
+     "explain": "It promised to take only Lojban. If camxes takes something that Spati doesn’t know, that’s no mistake."
     },
     {
      "id": "compilers/two-judges/say",
@@ -11324,7 +11484,7 @@
       ".i ko ciska lo mokca be li so ce'o li pamu",
       ".i ca'o lo nu li my mleca li ci zo'u tu'e",
       "  ko ciska lo mokca be li xy ce'o li ny",
-      "  .i li mo'e lo batke goi by",
+      "  .i li mo'e lo batke te'u goi by",
       "  .i va'o lo nu ge li by du li reze gi li py zmadu li pa zo'u tu'e",
       "    ko vimcu lo mokca be li py su'i pa ce'o li pamu",
       "    .i py binxo li py vu'u pa",
@@ -11382,7 +11542,7 @@
       ],
       [
        "`by`",
-       "the key that’s held down: 27 is left, 26 is right"
+       "the key that’s held down: 27 is left, 26 is right, 0 is none"
       ],
       [
        "`dy`",
@@ -11390,12 +11550,13 @@
       ]
      ]
     },
+    "The key comes from `li mo'e lo batke te'u`. `batke` is a button, and `mo'e` makes a number out of a thing. That this number says which key is held down is a rule of ours.",
     "Two things are typical. The program *waits* by counting to 600 and doing nothing. On real computers a clock is there for that, since otherwise the game would run faster on a faster machine. In the eighties that really happened: old games were unplayable on new computers.",
     "And the next dot comes from `xy pi'i mu su'i zy su'i ci`, with the remainder by 16. That looks random but isn’t, as you know from Course 4. Read it from left to right, as Lojban does: five times x, plus the score, plus 3.",
     {
-     "h": "Seven layers"
+     "h": "All the layers"
     },
-    "What happens when you press a key? A name in Lojban letters gets a new value. That’s an instruction for the stack machine, which became a register on Twig. The register is made of flip-flops, and those are made of NAND gates. You’ve built each of these layers yourself, or could now."
+    "What happens when you press a key? A name in Lojban letters gets a new value. The name became a slot on the stack machine and a register on Twig, and the new value gets there by an instruction, sixteen bits long. The register is made of flip-flops, and those are made of NAND gates. You’ve built each of these layers yourself, or could now."
    ],
    "cards": [
     {
@@ -11433,48 +11594,51 @@
     {
      "id": "compilers/game/steer",
      "kind": "sprig",
-     "prompt": "`py` says where you are, from 0 to 15. `li mo'e lo batke` is the key that’s held down. If it’s 27 (left) and p is more than 0, let p become p − 1. Otherwise nothing changes.",
-     "given": [
-      "li vo goi py",
-      ".i"
-     ],
+     "prompt": "Write the function `fy` that moves a dot to the left. `py` says where it is, from 0 to 15, and `by` which key is held down. If that’s 27 (left) and p is more than 0, the answer is p − 1. Otherwise it’s p.",
      "start": [
-      "li mo'e lo batke goi by",
-      ".i va'o lo nu"
+      "li ma'o fy boi py boi by zo'u tu'e",
+      "",
+      "tu'u"
      ],
      "solution": [
-      "li mo'e lo batke goi by",
-      ".i va'o lo nu ge li by du li reze gi li py zmadu li no zo'u tu'e",
-      "  py binxo li py vu'u pa",
+      "li ma'o fy boi py boi by zo'u tu'e",
+      "  va'o lo nu ge li by du li reze gi li py zmadu li no zo'u tu'e",
+      "    li py vu'u pa danfu",
+      "  tu'u",
+      "  .i li py danfu",
       "tu'u"
      ],
      "tests": [
       {
        "with": [
-        ".i ko ciska li py"
-       ],
-       "key": 27
+        ".i ko ciska li ma'o fy boi vo boi reze"
+       ]
       },
       {
        "with": [
-        ".i ko ciska li py"
-       ],
-       "key": 26
+        ".i ko ciska li ma'o fy boi vo boi rexa"
+       ]
       },
       {
        "with": [
-        ".i py binxo li no",
-        ".i ko ciska li py"
-       ],
-       "key": 0
+        ".i ko ciska li ma'o fy boi no boi reze"
+       ]
+      },
+      {
+       "with": [
+        ".i ko ciska li ma'o fy boi pa boi reze"
+       ]
       }
      ],
      "others": [
       [
-       "li mo'e lo batke goi by .i py binxo li py vu'u pa"
+       "li ma'o fy boi py boi by zo'u tu'e va'o lo nu li by du li reze zo'u tu'e li py vu'u pa danfu tu'u .i li py danfu tu'u"
       ],
       [
-       "li mo'e lo batke goi by .i va'o lo nu li py zmadu li no zo'u tu'e py binxo li py vu'u pa tu'u"
+       "li ma'o fy boi py boi by zo'u tu'e va'o lo nu li py zmadu li no zo'u tu'e li py vu'u pa danfu tu'u .i li py danfu tu'u"
+      ],
+      [
+       "li ma'o fy boi py boi by zo'u tu'e va'o lo nu ge li by du li reze gi li py zmadu li pa zo'u tu'e li py vu'u pa danfu tu'u .i li py danfu tu'u"
       ]
      ],
      "tongue": "spati",
@@ -11497,7 +11661,7 @@
       {
        "say": "Wait a little, so that the eye can follow.",
        "needs": [
-        2
+        1
        ]
       },
       {
@@ -11519,12 +11683,12 @@
      "kind": "choice",
      "prompt": "The game waits by counting to 600. What’s the trouble with that?",
      "choices": [
-      "On a machine that’s twice as fast, or with a better compiler, the game runs faster too.",
-      "Counting makes the numbers too big.",
-      "While it counts, the screen is dark."
+      "On a faster machine the game would run faster too.",
+      "Counting that far makes the numbers too big for Twig.",
+      "While it counts, the whole screen stays dark."
      ],
      "answer": 0,
-     "explain": "And a clever compiler might notice that the counting is good for nothing and leave it out altogether."
+     "explain": "With a better compiler as well. And a clever one might notice that the counting is good for nothing and leave it out altogether."
     },
     {
      "id": "compilers/game/next",
@@ -11541,7 +11705,7 @@
    "title": "A last round without help",
    "unit": 11,
    "lesson": [
-    "Here’s one task from each part of the course. There are no hints, and nothing new. Whoever gets through knows how a compiler works from one end to the other.",
+    "Here are tasks from most parts of the course. There are no hints, and nothing new. Whoever gets through knows how a compiler works from one end to the other.",
     {
      "h": "What you can do now"
     },
@@ -11560,7 +11724,7 @@
     {
      "h": "Where it goes on"
     },
-    "Two free books go the same way in more detail, with languages of their own: “Crafting Interpreters” by Robert Nystrom, and the second part of “Nand to Tetris”. After this course both should be easy going, and each is a good second test of what you know.",
+    "Two works go the same way in more detail, with languages of their own: the book “Crafting Interpreters” by Robert Nystrom, free on the web, and the second part of the course “Nand to Tetris”, whose material is free and whose book is sold. After this course both should be easy going, and each is a good second test of what you know.",
     "In the Lab, under “Compiler”, you can write programs in Sprig and Spati and see how each stage changes them. If you’d like to build something of your own: give Sprig a statement it lacks, such as a loop that runs backwards. As sugar it only needs the reader."
    ],
    "cards": [
@@ -11710,7 +11874,7 @@
        "gives": "True"
       },
       {
-       "ask": "out(\"fn list_of(n) { return n + 1; } print(list_of(4));\")",
+       "ask": "out(\"list_it(4); fn list_it(n) { print(n + 1); }\")",
        "gives": "'5\\n'"
       },
       {
@@ -11823,12 +11987,12 @@
      "kind": "choice",
      "prompt": "A friend says: “My compiler translated a hundred programs correctly, so it’s right.” What’s the best answer?",
      "choices": [
-      "That’s so. After a hundred, chance is ruled out.",
-      "Only a compiler that has been translated by itself is right.",
-      "A hundred programs show that it isn’t always wrong. Being right means that for *every* program the result does what the program says."
+      "“That’s so. After a hundred, chance is ruled out.”",
+      "“Only a compiler that has translated itself is right.”",
+      "“It shows that it isn’t always wrong. No more.”"
      ],
      "answer": 2,
-     "explain": "Random programs find a lot. Certainty comes from a proof, or from checking each result."
+     "explain": "Being right means that for *every* program the result does what the program says. Random programs find a lot of mistakes. Certainty comes from a proof, or from checking each result."
     }
    ]
   }

@@ -93,7 +93,7 @@ class Checker:
         return Gap()
 
     def wants(self, t, wanted, scopes):
-        got = self.value(t, scopes)
+        got = self.something(t, scopes)
         if not same(got, wanted):
             self.bad(f"this has to be {shown(wanted)}, and it is {shown(got)}")
 
@@ -120,7 +120,7 @@ class Checker:
         if kind == "call":
             return self.call(t, scopes)
         if kind in ("==", "!="):
-            left = self.value(t[1], scopes)
+            left = self.something(t[1], scopes)
             self.wants(t[2], left, scopes)
             self.simple.append((self.line, left))
             return "bool"
@@ -150,6 +150,7 @@ class Checker:
         found = self.value(t, scopes)
         if real(found) == "nothing":
             self.bad("this gives nothing back")
+            return Gap()
         return found
 
     def block(self, body, scopes, gives):

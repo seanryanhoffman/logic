@@ -31,10 +31,10 @@ class SpatiReader(SpatiWords):
         kind, text, line = self.take()
         if kind == "num" or text == "ni'u":
             n = int(text if kind == "num" else self.take()[1])
-            self.may("boi")
+            self.close()
             return ("num", n) if kind == "num" else ("neg", ("num", n))
         if kind == "name":
-            self.may("boi")
+            self.close()
             return ("name", text)
         if text == "vei":
             inside = self.mekso()
@@ -57,14 +57,25 @@ class SpatiReader(SpatiWords):
             self.want("lo")
             self.want("batke")
             self.may("ku")
+            if self.sees("goi"):
+                raise Mistake(line, "close the button with te'u before goi")
             self.may("te'u")
             return ("call", "key", [])
         raise Mistake(line, f"a number should stand here, not {text or 'the end'}")
+
+    def close(self):
+        """To Lojban ni'u is a digit. It sticks to a letter or number before it."""
+        if self.sees("ni'u") or self.kind == "num":
+            raise Mistake(self.line, f"boi is missing before {self.text}")
+        self.may("boi")
 
     def some(self):
         out = [self.one()]
         while self.operand():
             out.append(self.one())
+        if self.text in SIGNS or self.sees("na'u"):
+            # Lojban would take `su'i pa` as one more input.
+            raise Mistake(self.line, f"ku'e is missing before {self.text}")
         self.may("ku'e")
         return out
 
@@ -143,13 +154,19 @@ class SpatiReader(SpatiWords):
         while not self.sees("tu'u"):
             if self.kind == "end":
                 raise Mistake(self.line, "a tu'u is missing")
-            if self.sees("i"):
-                self.take()
-            else:
+            if not self.fresh():
                 out.append(self.sentence())
                 self.stop()
         self.take()
         return out
+
+    def fresh(self):
+        """Takes the .i or ni'o before a sentence, if there is one."""
+        if not self.sees("i") and not self.sees("ni'o"):
+            return False
+        if self.take()[1] == "ni'o" and self.sees("i"):
+            raise Mistake(self.line, "ni'o stands without .i")
+        return True
 
     def stop(self):
         if self.kind != "end" and self.text not in ("i", "ni'o", "tu'u"):
@@ -207,6 +224,7 @@ class SpatiReader(SpatiWords):
         if self.sees("goi"):
             self.take()
             return ("let", self.name(), left, line)
+        after_cu = self.sees("cu")
         self.may("cu")
         if self.sees("danfu"):
             self.take()
@@ -216,15 +234,14 @@ class SpatiReader(SpatiWords):
                 raise Mistake(line, "only a name can get a new value")
             self.take()
             return ("set", left[1], self.number(), line)
-        if left[0] != "call":
+        if left[0] != "call" or after_cu:
             raise Mistake(line, "nothing is done with this number")
         return ("do", left, line)
 
     def program(self):
         functions, main = {}, []
         while self.kind != "end":
-            if self.sees("i") or self.sees("ni'o"):
-                self.take()
+            if self.fresh():
                 continue
             start = self.i
             if self.sees("li") and self.words[self.i + 1][1] == "ma'o":

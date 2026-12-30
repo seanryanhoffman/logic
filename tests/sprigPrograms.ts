@@ -56,7 +56,10 @@ export function randomProgram(seed: number): string {
 }
 
 /** A tree that Spati can say, made from a number. It needn't mean anything. */
-export function randomSpati(seed: number): Program {
+export const randomSpati = (seed: number): Program => random(seed).program();
+/** Only a number, as for `ko ciska`. */
+export const randomSum = (seed: number): Program => { const e = random(seed).num(4); const at = e.at; return { fns: [], main: [{ k: 'do', e: { k: 'call', f: 'print', args: [e], at }, at }] }; };
+function random(seed: number) {
   let s = seed;
   const r = (n: number) => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return (s >> 8) % n; };
   const pick = <T>(x: readonly T[]): T => x[r(x.length)]!;
@@ -65,11 +68,12 @@ export function randomSpati(seed: number): Program {
   const name = (): Expr => ({ k: 'name', name: pick(NAMES), at });
   const bin = (op: BinOp, a: Expr, b: Expr): Expr => ({ k: 'bin', op, a, b, at });
   const num = (deep: number): Expr => {
-    switch (deep ? r(8) : r(2)) {
+    switch (deep ? r(9) : r(2)) {
       case 0: return { k: 'num', n: r(400), at };
       case 2: return { k: 'un', op: '-', a: num(deep - 1), at };
       case 3: return { k: 'call', f: pick(['fy', 'gyby']), args: Array.from({ length: 1 + r(3) }, () => num(deep - 1)), at };
       case 1: case 7: return name();
+      case 8: return { k: 'call', f: 'key', args: [], at };
       default: return bin(pick(['+', '-', '*', '/', '%']), num(deep - 1), num(deep - 1));
     }
   };
@@ -88,11 +92,12 @@ export function randomSpati(seed: number): Program {
       default: return { k: 'block', body: body(deep - 1), at };
     }
   }
-  return { fns: Array.from({ length: r(3) }, (_, k) => ({ name: ['fy', 'gyby'][k]!, params: ['xy', 'ybu'].slice(0, 1 + r(2)), body: body(1), at })), main: body(2) };
+  const program = (): Program => ({ fns: Array.from({ length: r(3) }, (_, k) => ({ name: ['fy', 'gyby'][k]!, params: ['xy', 'ybu'].slice(0, 1 + r(2)), body: body(1), at })), main: body(2) });
+  return { program, num };
 }
 /** A tree without its places in the text. */
 export const bare = (p: unknown) => JSON.stringify(p, (k, v) => (k === 'at' ? undefined : v));
-/** The same text with closing words left out, or another in their place, wherever the reader still gets the same tree. */
+/** The same text with closing words and brackets left out, or others in their place, wherever the reader still gets the same tree. */
 export function terser(text: string, seed: number): string {
   let s = seed;
   const r = (n: number) => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return (s >> 8) % n; };
@@ -100,6 +105,15 @@ export function terser(text: string, seed: number): string {
   for (let k = 0; k < 40; k++) {
     const w = text.split(' ');
     const j = r(w.length);
+    if (w[j] === 'vei') {
+      // Without the brackets, perhaps with `bi'e` before the sign.
+      let deep = 0, end = j, sign = -1;
+      do { deep += w[end] === 'vei' ? 1 : w[end] === "ve'o" ? -1 : 0; if (deep === 1 && ["su'i", "vu'u", "pi'i", "na'u"].includes(w[end]!)) sign = end; end++; } while (deep && end < w.length);
+      const short = r(2);
+      const other = w.flatMap((x, i) => (i === j || i === end - 1 ? [] : short && i === sign ? ["bi'e", x] : [x])).join(' ');
+      try { if (!deep && bare(parseSpati(other)) === want) text = other; } catch { /* they're needed there */ }
+      continue;
+    }
     if (!['boi', "ku'e", "lo'o", 'kei', 'ku', "te'u", "be'o", 'cu', "ve'o"].includes(w[j]!)) continue;
     const other = (w[j] === "te'u" && r(2) ? w.map((x, i) => (i === j ? 'boi' : x)) : w.filter((_, i) => i !== j)).join(' ');
     try { if (bare(parseSpati(other)) === want) text = other; } catch { /* it's needed there */ }
