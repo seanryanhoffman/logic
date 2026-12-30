@@ -102,6 +102,25 @@ const scale = shots ? 2 : 1;
 const sections = [];
 const section = (name, run) => sections.push({ name, run });
 
+section('a file that doesn’t load', async () => {
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: scale, serviceWorkers: 'block' });
+  const p = await c.newPage();
+  let lose = 1;
+  await p.route(/assets\/course-/, (r) => (lose > 0 && lose-- ? r.abort() : r.continue()));
+  await p.goto(URL);
+  await p.getByRole('heading', { name: 'Today' }).waitFor();
+  check(true, 'the app tries again when one of its files is cut off');
+  lose = Infinity;
+  await p.reload();
+  await p.getByText(/A part of the app didn’t load/).waitFor();
+  check(true, 'and says so when that doesn’t help');
+  lose = 0;
+  await p.getByRole('link', { name: 'try again' }).click();
+  await p.getByRole('heading', { name: 'Today' }).waitFor();
+  check(true, 'and can be started again from there');
+  await c.close();
+});
+
 section('main path', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1100, height: 800 }, deviceScaleFactor: scale, acceptDownloads: true });
   const page = await ctx.newPage();

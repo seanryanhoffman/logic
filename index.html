@@ -11,6 +11,18 @@
     <link rel="icon" href="/logic/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/logic/apple-touch-icon.png" />
     <title>logic</title>
+    <script>
+      // One of the app's files didn't load (a bad connection, or a new version in between): try again, then say so.
+      // src/main.tsx clears the count once the app runs.
+      addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || t.tagName !== 'SCRIPT') return;
+        var n = 3;
+        try { n = Number(sessionStorage.getItem('tries') || 0); sessionStorage.setItem('tries', String(n + 1)); } catch (_) {}
+        if (n < 3) setTimeout(function () { location.reload(); }, 300 * (n + 1));
+        else document.getElementById('root').innerHTML = '<main class="page"><p>A part of the app didn’t load. Your reviews are safe. Check the connection, then <a href="">try again</a>.</p></main>';
+      }, true);
+    </script>
   </head>
   <body>
     <div id="root"></div>
