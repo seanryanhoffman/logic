@@ -43,6 +43,11 @@ async function shot(page, name) {
 }
 
 function watch(page) {
+  const lines = output.getStore();
+  if (lines) {
+    (lines.pages ??= []).push(page);
+    page.on('requestfailed', (r) => { (page.lost ??= []).push(`${r.url()} ${r.failure()?.errorText}`); });
+  }
   page.on('pageerror', (e) => errors.push(`page error: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console error: ${m.text()}`); });
 }
@@ -53,6 +58,13 @@ function watch(page) {
 const isDraft = (id) => readFileSync('src/content.ts', 'utf8').includes(`!../content/${id}/`);
 const COURSE_FILES = readdirSync('content', { withFileTypes: true }).filter((d) => d.isDirectory() && !isDraft(d.name)).map((d) => join('content', d.name, 'course.json'));
 const courseCards = () => COURSE_FILES.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).decks.flatMap((d) => d.cards));
+
+/** What a section's pages show when it fails: on GitHub's machines there's no other way to see it. */
+async function lookAt(page) {
+  const soon = (p) => Promise.race([p, new Promise((r) => setTimeout(() => r('(no answer)'), 5000))]).catch((e) => `(${e.message.split('\n')[0]})`);
+  const seen = await soon(page.evaluate(() => `${location.href} ${document.readyState}, service worker ${navigator.serviceWorker.controller?.state ?? 'none'}\n${document.body.innerText.slice(0, 700)}`));
+  return [`The page shows: ${seen}`, ...(page.lost ?? []).slice(-12).map((x) => `  not loaded: ${x}`)];
+}
 
 /** A phone on which every card but `unseen` was studied two days ago; the `due` ones are due again. */
 async function seededPhone(name, unseen, scale, due = []) {
@@ -2690,6 +2702,9 @@ try {
       const lines = [x.name];
       try {
         await output.run(lines, x.run);
+      } catch (e) {
+        if (!failed) { failed = true; for (const page of lines.pages ?? []) if (!page.isClosed()) lines.push(...await lookAt(page)); }
+        throw e;
       } finally {
         console.log(lines.join('\n'));
       }
