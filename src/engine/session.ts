@@ -76,6 +76,7 @@ const KIND_SECONDS: Record<CardKind, { review: number; first: number }> = {
   c: { review: 90, first: 180 }, cout: { review: 25, first: 50 }, schedule: { review: 45, first: 80 }, translate: { review: 40, first: 70 }, evict: { review: 40, first: 75 }, race: { review: 45, first: 80 }, sync: { review: 100, first: 200 }, disk: { review: 40, first: 75 },
   promise: { review: 90, first: 180 }, spots: { review: 30, first: 55 }, runs: { review: 25, first: 50 }, rattle: { review: 150, first: 300 },
   sprig: { review: 90, first: 180 }, stem: { review: 60, first: 120 }, stack: { review: 35, first: 60 }, brackets: { review: 25, first: 45 }, live: { review: 35, first: 60 }, share: { review: 45, first: 80 }, heap: { review: 25, first: 45 },
+  packet: { review: 35, first: 60 }, forward: { review: 20, first: 35 }, rounds: { review: 45, first: 80 }, talk: { review: 40, first: 70 }, mishap: { review: 45, first: 80 }, protocol: { review: 120, first: 240 }, window: { review: 35, first: 60 },
   language: { review: 75, first: 150 }, walk: { review: 25, first: 45 }, belongs: { review: 20, first: 40 }, derive: { review: 45, first: 80 }, example: { review: 30, first: 60 }, pump: { review: 45, first: 90 },
   worlds: { review: 25, first: 45 }, kripke: { review: 60, first: 120 }, tree: { review: 60, first: 100 }, values: { review: 50, first: 90 },
   set: { review: 30, first: 60 }, build: { review: 60, first: 120 }, express: { review: 60, first: 120 }, resolve: { review: 45, first: 90 }, steps: { review: 60, first: 100 },

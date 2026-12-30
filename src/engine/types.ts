@@ -1,9 +1,14 @@
-import type { Board, BoardState, Growth } from '../algo/board';
+import type { Board, BoardState, GraphDef, Growth } from '../algo/board';
 import type { Network } from '../prob/network';
 import type { Heap } from '../sprig/heap';
 import type { SqlTable } from '../sql/engine';
 import type { Asked, Lang, MachineForm, Need } from '../automata/langs';
 import type { Tongue } from '../logic/parse';
+import type { Zone } from '../net/names';
+import type { Made } from '../net/packet';
+import type { Line } from '../net/protocol';
+import type { Route, Telling } from '../net/routes';
+import type { Style, Trouble } from '../net/window';
 import type { Files, Place, Work } from '../os/disk';
 import type { Box } from '../os/memory';
 import type { Access, Replace, Space } from '../os/pages';
@@ -36,10 +41,103 @@ export interface ReviewRecord {
   scheduler: string;
 }
 
+/** Read a packet: tap the bytes that hold a field, or say what's in it. */
+export interface PacketCard extends CardBase {
+  kind: 'packet';
+  prompt: string;
+  packet: Made | string;
+  /** The packet begins with IP, not with Ethernet. */
+  start?: 'ip';
+  /** The field, as `dissect` names it. */
+  field: string;
+  /** `tap` its bytes, or `say` its value. */
+  ask: 'tap' | 'say';
+  /** The names of the fields are shown (for `say`: next to their bytes, without the values). */
+  help?: boolean;
+  hint?: string;
+  explain?: string;
+}
+/** Which line of the table does a packet follow? */
+export interface ForwardCard extends CardBase {
+  kind: 'forward';
+  prompt?: string;
+  routes: Route[];
+  address: string;
+  explain?: string;
+}
+/** Fill in what routers believe after a round, or how far everything is from one of them. */
+export interface RoundsCard extends CardBase {
+  kind: 'rounds';
+  prompt?: string;
+  links: string;
+  /** Where the routers are drawn, in columns and rows. */
+  at?: GraphDef['at'];
+  telling?: Telling;
+  /** The round that's asked about; the tables before it are shown. */
+  round?: number;
+  /** Instead of a round: the shortest ways from here. */
+  map?: string;
+  /** Which entries, as in `A.C`: A's way to C. */
+  cells: string[];
+  hint?: string;
+  explain?: string;
+}
+/** Fill in the numbers of a conversation over TCP. */
+export interface TalkCard extends CardBase {
+  kind: 'talk';
+  prompt?: string;
+  script: string[];
+  /** As in `3.seq` or `4.ack`. */
+  ask: string[];
+  hint?: string;
+  explain?: string;
+}
+/** Play the bad line: bring a protocol to deliver something twice, to skip something, or to get stuck for ever. */
+export interface MishapCard extends CardBase {
+  kind: 'mishap';
+  prompt: string;
+  protocol: string[];
+  line: Line;
+  items?: number;
+  aim: 'twice' | 'skipped' | 'stuck';
+  explain?: string;
+}
+/** Write or repair a protocol; the app goes through everything that can happen. */
+export interface ProtocolCard extends CardBase {
+  kind: 'protocol';
+  prompt: string;
+  start: string[];
+  line: Line;
+  items?: number;
+  solution: string[];
+  /** The side that's given and can't be changed. */
+  given?: 'sender' | 'receiver';
+  /** The only messages there may be. */
+  messages?: string[];
+  /** The only side that may look at the clock (`late`). */
+  clock?: 'sender' | 'receiver';
+  /** Plausible protocols that have to fail. */
+  others?: string[][];
+  hint?: string;
+  explain?: string;
+}
+/** How much may be on the way in some of the rounds? */
+export interface WindowCard extends CardBase {
+  kind: 'window';
+  prompt?: string;
+  rounds: number;
+  limit: number;
+  trouble?: Trouble[];
+  style?: Style;
+  ask: number[];
+  hint?: string;
+  explain?: string;
+}
+
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt', 'c', 'cout', 'schedule', 'translate', 'evict', 'race', 'sync', 'disk', 'promise', 'spots', 'runs', 'rattle', 'sprig', 'stem', 'stack', 'brackets', 'live', 'share', 'heap'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt', 'c', 'cout', 'schedule', 'translate', 'evict', 'race', 'sync', 'disk', 'promise', 'spots', 'runs', 'rattle', 'sprig', 'stem', 'stack', 'brackets', 'live', 'share', 'heap', 'packet', 'forward', 'rounds', 'talk', 'mishap', 'protocol', 'window'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -1352,7 +1450,14 @@ export type CardDef =
   | BracketsCard
   | LiveCard
   | ShareCard
-  | HeapCard;
+  | HeapCard
+  | PacketCard
+  | ForwardCard
+  | RoundsCard
+  | TalkCard
+  | MishapCard
+  | ProtocolCard
+  | WindowCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -1423,7 +1528,8 @@ export type LessonBlock =
   /** An AnTT file, which the learner can change and check. `folded` runs above it. `says`: what AnTT answers, or a part of it. */
   | { antt: string[]; folded?: string[]; says?: string[]; note?: string }
   /** A C program with what it prints. `varies`: not the same every time. `bad`: it isn't built, or it ends badly, on purpose. */
-  | { c: string[]; args?: string[]; input?: string; files?: Record<string, string>; watched?: true; out?: string; varies?: true; bad?: true; note?: string }
+  /** `folded` stands above the program: code from earlier lessons. */
+  | { c: string[]; folded?: string[]; args?: string[]; input?: string; files?: Record<string, string>; watched?: true; out?: string; varies?: true; bad?: true; note?: string }
   /** What stands in memory when a C program gets to its `//@` lines, which name what's shown (src/os/memory.ts). */
   | { memory: string[]; boxes: Box[]; note?: string }
   /** A program in Sprig with what it prints, or the mistake in it, and the stages of its way to the machine. */
@@ -1436,6 +1542,24 @@ export type LessonBlock =
   | { three: string[]; show?: 'needed' | 'registers' | 'clashes'; registers?: number; note?: string }
   /** Things in memory and who holds on to them. */
   | { heap: Heap; show?: 'counts' | 'swept' | 'moved'; note?: string }
+  /** A packet to look into: what to make, or its bytes. `find` marks a field. */
+  | { packet: Made | string; start?: 'ip'; find?: string; note?: string }
+  /** A router's table; the learner can ask it about addresses. */
+  | { routes: Route[]; address?: string; note?: string }
+  /** Routers telling their neighbours, round by round; `map` shows the shortest ways from one of them instead. */
+  | { links: string; rounds?: number; telling?: Telling; map?: string; at?: GraphDef['at']; note?: string }
+  /** Networks that belong to somebody, and whose routes to `home` they'd use. */
+  | { deals: string; home: string; at?: GraphDef['at']; note?: string }
+  /** A conversation over TCP, with its numbers. */
+  | { talk: string[]; says?: Record<string, string>; note?: string }
+  /** A protocol to try by hand and to check against everything that can happen. */
+  | { protocol: string[]; line?: Line; items?: number; note?: string }
+  /** How much a sender has on the way, round by round. */
+  | { windows: number; limit: number; trouble?: Trouble[]; styles?: Style[]; note?: string }
+  /** Two senders on one line. */
+  | { sharing: [number, number]; room: number; turns: number; back?: 'half' | 'one less'; note?: string }
+  /** Asking for a name from the top of the tree down. */
+  | { zones: Zone[]; name: string; type?: string; remembered?: string[]; note?: string }
   /** The same jobs under one rule or several. */
   | { plan: Plan; rules?: Rule[]; note?: string }
   /** An address taken apart and looked up; the learner can try others. */

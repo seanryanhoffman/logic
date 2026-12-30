@@ -1,0 +1,65 @@
+#!/bin/sh
+# Builds practice networks inside the sandbox. Each computer is a network namespace; `on` works on it.
+#   lab new                      starts over
+#   lab host alice bob           makes computers
+#   lab switch s1                makes a switch
+#   lab wire alice bob [ms [%]]  a cable between two of them: the next free eth0, eth1, ... on each side,
+#                                with a delay and a loss for each direction if given
+#   lab addr alice 10.0.0.1/24 [eth0]
+#   lab six alice [eth0]         switches IPv6 on (an address of IPv6 does it too)
+#   lab route alice default 10.0.0.254
+#   lab router r1                passes packets on
+#   lab name alice bob 10.0.0.2  alice knows the name bob
+#   lab run web httpd -f ...     starts something on web that goes on by itself (package/on does this one)
+set -eu
+die() { echo "lab: $*" >&2; exit 1; }
+there() { [ -e "/run/netns/$1" ] || die "there's no $1"; }
+count=/run/lab.count
+make() {
+  case $1 in ''|*[!a-z0-9-]*|????????????????*) die "a computer's name has up to 15 small letters, digits and -";; esac
+  [ -e "/run/netns/$1" ] && die "$1 is there already"
+  ip netns add "$1"
+  mkdir -p "/etc/net/$1"
+  printf '127.0.0.1 localhost\n127.0.1.1 %s\n' "$1" > "/etc/net/$1/hosts"
+  : > "/etc/net/$1/resolv.conf"
+  # IPv6 is silent until it's asked for, or its greetings would stand between everything you watch.
+  ip netns exec "$1" sysctl -qw net.ipv6.conf.default.disable_ipv6=1
+  ip -n "$1" link set lo up
+}
+six() { ip netns exec "$1" sysctl -qw "net.ipv6.conf.${2:-eth0}.disable_ipv6=0"; }
+# The next free ethN of a computer.
+free() { i=0; while ip -n "$1" link show "eth$i" >/dev/null 2>&1; do i=$((i + 1)); done; echo "eth$i"; }
+# Addresses of cards that are easy to tell apart, and the same each time: 02:00:00:00:00:01, :02, ...
+card() { n=$(($(cat $count 2>/dev/null || echo 0) + 1)); echo $n > $count; printf '02:00:00:00:00:%02x' $n; }
+end() { # which half of the cable, whose, the other's name, delay, loss
+  dev=$(free "$2")
+  ip link set "$1" netns "$2" name "$dev" address "$(card)" alias "to $3"
+  if ip -n "$2" link show br0 >/dev/null 2>&1; then ip -n "$2" link set "$dev" master br0; fi
+  ip -n "$2" link set "$dev" up
+  if [ -n "${4:-}" ]; then tc -n "$2" qdisc add dev "$dev" root netem delay "${4}ms" ${5:+loss "$5%"} limit 200; fi
+}
+do=${1:-}; [ $# -gt 0 ] && shift
+case $do in
+  new)
+    for h in $(ls /run/netns 2>/dev/null); do
+      for p in $(ip netns pids "$h"); do kill -9 "$p" 2>/dev/null || :; done
+      ip netns del "$h"
+    done
+    rm -rf /etc/net $count;;
+  host) for h; do make "$h"; done;;
+  switch) for h; do
+      make "$h"
+      ip -n "$h" link add br0 type bridge forward_delay 0
+      ip -n "$h" link set br0 up
+    done;;
+  router) for h; do make "$h"; ip netns exec "$h" sysctl -qw net.ipv4.ip_forward=1 net.ipv6.conf.all.forwarding=1; done;;
+  wire)
+    there "$1"; there "$2"
+    ip link add lab.a type veth peer name lab.b
+    end lab.a "$1" "$2" "${3:-}" "${4:-}"; end lab.b "$2" "$1" "${3:-}" "${4:-}";;
+  six) there "$1"; six "$@";;
+  addr) there "$1"; case $2 in *:*) six "$1" "${3:-eth0}";; esac; ip -n "$1" addr add "$2" dev "${3:-eth0}";;
+  route) there "$1"; ip -n "$1" route add "$2" via "$3";;
+  name) there "$1"; echo "$3 $2" >> "/etc/net/$1/hosts";;
+  *) sed -n '2,15s/^# \{0,1\}//p' "$0"; exit 1;;
+esac

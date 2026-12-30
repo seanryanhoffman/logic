@@ -81,6 +81,13 @@ const StackView = lazy(() => import('./SprigCards').then((m) => ({ default: m.St
 const BracketsView = lazy(() => import('./SprigCards').then((m) => ({ default: m.BracketsView })));
 const LiveView = lazy(() => import('./SprigCards').then((m) => ({ default: m.LiveView })));
 const ShareView = lazy(() => import('./SprigCards').then((m) => ({ default: m.ShareView })));
+const PacketCardView = lazy(() => import('./NetCards').then((m) => ({ default: m.PacketCardView })));
+const ForwardView = lazy(() => import('./NetCards').then((m) => ({ default: m.ForwardView })));
+const RoundsView = lazy(() => import('./NetCards').then((m) => ({ default: m.RoundsView })));
+const TalkCardView = lazy(() => import('./NetCards').then((m) => ({ default: m.TalkCardView })));
+const MishapView = lazy(() => import('./NetCards').then((m) => ({ default: m.MishapView })));
+const ProtocolView = lazy(() => import('./NetCards').then((m) => ({ default: m.ProtocolView })));
+const WindowView = lazy(() => import('./NetCards').then((m) => ({ default: m.WindowView })));
 const HeapCardView = lazy(() => import('./SprigCards').then((m) => ({ default: m.HeapCardView })));
 const osCards = () => import('./OsCards');
 const CView = lazy(() => osCards().then((m) => ({ default: m.CView })));
@@ -305,6 +312,20 @@ function Body(props: Props) {
       return <Suspense fallback={null}><ShareView {...props} card={card} /></Suspense>;
     case 'heap':
       return <Suspense fallback={null}><HeapCardView {...props} card={card} /></Suspense>;
+    case 'packet':
+      return <Suspense fallback={null}><PacketCardView {...props} card={card} /></Suspense>;
+    case 'forward':
+      return <Suspense fallback={null}><ForwardView {...props} card={card} /></Suspense>;
+    case 'rounds':
+      return <Suspense fallback={null}><RoundsView {...props} card={card} /></Suspense>;
+    case 'talk':
+      return <Suspense fallback={null}><TalkCardView {...props} card={card} /></Suspense>;
+    case 'mishap':
+      return <Suspense fallback={null}><MishapView {...props} card={card} /></Suspense>;
+    case 'protocol':
+      return <Suspense fallback={null}><ProtocolView {...props} card={card} /></Suspense>;
+    case 'window':
+      return <Suspense fallback={null}><WindowView {...props} card={card} /></Suspense>;
     case 'number':
       return <Suspense fallback={null}><NumberView {...props} card={card} /></Suspense>;
     case 'chances':

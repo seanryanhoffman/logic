@@ -26,6 +26,7 @@ import { readThree } from '../sprig/three';
 import { crateBlockErrors, rattleErrors, runsErrors } from '../rattle/cards';
 import { promiseErrors } from '../rattle/promise';
 import { spotsErrors } from '../rattle/spots';
+import { forwardProblems, isNetBlock, mishapErrors, netBlockErrors, packetErrors, protocolCardErrors, roundsErrors, talkErrors, windowErrors } from '../net/cards';
 import { diskErrors, evictErrors, raceErrors, scheduleErrors, syncErrors, translateErrors, wrongRun } from '../os/cards';
 import { copyOf, format, halfway, perform } from '../os/disk';
 import { translate, visits } from '../os/pages';
@@ -187,7 +188,7 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('hol' in b) return at(tried(() => { prepare([parseTerm(b.hol, true)], envOf(b.types)); }));
     if ('antt' in b) return at([...(lines(b.antt) ? [] : ['needs lines of AnTT']), ...(b.folded === undefined || lines(b.folded) ? [] : ['folded must be lines of AnTT']), ...(b.says === undefined || lines(b.says) ? [] : ['says must be a list'])]);
     // Course 14. What C programs print, and pictures of their memory, are tried in tests/os-course-*.test.ts.
-    if ('c' in b) return at([...(lines(b.c) ? [] : ['needs lines of C']), ...(b.files && !fileList(b.files) ? ['files must be names with their text'] : []), ...(b.out === undefined && !b.varies && !b.bad ? ['say what it prints (out), or that it varies'] : [])]);
+    if ('c' in b) return at([...(lines(b.c) ? [] : ['needs lines of C']), ...(b.folded === undefined || lines(b.folded) ? [] : ['folded must be lines of C']), ...(b.files && !fileList(b.files) ? ['files must be names with their text'] : []), ...(b.out === undefined && !b.varies && !b.bad ? ['say what it prints (out), or that it varies'] : [])]);
     if ('memory' in b) return at(lines(b.memory) && Array.isArray(b.boxes) && b.boxes.length ? [] : ['needs lines of C with a //@ line, and the boxes it makes']);
     if ('plan' in b) return at(tried(() => { for (const rule of b.rules ?? [b.plan.rule]) if (runPlan({ ...b.plan, rule }).length > 30) throw new Error('takes more than 30 units'); }));
     if ('space' in b) return at(tried(() => { translate(b.space, b.address, b.access); }));
@@ -201,6 +202,8 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('parsed' in b) return at(tried(() => { parseExpr(b.parsed); }));
     if ('three' in b) return at(readThree(b.three.join('\n')).bad.map((n) => `can’t read line ${n}`));
     if ('heap' in b) return at(tried(() => { for (const x of heapErrors({ id: '', kind: 'heap', prompt: '', heap: b.heap, ask: b.show === 'moved' ? 'moved' : 'swept' })) if (b.show === 'moved' || b.show === 'swept' || x !== 'nothing is to be tapped') throw new Error(x); }));
+    // Course 17.
+    if (isNetBlock(b)) return at(tried(() => { for (const x of netBlockErrors(b)) throw new Error(x); }));
     if ('table' in b) {
       const e = formulaErrors(b.table, `${where}: table`, { tfl: true });
       if (e.length) return e;
@@ -662,6 +665,15 @@ function checkCard(card: CardDef): string[] {
       case 'brackets': e.push(...tried(() => { for (const x of bracketsErrors(card)) throw new Error(x); })); break;
       case 'live': e.push(...tried(() => { for (const x of liveErrors(card)) throw new Error(x); })); break;
       case 'share': e.push(...tried(() => { for (const x of shareErrors(card)) throw new Error(x); })); break;
+      // Course 17. Everything is worked out by src/net/.
+      case 'packet': case 'mishap': case 'protocol':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...tried(() => { for (const x of card.kind === 'packet' ? packetErrors(card) : card.kind === 'mishap' ? mishapErrors(card) : protocolCardErrors(card)) throw new Error(x); }));
+        break;
+      case 'forward': e.push(...tried(() => { for (const x of forwardProblems(card)) throw new Error(x); })); break;
+      case 'rounds': e.push(...tried(() => { for (const x of roundsErrors(card)) throw new Error(x); })); break;
+      case 'talk': e.push(...tried(() => { for (const x of talkErrors(card)) throw new Error(x); })); break;
+      case 'window': e.push(...tried(() => { for (const x of windowErrors(card)) throw new Error(x); })); break;
       case 'worlds':
         e.push(...worldsCardErrors(card));
         break;

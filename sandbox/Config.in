@@ -1,1 +1,2 @@
 source "$BR2_EXTERNAL_SANDBOX_PATH/package/tinycc/Config.in"
+source "$BR2_EXTERNAL_SANDBOX_PATH/package/on/Config.in"

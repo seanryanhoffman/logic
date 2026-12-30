@@ -1,0 +1,930 @@
+[
+ {
+  "id": "networking/open-page",
+  "title": "Opening a page",
+  "summary": "Find the address behind the name, get a line to it, make it secret, ask, and get an answer.",
+  "decks": [
+   "open-page"
+  ],
+  "needs": [
+   "os/system-calls",
+   "javascript/fetching"
+  ]
+ },
+ {
+  "id": "networking/packets",
+  "title": "Packets",
+  "summary": "Everything is cut into packets of at most about 1500 bytes. Each finds its own way, so many can share one line.",
+  "decks": [
+   "packets"
+  ],
+  "needs": [
+   "networking/open-page"
+  ]
+ },
+ {
+  "id": "networking/layers",
+  "title": "Layers",
+  "summary": "Each layer uses only the one below it and offers something better to the one above.",
+  "decks": [
+   "layers"
+  ],
+  "needs": [
+   "networking/packets",
+   "computers/same-chip"
+  ]
+ },
+ {
+  "id": "networking/wrapping",
+  "title": "Headers (encapsulation)",
+  "summary": "Each layer puts its own header in front of what it got from above, and on the other side it’s taken off again.",
+  "decks": [
+   "wrapping"
+  ],
+  "needs": [
+   "networking/layers",
+   "computers/hex",
+   "os/sizes"
+  ]
+ },
+ {
+  "id": "networking/fast",
+  "title": "Delay and bandwidth",
+  "summary": "Bandwidth is how much gets onto the line per second; delay is how long the first bit is on the way. More of one doesn’t help the other.",
+  "decks": [
+   "fast"
+  ],
+  "needs": [
+   "networking/packets"
+  ]
+ },
+ {
+  "id": "networking/practice-net",
+  "title": "The practice network",
+  "summary": "Several computers inside one: `on alice …` runs a command on alice.",
+  "decks": [
+   "practice-net"
+  ],
+  "needs": [
+   "networking/fast",
+   "skills/shell",
+   "os/containers"
+  ]
+ },
+ {
+  "id": "networking/watching",
+  "title": "Watching packets (tcpdump)",
+  "summary": "tcpdump shows every packet that passes a network card, layer by layer.",
+  "decks": [
+   "watching"
+  ],
+  "needs": [
+   "networking/practice-net",
+   "networking/wrapping"
+  ]
+ },
+ {
+  "id": "networking/bits",
+  "title": "Bits as signals",
+  "summary": "High and low voltage stand for 1 and 0. The receiver needs changes in the signal to keep time.",
+  "decks": [
+   "bits"
+  ],
+  "needs": [
+   "networking/layers",
+   "computers/on-off",
+   "computers/clock"
+  ]
+ },
+ {
+  "id": "networking/framing",
+  "title": "Framing",
+  "summary": "A special sign marks the ends of a message, and if it turns up inside, it’s disguised.",
+  "decks": [
+   "framing"
+  ],
+  "needs": [
+   "networking/bits",
+   "os/text-bytes"
+  ]
+ },
+ {
+  "id": "networking/mistakes",
+  "title": "Checksums",
+  "summary": "Send a small number worked out from the data. If it doesn’t fit on arrival, something was damaged.",
+  "decks": [
+   "mistakes"
+  ],
+  "needs": [
+   "networking/framing",
+   "computers/xor"
+  ]
+ },
+ {
+  "id": "networking/crc",
+  "title": "CRC",
+  "summary": "Divide the message, as one long number without carrying, and send the remainder.",
+  "decks": [
+   "crc"
+  ],
+  "needs": [
+   "networking/mistakes",
+   "computers/xor"
+  ]
+ },
+ {
+  "id": "networking/ethernet",
+  "title": "Ethernet frames",
+  "summary": "Whom it’s for, who sent it, what’s inside, then up to 1500 bytes, then a CRC.",
+  "decks": [
+   "ethernet"
+  ],
+  "needs": [
+   "networking/crc",
+   "networking/wrapping"
+  ]
+ },
+ {
+  "id": "networking/switches",
+  "title": "Learning switches",
+  "summary": "A switch notes behind which socket each sender sits, and sends the rest everywhere.",
+  "decks": [
+   "switches"
+  ],
+  "needs": [
+   "networking/ethernet",
+   "networking/practice-net",
+   "python/dictionaries"
+  ]
+ },
+ {
+  "id": "networking/circles",
+  "title": "Spanning tree",
+  "summary": "A circle of switches sends a broadcast round for ever, so some lines are left out until only a tree remains.",
+  "decks": [
+   "circles"
+  ],
+  "needs": [
+   "networking/switches",
+   "algorithms/spanning"
+  ]
+ },
+ {
+  "id": "networking/radio",
+  "title": "Sharing the air (Wi-Fi)",
+  "summary": "Only one can speak at a time, so listen first, wait for a random time, and get each frame confirmed.",
+  "decks": [
+   "radio"
+  ],
+  "needs": [
+   "networking/ethernet",
+   "probability/independence",
+   "probability/choosing"
+  ]
+ },
+ {
+  "id": "networking/addresses",
+  "title": "IP addresses",
+  "summary": "An IPv4 address is a number of 32 bits, written as four numbers from 0 to 255.",
+  "decks": [
+   "addresses"
+  ],
+  "needs": [
+   "networking/ethernet",
+   "computers/binary"
+  ]
+ },
+ {
+  "id": "networking/prefixes",
+  "title": "Prefixes",
+  "summary": "10.1.0.0/16 means every address that begins with the same 16 bits.",
+  "decks": [
+   "prefixes"
+  ],
+  "needs": [
+   "networking/addresses"
+  ]
+ },
+ {
+  "id": "networking/arp",
+  "title": "ARP",
+  "summary": "To send to an address on the same wire, ask everybody who has it, and remember the answer.",
+  "decks": [
+   "arp"
+  ],
+  "needs": [
+   "networking/prefixes",
+   "networking/ethernet"
+  ]
+ },
+ {
+  "id": "networking/forwarding",
+  "title": "Forwarding",
+  "summary": "Among all lines of the table that fit, the longest prefix wins.",
+  "decks": [
+   "forwarding"
+  ],
+  "needs": [
+   "networking/arp",
+   "networking/prefixes"
+  ]
+ },
+ {
+  "id": "networking/ip-header",
+  "title": "The IPv4 header",
+  "summary": "Twenty bytes: length, time to live, what’s inside, a checksum, from and to.",
+  "decks": [
+   "ip-header"
+  ],
+  "needs": [
+   "networking/forwarding",
+   "networking/wrapping",
+   "networking/mistakes"
+  ]
+ },
+ {
+  "id": "networking/ttl",
+  "title": "Time to live and traceroute",
+  "summary": "Each router lowers the counter by one; at 0 the packet dies, and the router says so.",
+  "decks": [
+   "ttl"
+  ],
+  "needs": [
+   "networking/ip-header",
+   "networking/circles"
+  ]
+ },
+ {
+  "id": "networking/too-big",
+  "title": "Fragmentation and path MTU",
+  "summary": "A packet that’s too big for the next wire is cut up, or refused with the size that would fit.",
+  "decks": [
+   "too-big"
+  ],
+  "needs": [
+   "networking/ttl"
+  ]
+ },
+ {
+  "id": "networking/dhcp",
+  "title": "DHCP",
+  "summary": "Discover, offer, request, acknowledge: a newcomer shouts, a server lends an address for a while.",
+  "decks": [
+   "dhcp"
+  ],
+  "needs": [
+   "networking/arp",
+   "networking/ttl"
+  ]
+ },
+ {
+  "id": "networking/nat",
+  "title": "NAT",
+  "summary": "The router writes its own address over yours, and notes by the port whom the answer belongs to.",
+  "decks": [
+   "nat"
+  ],
+  "needs": [
+   "networking/forwarding",
+   "networking/dhcp",
+   "networking/addresses"
+  ]
+ },
+ {
+  "id": "networking/ipv6",
+  "title": "IPv6",
+  "summary": "128 bits: enough addresses for everything, so no NAT; written as eight groups in hexadecimal.",
+  "decks": [
+   "ipv6"
+  ],
+  "needs": [
+   "networking/nat",
+   "networking/ip-header",
+   "computers/hex"
+  ]
+ },
+ {
+  "id": "networking/own-router",
+  "title": "Building a router",
+  "summary": "Two cards, an address in each network, forwarding switched on, and routes at the ends.",
+  "decks": [
+   "own-router"
+  ],
+  "needs": [
+   "networking/forwarding",
+   "networking/nat",
+   "networking/dhcp"
+  ]
+ },
+ {
+  "id": "networking/neighbours",
+  "title": "Distance vectors",
+  "summary": "Everybody tells the neighbours how far everything is, and takes the shortest offer.",
+  "decks": [
+   "neighbours"
+  ],
+  "needs": [
+   "networking/forwarding",
+   "algorithms/dijkstra",
+   "algorithms/tables"
+  ]
+ },
+ {
+  "id": "networking/bad-news",
+  "title": "Counting to infinity",
+  "summary": "After a break, two routers can each believe that the other still knows a way, and count upwards together.",
+  "decks": [
+   "bad-news"
+  ],
+  "needs": [
+   "networking/neighbours"
+  ]
+ },
+ {
+  "id": "networking/map",
+  "title": "Link state",
+  "summary": "Everybody tells everybody about its own lines, and each works out the shortest ways alone.",
+  "decks": [
+   "map"
+  ],
+  "needs": [
+   "networking/bad-news",
+   "algorithms/dijkstra"
+  ]
+ },
+ {
+  "id": "networking/owners",
+  "title": "Autonomous systems and BGP",
+  "summary": "The internet is made of about 80,000 networks with owners, which tell each other whole paths.",
+  "decks": [
+   "owners"
+  ],
+  "needs": [
+   "networking/map",
+   "networking/bad-news"
+  ]
+ },
+ {
+  "id": "networking/politics",
+  "title": "Customers, peers and providers",
+  "summary": "A route is only passed on if somebody pays for it; so packets often don’t take the shortest way.",
+  "decks": [
+   "politics"
+  ],
+  "needs": [
+   "networking/owners"
+  ]
+ },
+ {
+  "id": "networking/goes-wrong",
+  "title": "Hijacked and withdrawn routes",
+  "summary": "BGP believes what it’s told: a longer prefix from the wrong place wins, and a withdrawn one makes a network vanish.",
+  "decks": [
+   "goes-wrong"
+  ],
+  "needs": [
+   "networking/politics",
+   "networking/forwarding"
+  ]
+ },
+ {
+  "id": "networking/doors",
+  "title": "Ports and UDP",
+  "summary": "A port says which program on a computer is meant. UDP adds that to IP, and hardly anything else.",
+  "decks": [
+   "doors"
+  ],
+  "needs": [
+   "networking/forwarding",
+   "networking/wrapping"
+  ]
+ },
+ {
+  "id": "networking/send-wait",
+  "title": "Acknowledge and repeat",
+  "summary": "Whoever gets something says so; whoever hears nothing sends it again.",
+  "decks": [
+   "send-wait"
+  ],
+  "needs": [
+   "networking/doors",
+   "automata/following"
+  ]
+ },
+ {
+  "id": "networking/which-copy",
+  "title": "The alternating bit",
+  "summary": "With a number of one bit in each message, a copy can be told from something new.",
+  "decks": [
+   "which-copy"
+  ],
+  "needs": [
+   "networking/send-wait"
+  ]
+ },
+ {
+  "id": "networking/window",
+  "title": "Sliding window",
+  "summary": "Don’t wait after each packet: have as many on the way as fit into rate times round trip.",
+  "decks": [
+   "window"
+  ],
+  "needs": [
+   "networking/which-copy",
+   "networking/fast"
+  ]
+ },
+ {
+  "id": "networking/numbers",
+  "title": "Reusing numbers",
+  "summary": "Numbers can be reused only when no old copy can still be mistaken for a new one.",
+  "decks": [
+   "numbers"
+  ],
+  "needs": [
+   "networking/window"
+  ]
+ },
+ {
+  "id": "networking/tcp-bytes",
+  "title": "TCP sequence numbers",
+  "summary": "TCP numbers bytes, not packets; the acknowledgement names the next byte that’s missing.",
+  "decks": [
+   "tcp-bytes"
+  ],
+  "needs": [
+   "networking/window",
+   "networking/doors"
+  ]
+ },
+ {
+  "id": "networking/handshake",
+  "title": "The three-way handshake",
+  "summary": "Each side tells its first number and hears that the other has got it: three messages.",
+  "decks": [
+   "handshake"
+  ],
+  "needs": [
+   "networking/tcp-bytes",
+   "networking/numbers"
+  ]
+ },
+ {
+  "id": "networking/goodbye",
+  "title": "Closing a connection",
+  "summary": "Each direction is closed for itself with FIN; the one that closes first waits a while afterwards.",
+  "decks": [
+   "goodbye"
+  ],
+  "needs": [
+   "networking/handshake"
+  ]
+ },
+ {
+  "id": "networking/how-long",
+  "title": "The retransmission timer",
+  "summary": "Measure the round trip, smooth it, and add room for how much it varies; double after each miss.",
+  "decks": [
+   "how-long"
+  ],
+  "needs": [
+   "networking/send-wait",
+   "networking/tcp-bytes"
+  ]
+ },
+ {
+  "id": "networking/flow",
+  "title": "Flow control",
+  "summary": "In every segment the receiver says how much room it has left; at 0 the sender stops.",
+  "decks": [
+   "flow"
+  ],
+  "needs": [
+   "networking/tcp-bytes",
+   "networking/window"
+  ]
+ },
+ {
+  "id": "networking/impossible",
+  "title": "The two generals",
+  "summary": "Over a line that loses messages, two sides can never both be certain that they agree.",
+  "decks": [
+   "impossible"
+  ],
+  "needs": [
+   "networking/handshake",
+   "networking/send-wait",
+   "modal/common"
+  ]
+ },
+ {
+  "id": "networking/queues",
+  "title": "Queues and loss",
+  "summary": "A router keeps what it can’t send yet in a queue; a long queue means waiting, a full one means loss.",
+  "decks": [
+   "queues"
+  ],
+  "needs": [
+   "networking/forwarding",
+   "networking/how-long",
+   "probability/expectation"
+  ]
+ },
+ {
+  "id": "networking/collapse",
+  "title": "Congestion collapse",
+  "summary": "If everybody answers losses by sending more, the line is full and yet nothing useful arrives.",
+  "decks": [
+   "collapse"
+  ],
+  "needs": [
+   "networking/queues",
+   "networking/how-long"
+  ]
+ },
+ {
+  "id": "networking/aimd",
+  "title": "Additive increase, multiplicative decrease",
+  "summary": "Without loss one more per round; after a loss, half.",
+  "decks": [
+   "aimd"
+  ],
+  "needs": [
+   "networking/collapse"
+  ]
+ },
+ {
+  "id": "networking/slow-start",
+  "title": "Slow start",
+  "summary": "Begin with a few packets and double each round until the threshold, then add one a round.",
+  "decks": [
+   "slow-start"
+  ],
+  "needs": [
+   "networking/aimd",
+   "algorithms/growing"
+  ]
+ },
+ {
+  "id": "networking/fair",
+  "title": "Fairness of AIMD",
+  "summary": "Halving takes more from whoever has more, adding gives both the same: so shares become equal.",
+  "decks": [
+   "fair"
+  ],
+  "needs": [
+   "networking/aimd"
+  ]
+ },
+ {
+  "id": "networking/newer",
+  "title": "CUBIC, BBR and ECN",
+  "summary": "Climb by the clock instead of by rounds; measure rate and delay; let the router give a sign before it loses something.",
+  "decks": [
+   "newer"
+  ],
+  "needs": [
+   "networking/fair",
+   "networking/slow-start"
+  ]
+ },
+ {
+  "id": "networking/calling",
+  "title": "Sockets: the caller",
+  "summary": "socket, connect, and then read and write as with a file.",
+  "decks": [
+   "calling"
+  ],
+  "needs": [
+   "networking/handshake",
+   "os/system-calls",
+   "os/five-mistakes"
+  ]
+ },
+ {
+  "id": "networking/being-called",
+  "title": "Sockets: the server",
+  "summary": "bind to a door, listen, and accept: each call gets a socket of its own.",
+  "decks": [
+   "being-called"
+  ],
+  "needs": [
+   "networking/calling"
+  ]
+ },
+ {
+  "id": "networking/no-messages",
+  "title": "Framing on a stream",
+  "summary": "TCP carries bytes, not messages: one read may give half of a message or three at once.",
+  "decks": [
+   "no-messages"
+  ],
+  "needs": [
+   "networking/being-called",
+   "os/files-in-c",
+   "networking/framing"
+  ]
+ },
+ {
+  "id": "networking/wire-numbers",
+  "title": "Byte order",
+  "summary": "On the wire the high byte goes first; htonl and ntohl turn numbers round if need be.",
+  "decks": [
+   "wire-numbers"
+  ],
+  "needs": [
+   "networking/no-messages",
+   "os/sizes",
+   "computers/hex"
+  ]
+ },
+ {
+  "id": "networking/many",
+  "title": "Serving many callers",
+  "summary": "A process or thread for each caller, or one that asks with poll which of them has something.",
+  "decks": [
+   "many"
+  ],
+  "needs": [
+   "networking/no-messages",
+   "os/fork",
+   "os/threads"
+  ]
+ },
+ {
+  "id": "networking/datagrams",
+  "title": "UDP sockets",
+  "summary": "SOCK_DGRAM: each send is one message, and lost ones are your business.",
+  "decks": [
+   "datagrams"
+  ],
+  "needs": [
+   "networking/many",
+   "networking/doors",
+   "networking/send-wait"
+  ]
+ },
+ {
+  "id": "networking/hostile",
+  "title": "Never trust input",
+  "summary": "Check every length before you use it, set a limit and a time for everything.",
+  "decks": [
+   "hostile"
+  ],
+  "needs": [
+   "networking/datagrams",
+   "networking/wire-numbers",
+   "os/five-mistakes"
+  ]
+ },
+ {
+  "id": "networking/name-tree",
+  "title": "The domain name system",
+  "summary": "Names form a tree; each part is looked after by somebody, who can hand branches on to others.",
+  "decks": [
+   "name-tree"
+  ],
+  "needs": [
+   "networking/prefixes",
+   "networking/owners"
+  ]
+ },
+ {
+  "id": "networking/asking",
+  "title": "Resolving a name",
+  "summary": "Ask the root, then whoever it names, until somebody knows the answer.",
+  "decks": [
+   "asking"
+  ],
+  "needs": [
+   "networking/name-tree",
+   "networking/datagrams"
+  ]
+ },
+ {
+  "id": "networking/remembering",
+  "title": "Caching and TTL",
+  "summary": "Each answer says how long it may be remembered; changes become known only after that.",
+  "decks": [
+   "remembering"
+  ],
+  "needs": [
+   "networking/asking"
+  ]
+ },
+ {
+  "id": "networking/records",
+  "title": "DNS record types",
+  "summary": "A and AAAA for addresses, NS for who’s in charge, CNAME for another name, MX for mail, TXT for text.",
+  "decks": [
+   "records"
+  ],
+  "needs": [
+   "networking/remembering"
+  ]
+ },
+ {
+  "id": "networking/dns-bytes",
+  "title": "The DNS message",
+  "summary": "A header of 12 bytes, the name in pieces with their length in front, a type; answers point back at names.",
+  "decks": [
+   "dns-bytes"
+  ],
+  "needs": [
+   "networking/records",
+   "networking/wire-numbers"
+  ]
+ },
+ {
+  "id": "networking/http",
+  "title": "HTTP",
+  "summary": "A question in lines of text, a blank line; an answer with a number, headers, a blank line and the contents.",
+  "decks": [
+   "http"
+  ],
+  "needs": [
+   "networking/dns-bytes",
+   "networking/no-messages",
+   "javascript/fetching"
+  ]
+ },
+ {
+  "id": "networking/fewer-trips",
+  "title": "Connections and HTTP versions",
+  "summary": "Keep connections open, send many things side by side, join the handshakes together.",
+  "decks": [
+   "fewer-trips"
+  ],
+  "needs": [
+   "networking/http",
+   "networking/slow-start"
+  ]
+ },
+ {
+  "id": "networking/copies",
+  "title": "Web caches",
+  "summary": "What’s been fetched once is kept; the server says how long, and can say later: still the same.",
+  "decks": [
+   "copies"
+  ],
+  "needs": [
+   "networking/fewer-trips",
+   "networking/remembering"
+  ]
+ },
+ {
+  "id": "networking/shared-secret",
+  "title": "Encryption with a shared key",
+  "summary": "Mix the text with a stream of bytes made from the key; never the same stream twice; and a seal against changes.",
+  "decks": [
+   "shared-secret"
+  ],
+  "needs": [
+   "networking/http",
+   "computers/xor",
+   "probability/independence"
+  ]
+ },
+ {
+  "id": "networking/in-public",
+  "title": "Diffie–Hellman",
+  "summary": "Each sends g to the power of a secret; both can work out g to the ab, a listener can’t.",
+  "decks": [
+   "in-public"
+  ],
+  "needs": [
+   "networking/shared-secret",
+   "algorithms/growing"
+  ]
+ },
+ {
+  "id": "networking/signing",
+  "title": "Digital signatures",
+  "summary": "A pair of keys: with the secret one you sign, with the public one everybody can check.",
+  "decks": [
+   "signing"
+  ],
+  "needs": [
+   "networking/in-public"
+  ]
+ },
+ {
+  "id": "networking/who-says",
+  "title": "Certificates",
+  "summary": "Somebody you trust signs: this key belongs to this name. Chains lead to roots that came with your system.",
+  "decks": [
+   "who-says"
+  ],
+  "needs": [
+   "networking/signing",
+   "networking/name-tree"
+  ]
+ },
+ {
+  "id": "networking/tls",
+  "title": "TLS",
+  "summary": "In one round trip: agree on a secret, show the certificate, sign the conversation, then encrypt everything.",
+  "decks": [
+   "tls"
+  ],
+  "needs": [
+   "networking/who-says",
+   "networking/signing",
+   "networking/in-public",
+   "networking/shared-secret",
+   "networking/handshake"
+  ]
+ },
+ {
+  "id": "networking/still-seen",
+  "title": "Metadata",
+  "summary": "Encryption hides what is said, not who talks with whom, when and how much.",
+  "decks": [
+   "still-seen"
+  ],
+  "needs": [
+   "networking/tls",
+   "networking/ip-header"
+  ]
+ },
+ {
+  "id": "networking/lojban-protocol",
+  "title": "A protocol in Lojban",
+  "summary": "Lojban’s calls for talking over a bad line, put together into a protocol and checked against everything.",
+  "decks": [
+   "lojban-protocol"
+  ],
+  "needs": [
+   "networking/which-copy",
+   "networking/handshake",
+   "lojban/repair"
+  ]
+ },
+ {
+  "id": "networking/survives",
+  "title": "A reliable transfer in Python",
+  "summary": "Receiver that sorts and acknowledges, sender with a window and a clock, tried on a line that spoils everything.",
+  "decks": [
+   "survives"
+  ],
+  "needs": [
+   "networking/lojban-protocol",
+   "networking/window",
+   "networking/how-long",
+   "python/classes"
+  ]
+ },
+ {
+  "id": "networking/own-resolver",
+  "title": "A DNS client",
+  "summary": "Build the question byte by byte, send it, and read the address out of the answer.",
+  "decks": [
+   "own-resolver"
+  ],
+  "needs": [
+   "networking/survives",
+   "networking/dns-bytes",
+   "networking/datagrams"
+  ]
+ },
+ {
+  "id": "networking/small-internet",
+  "title": "Building a network",
+  "summary": "Cards and addresses, routes there and back, names, a server: in that order, and tried after each step.",
+  "decks": [
+   "small-internet"
+  ],
+  "needs": [
+   "networking/own-resolver",
+   "networking/own-router",
+   "networking/records",
+   "networking/http"
+  ]
+ },
+ {
+  "id": "networking/broken",
+  "title": "Finding faults",
+  "summary": "Ask at each layer whether it still works; between the last that does and the first that doesn’t lies the fault.",
+  "decks": [
+   "broken"
+  ],
+  "needs": [
+   "networking/small-internet",
+   "networking/goes-wrong",
+   "networking/too-big"
+  ]
+ },
+ {
+  "id": "networking/last-round",
+  "title": "The whole way",
+  "summary": "From a typed name to a page: DNS, routes, ARP, TCP, TLS, HTTP, and what each of them is for.",
+  "decks": [
+   "last-round"
+  ],
+  "needs": [
+   "networking/broken",
+   "networking/tls",
+   "networking/newer"
+  ]
+ }
+]

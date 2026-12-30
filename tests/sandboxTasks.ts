@@ -78,7 +78,7 @@ export function useSandbox(): void {
 }
 
 /** The tasks are split over several test files, which run side by side. */
-export const PARTS = 4;
+export const PARTS = 6;
 
 /** Proves every PARTS-th task, starting from `part`. */
 export function proveTasks(part: number): void {

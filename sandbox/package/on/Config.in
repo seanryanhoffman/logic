@@ -1,0 +1,4 @@
+config BR2_PACKAGE_ON
+	bool "on"
+	help
+	  `on alice ping bob`: runs a command on one of the practice computers.

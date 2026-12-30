@@ -6,22 +6,22 @@ import { boxes, pictureJob } from '../src/os/memory';
 import type { CCard, CoutCard, CourseDef } from '../src/engine/types';
 import { m, useSandbox } from './sandboxTasks';
 
-// Runs every C program of the operating systems course on the practice Linux: model answers have to pass their tests and
+// Runs every C program of the operating systems and networking courses on the practice Linux: model answers have to pass their tests and
 // an empty answer has to fail, and what lessons and cards say a program prints is what it prints.
 
-const course = JSON.parse(readFileSync('content/os/course.json', 'utf8')) as CourseDef;
 const run = async (job: CJob) => { const r = await m.run(script(job), 60_000); return read(r.output, job); };
 const said = (r: Awaited<ReturnType<typeof run>>) => r.says.map((s) => `${s.line}: ${s.text}`).join(' | ');
 
 type Job = [name: string, go: () => Promise<void>];
-const all: Job[] = course.decks.flatMap((d) => [
+const jobsOf = (id: string): Job[] => (JSON.parse(readFileSync(`content/${id}/course.json`, 'utf8')) as CourseDef).decks.flatMap((d) => [
   ...(d.lesson ?? []).flatMap((b, i): Job[] => {
     if (typeof b !== 'object') return [];
     if ('c' in b) return [[`${d.id}, block ${i + 1}`, async () => {
-      const r = await run({ program: b.c.join('\n'), watched: b.watched, runs: [{ args: b.args, input: b.input, files: b.files }] });
+      const r = await run({ given: b.folded?.join('\n'), program: b.c.join('\n'), watched: b.watched, runs: [{ args: b.args, input: b.input, files: b.files }] });
       const x = r.runs[0];
       const trouble = !r.built || !!r.says.length || (!!x && (!!endOf(x) || !!x.kept));
-      if (b.bad) return expect(trouble, 'nothing goes wrong here').toBe(true);
+      // A program that goes wrong without a crash has to show it in what it prints.
+      if (b.bad) return trouble ? undefined : expect(tidy(x!.out), 'nothing goes wrong here').toBe(tidy(b.out || 'something that shows it'));
       expect(r.built, said(r)).toBe(true);
       expect(endOf(x!) ?? '').toBe('');
       if (!b.varies) expect(tidy(x!.out)).toBe(tidy(b.out ?? ''));
@@ -53,7 +53,7 @@ const all: Job[] = course.decks.flatMap((d) => [
 ]);
 
 /** Every `of`-th program, starting from `part`. */
-export function proveC(part: number, of: number): void {
+export function proveC(part: number, of: number, course = 'os'): void {
   useSandbox();
-  it.each(all.filter((_, i) => i % of === part - 1))('%s', async (_name, go) => go());
+  it.each(jobsOf(course).filter((_, i) => i % of === part - 1))('%s', async (_name, go) => go());
 }

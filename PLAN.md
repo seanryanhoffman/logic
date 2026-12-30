@@ -140,6 +140,18 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M25 DETAILS
+
+*The practice internet.* The sandbox image (version 4, `sandbox/`) has network namespaces, virtual cables and bridges, with `ip`, `ss`, `tcpdump`, `iptables`, `dnsmasq`, `traceroute`, `nslookup` and `httpd`. `lab` (`sandbox/overlay/usr/libexec/lab`) makes computers, switches, routers and wires, and `on NAME COMMAND` (`sandbox/package/on/`) runs a command on one of them. Tasks use them in `setup` and `check` like any other command.
+
+*The engine.* `src/net/`: `bytes.ts` and `packet.ts` (make and read Ethernet, ARP, IPv4, IPv6, ICMP, UDP, TCP and DNS, byte by byte), `routes.ts` (the longest prefix, distance vectors with their troubles, link state, and routes by who pays whom), `protocol.ts` (two small machines and a bad line, tried in every way), `talk.ts` (sequence numbers), `window.ts` (how a sender's window grows, and two on one line), `cards.ts` (judging the cards).
+
+*New card kinds.* `packet`, `forward`, `rounds`, `mishap`, `protocol`, `talk` and `window`.
+
+*The course.* `content/networking/course.json`: 76 lessons and 448 cards in ten units. `tests/networking-course-*.test.ts` run every Python and C program and work out every number; `tests/sandbox-tasks-*.test.ts` do the 38 tasks; `tests/net.test.ts` checks the engine. `content/python/files/badline.py` is the bad line of Unit 10.
+
+*The Lab.* A Network tab: Packet, Protocol, Ways and Sharing. The practice internet is on the Linux tab.
+
 ## M24 DETAILS
 
 *Drafts.* A course that isn't finished is kept out of the app by a `!` line in `src/content.ts`. Its Lab tab and its browser test go with it; its unit tests still run. Rattle (M23) is one until its results come from the real compiler.

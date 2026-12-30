@@ -4,7 +4,7 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 ## NOT BUILT YET
 
-*The other courses.* Sixteen courses are complete, first-order logic, Lojban, Prolog, Python, probability, Lojprob, algorithms, databases, how computers work, JavaScript and the web, automata, metalogic, modal and non-classical logic, higher-order logic with types, operating systems, and compilers, plus the whole computer-skills lane. The design has 10 more, and each is its own milestone. Rattle, where programs come with proofs, is written but not in the app yet: no ready-made compiler exists, so one is being built from scratch, and the course waits until every result it shows has come out of the real thing. Networking is next (`PLAN.md`).
+*The other courses.* Seventeen courses are complete, first-order logic, Lojban, Prolog, Python, probability, Lojprob, algorithms, databases, how computers work, JavaScript and the web, automata, metalogic, modal and non-classical logic, higher-order logic with types, operating systems, compilers and networking, plus the whole computer-skills lane. The design has 9 more, and each is its own milestone. Rattle, where programs come with proofs, is written but not in the app yet: no ready-made compiler exists, so one is being built from scratch, and the course waits until every result it shows has come out of the real thing. Security is next (`PLAN.md`).
 
 *Sync.* The code is finished and tested against a stand-in server, but it's switched off, because switching it on means adding two tables to your Supabase project. Until then each device has its own history. Move it by hand with Settings, Export backup on one device and Import backup on the other.
 
@@ -26,7 +26,7 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 
 *The learning settings.* Twenty new cards a day and an hour a session are the design's best guess from the research, not measured on you. After a month, look at the Progress page: if "recalled" is well under 85%, lower the new cards in Settings.
 
-*The Prolog, Python, probability, algorithms, SQL, computer, JavaScript, automata, metalogic, modal logic, type theory, operating systems and compilers lessons.* Every program, every chip, every machine and grammar and every result in them has been run, in the real languages or in the app's simulator, and every chance was worked out by the tests, so those are right. The explanations around them were written by AI and checked by a second AI, not by a teacher. The Lojban translator at the end of Prolog covers a small piece of the language and says so.
+*The Prolog, Python, probability, algorithms, SQL, computer, JavaScript, automata, metalogic, modal logic, type theory, operating systems, compilers and networking lessons.* Every program, every chip, every machine and grammar and every result in them has been run, in the real languages or in the app's simulator, and every chance was worked out by the tests, so those are right. The explanations around them were written by AI and checked by a second AI, not by a teacher. The Lojban translator at the end of Prolog covers a small piece of the language and says so.
 
 *The place quiz in Python.* It gets each place's description by cutting the dictionary's definition at the place numbers. That works for most words. A few definitions are written in another order, and the quiz leaves out only the ones where a piece is empty.
 
@@ -37,6 +37,8 @@ Written at the end of M9 (2026-12-26), when everything on the brief's v1 list wa
 *The proof assistant on your phone.* AnTT, in the last units of Course 13, runs inside the app, but I could only try it in Chrome. It needs far more memory than anything else here. If it stops on the iPhone, do those cards on the laptop and tell me.
 
 *C on the practice Linux.* It has one processor, a small compiler (Tiny C) and an emulated PC from the 1990s. So two threads never really run at the same instant there, and mistakes that show at once on your laptop can stay hidden. Where that matters, the lesson says so, and the thread cards don't rely on luck: the app tries every order.
+
+*The practice internet.* It runs inside one emulated computer, with no way out. The commands, packets and mistakes in it are real, the speeds aren't. Encryption is explained and calculated with small numbers, not set up on a server.
 
 *First-order logic search.* "No counter-model found" means none in small worlds. It's evidence, not proof, and the app says so.
 

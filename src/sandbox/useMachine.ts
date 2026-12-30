@@ -9,7 +9,7 @@ import { Machine } from './machine';
 
 const BASE = import.meta.env.BASE_URL;
 /** Bump when sandbox/build.sh produces a new kernel, so old saved states are thrown away. */
-export const IMAGE_VERSION = 3;
+export const IMAGE_VERSION = 4;
 
 class SandboxDB extends Dexie {
   states!: Table<{ key: string; state: ArrayBuffer }, string>;

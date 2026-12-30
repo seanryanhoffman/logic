@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { Fragment, lazy, Suspense, useState } from 'react';
 import type { LessonBlock } from '../../engine/types';
 import { shown } from '../../os/memory';
 import { Files } from '../python/PyCode';
@@ -14,12 +14,12 @@ type Of<K extends string> = Extract<LessonBlock, Record<K, unknown>>;
 export type OsBlock = Of<'c'> | Of<'memory'> | Of<'plan'> | Of<'space'> | Of<'visits'> | Of<'threads'> | Of<'disk'>;
 
 /** A C program in a lesson with what it prints; "Try it" opens it for changing. */
-export function LessonC({ c, args, input, files, watched, out }: Omit<Of<'c'>, 'note'>) {
+export function LessonC({ c, folded, args, input, files, watched, out }: Omit<Of<'c'>, 'note'>) {
   const [open, setOpen] = useState(false);
   if (open) {
     return (
       <Suspense fallback={<p className="muted small">Loading…</p>}>
-        <CPlayground program={c.join('\n')} args={args} input={input} files={files} watched={watched} />
+        <CPlayground program={[...(folded ? [...folded, ''] : []), ...c].join('\n')} args={args} input={input} files={files} watched={watched} />
         <button type="button" className="link small" onClick={() => setOpen(false)}>Back to the example</button>
       </Suspense>
     );
@@ -27,6 +27,7 @@ export function LessonC({ c, args, input, files, watched, out }: Omit<Of<'c'>, '
   return (
     <>
       <Files files={files} />
+      {folded && <details className="py-files"><summary>As before: {folded.flatMap((l) => /^\w[\w ]*?\*?(\w+)\(.*\{$/.exec(l)?.[1] ?? []).map((n, i) => <Fragment key={n}>{i > 0 && ', '}<code>{n}</code></Fragment>)}</summary><CCode text={folded.join('\n')} /></details>}
       <CCode text={c.join('\n')} />
       {args && <p className="muted small">Started with: <code className="source">{args.map((a) => (/\s/.test(a) ? `"${a}"` : a)).join(' ')}</code></p>}
       {input && <p className="muted small">Typed in: <code className="source">{input.trimEnd().split('\n').join(' ⏎ ')}</code></p>}

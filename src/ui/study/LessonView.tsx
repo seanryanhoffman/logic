@@ -14,6 +14,7 @@ import { WebCode } from '../js/Code';
 import { evaluate, show } from '../../prob/num';
 import { Grid } from '../prob/Grid';
 import { ProofView } from './ProofView';
+import { isNetBlock } from '../../net/cards';
 import { Rich } from './Rich';
 
 const LessonPage = lazy(() => import('../js/LessonPage').then((m) => ({ default: m.LessonPage })));
@@ -40,6 +41,7 @@ const LessonHol = lazy(() => hol().then((m) => ({ default: m.LessonHol })));
 const LessonHolProof = lazy(() => hol().then((m) => ({ default: m.LessonHolProof })));
 const LessonAntt = lazy(() => hol().then((m) => ({ default: m.LessonAntt })));
 const LessonCrate = lazy(() => import('../rattle/Lesson').then((m) => ({ default: m.LessonCrate })));
+const LessonNet = lazy(() => import('../net/Lesson').then((m) => ({ default: m.LessonNet })));
 const LessonSprigs = lazy(() => import('../sprig/Lesson').then((m) => ({ default: m.LessonSprigs })));
 const LessonOs = lazy(() => import('../os/Lesson').then((m) => ({ default: m.LessonOs })));
 const LessonModel = lazy(() => import('../prob/Models').then((m) => ({ default: m.LessonModel })));
@@ -185,6 +187,13 @@ export function LessonView({ deck, unitTitle }: { deck: DeckDef; unitTitle?: str
           return (
             <div key={i} className="code-block">
               <Suspense fallback={null}><LessonSprigs b={b} /></Suspense>
+              {b.note && <p className="muted small"><Rich text={b.note} /></p>}
+            </div>
+          );
+        if (isNetBlock(b))
+          return (
+            <div key={i} className="code-block">
+              <Suspense fallback={null}><LessonNet b={b} /></Suspense>
               {b.note && <p className="muted small"><Rich text={b.note} /></p>}
             </div>
           );

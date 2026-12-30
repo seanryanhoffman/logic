@@ -2052,6 +2052,151 @@ section('Compilers (phone)', async () => {
   await c.close();
 });
 
+section('Networking (phone)', async () => {
+  const ids = ['ethernet/tap-src', 'forwarding/longest', 'ip-header/say-inside', 'neighbours/second-round', 'send-wait/get-twice', 'which-copy/receiver', 'handshake/numbers', 'slow-start/one-missing'].map((x) => `networking/${x}`);
+  const { c, p } = await seededPhone('networking', ids, scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  await p.reload();
+  await c.setOffline(true);
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const feedback = p.getByTestId('feedback');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).first().click();
+  const right = () => feedback.getByText(/Right\./).first().waitFor({ timeout: 30_000 });
+  const next = async () => { await p.getByRole('button', { name: /Good|Hard|Again/ }).first().click(); await p.waitForTimeout(150); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+  const cards = JSON.parse(readFileSync('content/networking/course.json', 'utf8')).decks.flatMap((d) => d.cards);
+  const cardOf = (id) => cards.find((k) => k.id === `networking/${id}`);
+  const fill = async (kind, values) => { for (const [k, v] of Object.entries(values)) await p.getByTestId(`${kind}-${k}`).fill(String(v)); };
+  const tap = (n) => p.locator(`[data-byte="${n}"]`).first().click();
+
+  // A packet's bytes: the wrong ones, too few, all of them.
+  await tap(0);
+  await tap(5);
+  await press('Check');
+  await problem.getByText(/somewhere else/).waitFor();
+  await p.locator('[data-byte="6"]').first().click();
+  await press('Check');
+  await problem.getByText(/only a part/).waitFor();
+  await tap(11);
+  await shot(p, '168-packet-card-phone');
+  await fits('a packet to tap');
+  await press('Check');
+  await right();
+  await p.locator('[data-field="eth.type"]').first().click();
+  await next();
+
+  // The line of a table, by the longest prefix.
+  await p.locator('[data-route="2"]').click();
+  await problem.getByText(/fits more closely/).waitFor();
+  await p.locator('[data-route="0"]').click();
+  await problem.getByText(/isn’t in/).waitFor();
+  await p.locator('[data-route="1"]').click();
+  await right();
+  await shot(p, '169-forward-card-phone');
+  await fits('a routing table');
+  await next();
+
+  // What stands in a field.
+  await p.getByTestId('packet-input').fill('udp');
+  await press('Check');
+  await problem.waitFor();
+  await p.getByTestId('packet-input').fill('tcp');
+  await p.getByTestId('packet-input').press('Enter');
+  await right();
+  await next();
+
+  // What routers believe.
+  await press('Check');
+  await problem.getByText(/every box/).waitFor();
+  await fill('cell', { 'A.C': 5, 'B.D': 3, 'A.D': 6 });
+  await press('Check');
+  await problem.getByText(/One entry/).waitFor();
+  await fill('cell', { 'A.C': 3 });
+  await shot(p, '170-rounds-card-phone');
+  await fits('tables of routers');
+  await press('Check');
+  await right();
+  await next();
+
+  // The bad line, played by hand, and a protocol tried against everything.
+  const move = (m) => p.locator(`[data-move="${m}"]`).click();
+  for (const m of ['next', 'arrive-receiver-0', 'arrive-sender-0']) await move(m);
+  await press('Start over');
+  for (const m of ['next', 'arrive-receiver-0', 'lose-sender-0', 'late-sender']) await move(m);
+  await shot(p, '171-mishap-card-phone');
+  await fits('a bad line to play');
+  await move('arrive-receiver-0');
+  await right();
+  await next();
+  const receiver = cardOf('which-copy/receiver').solution;
+  const part = receiver.slice(receiver.indexOf('receiver')).join('\n');
+  await p.getByTestId('protocol-input').fill(part.replace('deliver', 'delver'));
+  await press('Try everything');
+  await p.getByTestId('protocol-errors').waitFor();
+  await p.getByTestId('protocol-input').fill(part.replace('want0: got d1 -> send a1 -> want0\n', ''));
+  await press('Try everything');
+  await p.getByTestId('trace').waitFor();
+  await shot(p, '172-protocol-card-phone');
+  await fits('a protocol that breaks');
+  await p.getByTestId('protocol-input').fill(part);
+  await press('Try everything');
+  await right();
+  await next();
+
+  // Numbers in a conversation, and how much is on the way.
+  await fill('talk', { '1.seq': 700, '2.seq': 40, '2.ack': 700, '3.seq': 701, '3.ack': 41 });
+  await press('Check');
+  await problem.getByText(/line 2/).waitFor();
+  await fill('talk', { '2.ack': 701 });
+  await shot(p, '173-talk-card-phone');
+  await fits('a conversation');
+  await press('Check');
+  await right();
+  await next();
+  await fill('round', { 6: 10, 7: 1, 8: 2 });
+  await press('Check');
+  await problem.getByText(/round 7/).waitFor();
+  await fill('round', { 7: 5, 8: 6 });
+  await press('Check');
+  await right();
+  await shot(p, '174-window-card-phone');
+  await fits('how a window grows');
+  check(true, 'all card kinds of Course 17 tell wrong from right, offline');
+  await p.getByRole('button', { name: /Hard/ }).first().click();
+  await p.waitForTimeout(200);
+
+  // The Lab: bytes from outside, a protocol, ways, two on one line.
+  await p.goto(URL);
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Network', exact: true }).click();
+  await press('Ping');
+  await p.locator('summary').filter({ hasText: 'ICMP' }).first().waitFor();
+  await p.getByTestId('hex-input').fill('45 00 0');
+  await p.getByText(/aren’t whole bytes/).waitFor();
+  await press('A name looked up');
+  await fits('the Lab with a packet');
+  await shot(p, '175-lab-packet-phone');
+  await p.getByRole('tab', { name: 'Protocol', exact: true }).click();
+  await press('Wait for an answer');
+  await press('Try everything');
+  await p.getByTestId('finding').getByText(/It breaks/).waitFor();
+  await press('Numbers 0 and 1');
+  await press('Try everything');
+  await p.getByTestId('finding').getByText(/It holds/).waitFor();
+  await fits('the Lab with a protocol');
+  await p.getByRole('tab', { name: 'Ways', exact: true }).click();
+  await p.getByTestId('links-input').fill('A-B 1, B-C 2, A-C 9');
+  await fits('the Lab with ways');
+  await p.getByRole('tab', { name: 'Sharing', exact: true }).click();
+  await press('Lose another');
+  await press('Try it with one less instead of half');
+  await shot(p, '176-lab-sharing-phone');
+  await fits('the Lab with two on one line');
+  check(true, 'the Lab reads packets, tries protocols, and shows ways and windows');
+  await c.close();
+});
+
 section('Operating systems (phone)', async () => {
   const { c, p } = await seededPhone('os', ['cutting-in/rr-two', 'not-a-place/fork-address', 'pages/page-1', 'full/fifo-1', 'races/lose-one', 'locks/count-lock', 'finding/read-top', 'own-heap/round'].map((x) => `os/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

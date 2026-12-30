@@ -25,6 +25,8 @@ const SPRIG_KEYS = [TAB, '(', ')', '{', '}', '[', ']', '=', ';', '<', '>', '+', 
 const STEM_KEYS = ['push ', 'get ', 'set ', 'add', 'sub', 'mul', 'less', 'same', 'not', 'dup', 'jump ', 'unless ', ':', 'print'];
 const SPATI_KEYS = ['.i ', 'li ', 'goi ', 'binxo ', "ko ciska ", "va'o lo nu ", "ca'o lo nu ", "zo'u ", "tu'e ", "tu'u ", "su'i ", "vu'u ", "pi'i ", 'boi ', 'zmadu ', 'mleca ', 'du ', "'"];
 
+const PROTOCOL_KEYS = ['next', 'late', 'got ', ' -> ', 'send ', 'deliver', ': ', 'sender', 'receiver'];
+
 const RATTLE_KEYS = [TAB, '(', ')', '{', '}', '&', '*', ':', ';', '=', '<', '>', '->', '=>', '|', '!', '?', '[', ']', '#', '"', "'", '_', '+', '-', '::'];
 
 interface Props {
@@ -40,7 +42,7 @@ interface Props {
   keys?: string[];
   /** Signs the task needs that aren't on a keyboard; they come first. */
   signs?: string[];
-  lang?: 'plain' | 'js' | 'html' | 'css' | 'prolog' | 'python' | 'problog' | 'webppl' | 'sql' | 'chip' | 'twig' | 'antt' | 'c' | 'rattle' | 'sprig' | 'spati' | 'stem';
+  lang?: 'plain' | 'js' | 'html' | 'css' | 'prolog' | 'python' | 'problog' | 'webppl' | 'sql' | 'chip' | 'twig' | 'antt' | 'c' | 'rattle' | 'sprig' | 'spati' | 'stem' | 'protocol';
 }
 
 /** A plain code box with a row of the signs a phone keyboard hides. A new line keeps its indent. */
@@ -122,7 +124,7 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
       return;
     }
     const line = value.slice(0, box.current!.selectionStart).split('\n').pop()!;
-    if (lang === 'sql' || lang === 'plain' || lang === 'stem' || lang === 'spati') return;
+    if (lang === 'sql' || lang === 'plain' || lang === 'stem' || lang === 'protocol' || lang === 'spati') return;
     if (lang === 'chip' || lang === 'twig' || lang === 'antt') {
       const in0 = /^ */.exec(line)![0];
       const deeper = lang === 'chip' && /^\s*(chip\b.*->.*|for\b.*:\s*)$/.test(line);
@@ -146,14 +148,14 @@ export function CodeEditor({ value, onChange, label, testId, onEnter, placeholde
       <label className="logic-input">
         <span>{label}</span>
         <textarea
-          ref={box} data-testid={testId} className={`source${lang === 'sql' || lang === 'antt' || lang === 'spati' ? ' wrap' : ''}`} value={value} placeholder={placeholder}
+          ref={box} data-testid={testId} className={`source${lang === 'sql' || lang === 'antt' || lang === 'spati' || lang === 'protocol' ? ' wrap' : ''}`} value={value} placeholder={placeholder}
           rows={onEnter ? 1 : Math.max(minRows, value.split('\n').length + 1)}
           autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false}
           onChange={(e) => { if (lang === 'antt') toSigns(e.target, onChange, caret); else onChange(lang === 'html' ? e.target.value : tidyQuotes(e.target.value)); }} onKeyDown={onKeyDown}
         />
       </label>
       <div className="sandbox-keys" role="toolbar" aria-label={`Signs for ${label.toLowerCase()}`}>
-        {[...signs, ...(keys ?? (lang === 'js' ? (onEnter ? JS_KEYS.slice(1) : JS_KEYS) : lang === 'html' ? HTML_KEYS : lang === 'css' ? CSS_KEYS : lang === 'sql' ? SQL_KEYS : lang === 'chip' ? CHIP_KEYS : lang === 'twig' ? TWIG_KEYS : lang === 'antt' ? ANTT_KEYS : lang === 'c' ? C_KEYS : lang === 'rattle' ? RATTLE_KEYS : lang === 'sprig' ? SPRIG_KEYS : lang === 'spati' ? SPATI_KEYS : lang === 'stem' ? STEM_KEYS : lang === 'problog' ? PROBLOG_KEYS : lang === 'webppl' ? WEBPPL_KEYS : lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS))].map((k) => (
+        {[...signs, ...(keys ?? (lang === 'js' ? (onEnter ? JS_KEYS.slice(1) : JS_KEYS) : lang === 'html' ? HTML_KEYS : lang === 'css' ? CSS_KEYS : lang === 'sql' ? SQL_KEYS : lang === 'chip' ? CHIP_KEYS : lang === 'twig' ? TWIG_KEYS : lang === 'antt' ? ANTT_KEYS : lang === 'c' ? C_KEYS : lang === 'rattle' ? RATTLE_KEYS : lang === 'sprig' ? SPRIG_KEYS : lang === 'spati' ? SPATI_KEYS : lang === 'stem' ? STEM_KEYS : lang === 'protocol' ? PROTOCOL_KEYS : lang === 'problog' ? PROBLOG_KEYS : lang === 'webppl' ? WEBPPL_KEYS : lang === 'python' ? (onEnter ? PYTHON_LINE_KEYS : PYTHON_KEYS) : onEnter ? QUESTION_KEYS : PROGRAM_KEYS))].map((k) => (
           <button key={k} type="button" onMouseDown={(e) => e.preventDefault()} aria-label={k === TAB ? 'Indent' : undefined} onClick={() => insert(k === TAB ? (web || lang === 'c' || lang === 'sprig' ? '  ' : '    ') : k === ':-' || k === '-->' ? ` ${k} ` : k)}>{k.trim()}</button>
         ))}
       </div>

@@ -137,13 +137,13 @@ export class Machine {
 
   /** Runs a task's check, with $SHELL_CWD set to the folder the learner's shell is in. */
   async check(script: string): Promise<CheckResult> {
-    const r = await this.run(`${PREAMBLE}\n${script}`);
+    const r = await this.run(`${PREAMBLE}\n${script}`, 45_000);
     return { passed: r.code === 0, output: r.output.trim() };
   }
 
   /** Runs a task's setup as root in the learner's home folder, then gives the learner everything there. */
   async setup(script: string): Promise<void> {
-    const r = await this.run(`cd /home/learner\n${script}\nstatus=$?\nchown -R learner:learner /home/learner\nexit $status`);
+    const r = await this.run(`cd /home/learner\n${script}\nstatus=$?\nchown -R learner:learner /home/learner\nexit $status`, 90_000);
     if (r.code !== 0) throw new Error(`The task's setup failed: ${r.output.trim() || `exit ${r.code}`}`);
   }
 

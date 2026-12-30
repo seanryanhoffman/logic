@@ -254,6 +254,26 @@ describe('content validator', () => {
     ] as const) expect(withCard(bad), JSON.stringify(bad)).toMatch(says);
     for (const good of [{ sprig: ['print(1);'], out: '1' }, { sprig: ['print(x);'], error: 'There’s no `x` here.' }, { sprig: ['ko ciska li pa'], tongue: 'spati', out: '1' }, { stem: ['push 1', 'print'] }, { parsed: '1 + 2' }, { three: THREE }, { heap: HEAP.heap }]) expect(block(good), JSON.stringify(good)).toBe('');
     for (const bad of [{ sprig: ['print(1);'], out: '2' }, { sprig: ['print(1);'] }, { sprig: ['print(x);'], out: '1' }, { stem: ['psh 1'] }, { parsed: '1 +' }, { three: ['a = = 1'] }, { heap: { roots: [{ name: 'x', to: 'Q' }], things: [] } }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
+    // Course 17.
+    const PK = { kind: 'packet', prompt: 'Who sent it?', packet: { ip: { src: '10.0.0.1', dst: '10.0.0.2' }, udp: { src: 5, dst: 7 }, data: 'coi' }, start: 'ip', field: 'ip.src', ask: 'tap' };
+    const WAY = { kind: 'forward', routes: [{ to: '10.0.0.0/24', dev: 'eth0' }, { to: 'default', via: '10.0.0.1' }], address: '10.0.0.7' };
+    const ROUND = { kind: 'rounds', links: 'A-B 1, B-C 2', cells: ['A.C'], round: 2 };
+    const TALK = { kind: 'talk', script: ['A 10, B 20', 'A SYN', 'B SYN', 'A'], ask: ['2.ack'] };
+    const HOPE = ['sender', 'ready: next -> send d -> ready', 'receiver', 'want: got d -> deliver -> want'];
+    const SURE = ['sender', 'r0: next -> send a -> w0', 'w0: got x -> r1', 'w0: late -> send a -> w0', 'r1: next -> send b -> w1', 'w1: got y -> r0', 'w1: late -> send b -> w1', 'receiver', 'n0: got a -> deliver -> send x -> n1', 'n0: got b -> send y -> n0', 'n1: got b -> deliver -> send y -> n0', 'n1: got a -> send x -> n1'];
+    const MISHAP = { kind: 'mishap', prompt: 'Skip one.', protocol: HOPE, line: { lose: true }, aim: 'skipped' };
+    const PROTO = { kind: 'protocol', prompt: 'Make it hold.', start: HOPE, line: { lose: true }, solution: SURE, others: [HOPE] };
+    const WINDOW = { kind: 'window', rounds: 6, limit: 4, trouble: [{ round: 4, what: 'missing' }], ask: [5] };
+    for (const good of [PK, { ...PK, ask: 'say', field: 'udp.dst', help: true }, WAY, ROUND, { ...ROUND, round: undefined, map: 'A' }, TALK, MISHAP, PROTO, { ...PROTO, given: 'sender' }, { ...PROTO, clock: 'sender', messages: ['a', 'b', 'x', 'y'], others: undefined }, WINDOW]) expect(withCard(good), JSON.stringify(good)).toBe('');
+    for (const [bad, says] of [
+      [{ ...PK, prompt: '' }, /needs a prompt/], [{ ...PK, field: 'tcp.src' }, /no field tcp.src/], [{ ...PK, help: true }, /nothing to find/], [{ ...PK, field: 'ip.version' }, /smaller than a byte/], [{ ...PK, ask: 'see' }, /tap or say/], [{ ...PK, packet: '45 00 00' }, /./],
+      [{ ...WAY, address: '10.0.0' }, /isn’t an address/], [{ ...WAY, routes: [{ to: '10.0.0.7/24', dev: 'eth0' }] }, /should be written/], [{ ...WAY, routes: [{ to: '10.0.0.0/24' }] }, /leads nowhere/],
+      [{ ...ROUND, map: 'A' }, /either a round or map/], [{ ...ROUND, cells: ['A.Z'] }, /no entry A.Z/], [{ ...TALK, ask: ['9.ack'] }, /doesn’t stand/], [{ ...TALK, ask: [] }, /about nothing/],
+      [{ ...MISHAP, line: {} }, /can’t happen/], [{ ...MISHAP, protocol: ['sender', 'x'] }, /line 2/], [{ ...PROTO, solution: HOPE }, /the solution fails/], [{ ...PROTO, start: SURE }, /already right/], [{ ...PROTO, others: [SURE] }, /passes/], [{ ...PROTO, clock: 'receiver' }, /only the receiver has a clock/], [{ ...PROTO, messages: ['a', 'x'] }, /the solution fails/],
+      [{ ...WINDOW, ask: [7] }, /isn’t there/], [{ ...WINDOW, trouble: [{ round: 9, what: 'missing' }] }, /isn’t in one of the rounds/],
+    ] as const) expect(withCard(bad), JSON.stringify(bad)).toMatch(says);
+    for (const good of [{ packet: PK.packet, start: 'ip', find: 'ip.src' }, { routes: WAY.routes, address: '10.0.0.7' }, { links: 'A-B 1, B-C 2' }, { talk: TALK.script }, { protocol: SURE, line: { lose: true } }, { windows: 9, limit: 4 }, { sharing: [2, 14], room: 20, turns: 9 }, { zones: [{ server: 'root.', zone: '.', lines: ['a. 300 A 10.0.0.1'] }], name: 'a' }]) expect(block(good), JSON.stringify(good)).toBe('');
+    for (const bad of [{ packet: PK.packet, start: 'ip', find: 'tcp.src' }, { routes: [], address: '10.0.0.7' }, { links: 'A B' }, { talk: ['A SYN'] }, { protocol: ['x'], line: {} }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], others: ['DELETE FROM a'] })).toMatch(/lists of lines/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], checks: [{}] })).toMatch(/something to do/);

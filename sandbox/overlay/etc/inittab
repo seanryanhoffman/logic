@@ -7,6 +7,8 @@
 # Limits for groups of programs. C programs from cards run in the group `cards`, so none can use up the machine.
 ::sysinit:/bin/mount -t cgroup2 cgroup /sys/fs/cgroup
 ::sysinit:/bin/sh -c 'cd /sys/fs/cgroup; echo +memory +pids > cgroup.subtree_control; mkdir cards; echo 14M > cards/memory.max; echo 24 > cards/pids.max'
+# The computer can talk to itself.
+::sysinit:/sbin/ip link set lo up
 ttyS1::respawn:/sbin/checkd
 # getty -L: a local line, so the missing carrier signal of the emulated serial port isn't read as a hang-up.
 ttyS0::respawn:/sbin/getty -L -n -l /sbin/autologin 0 ttyS0 xterm-256color

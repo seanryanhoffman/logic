@@ -3,6 +3,7 @@ import { expect, it } from 'vitest';
 import type { Board, BoardState } from '../src/algo/board';
 import type { CardDef, CourseDef, DeckDef, PythonTest } from '../src/engine/types';
 import { asked, jobFor, judge, outputJob, outputOf, screenOf } from '../src/python/explain';
+import { numberAnswer } from '../src/prob/cards';
 import { python } from './pyodide';
 import prelude from '../src/algo/prelude.py?raw';
 
@@ -38,6 +39,10 @@ export async function cardHolds(c: CardDef): Promise<void> {
     const py = await python();
     const r = py.run({ program: c.program.join('\n'), asks: c.measured.map(([n]) => ({ ask: c.call.replace(/\bn\b/g, String(n)) })) });
     expect(c.measured, `${c.id}: the steps`).toEqual(r.asks.map((a, i) => [c.measured[i]![0], a.error || a.stopped ? null : a.steps]));
+  }
+  if (c.kind === 'number' && c.check) {
+    const r = (await python()).run({ program: c.check.slice(0, -1).join('\n'), asks: [{ ask: `float(${c.check.at(-1)})` }] });
+    expect(Number(r.asks[0]?.value), `${c.id}: the sum ${r.error?.text ?? r.asks[0]?.error ?? ''}`).toBeCloseTo(numberAnswer(c).x, 6);
   }
   if (c.kind === 'output') {
     const job = outputJob(c);

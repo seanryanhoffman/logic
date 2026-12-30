@@ -218,7 +218,9 @@ Recommendation: the app's own checker for the lambda calculus, simple types and 
 
 *Operating systems: Operating Systems: Three Easy Pieces (Arpaci-Dusseau).* Free online (checked) but not openly licensed, so link only. It's the standard free OS book, organized around virtualization, concurrency and persistence, and most of its homework uses small Python simulators, which fits Pyodide.
 
-*Networking: Computer Networks: A Systems Approach (Peterson and Davie).* The site loaded; its CC BY license is not confirmed from here. Free online.
+*Networking: Computer Networks: A Systems Approach (Peterson and Davie), 6th edition.* CC BY 4.0 (checked in M25). The course follows its order; the text is our own. Dordal's "An Introduction to Computer Networks" is CC BY-NC-ND: link only. The RFCs are free to read.
+
+*Networking facts used in Course 17 (checked against their sources in M25, 29 and 30 December 2026).* 1,094,345 IPv4 prefixes and 80,274 autonomous systems (cidr-report.org). 13 names of root servers, 12 organisations, about 2,060 machines (root-servers.org). TCP is RFC 9293: a packet is assumed to live two minutes at most, so TIME-WAIT is four; Linux waits 60 seconds. TLS 1.3 was RFC 8446 (2018) and is now RFC 9846 (July 2026). The first window of ten packets is RFC 6928, CUBIC RFC 9438, QUIC RFC 9000 (2021), HTTP/3 RFC 9114 (2022). The collapse of 1986, from 32 Kbps to 40 bps over 400 yards, is from Jacobson's paper of 1988. Pakistan and YouTube, 24 February 2008, 18:47 to 21:01 UTC: RIPE's study. Facebook, 4 October 2021: Meta's own report. Browsers trust between about 95 (Chrome) and 204 (Microsoft) root keys. Shares of IPv6, HTTP/3 and post-quantum encryption couldn't be fetched, so the course gives no numbers for them.
 
 *Version control: Pro Git.* CC BY-NC-SA 3.0 (checked).
 
