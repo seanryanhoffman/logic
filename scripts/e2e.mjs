@@ -27,6 +27,12 @@ function check(cond, what) {
   if (!cond) throw new Error(`Failed: ${what}`);
   say(`  ok  ${what}`);
 }
+/** What's on the page follows a moment after a tap, on a slow machine a long one: ask until it's true. */
+async function soon(fn, what) {
+  let was;
+  for (const end = Date.now() + 10_000; Date.now() < end; await new Promise((r) => setTimeout(r, 50))) if ((was = await fn())) break;
+  check(was, what);
+}
 
 async function waitForServer() {
   for (let i = 0; i < 300 && server.exitCode === null; i++) {
@@ -129,27 +135,27 @@ section('main path', async () => {
   say('home');
   await page.goto(URL);
   await page.getByRole('heading', { name: 'Today' }).waitFor();
-  check((await page.getByTestId('due-count').textContent()) === '0', 'nothing is due on a fresh install');
-  check(Number(await page.getByTestId('new-count').textContent()) > 0, 'new cards are available');
-  check(await page.getByText('Getting started').isVisible(), 'the orientation course is listed');
+  await soon(async () => (await page.getByTestId('due-count').textContent()) === '0', 'nothing is due on a fresh install');
+  await soon(async () => Number(await page.getByTestId('new-count').textContent()) > 0, 'new cards are available');
+  await soon(async () => await page.getByText('Getting started').isVisible(), 'the orientation course is listed');
   await shot(page, '1-home-desktop');
 
   say('session');
   await page.getByRole('button', { name: /Start today's session \(60 min\)/ }).click();
   const front = await page.getByTestId('card-front').textContent();
   check(Boolean(front?.trim()), 'a card is shown');
-  check(await page.getByText('New', { exact: true }).isVisible(), 'it is marked as new');
+  await soon(async () => await page.getByText('New', { exact: true }).isVisible(), 'it is marked as new');
   await page.getByRole('button', { name: 'Show answer' }).click();
-  check(await page.getByTestId('card-back').isVisible(), 'the answer appears');
-  check(await page.getByRole('button', { name: /Good/ }).isVisible(), 'rating buttons appear with intervals');
+  await soon(async () => await page.getByTestId('card-back').isVisible(), 'the answer appears');
+  await soon(async () => await page.getByRole('button', { name: /Good/ }).isVisible(), 'rating buttons appear with intervals');
   await shot(page, '2-answer-desktop');
   await page.getByRole('button', { name: /Good/ }).click();
   await page.getByText(/1 done/).waitFor();
   // The computer-skills side lane is mixed into the main course from day one, lesson first.
   await page.getByTestId('lesson').waitFor();
-  check(await page.getByRole('heading', { name: 'Files and folders' }).isVisible(), 'the side lane starts in the first session, with its lesson');
+  await soon(async () => await page.getByRole('heading', { name: 'Files and folders' }).isVisible(), 'the side lane starts in the first session, with its lesson');
   await page.getByRole('button', { name: 'Start practice' }).click();
-  check((await page.getByTestId('card-front').textContent()) !== front, 'the next card follows');
+  await soon(async () => (await page.getByTestId('card-front').textContent()) !== front, 'the next card follows');
   await page.keyboard.press(' ');
   await page.keyboard.press('1');
   await page.getByText(/2 done/).waitFor();
@@ -166,14 +172,14 @@ section('main path', async () => {
   say('progress');
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
   await page.getByRole('heading', { name: 'Progress' }).waitFor();
-  check((await page.getByTestId('cards-started').textContent()) === '2', 'progress counts the two cards studied');
-  check((await page.getByTestId('retention').textContent()) === '–', 'retention waits for real reviews (first sights don\'t count)');
-  check(/done about/.test(await page.getByTestId('progress-fol').textContent()), 'each course has a projected finish date');
-  check(!(await page.getByText(/streak/i).count()), 'no streaks');
+  await soon(async () => (await page.getByTestId('cards-started').textContent()) === '2', 'progress counts the two cards studied');
+  await soon(async () => (await page.getByTestId('retention').textContent()) === '–', 'retention waits for real reviews (first sights don\'t count)');
+  await soon(async () => /done about/.test(await page.getByTestId('progress-fol').textContent()), 'each course has a projected finish date');
+  await soon(async () => !(await page.getByText(/streak/i).count()), 'no streaks');
 
   say('backup export');
   await page.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Settings' }).click();
-  check(await page.getByTestId('sync-off').isVisible(), 'sync says plainly that it is switched off');
+  await soon(async () => await page.getByTestId('sync-off').isVisible(), 'sync says plainly that it is switched off');
   await shot(page, '3-settings-desktop');
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export backup' }).click()]);
   const file = await download.path();
@@ -205,15 +211,15 @@ section('main path', async () => {
   const sentence = phone.getByTestId('sentence-input');
   await sentence.click();
   await phone.keyboard.type('P -> Q');
-  check((await sentence.inputValue()) === 'P → Q', 'typed shortcuts turn into symbols');
-  check((await phone.getByTestId('classification').textContent()).startsWith('Contingent'), 'a sentence is classified');
-  check((await phone.locator('[data-testid=truth-table] tbody tr').count()) === 4, 'its truth table has four rows');
+  await soon(async () => (await sentence.inputValue()) === 'P → Q', 'typed shortcuts turn into symbols');
+  await soon(async () => (await phone.getByTestId('classification').textContent()).startsWith('Contingent'), 'a sentence is classified');
+  await soon(async () => (await phone.locator('[data-testid=truth-table] tbody tr').count()) === 4, 'its truth table has four rows');
   await sentence.fill('');
   await phone.keyboard.type('P ');
   await phone.getByRole('toolbar', { name: 'Logic symbols' }).getByRole('button', { name: '∨', exact: true }).click();
   await phone.keyboard.type(' ~P');
-  check((await sentence.inputValue()) === 'P ∨ ¬P', 'the symbol bar inserts at the cursor');
-  check((await phone.getByTestId('classification').textContent()).startsWith('A tautology'), 'a tautology is recognised');
+  await soon(async () => (await sentence.inputValue()) === 'P ∨ ¬P', 'the symbol bar inserts at the cursor');
+  await soon(async () => (await phone.getByTestId('classification').textContent()).startsWith('A tautology'), 'a tautology is recognised');
   await shot(phone, '6-lab-sentence-phone');
 
   await phone.getByRole('tab', { name: 'Argument' }).click();
@@ -226,16 +232,16 @@ section('main path', async () => {
   await phone.getByLabel('Premise 1').fill('P & Q');
   await phone.getByLabel('Conclusion').fill('Q & P');
   await phone.getByRole('button', { name: 'Test validity' }).click();
-  check((await phone.getByTestId('verdict').textContent()).startsWith('Valid'), 'a valid TFL argument is confirmed');
+  await soon(async () => (await phone.getByTestId('verdict').textContent()).startsWith('Valid'), 'a valid TFL argument is confirmed');
 
   await phone.getByRole('button', { name: 'Prove it' }).click();
-  check((await phone.getByLabel('Line 1 formula').inputValue()) === 'P ∧ Q', 'the proof starts from the premises');
+  await soon(async () => (await phone.getByLabel('Line 1 formula').inputValue()) === 'P ∧ Q', 'the proof starts from the premises');
   await phone.getByRole('button', { name: '+ Line' }).click();
   await phone.getByLabel('Line 2 formula').fill('Q');
   await phone.getByLabel('Line 2 rule').click();
   await phone.getByRole('toolbar', { name: 'Rules' }).getByRole('button', { name: '∧E', exact: true }).click();
   await phone.keyboard.type('1');
-  check((await phone.getByLabel('Line 2 rule').inputValue()) === '∧E 1', 'the rule bar fills in the rule');
+  await soon(async () => (await phone.getByLabel('Line 2 rule').inputValue()) === '∧E 1', 'the rule bar fills in the rule');
   await phone.getByRole('button', { name: '+ Line' }).click();
   await phone.getByLabel('Line 3 formula').fill('P');
   await phone.getByLabel('Line 3 rule').fill('&E 1');
@@ -243,12 +249,12 @@ section('main path', async () => {
   await phone.getByLabel('Line 4 formula').fill('Q & P');
   await phone.getByLabel('Line 4 rule').fill('&I 2, 3');
   await phone.getByRole('button', { name: 'Check proof' }).click();
-  check((await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'a correct proof is accepted');
+  await soon(async () => (await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'a correct proof is accepted');
   await shot(phone, '8-lab-proof-phone');
   await phone.getByLabel('Line 2 formula').fill('R');
   await phone.getByRole('button', { name: 'Check proof' }).click();
-  check(await phone.getByTestId('proof-line-2').evaluate((el) => el.classList.contains('bad')), 'a wrong step is flagged on its line');
-  check(!(await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'the proof is no longer complete');
+  await soon(async () => await phone.getByTestId('proof-line-2').evaluate((el) => el.classList.contains('bad')), 'a wrong step is flagged on its line');
+  await soon(async () => !(await phone.getByTestId('proof-status').textContent()).startsWith('Proof complete'), 'the proof is no longer complete');
   await shot(phone, '9-lab-proof-mistake-phone');
 
   say('lojban lab (phone)');
@@ -258,13 +264,13 @@ section('main path', async () => {
   await jbo.fill('.ui mi dunda lo cukta poi xunre ku lo cmalu nixli');
   await jboVerdict.getByText('Grammatical.', { exact: true }).waitFor({ timeout: 30_000 });
   const jboView = phone.getByTestId('lojban-view');
-  check((await jboView.locator('.meaning').first().textContent()).startsWith('mi1 [donor] gives/donates gift/present lo cukta poi xunre ku2'), 'a Lojban sentence reads as its definition with the words in place');
-  check(await phone.getByText('This checks grammar, not meaning.').isVisible(), 'the page says it checks grammar, not meaning');
+  await soon(async () => (await jboView.locator('.meaning').first().textContent()).startsWith('mi1 [donor] gives/donates gift/present lo cukta poi xunre ku2'), 'a Lojban sentence reads as its definition with the words in place');
+  await soon(async () => await phone.getByText('This checks grammar, not meaning.').isVisible(), 'the page says it checks grammar, not meaning');
   await phone.getByRole('group', { name: 'Words' }).getByRole('button', { name: /dunda/ }).click();
-  check((await phone.getByTestId('word-card').textContent()).includes('root word'), 'tapping a word shows its dictionary entry');
+  await soon(async () => (await phone.getByTestId('word-card').textContent()).includes('root word'), 'tapping a word shows its dictionary entry');
   await shot(phone, '30-lojban-phone');
   await jbo.fill('mi klana lo zarci');
-  check((await phone.getByTestId('lojban-unknown').textContent()).includes('klama'), 'a word that isn\'t in the dictionary gets near matches');
+  await soon(async () => (await phone.getByTestId('lojban-unknown').textContent()).includes('klama'), 'a word that isn\'t in the dictionary gets near matches');
   await jbo.fill('mi citka lo plise je lo badna');
   await jboVerdict.getByText('Not grammatical yet.').waitFor();
   await phone.getByRole('button', { name: 'Use mi citka lo plise .e lo badna' }).waitFor();
@@ -300,18 +306,18 @@ section('course 1 cards (phone)', async () => {
     'fol/conditional-subproofs/r-if-e', 'fol/conditional-subproofs/affirm', 'fol/biconditional/iff-mp',
   ], scale);
   await p.getByRole('button', { name: /Start today's session/ }).click();
-  check((await p.getByTestId('card-front').textContent()) === 'Mary is not in Barcelona.', 'a symbolize card comes first');
+  await soon(async () => (await p.getByTestId('card-front').textContent()) === 'Mary is not in Barcelona.', 'a symbolize card comes first');
   await p.getByTestId('symbolize-input').click();
   await p.keyboard.type('P');
   await p.getByRole('button', { name: 'Check', exact: true }).click();
   await p.getByText(/aren't in the key|isn't in the key/).waitFor();
-  check(!(await p.getByRole('button', { name: /Good/ }).isVisible()), 'a letter outside the key is refused without counting');
+  await soon(async () => !(await p.getByRole('button', { name: /Good/ }).isVisible()), 'a letter outside the key is refused without counting');
   await p.getByTestId('symbolize-input').fill('');
   await p.getByTestId('symbolize-input').click();
   await p.keyboard.type('~B');
   await p.getByRole('button', { name: 'Check', exact: true }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a right symbolization is marked right');
-  check(!(await p.getByRole('button', { name: /Again/ }).isVisible()), 'a right answer can\'t be rated Again');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a right symbolization is marked right');
+  await soon(async () => !(await p.getByRole('button', { name: /Again/ }).isVisible()), 'a right answer can\'t be rated Again');
   await shot(p, '10-symbolize-phone');
   await rateGood(p, 1);
 
@@ -319,40 +325,40 @@ section('course 1 cards (phone)', async () => {
   await p.getByLabel('Row 1, column 1').click();
   await p.getByLabel('Row 2, column 1').click();
   await p.getByRole('button', { name: 'Check table' }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a filled-in truth table is graded');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a filled-in truth table is graded');
   await shot(p, '11-truthtable-phone');
   await rateGood(p, 2);
 
   await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'Invalid' }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Not quite'), 'a wrong validity verdict is marked wrong');
-  check((await p.locator('button.rate').count()) === 1, 'a wrong answer can only be rated Again');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Not quite'), 'a wrong validity verdict is marked wrong');
+  await soon(async () => (await p.locator('button.rate').count()) === 1, 'a wrong answer can only be rated Again');
   await shot(p, '12-validity-phone');
   await p.getByRole('button', { name: /Again/ }).click();
   await p.getByText(/^3 done/).waitFor();
 
-  check((await p.getByTestId('card-front').textContent()) === 'Which rule justifies line 4?', 'a name-the-rule card follows');
+  await soon(async () => (await p.getByTestId('card-front').textContent()) === 'Which rule justifies line 4?', 'a name-the-rule card follows');
   await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: '→E', exact: true }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'naming the rule is graded');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'naming the rule is graded');
   await rateGood(p, 4);
 
   await p.getByRole('button', { name: /^Line 3: P/ }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'tapping the wrong line of a proof is graded');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'tapping the wrong line of a proof is graded');
   await shot(p, '13-fixproof-phone');
   await rateGood(p, 5);
 
-  check((await p.getByTestId('card-front').textContent()).startsWith('Prove'), 'a proof card follows');
-  check((await p.getByLabel('Line 2 formula').inputValue()) === 'Q', 'it starts from the premises');
+  await soon(async () => (await p.getByTestId('card-front').textContent()).startsWith('Prove'), 'a proof card follows');
+  await soon(async () => (await p.getByLabel('Line 2 formula').inputValue()) === 'Q', 'it starts from the premises');
   await p.getByRole('button', { name: '+ Line' }).click();
   await p.getByLabel('Line 3 formula').fill('P');
   await p.getByLabel('Line 3 rule').fill('<->E 1, 2');
   await p.getByRole('button', { name: 'Check proof' }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a finished proof is marked right');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a finished proof is marked right');
   await shot(p, '14-proof-phone');
   await rateGood(p, 6);
   await p.getByRole('button', { name: 'End session' }).click();
   await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
   const proofCards = courseCards().filter((k) => k.kind === 'proof').length;
-  check(Number(await p.getByTestId('proofs').textContent()) === proofCards, 'solved proofs (the seeded ones and the one just written) show on the progress page');
+  await soon(async () => Number(await p.getByTestId('proofs').textContent()) === proofCards, 'solved proofs (the seeded ones and the one just written) show on the progress page');
   await shot(p, '18-progress-phone');
   await c.close();
 });
@@ -394,19 +400,19 @@ section('lessons and the course page (phone)', async () => {
   const { c, p } = await seededPhone('lesson', ['fol/proofs-intro-conjunction/'], scale);
   await p.getByRole('button', { name: /Start today's session/ }).click();
   await p.getByTestId('lesson').waitFor();
-  check(await p.getByRole('heading', { name: 'Proofs, reiteration and conjunction' }).isVisible(), 'a new deck opens with its lesson');
-  check((await p.locator('.lesson .proof-view').count()) === 1, 'the lesson shows a worked proof');
+  await soon(async () => await p.getByRole('heading', { name: 'Proofs, reiteration and conjunction' }).isVisible(), 'a new deck opens with its lesson');
+  await soon(async () => (await p.locator('.lesson .proof-view').count()) === 1, 'the lesson shows a worked proof');
   await shot(p, '15-lesson-phone');
   await p.getByRole('button', { name: 'Start practice' }).click();
-  check((await p.getByTestId('card-front').textContent()).startsWith('What is a natural deduction proof'), 'practice starts after the lesson');
+  await soon(async () => (await p.getByTestId('card-front').textContent()).startsWith('What is a natural deduction proof'), 'practice starts after the lesson');
   await p.getByRole('button', { name: 'End session' }).click();
   await p.getByRole('button', { name: /First-order logic/ }).click();
   await p.getByRole('heading', { name: 'First-order logic' }).waitFor();
-  check(await p.getByText('Natural deduction for truth-functional logic').isVisible(), 'the course page lists its units');
-  check(await p.getByText(/forall x: Calgary/).isVisible(), 'the course page credits its source');
+  await soon(async () => await p.getByText('Natural deduction for truth-functional logic').isVisible(), 'the course page lists its units');
+  await soon(async () => await p.getByText(/forall x: Calgary/).isVisible(), 'the course page credits its source');
   await shot(p, '16-course-phone');
   await p.getByRole('button', { name: 'Read the lesson: Characteristic truth tables' }).click();
-  check((await p.locator('.lesson table.truth').count()) === 5, 'a lesson can be reread from the course page, tables and all');
+  await soon(async () => (await p.locator('.lesson table.truth').count()) === 5, 'a lesson can be reread from the course page, tables and all');
   await shot(p, '17-lesson-tables-phone');
   await c.close();
 });
@@ -417,14 +423,14 @@ section('model cards, Lojban and the map (phone)', async () => {
   ], scale);
   await p.getByRole('button', { name: /Start today's session/ }).click();
   const options = p.getByRole('group', { name: 'Choices' });
-  check(!(await options.textContent()).includes('`'), 'formulas in choices are formatted, not shown with raw marks');
+  await soon(async () => !(await options.textContent()).includes('`'), 'formulas in choices are formatted, not shown with raw marks');
   await options.getByRole('button', { name: '∀x (D(x) → B(x))', exact: true }).click();
   await rateGood(p, 1);
 
   await p.getByRole('list', { name: 'The model' }).getByText(/H.*: Ann, Bo/).waitFor();
   check(true, 'an evaluate card shows its model');
   await p.getByRole('group', { name: 'Choices' }).getByRole('button', { name: 'False' }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'the truth value is graded by the model checker');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'the truth value is graded by the model checker');
   await shot(p, '25-evaluate-phone');
   await rateGood(p, 2);
 
@@ -434,17 +440,17 @@ section('model cards, Lojban and the map (phone)', async () => {
   check(true, 'a model that misses says which part fails');
   await p.getByRole('button', { name: 'R(2, 2)' }).click();
   await p.getByRole('button', { name: 'Check', exact: true }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a counter-model is accepted once it works');
-  check((await p.locator('button.rate').count()) === 2, 'after a miss it can only be rated Again or Hard');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'a counter-model is accepted once it works');
+  await soon(async () => (await p.locator('button.rate').count()) === 2, 'after a miss it can only be rated Again or Hard');
   await shot(p, '26-countermodel-phone');
   await p.getByRole('button', { name: /Hard/ }).click();
   await p.getByText(/^3 done/).waitFor();
 
-  check((await p.locator('.front .jbo').textContent()) === 'ro da poi gerku cu blabi', 'a Lojban sentence is shown as Lojban');
+  await soon(async () => (await p.locator('.front .jbo').textContent()) === 'ro da poi gerku cu blabi', 'a Lojban sentence is shown as Lojban');
   await p.getByTestId('symbolize-input').click();
   await p.keyboard.type('\\Ax (G(x) -> B(x))');
   await p.getByRole('button', { name: 'Check', exact: true }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'its translation into logic is graded');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'its translation into logic is graded');
   await shot(p, '27-lojban-phone');
   await p.getByRole('button', { name: /Good/ }).click();
   await p.getByText('4 cards reviewed').waitFor();
@@ -456,8 +462,8 @@ section('model cards, Lojban and the map (phone)', async () => {
   check(wide <= 0, 'the map fits a phone screen without sideways scrolling');
   await p.getByRole('button', { name: /^Quantifiers,/ }).click();
   const panel = p.getByTestId('map-panel');
-  check(await panel.getByText('Used by').isVisible(), 'a concept shows what uses it');
-  check((await p.locator('.graph-lines path.needs').count()) === 2, 'the lines to what it needs light up');
+  await soon(async () => await panel.getByText('Used by').isVisible(), 'a concept shows what uses it');
+  await soon(async () => (await p.locator('.graph-lines path.needs').count()) === 2, 'the lines to what it needs light up');
   await p.waitForFunction(() => {
     const node = document.querySelector('.gnode.on').getBoundingClientRect();
     return node.bottom <= document.querySelector('.map-panel').getBoundingClientRect().top;
@@ -465,14 +471,14 @@ section('model cards, Lojban and the map (phone)', async () => {
   check(true, 'the panel leaves the chosen concept in view');
   if (shots) await p.screenshot({ path: join(shots, '28-map-phone.png') });
   await panel.getByRole('button', { name: 'Multiple generality' }).click();
-  check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a link jumps to the other concept');
+  await soon(async () => await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a link jumps to the other concept');
   await panel.getByRole('button', { name: 'Read: More than one quantifier' }).click();
   await p.getByTestId('lesson').waitFor();
   await p.getByRole('button', { name: '← Map' }).click();
-  check(await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
+  await soon(async () => await panel.getByRole('heading', { name: 'Multiple generality' }).isVisible(), 'a concept opens its lesson, and Back returns to it');
   await p.getByRole('button', { name: 'All subjects' }).click();
   await p.getByRole('button', { name: /^\d+\. .*, not built yet/ }).first().click();
-  check(await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
+  await soon(async () => await panel.getByText("This course hasn't been built yet.").isVisible(), 'the subject map shows what is still to come');
   if (shots) await p.screenshot({ path: join(shots, '29-subjects-phone.png') });
   await c.close();
 });
@@ -498,14 +504,14 @@ section('Lojban cards (phone)', async () => {
   await heard(1);
   check(true, 'a new word is spoken');
   await p.getByRole('button', { name: 'Show answer' }).click();
-  check((await p.getByTestId('card-back').textContent()).startsWith('x1 goes to x2 from x3'), 'its meaning lists its places');
+  await soon(async () => (await p.getByTestId('card-back').textContent()).startsWith('x1 goes to x2 from x3'), 'its meaning lists its places');
   await shot(p, '32-word-phone');
   await rateGood(p, 1);
 
   const choices = p.getByRole('group', { name: 'Choices' });
   await choices.getByRole('button', { name: 'the giver' }).click();
   await choices.getByRole('button', { name: 'the gift' }).click();
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right'), 'places tapped in order are right');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right'), 'places tapped in order are right');
   await shot(p, '33-places-phone');
   await rateGood(p, 2);
 
@@ -515,14 +521,14 @@ section('Lojban cards (phone)', async () => {
   await p.getByText('One letter off. Try once more.').waitFor();
   await box.fill('dunda');
   await box.press('Enter');
-  check((await p.getByTestId('feedback').textContent()).startsWith('Right') && (await p.locator('button.rate').count()) === 2, 'a slip in spelling gets one more try, and then counts as Hard at best');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Right') && (await p.locator('button.rate').count()) === 2, 'a slip in spelling gets one more try, and then counts as Hard at best');
   await p.getByRole('button', { name: /Hard/ }).click();
   await p.getByText(/^3 done/).waitFor();
 
   const before = await p.evaluate(() => window.heard);
   await heard(before + 1);
   await choices.getByRole('button', { name: 'mi pinxe lo djacu' }).click();
-  check((await p.getByTestId('feedback').textContent()).includes('You picked'), 'a wrong pick by ear can be compared with the right one');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).includes('You picked'), 'a wrong pick by ear can be compared with the right one');
   await shot(p, '34-listen-phone');
   await p.getByRole('button', { name: /Again/ }).click();
   await p.getByText(/^4 done/).waitFor();
@@ -546,12 +552,12 @@ section('Lojban cards (phone)', async () => {
   const write = async (t) => { await box.fill(t); await box.press('Enter'); };
   await write('lo gerku cu pinxe lo');
   await p.getByTestId('write-problem').waitFor({ timeout: 30_000 });
-  check(await p.locator('button.rate').count() === 0, 'an ungrammatical try is explained and can be fixed');
+  await soon(async () => await p.locator('button.rate').count() === 0, 'an ungrammatical try is explained and can be fixed');
   await write('lo gerku pinxe lo djacu');
   await p.getByTestId('write-problem').getByText(/no main predicate/).waitFor();
   check(true, 'a missing cu is explained, not counted as right');
   await write('lo gerku cu pinxe lo tcati');
-  check((await p.getByTestId('feedback').textContent()).startsWith('Grammatical, but'), 'a sentence that says something else isn\'t counted as right');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).startsWith('Grammatical, but'), 'a sentence that says something else isn\'t counted as right');
   await shot(p, '36-write-phone');
   await p.getByRole('button', { name: /Again/ }).click();
   await p.getByText(/^6 done/).waitFor();
@@ -570,7 +576,7 @@ section('Lojban cards (phone)', async () => {
   await p.getByRole('button', { name: 'Next sentence' }).click();
   check(true, 'speaking practice walks through studied sentences');
   await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Progress' }).click();
-  check(Number(await p.getByTestId('words').textContent()) > 100, 'progress counts the Lojban words studied');
+  await soon(async () => Number(await p.getByTestId('words').textContent()) > 100, 'progress counts the Lojban words studied');
   await c.setOffline(true);
   await p.reload();
   await p.getByRole('button', { name: /^Lojban/ }).click();
@@ -595,11 +601,11 @@ section('practice (phone)', async () => {
   await p.getByRole('button', { name: /^Start today's session/ }).click();
   const front = p.getByTestId('card-front');
   await front.waitFor();
-  check((await front.textContent()).includes('ma sipna') && !(await p.locator('.card').textContent()).includes('The dog'), 'a «think» card shows a picture and a Lojban question, and no English');
+  await soon(async () => (await front.textContent()).includes('ma sipna') && !(await p.locator('.card').textContent()).includes('The dog'), 'a «think» card shows a picture and a Lojban question, and no English');
   await p.getByTestId('jbo-input').fill("lo gerku");
   await p.getByTestId('jbo-input').press('Enter');
   await p.getByTestId('feedback').getByText('Right.').waitFor();
-  check((await p.getByTestId('feedback').textContent()).includes('The dog is asleep.'), 'a short answer to the question counts, and then the English shows');
+  await soon(async () => (await p.getByTestId('feedback').textContent()).includes('The dog is asleep.'), 'a short answer to the question counts, and then the English shows');
   await shot(p, '40-think-card-phone');
   await p.getByRole('button', { name: /Good/ }).click();
   await p.getByRole('button', { name: 'Back to Today' }).first().click();
@@ -635,7 +641,7 @@ section('practice (phone)', async () => {
   await p.getByTestId('drill-question').getByText(/^Place \d of/).waitFor();
   await p.getByRole('button', { name: 'Stop' }).click();
   await home();
-  check((await p.getByText(/reviews recorded/).textContent()) === before, 'drills run, give a result, and add no review');
+  await soon(async () => (await p.getByText(/reviews recorded/).textContent()) === before, 'drills run, give a result, and add no review');
 
   // A reading: tap a word, listen first, English on request, the questions.
   await p.getByRole('button', { name: /^Lojban/ }).click();
@@ -646,13 +652,13 @@ section('practice (phone)', async () => {
   const third = p.getByTestId('reading-line').nth(2);
   await third.getByRole('button', { name: 'barda', exact: true }).click();
   await third.getByTestId('word-card').waitFor();
-  check((await third.getByTestId('word-card').textContent()).includes('x1 is big'), 'tapping a word in a reading shows its dictionary entry');
-  check(!(await third.textContent()).includes('The dog is big'), 'the English stays hidden until asked for');
+  await soon(async () => (await third.getByTestId('word-card').textContent()).includes('x1 is big'), 'tapping a word in a reading shows its dictionary entry');
+  await soon(async () => !(await third.textContent()).includes('The dog is big'), 'the English stays hidden until asked for');
   await third.getByRole('button', { name: 'English' }).click();
   await third.getByText('The dog is big and red.').waitFor();
   await shot(p, '45-reading-phone');
   await p.getByRole('button', { name: 'Listen first' }).click();
-  check(!(await third.textContent()).includes('lo gerku cu barda'), 'listen first hides the text');
+  await soon(async () => !(await third.textContent()).includes('lo gerku cu barda'), 'listen first hides the text');
   await p.getByRole('button', { name: 'Show the text' }).click();
   await p.getByRole('button', { name: 'a friend' }).click();
   await p.getByRole('button', { name: "the dog's bread" }).click();
@@ -674,7 +680,7 @@ section('practice (phone)', async () => {
   await p.getByTestId('line-bad').getByText(/Don’t learn from this line/).waitFor();
   await p.getByRole('button', { name: /Copy a note asking Claude to fix it/ }).click();
   await p.getByText(/A note about the rejected lines/).waitFor();
-  check((await p.evaluate(() => navigator.clipboard.readText())).includes('J: mi nelci lo'), 'a pasted answer is checked line by line, with a note to send back about the bad one');
+  await soon(async () => (await p.evaluate(() => navigator.clipboard.readText())).includes('J: mi nelci lo'), 'a pasted answer is checked line by line, with a note to send back about the bad one');
   await p.getByTestId('bridge-lines').scrollIntoViewIfNeeded();
   await shot(p, '47-claude-answer-phone');
   await p.getByTestId('lojban-input').fill('mi nelci lo mlatu');
@@ -723,8 +729,8 @@ section('Prolog (phone)', async () => {
   await question.fill('parent(Who, fay).');
   await question.press('Enter');
   await p.getByTestId('feedback').getByText('Right.').waitFor();
-  check((await p.getByTestId('reply').textContent()).includes('Who = eve'), 'a question is right when its answers match, whatever its variables are called');
-  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'after a wrong try it doesn’t count as easy');
+  await soon(async () => (await p.getByTestId('reply').textContent()).includes('Who = eve'), 'a question is right when its answers match, whatever its variables are called');
+  await soon(async () => !(await p.getByRole('button', { name: /Easy/ }).count()), 'after a wrong try it doesn’t count as easy');
   await p.getByRole('button', { name: /Good|Hard/ }).first().click();
   await p.getByText(/^1 done/).waitFor();
 
@@ -741,7 +747,7 @@ section('Prolog (phone)', async () => {
   await program.pressSequentially('child(C, P)');
   await p.getByRole('toolbar', { name: 'Signs for your program' }).getByRole('button', { name: ':-' }).click();
   await program.pressSequentially('parent(P, C).');
-  check((await program.inputValue()) === 'child(C, P) :- parent(P, C).', 'the row of signs types into the program');
+  await soon(async () => (await program.inputValue()) === 'child(C, P) :- parent(P, C).', 'the row of signs types into the program');
   await p.getByRole('button', { name: 'Run the tests' }).click();
   await p.getByTestId('feedback').getByText('Every test passes.').waitFor();
   check(true, 'a program is run on its tests in the real Prolog');
@@ -765,10 +771,10 @@ section('Prolog (phone)', async () => {
   await question.fill('n(X)');
   await question.press('Enter');
   await reply.getByText('X = 5').waitFor();
-  check(!(await reply.textContent()).includes('X = 6'), 'answers come a few at a time');
+  await soon(async () => !(await reply.textContent()).includes('X = 6'), 'answers come a few at a time');
   await reply.getByRole('button', { name: 'More answers' }).click();
   await reply.getByText('X = 7').waitFor();
-  check(!(await reply.getByRole('button', { name: 'More answers' }).count()), 'and end when there are no more');
+  await soon(async () => !(await reply.getByRole('button', { name: 'More answers' }).count()), 'and end when there are no more');
   await question.fill('hi, assertz(seen(it))');
   await question.press('Enter');
   await reply.getByText('Hello, world!').waitFor();
@@ -789,10 +795,10 @@ section('Prolog (phone)', async () => {
   await today();
   await p.getByRole('button', { name: /^Prolog/ }).click();
   await p.getByRole('button', { name: 'Read the lesson: Rules: if', exact: true }).click();
-  check((await p.evaluate(() => window.scrollY)) === 0, 'a lesson opens at its top');
+  await soon(async () => (await p.evaluate(() => window.scrollY)) === 0, 'a lesson opens at its top');
   await shot(p, '48-prolog-lesson-phone');
   await p.getByRole('button', { name: 'Try it' }).first().click();
-  check((await program.inputValue()).includes('grandparent(X, Z) :-') && (await question.inputValue()) === 'grandparent(ann, Who)', '"Try it" opens a lesson’s example');
+  await soon(async () => (await program.inputValue()).includes('grandparent(X, Z) :-') && (await question.inputValue()) === 'grandparent(ann, Who)', '"Try it" opens a lesson’s example');
   await question.fill('grandparent(X, dan)');
   await question.press('Enter');
   await reply.getByText('X = ann').waitFor();
@@ -842,10 +848,10 @@ section('Python (phone)', async () => {
   await program.pressSequentially('def cube(n):');
   await program.press('Enter');
   await program.pressSequentially('return n ** 3');
-  check((await program.inputValue()) === 'def cube(n):\n    return n ** 3', 'the editor indents after a colon');
+  await soon(async () => (await program.inputValue()) === 'def cube(n):\n    return n ** 3', 'the editor indents after a colon');
   await tests.click();
   await feedback.getByText('Every test passes.').waitFor();
-  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'a program is run on its tests in the real Python');
+  await soon(async () => !(await p.getByRole('button', { name: /Easy/ }).count()), 'a program is run on its tests in the real Python');
   await next(3);
 
   // Shuffled lines: wrong order, then right.
@@ -878,7 +884,7 @@ section('Python (phone)', async () => {
     await p.getByRole('tab', { name: 'Python' }).click();
   };
   await lab();
-  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'every Lab tab fits the width of a phone');
+  await soon(async () => await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'every Lab tab fits the width of a phone');
   const run = p.getByRole('button', { name: 'Run', exact: true });
   const reply = p.getByTestId('reply');
   const line = p.getByTestId('question-input');
@@ -896,7 +902,7 @@ section('Python (phone)', async () => {
   await reply.getByText('1866 lines').waitFor();
   await p.getByText('words.tsv').first().click();
   const [saved] = await Promise.all([p.waitForEvent('download'), p.getByRole('button', { name: 'Save a copy' }).click()]);
-  check(saved.suggestedFilename() === 'words.tsv' && readFileSync(await saved.path(), 'utf8').split('\n').length === 1867, 'the word list is in the Lab, and can be saved');
+  await soon(async () => saved.suggestedFilename() === 'words.tsv' && readFileSync(await saved.path(), 'utf8').split('\n').length === 1867, 'the word list is in the Lab, and can be saved');
   await program.fill('n = 0\nwhile True:\n    n += 1');
   await run.click();
   await reply.getByText(/went on without end/).waitFor({ timeout: 30_000 });
@@ -1103,7 +1109,7 @@ section('SQL (phone)', async () => {
   await sql.fill("SELECT lesson, rating FROM review JOIN card ON card.id = review.card WHERE card.id = 'sql/null/and-false'");
   await p.getByRole('button', { name: 'Run', exact: true }).click();
   await p.getByRole('cell', { name: 'When it isn’t known' }).waitFor({ timeout: 30_000 });
-  check((await p.getByRole('row').filter({ hasText: 'When it isn’t known' }).getByRole('cell').last().textContent()) === '1', 'the Lab can ask about your own reviews, offline');
+  await soon(async () => (await p.getByRole('row').filter({ hasText: 'When it isn’t known' }).getByRole('cell').last().textContent()) === '1', 'the Lab can ask about your own reviews, offline');
   await sql.fill('DELETE FROM review;\nSELECT count(*) AS left FROM review');
   await p.getByRole('button', { name: 'Run', exact: true }).click();
   await p.getByRole('cell', { name: '0', exact: true }).waitFor();
@@ -1111,7 +1117,7 @@ section('SQL (phone)', async () => {
   await p.getByRole('button', { name: 'Run', exact: true }).click();
   await p.getByRole('cell', { name: 'First-order logic' }).waitFor();
   await shot(p, '88-sql-lab-phone');
-  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'deleting in the Lab touches only a copy, and it fits a phone');
+  await soon(async () => await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'deleting in the Lab touches only a copy, and it fits a phone');
   await c.close();
 });
 
@@ -1213,7 +1219,7 @@ section('Computers (phone)', async () => {
     await second.getByRole('textbox', { name: 'ins, an instruction' }).fill(s);
     if (i < 2) await second.getByRole('button', { name: 'Tick' }).click();
   }
-  check((await second.getByTestId('chip-outs').textContent()) === 'result 12', 'a processor in a lesson does the instructions typed into it');
+  await soon(async () => (await second.getByTestId('chip-outs').textContent()) === 'result 12', 'a processor in a lesson does the instructions typed into it');
   await shot(p, '94-computers-lesson-phone');
 
   await c.setOffline(true);
@@ -1224,17 +1230,17 @@ section('Computers (phone)', async () => {
   await p.getByRole('button', { name: 'Run', exact: true }).click();
   await p.getByRole('button', { name: 'Run it on the gates too' }).click({ timeout: 30_000 });
   await p.getByTestId('on-gates').waitFor();
-  check(/same/.test(await p.getByTestId('on-gates').textContent()), 'the gates give the same answer as the emulator, offline');
+  await soon(async () => /same/.test(await p.getByTestId('on-gates').textContent()), 'the gates give the same answer as the emulator, offline');
   await p.getByTestId('program-pick').selectOption('Catch');
   await p.getByRole('button', { name: 'Run', exact: true }).click();
   await p.getByTestId('twig-text').waitFor({ timeout: 30_000 });
   await shot(p, '95-computer-lab-phone');
-  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the game runs, and it fits a phone');
+  await soon(async () => await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the game runs, and it fits a phone');
   await p.getByRole('tab', { name: 'Chips' }).click();
   await p.getByTestId('chip-pick').selectOption('Alu');
   await p.getByRole('textbox', { name: /^x, a number/ }).fill('100');
   await p.getByRole('textbox', { name: /^y, a number/ }).fill('-30');
-  check((await p.getByTestId('chip-outs').textContent()) === 'out 70', 'chips from the course can be tried in the Lab');
+  await soon(async () => (await p.getByTestId('chip-outs').textContent()) === 'out 70', 'chips from the course can be tried in the Lab');
   await shot(p, '96-chip-lab-phone');
   await c.close();
 });
@@ -1317,7 +1323,7 @@ section('JavaScript (phone)', async () => {
 
   // Logic signs come first among the keys; the capstone runs on all its proofs.
   await p.getByRole('toolbar').getByRole('button', { name: '¬', exact: true }).click();
-  check(/¬/.test(await program.inputValue()), 'signs that are on no keyboard have keys');
+  await soon(async () => /¬/.test(await program.inputValue()), 'signs that are on no keyboard have keys');
   await program.fill(cardOf('formula-pieces/pieces').solution.join('\n'));
   await press('Run the tests');
   await right();
@@ -1359,7 +1365,7 @@ section('JavaScript (phone)', async () => {
   await p.frameLocator('[data-testid=page-view] iframe').first().getByRole('button', { name: 'Press me' }).click();
   await p.frameLocator('[data-testid=page-view] iframe').first().getByText('Pressed 1 times.').waitFor();
   await shot(p, '102-page-lab-phone');
-  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a page can be made in the Lab, and it fits a phone');
+  await soon(async () => await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'a page can be made in the Lab, and it fits a phone');
   await c.close();
 });
 
@@ -1384,7 +1390,7 @@ section('Automata (phone)', async () => {
   for (const w of ['100', '10']) await press(w);
   await press('Check 2 words');
   await feedback.getByText('Not quite.').waitFor();
-  check(/0110/.test(await feedback.textContent()), 'the words of a language are picked, and a missing one is shown');
+  await soon(async () => /0110/.test(await feedback.textContent()), 'the words of a language are picked, and a missing one is shown');
   await shot(p, '103-belongs-phone');
   await again();
 
@@ -1404,7 +1410,7 @@ section('Automata (phone)', async () => {
   await p.getByTestId('slip').waitFor();
   await lang.fill('start S\naccept yes\nS a -> A\nA b -> yes');
   await press('Check');
-  check(/aba/.test(await problem.textContent()), 'a wrong machine is shown the shortest word it gets wrong');
+  await soon(async () => /aba/.test(await problem.textContent()), 'a wrong machine is shown the shortest word it gets wrong');
   await shot(p, '105-machine-wrong-phone');
   await press('Try a word');
   await word.fill('aba');
@@ -1460,7 +1466,7 @@ section('Automata (phone)', async () => {
   for (let i = 0; i < 5; i++) await press('Undo');
   await rule('S', '(', 'S', '(', '(');
   await right();
-  check((await feedback.getByTestId('tree').count()) === 2, 'a word is derived in two ways, and both trees are drawn');
+  await soon(async () => (await feedback.getByTestId('tree').count()) === 2, 'a word is derived in two ways, and both trees are drawn');
   await shot(p, '108-two-trees-phone');
   await next();
 
@@ -1491,7 +1497,7 @@ section('Automata (phone)', async () => {
   const live = p.getByTestId('live-lang').first();
   await live.getByRole('button', { name: 'Step', exact: true }).click();
   await live.getByRole('button', { name: 'To the end' }).click();
-  check(/1100/.test(await live.getByTestId('lang-says').textContent()), 'a Turing machine in a lesson adds one');
+  await soon(async () => /1100/.test(await live.getByTestId('lang-says').textContent()), 'a Turing machine in a lesson adds one');
   await shot(p, '110-automata-lesson-phone');
   await live.getByRole('button', { name: 'Change it' }).click();
   await live.getByTestId('lang-input').fill('start right\naccept right');
@@ -1508,12 +1514,12 @@ section('Automata (phone)', async () => {
   await p.getByRole('tab', { name: 'Machines' }).click();
   await p.getByRole('tab', { name: 'Expression', exact: true }).click();
   await press('The smallest machine');
-  check(((await lang.inputValue()).match(/->/g) ?? []).length === 8, 'an expression is turned into its smallest machine');
+  await soon(async () => ((await lang.inputValue()).match(/->/g) ?? []).length === 8, 'an expression is turned into its smallest machine');
   await press('Compare it with another');
   await p.getByRole('textbox', { name: 'The other one' }).fill('(a|b)*ab');
-  check(/differ/.test(await p.getByTestId('compared').textContent()), 'two languages are compared');
+  await soon(async () => /differ/.test(await p.getByTestId('compared').textContent()), 'two languages are compared');
   await p.getByRole('textbox', { name: 'The other one' }).fill('(a|b)*abb');
-  check(/exactly the same/.test(await p.getByTestId('compared').textContent()), 'and are proved to be the same');
+  await soon(async () => /exactly the same/.test(await p.getByTestId('compared').textContent()), 'and are proved to be the same');
   await shot(p, '111-machine-lab-phone');
   await p.getByRole('tab', { name: 'Rules in order' }).click();
   await press('Open camxes’s grammar');
@@ -1522,7 +1528,7 @@ section('Automata (phone)', async () => {
   await word.fill('mi nelci lo lo');
   await p.getByTestId('lang-says').getByText(/It fits only|It doesn’t fit/).waitFor({ timeout: 30_000 });
   await shot(p, '112-camxes-lab-phone');
-  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'all of camxes runs in the Lab from its own text, and it fits a phone');
+  await soon(async () => await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'all of camxes runs in the Lab from its own text, and it fits a phone');
   await c.close();
 });
 
@@ -2198,7 +2204,7 @@ section('Metalogic (phone)', async () => {
   await set.fill('{7, 5, 3, 1, 1}');
   await press('Check');
   await right();
-  check((await p.locator('button.rate').count()) > 2, 'a set is right in any order, and a slip in writing isn’t a miss');
+  await soon(async () => (await p.locator('button.rate').count()) > 2, 'a set is right in any order, and a slip in writing isn’t a miss');
   await next();
 
   await p.getByTestId('set-A').fill('{{1}}');
@@ -2291,13 +2297,13 @@ section('Metalogic (phone)', async () => {
   await p.getByRole('button', { name: /^Metalogic/ }).click();
   await press('Read the lesson: Talking about numbers');
   const about = p.getByTestId('about').last();
-  check(/True of 2, 3, 5, 7, 11/.test(await about.getByTestId('number-strip').getAttribute('aria-label')), 'a lesson shows which numbers are prime by a formula');
+  await soon(async () => /True of 2, 3, 5, 7, 11/.test(await about.getByTestId('number-strip').getAttribute('aria-label')), 'a lesson shows which numbers are prime by a formula');
   await shot(p, '119-metalogic-lesson-phone');
   await p.reload();
   await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
   await p.getByRole('tab', { name: 'Metalogic' }).click();
   await p.getByTestId('set-said').nth(3).waitFor();
-  check((await p.getByTestId('set-said').count()) >= 4, 'the Lab works out sets');
+  await soon(async () => (await p.getByTestId('set-said').count()) >= 4, 'the Lab works out sets');
   await p.getByRole('tab', { name: 'Numbers', exact: true }).click();
   await p.getByTestId('number-strip').first().waitFor();
   await shot(p, '120-numbers-lab-phone');
@@ -2308,7 +2314,7 @@ section('Metalogic (phone)', async () => {
   await press('Look for a proof');
   await p.getByTestId('prover').getByText(/It doesn’t follow/).waitFor();
   await shot(p, '121-prover-lab-phone');
-  check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the prover answers both ways, and it fits a phone');
+  await soon(async () => await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the prover answers both ways, and it fits a phone');
   await c.close();
 });
 
@@ -2333,14 +2339,14 @@ section('Probability (phone)', async () => {
   await p.getByText(/That comes to .*8\.7%/).waitFor();
   await checkIt();
   await feedback.getByText('Right.').waitFor();
-  check(/8\.7%/.test(await p.getByTestId('answer-number').textContent()), 'a chance can be answered with a sum, and unreadable input isn’t marked wrong');
+  await soon(async () => /8\.7%/.test(await p.getByTestId('answer-number').textContent()), 'a chance can be answered with a sum, and unreadable input isn’t marked wrong');
   await shot(p, '58-chance-phone');
   await next(1);
 
   // Does learning about one thing tell you about another?
   await p.getByRole('button', { name: 'No, it can’t' }).click();
   await feedback.getByText('Right.').waitFor();
-  check((await feedback.getByText(/is blocked/).count()) === 2, 'an independence question shows each path and what blocks it');
+  await soon(async () => (await feedback.getByText(/is blocked/).count()) === 2, 'an independence question shows each path and what blocks it');
   await shot(p, '59-independent-phone');
   await next(2);
 
@@ -2360,7 +2366,7 @@ section('Probability (phone)', async () => {
   await chances('wilts', ['0.9', '0.5', '0.4', '0.05']);
   await checkIt();
   await feedback.getByText('That’s the network.').waitFor();
-  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'a network is built and checked, table by table');
+  await soon(async () => !(await p.getByRole('button', { name: /Easy/ }).count()), 'a network is built and checked, table by table');
   await next(3);
 
   // Chances for the rows of a truth table.
@@ -2407,7 +2413,7 @@ section('Probability (phone)', async () => {
   const first = await answer.textContent();
   await p.getByTestId('net-question').fill('rain | wet, sprinkler');
   await p.waitForFunction((t) => document.querySelector('[data-testid=net-answer]')?.textContent !== t, first);
-  check(Number(/([\d.]+)%/.exec(await answer.textContent())[1]) < Number(/([\d.]+)%/.exec(first)[1]), 'the Lab’s network answers questions, and explaining away shows');
+  await soon(async () => Number(/([\d.]+)%/.exec(await answer.textContent())[1]) < Number(/([\d.]+)%/.exec(first)[1]), 'the Lab’s network answers questions, and explaining away shows');
   await p.getByText('How much each number matters').click();
   await fits('the network tool');
   await shot(p, '64-network-lab-phone');
@@ -2418,7 +2424,7 @@ section('Probability (phone)', async () => {
   check(JSON.stringify(saved).includes('About my lawn.') && JSON.stringify(saved).includes('thing4'), 'a network can be saved to a file');
   await p.reload();
   await lab('Network');
-  check((await p.getByTestId('net-notes').inputValue()) === 'About my lawn.', 'and it’s still there after a reload');
+  await soon(async () => (await p.getByTestId('net-notes').inputValue()) === 'About my lawn.', 'and it’s still there after a reload');
   const exact = /([\d.]+)%/.exec(await answer.textContent())[1];
   const run = p.getByRole('button', { name: 'Run', exact: true });
   for (const lang of ['ProbLog', 'WebPPL']) {
@@ -2438,7 +2444,7 @@ section('Probability (phone)', async () => {
   await p.getByRole('button', { name: /^Probability/ }).click();
   await p.getByRole('button', { name: 'Read the lesson: Telling it what you saw', exact: true }).click();
   await p.getByTestId('lesson').getByTestId('chance-bars').first().waitFor();
-  check(await p.getByText(/67\.8%/).isVisible(), 'a lesson shows a program with the chances it gives');
+  await soon(async () => await p.getByText(/67\.8%/).isVisible(), 'a lesson shows a program with the chances it gives');
   await shot(p, '66-problog-lesson-phone');
 
   await c.setOffline(true);
@@ -2466,7 +2472,7 @@ section('Lojprob (phone)', async () => {
   await p.getByTestId('jbo-input').fill("ba carvi mu cu'o'o lo nu lo tsani");
   await checkIt();
   await p.getByTestId('write-problem').waitFor({ timeout: 30_000 });
-  check(!(await feedback.count()), 'a Lojprob sentence that isn’t grammatical can be mended');
+  await soon(async () => !(await feedback.count()), 'a Lojprob sentence that isn’t grammatical can be mended');
   await p.getByTestId('jbo-input').fill("lo nu ba carvi cu mu cu'o'o lo nu lo tsani cu grusi");
   await checkIt();
   await feedback.getByText('Right.').waitFor();
@@ -2486,7 +2492,7 @@ section('Lojprob (phone)', async () => {
   await input.fill(story('ze', 'mu'));
   await checkIt();
   await feedback.getByText('Right.').waitFor();
-  check(!(await p.getByRole('button', { name: /Easy/ }).count()), 'the right passage is right, after a slip');
+  await soon(async () => !(await p.getByRole('button', { name: /Easy/ }).count()), 'the right passage is right, after a slip');
   await next(2);
 
   // The capstone: your own story, which needs three clues.
@@ -2514,7 +2520,7 @@ section('Lojprob (phone)', async () => {
   await p.getByTestId('lojprob-claims').getByText(/\+3 dB, 2 to 1 \(67%\)/).waitFor({ timeout: 30_000 });
   await p.getByTestId('lojban-input').fill("la .bob. ba klama ci la'a'o");
   await p.getByTestId('lojprob-trap').waitFor();
-  check(/covers only the word before it/.test(await p.getByTestId('lojprob-trap').textContent()), 'the Lab reads Lojprob’s claims and finds a trap');
+  await soon(async () => /covers only the word before it/.test(await p.getByTestId('lojprob-trap').textContent()), 'the Lab reads Lojprob’s claims and finds a trap');
   await fits('the Lojprob side of the Lab');
   await shot(p, '75-lojprob-lab-phone');
 
@@ -2551,7 +2557,7 @@ section('How sure are you? (phone)', async () => {
   await before.getByRole('button', { name: '70%' }).click();
   await p.getByRole('button', { name: /Again/ }).click();
   await p.getByText(/^2 done/).waitFor();
-  check((await before.count()) === 0, 'a review asks how sure you are, and not twice about one card');
+  await soon(async () => (await before.count()) === 0, 'a review asks how sure you are, and not twice about one card');
   await p.getByRole('button', { name: 'End session' }).click();
 
   // Five claims, one of them reported.
@@ -2565,24 +2571,24 @@ section('How sure are you? (phone)', async () => {
     const answer = p.getByTestId('sure-answer');
     await answer.waitFor();
     if (i === 0) {
-      check(/^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(await answer.getByRole('link').first().getAttribute('href')), 'an answer links to its source');
+      await soon(async () => /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/.test(await answer.getByRole('link').first().getAttribute('href')), 'an answer links to its source');
       await answer.getByRole('button', { name: 'This is wrong' }).first().click();
       await answer.getByText(/Taken out/).waitFor();
     }
     if (i === 1) await shot(p, '69-claim-answer-phone');
     await p.getByRole('button', { name: /Next|Finish/ }).click();
   }
-  check(/Brier score 0\.\d{3}/.test(await p.getByTestId('round-result').textContent()), 'a round of claims ends with its Brier score');
+  await soon(async () => /Brier score 0\.\d{3}/.test(await p.getByTestId('round-result').textContent()), 'a round of claims ends with its Brier score');
   await p.getByRole('button', { name: 'See your chart' }).click();
   const answers = await p.getByTestId('answers').textContent();
   check(Number(answers) >= 2 && Number(answers) <= 6, `the chart counts claims and review cards, without the reported one (${answers})`);
-  check(await p.getByTestId('calibration').isVisible(), 'the calibration chart is drawn');
+  await soon(async () => await p.getByTestId('calibration').isVisible(), 'the calibration chart is drawn');
 
   // Ranges.
   await p.getByRole('button', { name: 'Three ranges' }).click();
   await p.getByLabel('From').fill('9');
   await p.getByLabel('to', { exact: true }).fill('3');
-  check(await p.getByRole('button', { name: 'That’s my range' }).isDisabled(), 'a range the wrong way round isn’t accepted');
+  await soon(async () => await p.getByRole('button', { name: 'That’s my range' }).isDisabled(), 'a range the wrong way round isn’t accepted');
   for (let i = 0; i < 3; i++) {
     await p.getByText(`${i + 1} of 3.`).waitFor();
     await p.getByLabel('From').fill(i === 2 ? '0.1' : '0');
@@ -2593,7 +2599,7 @@ section('How sure are you? (phone)', async () => {
     await p.getByRole('button', { name: /Next|Finish/ }).click();
   }
   await p.getByRole('button', { name: 'See your chart' }).click();
-  check((await p.getByTestId('ranges-held').textContent()).includes('2 of 3'), 'ranges are counted');
+  await soon(async () => (await p.getByTestId('ranges-held').textContent()).includes('2 of 3'), 'ranges are counted');
 
   // A forecast, and its day.
   await nav('Today');
@@ -2607,7 +2613,7 @@ section('How sure are you? (phone)', async () => {
   await p.getByTestId('open-forecasts').getByText(/a hundred claims/).waitFor();
   await fits('the forecast journal');
   await shot(p, '71-forecasts-phone');
-  check((await p.getByTestId('due-forecasts').count()) === 0, 'a forecast waits for its day');
+  await soon(async () => (await p.getByTestId('due-forecasts').count()) === 0, 'a forecast waits for its day');
   await p.clock.setFixedTime(inDays(3));
   await c.setOffline(true);
   await p.reload();
@@ -2619,7 +2625,7 @@ section('How sure are you? (phone)', async () => {
   await nav('Today');
   await p.getByRole('button', { name: 'Weigh some claims' }).click();
   await p.getByRole('button', { name: 'Forecasts', exact: true }).click();
-  check((await p.getByTestId('answers').textContent()) === '1', 'a settled forecast joins the chart');
+  await soon(async () => (await p.getByTestId('answers').textContent()) === '1', 'a settled forecast joins the chart');
   await p.getByRole('button', { name: 'Five claims' }).click();
   await question.waitFor();
   check(true, 'claims work offline');
@@ -2667,7 +2673,7 @@ section('nano, and skipping a unit (phone)', async () => {
   await p.keyboard.type('milk\neggs');
   await ctrl('o');
   await p.locator('.xterm-rows').getByText('Write to File: shopping.txt').waitFor();
-  check((await p.locator('.xterm-rows > div').first().textContent()).includes('GNU nano'), 'nano draws to fit the screen');
+  await soon(async () => (await p.locator('.xterm-rows > div').first().textContent()).includes('GNU nano'), 'nano draws to fit the screen');
   const size = () => p.evaluate(() => [document.querySelectorAll('.xterm-rows > div').length, document.querySelector('.xterm-screen').style.width].join());
   const before = await size();
   for (const height of [700, 780, 844]) await p.setViewportSize({ width: 390, height });
@@ -2675,7 +2681,7 @@ section('nano, and skipping a unit (phone)', async () => {
   await p.waitForFunction((was) => document.querySelector('.xterm-screen').style.width !== was, before.split(',')[1]);
   await p.setViewportSize({ width: 390, height: 844 });
   await p.waitForFunction((was) => document.querySelector('.xterm-screen').style.width === was, before.split(',')[1]);
-  check((await size()) === before, 'the terminal follows a turned phone and keeps its height');
+  await soon(async () => (await size()) === before, 'the terminal follows a turned phone and keeps its height');
   // Linux has to know the new width before the next key: nano draws only at a key, for the width it knows then.
   await p.locator('.sandbox-term[data-told]').waitFor();
   // Not a full-page shot: that resizes the page for a moment, and nano would be redrawing when Enter comes.
@@ -2706,11 +2712,11 @@ section('nano, and skipping a unit (phone)', async () => {
   await p.getByText('Unit 4: Linux on your laptop (skipped)').waitFor();
   check(true, 'passing the check skips the unit');
   await p.reload();
-  check((await p.getByTestId('new-count').textContent()) === '0', 'its cards are no longer offered, also after a reload');
+  await soon(async () => (await p.getByTestId('new-count').textContent()) === '0', 'its cards are no longer offered, also after a reload');
   await p.getByRole('button', { name: /^Computer skills/ }).click();
   await p.getByRole('button', { name: 'Study this unit after all' }).click();
   await p.getByRole('button', { name: '← Today' }).click();
-  check(Number(await p.getByTestId('new-count').textContent()) > 0, 'and it can be brought back');
+  await soon(async () => Number(await p.getByTestId('new-count').textContent()) > 0, 'and it can be brought back');
   await c.close();
 });
 
