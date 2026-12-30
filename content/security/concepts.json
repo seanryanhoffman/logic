@@ -1,0 +1,625 @@
+[
+ {
+  "id": "security/what-for",
+  "title": "Threat model",
+  "summary": "What’s to be protected, from whom, and what may it cost: without the answers, “secure” means nothing.",
+  "decks": [
+   "what-for"
+  ],
+  "needs": [
+   "networking/hostile",
+   "skills/password"
+  ]
+ },
+ {
+  "id": "security/trust",
+  "title": "Trust boundaries",
+  "summary": "Whatever crosses from outside to inside has to be checked, on the inside. Everything you trust can hurt you.",
+  "decks": [
+   "trust"
+  ],
+  "needs": [
+   "security/what-for",
+   "os/from-outside"
+  ]
+ },
+ {
+  "id": "security/attack-trees",
+  "title": "Attack trees",
+  "summary": "The goal at the top, the ways to it below: the cheapest way is what your security is worth.",
+  "decks": [
+   "attack-trees"
+  ],
+  "needs": [
+   "security/what-for",
+   "algorithms/trees"
+  ]
+ },
+ {
+  "id": "security/old-rules",
+  "title": "Design principles",
+  "summary": "Few parts, closed unless opened, checked every time, no secret design, only the power that’s needed, and usable.",
+  "decks": [
+   "old-rules"
+  ],
+  "needs": [
+   "security/attack-trees",
+   "security/trust",
+   "networking/shared-secret"
+  ]
+ },
+ {
+  "id": "security/whats-allowed",
+  "title": "The law, and telling somebody",
+  "summary": "Only what belongs to you, or with permission in writing. Whoever finds a hole tells the owner first.",
+  "decks": [
+   "whats-allowed"
+  ],
+  "needs": [
+   "security/what-for"
+  ]
+ },
+ {
+  "id": "security/stack-again",
+  "title": "The stack",
+  "summary": "Local variables sit side by side in memory, and under them is the note that says where the function came from.",
+  "decks": [
+   "stack-again"
+  ],
+  "needs": [
+   "security/trust",
+   "os/the-stack",
+   "os/text-bytes"
+  ]
+ },
+ {
+  "id": "security/next-door",
+  "title": "Overwriting a neighbour",
+  "summary": "A text that’s too long doesn’t stop at the edge; it changes the variable beside it.",
+  "decks": [
+   "next-door"
+  ],
+  "needs": [
+   "security/stack-again"
+  ]
+ },
+ {
+  "id": "security/return-to",
+  "title": "Overwriting the return",
+  "summary": "A long enough text reaches the return note; the program then jumps wherever that note now points.",
+  "decks": [
+   "return-to"
+  ],
+  "needs": [
+   "security/next-door"
+  ]
+ },
+ {
+  "id": "security/wrap-round",
+  "title": "Integer overflow",
+  "summary": "A number has only so many bits; go past the top and it rolls to the bottom, and a length check can be fooled.",
+  "decks": [
+   "wrap-round"
+  ],
+  "needs": [
+   "security/return-to",
+   "os/sizes"
+  ]
+ },
+ {
+  "id": "security/guards",
+  "title": "Stack canaries and more",
+  "summary": "A secret value in front of the return, memory that can’t run as code, and addresses that move each time.",
+  "decks": [
+   "guards"
+  ],
+  "needs": [
+   "security/return-to"
+  ]
+ },
+ {
+  "id": "security/no-overflow",
+  "title": "Memory-safe languages",
+  "summary": "Check every access against the size, or let a compiler prove it: then an overflow is caught or impossible.",
+  "decks": [
+   "no-overflow"
+  ],
+  "needs": [
+   "security/guards",
+   "security/old-rules"
+  ]
+ },
+ {
+  "id": "security/run-as",
+  "title": "setuid",
+  "summary": "A program marked setuid runs with its owner’s power, not yours — handy, and a favourite way up for an attacker.",
+  "decks": [
+   "run-as"
+  ],
+  "needs": [
+   "security/old-rules",
+   "os/who-may"
+  ]
+ },
+ {
+  "id": "security/wrong-name",
+  "title": "PATH hijacking",
+  "summary": "A program that calls another by its bare name runs whatever your PATH finds first — and you choose PATH.",
+  "decks": [
+   "wrong-name"
+  ],
+  "needs": [
+   "security/run-as",
+   "os/shell-run",
+   "skills/path"
+  ]
+ },
+ {
+  "id": "security/become-commands",
+  "title": "Command injection",
+  "summary": "Build a command by gluing text into it, and whoever gives the text can add commands of their own.",
+  "decks": [
+   "become-commands"
+  ],
+  "needs": [
+   "security/wrong-name",
+   "os/shell-words"
+  ]
+ },
+ {
+  "id": "security/paths-out",
+  "title": "Path traversal",
+  "summary": "A file name from outside can contain `../` and climb out of the folder you meant to keep it in.",
+  "decks": [
+   "paths-out"
+  ],
+  "needs": [
+   "security/become-commands",
+   "os/finding"
+  ]
+ },
+ {
+  "id": "security/then-changed",
+  "title": "TOCTOU",
+  "summary": "A gap between “is this allowed?” and “do it” lets an attacker swap the thing in between.",
+  "decks": [
+   "then-changed"
+  ],
+  "needs": [
+   "security/paths-out",
+   "os/finding"
+  ]
+ },
+ {
+  "id": "security/give-away",
+  "title": "Dropping privilege, isolation",
+  "summary": "Take root for the one step, hand it back at once, and shut the program in a room with only what it needs.",
+  "decks": [
+   "give-away"
+  ],
+  "needs": [
+   "security/run-as",
+   "os/containers"
+  ]
+ },
+ {
+  "id": "security/hidden-sealed",
+  "title": "Encoding vs encryption",
+  "summary": "Base64 and the like only change the dress; anyone can undo them. Only a key makes a secret.",
+  "decks": [
+   "hidden-sealed"
+  ],
+  "needs": [
+   "security/old-rules",
+   "python/text"
+  ]
+ },
+ {
+  "id": "security/ecb-shines",
+  "title": "ECB mode",
+  "summary": "Encrypt each block on its own and the same block always looks the same, so the shape of the data leaks.",
+  "decks": [
+   "ecb-shines"
+  ],
+  "needs": [
+   "security/hidden-sealed"
+  ]
+ },
+ {
+  "id": "security/stream-twice",
+  "title": "Key-stream reuse",
+  "summary": "XOR two messages locked with the same key-stream and the lock cancels out, leaving the two messages XORed together.",
+  "decks": [
+   "stream-twice"
+  ],
+  "needs": [
+   "security/ecb-shines",
+   "python/text"
+  ]
+ },
+ {
+  "id": "security/stretched",
+  "title": "Length extension, and the fix",
+  "summary": "A checksum made by hashing “key then message” can be lengthened by anyone, without the key. A proper seal (HMAC) can’t.",
+  "decks": [
+   "stretched"
+  ],
+  "needs": [
+   "security/stream-twice"
+  ]
+ },
+ {
+  "id": "security/says-too-much",
+  "title": "Padding oracles, and timing",
+  "summary": "A system that reveals, even by a yes/no or by how long it takes, whether a guess was “shaped right” can leak the whole secret.",
+  "decks": [
+   "says-too-much"
+  ],
+  "needs": [
+   "security/stretched"
+  ]
+ },
+ {
+  "id": "security/guessable",
+  "title": "Weak randomness",
+  "summary": "A “random” token from a predictable source (the clock, a plain random()) can be guessed; secrets need a cryptographic source.",
+  "decks": [
+   "guessable"
+  ],
+  "needs": [
+   "security/says-too-much",
+   "python/library"
+  ]
+ },
+ {
+  "id": "security/storing",
+  "title": "Hashing and salting",
+  "summary": "Never keep the password; keep a slow, salted hash of it, so a stolen file still gives up nothing.",
+  "decks": [
+   "storing"
+  ],
+  "needs": [
+   "security/says-too-much",
+   "security/guessable",
+   "python/library"
+  ]
+ },
+ {
+  "id": "security/guessing",
+  "title": "Offline vs online guessing",
+  "summary": "Guessing at the login door is slow and can be shut; guessing against a stolen hash file is millions a second.",
+  "decks": [
+   "guessing"
+  ],
+  "needs": [
+   "security/storing",
+   "security/attack-trees"
+  ]
+ },
+ {
+  "id": "security/second-factor",
+  "title": "Two-factor, and its weak form",
+  "summary": "Something you have beside something you know; but a code by text can be stolen, and a key can’t.",
+  "decks": [
+   "second-factor"
+  ],
+  "needs": [
+   "security/guessing",
+   "skills/two-factor"
+  ]
+ },
+ {
+  "id": "security/keys-not-passwords",
+  "title": "Public-key login",
+  "summary": "Prove you hold a secret key without ever sending it, by signing a fresh challenge; the server keeps only the public half.",
+  "decks": [
+   "keys-not-passwords"
+  ],
+  "needs": [
+   "security/second-factor",
+   "networking/signing"
+  ]
+ },
+ {
+  "id": "security/staying-in",
+  "title": "Sessions and cookies",
+  "summary": "After login the server gives a random token the browser returns each time; guard it, time it out, and bind it.",
+  "decks": [
+   "staying-in"
+  ],
+  "needs": [
+   "security/keys-not-passwords",
+   "networking/http"
+  ]
+ },
+ {
+  "id": "security/sql-injection",
+  "title": "SQL injection",
+  "summary": "Glue a user’s text into a query and they can change what the query asks; pass it as a value instead.",
+  "decks": [
+   "sql-injection"
+  ],
+  "needs": [
+   "security/become-commands",
+   "sql/injection"
+  ]
+ },
+ {
+  "id": "security/xss",
+  "title": "Cross-site scripting",
+  "summary": "Show a user’s text as HTML and they can add a running script to everyone’s page; escape it, so it stays text.",
+  "decks": [
+   "xss"
+  ],
+  "needs": [
+   "security/sql-injection",
+   "javascript/making",
+   "networking/http"
+  ]
+ },
+ {
+  "id": "security/csrf",
+  "title": "Cross-site request forgery",
+  "summary": "Your browser attaches your cookies to any request to a site, even one another site set off — so guard actions with a secret token.",
+  "decks": [
+   "csrf"
+  ],
+  "needs": [
+   "security/xss",
+   "security/staying-in"
+  ]
+ },
+ {
+  "id": "security/same-origin",
+  "title": "The same-origin policy",
+  "summary": "A page may send requests widely but may only *read* answers from its own origin — the rule the whole web leans on.",
+  "decks": [
+   "same-origin"
+  ],
+  "needs": [
+   "security/csrf",
+   "networking/tls"
+  ]
+ },
+ {
+  "id": "security/ssrf",
+  "title": "Server-side request forgery",
+  "summary": "If your input tells the server which address to fetch, you can point it at addresses only it can reach.",
+  "decks": [
+   "ssrf"
+  ],
+  "needs": [
+   "security/same-origin",
+   "security/paths-out",
+   "networking/nat"
+  ]
+ },
+ {
+  "id": "security/watching-wire",
+  "title": "Sniffing",
+  "summary": "Anything sent in the clear can be read by whoever shares the path; encryption is the only real answer.",
+  "decks": [
+   "watching-wire"
+  ],
+  "needs": [
+   "security/stream-twice",
+   "networking/packets"
+  ]
+ },
+ {
+  "id": "security/lying-wire",
+  "title": "ARP and DNS spoofing",
+  "summary": "The small “who has this address?” and “what is this name?” questions trust the first answer, so a fast liar becomes the middle.",
+  "decks": [
+   "lying-wire"
+  ],
+  "needs": [
+   "security/watching-wire",
+   "networking/arp",
+   "networking/asking"
+  ]
+ },
+ {
+  "id": "security/the-wall",
+  "title": "Firewalls and default-deny",
+  "summary": "A firewall decides each packet by rules read top to bottom; start by denying everything and allow only what’s needed.",
+  "decks": [
+   "the-wall"
+  ],
+  "needs": [
+   "security/give-away",
+   "networking/forwarding"
+  ]
+ },
+ {
+  "id": "security/floods",
+  "title": "Denial of service",
+  "summary": "Overwhelm a target with traffic or work and real users can’t get in; amplification makes a little attacker loud, and no rule fully solves it.",
+  "decks": [
+   "floods"
+  ],
+  "needs": [
+   "security/the-wall",
+   "networking/datagrams"
+  ]
+ },
+ {
+  "id": "security/downgrade",
+  "title": "Downgrade attacks",
+  "summary": "When two sides agree on which protection to use, a middleperson can push them to the weakest one both still accept.",
+  "decks": [
+   "downgrade"
+  ],
+  "needs": [
+   "security/lying-wire",
+   "security/stretched"
+  ]
+ },
+ {
+  "id": "security/the-enemy",
+  "title": "The Dolev–Yao model",
+  "summary": "Assume the attacker carries every message and can read, drop, change, replay and forge freely — only secrets they don’t hold stop them.",
+  "decks": [
+   "the-enemy"
+  ],
+  "needs": [
+   "security/lying-wire",
+   "networking/tls"
+  ]
+ },
+ {
+  "id": "security/say-whos-it",
+  "title": "Reflection and the recipient’s name",
+  "summary": "A signed message that doesn’t name its intended recipient can be relayed to someone else who’ll believe it was for them.",
+  "decks": [
+   "say-whos-it"
+  ],
+  "needs": [
+   "security/the-enemy",
+   "security/keys-not-passwords"
+  ]
+ },
+ {
+  "id": "security/fresh-enough",
+  "title": "Nonces and replay",
+  "summary": "Naming the recipient isn’t enough if an old message can be replayed; a fresh nonce from the other side ties the message to this one conversation.",
+  "decks": [
+   "fresh-enough"
+  ],
+  "needs": [
+   "security/say-whos-it",
+   "security/keys-not-passwords"
+  ]
+ },
+ {
+  "id": "security/name-the-middle",
+  "title": "The Needham–Schroeder fix",
+  "summary": "The reflection bug lives in a famous real protocol; Lowe’s one-word fix — put the sender’s name in the middle message — closes it.",
+  "decks": [
+   "name-the-middle"
+  ],
+  "needs": [
+   "security/say-whos-it",
+   "security/the-enemy"
+  ]
+ },
+ {
+  "id": "security/agree-a-key",
+  "title": "Authenticated key exchange",
+  "summary": "Diffie–Hellman lets two strangers agree a secret over an open wire, but unsigned it invites a middleperson; signing each other’s share fixes it — this is TLS.",
+  "decks": [
+   "agree-a-key"
+  ],
+  "needs": [
+   "security/name-the-middle",
+   "security/keys-not-passwords"
+  ]
+ },
+ {
+  "id": "security/who-vouches",
+  "title": "Evidentials, in Lojban and in protocols",
+  "summary": "Lojban marks where a claim comes from; a protocol asks the same question — who vouches for this message, and can they be forged?",
+  "decks": [
+   "who-vouches"
+  ],
+  "needs": [
+   "security/agree-a-key",
+   "lojban/evidentials"
+  ]
+ },
+ {
+  "id": "security/fuzzing",
+  "title": "Fuzzing",
+  "summary": "Feed a program a flood of malformed input and watch for crashes; a crash on bad input is often a security bug in disguise.",
+  "decks": [
+   "fuzzing"
+  ],
+  "needs": [
+   "security/no-overflow",
+   "python/exceptions"
+  ]
+ },
+ {
+  "id": "security/know-the-beasts",
+  "title": "Malware, explained not written",
+  "summary": "Viruses, worms, trojans and ransomware differ in how they spread and what they do; you learn to recognise and stop them, never to build them.",
+  "decks": [
+   "know-the-beasts"
+  ],
+  "needs": [
+   "security/fuzzing"
+  ]
+ },
+ {
+  "id": "security/base-rates",
+  "title": "The base-rate problem in detection",
+  "summary": "When real attacks are rare, even an accurate detector produces mostly false alarms — a direct use of the probability course.",
+  "decks": [
+   "base-rates"
+  ],
+  "needs": [
+   "security/know-the-beasts",
+   "probability/base-rates"
+  ]
+ },
+ {
+  "id": "security/reading-logs",
+  "title": "Logs and tamper-evidence",
+  "summary": "Logs are how you find out what happened, so attackers erase them; keep them append-only, off the machine, and watch them for patterns.",
+  "decks": [
+   "reading-logs"
+  ],
+  "needs": [
+   "security/base-rates",
+   "security/give-away"
+  ]
+ },
+ {
+  "id": "security/non-interference",
+  "title": "Non-interference",
+  "summary": "A system keeps a secret only if the secret never changes anything a watcher without clearance can see — including timing.",
+  "decks": [
+   "non-interference"
+  ],
+  "needs": [
+   "security/says-too-much",
+   "security/base-rates"
+  ]
+ },
+ {
+  "id": "security/the-through-lines",
+  "title": "The principles, gathered",
+  "summary": "A few ideas run through every unit: least privilege, default deny, don’t trust input, defence in depth, freshness, and encrypt-and-authenticate.",
+  "decks": [
+   "the-through-lines"
+  ],
+  "needs": [
+   "security/non-interference",
+   "security/old-rules"
+  ]
+ },
+ {
+  "id": "security/four-machines",
+  "title": "The capstone",
+  "summary": "Put it together: break a database, a protocol, and plan a defence — each a toy with nothing real behind it.",
+  "decks": [
+   "four-machines"
+  ],
+  "needs": [
+   "security/the-through-lines",
+   "security/the-wall"
+  ]
+ },
+ {
+  "id": "security/your-plan",
+  "title": "Threat modelling, for real",
+  "summary": "Turn the course outward: for something you actually use, ask what’s worth protecting, who’d want it, and the cheapest wins first.",
+  "decks": [
+   "your-plan"
+  ],
+  "needs": [
+   "security/four-machines",
+   "security/what-for"
+  ]
+ }
+]

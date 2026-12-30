@@ -15,6 +15,9 @@ import type { Access, Replace, Space } from '../os/pages';
 import type { Plan, Rule } from '../os/sched';
 import type { Shared } from '../os/threads';
 import type { TreeSystem } from '../modal/tree';
+import type { Memory, Want } from '../sec/memory';
+import type { Measure } from '../sec/tree';
+import type { Names } from '../sec/wall';
 import type { Values } from '../modal/values';
 import type { System, WorldsDef } from '../modal/worlds';
 
@@ -134,10 +137,112 @@ export interface WindowCard extends CardBase {
   explain?: string;
 }
 
+// Cards of the security course (src/sec/). Nothing they attack is real: it's all inside the app.
+
+/** Something with a hole in it: a Python program that reads lines, SQL that's put together from what somebody typed, or a page that shows it. */
+export interface Target {
+  lang: 'python' | 'sql' | 'page';
+  /** The program, the SQL or the page's HTML. In SQL and HTML, `{{name}}` stands for what's typed in the field of that name. */
+  program: string[];
+  fields: { name: string; label: string; /** What's in it at the start. */ start?: string; lines?: true }[];
+  /** Python: a line that the program prints when it's broken. SQL: something that then stands in the result. */
+  wins?: string;
+  /** SQL: look here afterwards instead of at the result. */
+  after?: string;
+  /** Pages: what's looked for, as in a page's tests. */
+  test?: string[];
+  files?: Record<string, string>;
+  db?: string | string[];
+  with?: string[];
+  css?: string[];
+  js?: string[];
+}
+/** Find what to type so that the program does what it mustn't. */
+export interface CrackCard extends CardBase {
+  kind: 'crack';
+  prompt: string;
+  target: Target;
+  /** What it means when it works. */
+  done: string;
+  /** Signs or words that may not be in it, and how long it may be. */
+  without?: string[];
+  most?: number;
+  /** One line for each field. */
+  solution: string[];
+  /** What somebody might try, and what mustn't work. */
+  others: string[][];
+  hint?: string;
+  explain?: string;
+}
+/** Write a text that runs over what lies behind a variable. */
+export interface FillCard extends CardBase {
+  kind: 'fill';
+  prompt: string;
+  memory: Memory;
+  /** The program in C, to read. */
+  code?: string[];
+  want: Want[];
+  /** Variables that must stay as they were. */
+  keep?: string[];
+  solution: string;
+  others?: string[];
+  hint?: string;
+  explain?: string;
+}
+/** Be the enemy in a protocol, with these conversations going on. */
+export interface IntruderCard extends CardBase {
+  kind: 'intruder';
+  prompt: string;
+  protocol: string[];
+  /** As in `A a e` and `B b`: the role, who plays it, and whom they mean to talk to. */
+  only: string[];
+  explain?: string;
+}
+/** Write a protocol in which the search finds no attack. */
+export interface SecureCard extends CardBase {
+  kind: 'secure';
+  prompt: string;
+  /** What has to hold. The learner writes only the messages. */
+  goals: string[];
+  start: string[];
+  solution: string[];
+  others?: string[][];
+  runs?: number;
+  /** At most so many messages. */
+  most?: number;
+  /** What may not be used: `pk`, `sk`, `k`, `h` or `g`. */
+  without?: string[];
+  hint?: string;
+  explain?: string;
+}
+/** Write the rules of a firewall. */
+export interface WallCard extends CardBase {
+  kind: 'wall';
+  prompt: string;
+  names: Names;
+  starter?: string[];
+  solution: string[];
+  /** Rules for the packets that may go either way. */
+  free?: string[];
+  most?: number;
+  others?: string[][];
+  hint?: string;
+  explain?: string;
+}
+/** Choose measures so that the cheapest attack costs at least so much, and pay as little as possible. */
+export interface DefendCard extends CardBase {
+  kind: 'defend';
+  prompt: string;
+  tree: string[];
+  measures: Measure[];
+  atLeast: number;
+  explain?: string;
+}
+
 // Card kinds. Wherever the app can work an answer out (a truth table, whether an argument is
 // valid, which rule a proof line uses, which line of a proof is wrong) the content gives the
 // question and the app computes the answer, so a typo in the content can't teach a wrong answer.
-export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt', 'c', 'cout', 'schedule', 'translate', 'evict', 'race', 'sync', 'disk', 'promise', 'spots', 'runs', 'rattle', 'sprig', 'stem', 'stack', 'brackets', 'live', 'share', 'heap', 'packet', 'forward', 'rounds', 'talk', 'mishap', 'protocol', 'window'] as const;
+export const CARD_KINDS = ['basic', 'choice', 'symbolize', 'truthtable', 'tfl', 'rule', 'fixproof', 'proof', 'task', 'evaluate', 'countermodel', 'word', 'places', 'listen', 'say', 'write', 'think', 'update', 'program', 'query', 'predict', 'code', 'output', 'arrange', 'tap', 'growth', 'number', 'chances', 'network', 'independent', 'model', 'sql', 'rows', 'result', 'chip', 'wires', 'bits', 'asm', 'trace', 'language', 'walk', 'belongs', 'derive', 'example', 'pump', 'set', 'build', 'express', 'resolve', 'steps', 'page', 'worlds', 'kripke', 'tree', 'values', 'reduce', 'lambda', 'typeof', 'hol', 'holproof', 'antt', 'c', 'cout', 'schedule', 'translate', 'evict', 'race', 'sync', 'disk', 'promise', 'spots', 'runs', 'rattle', 'sprig', 'stem', 'stack', 'brackets', 'live', 'share', 'heap', 'packet', 'forward', 'rounds', 'talk', 'mishap', 'protocol', 'window', 'crack', 'fill', 'intruder', 'secure', 'wall', 'defend'] as const;
 export type CardKind = (typeof CARD_KINDS)[number];
 
 interface CardBase {
@@ -1457,7 +1562,13 @@ export type CardDef =
   | TalkCard
   | MishapCard
   | ProtocolCard
-  | WindowCard;
+  | WindowCard
+  | CrackCard
+  | FillCard
+  | IntruderCard
+  | SecureCard
+  | WallCard
+  | DefendCard;
 
 /**
  * A block of lesson text. Plain strings are paragraphs, where `x` marks logic or code and *x* marks
@@ -1560,6 +1671,18 @@ export type LessonBlock =
   | { sharing: [number, number]; room: number; turns: number; back?: 'half' | 'one less'; note?: string }
   /** Asking for a name from the top of the tree down. */
   | { zones: Zone[]; name: string; type?: string; remembered?: string[]; note?: string }
+  /** Something to break into, right in the lesson. */
+  | { crack: Target; tried?: string[]; note?: string }
+  /** A piece of memory and a text that's copied into it. */
+  | { overrun: Memory; listing?: string[]; entry?: string; note?: string }
+  /** A protocol with its goals, for the search to attack; the learner can change it. */
+  | { enemy: string[]; runs?: number; note?: string }
+  /** The rules of a firewall, to try packets on. */
+  | { wall: string[]; names: Names; ask?: string; note?: string }
+  /** A tree of attacks and what could be done against them. */
+  | { threats: string[]; measures?: Measure[]; note?: string }
+  /** What passwords of some kinds are worth. */
+  | { worth: { name: string; from: number; long: number }[]; note?: string }
   /** The same jobs under one rule or several. */
   | { plan: Plan; rules?: Rule[]; note?: string }
   /** An address taken apart and looked up; the learner can try others. */

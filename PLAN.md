@@ -140,6 +140,16 @@ M10 onward. One milestone per course, in the design's order, plus side lane part
 
 *The course.* `content/python/course.json`: 52 lessons and 412 cards in nine units. `content/python/files/words.tsv` is the word list for the project (every gismu and 528 small words), cut from the Lojban pack by `scripts/build-python-files.mjs`; a card names it as `@words.tsv`. `tests/python-course-*.test.ts` run every program and prove everything shown; `tests/python.test.ts` tests the runner and puts the Lojban in programs through camxes.
 
+## M26 DETAILS
+
+*The engine.* `src/sec/`: `enemy.ts` (a Dolev–Yao symbolic search — the attacker hears and relays everything, can't open a lock without its key, and the search tries every order of relaying, replaying and running conversations at once up to a bound), `memory.ts` (an abstract stack of named slots and a copy that runs over them — a model of overflow, nothing real executed), `wall.ts` (a first-match firewall with CIDR matching and "allow answers"), `tree.ts` (attack trees, cheapest path, and the cheapest set of defences to price an attacker out), `worth.ts` (password strength from how it was made), `crack.ts` (the SQL/page/Python targets and judging a hit), `cards.ts` (validators and grading).
+
+*New card kinds.* `crack`, `fill`, `intruder`, `secure`, `wall`, `defend`.
+
+*The course.* `content/security/course.json`: 52 lessons and 190 cards in ten units. `tests/security-course-*.test.ts` break every target for real and run every Python and C program (`provePart`, `proveC`, `proveCracks` in `tests/securityCourse.ts`); the six kinds have a good and a bad example in `tests/content.test.ts`; `task` cards run in `tests/sandbox-tasks-*.test.ts`. Nothing that only harms is written; malware is explained to recognise.
+
+*The Lab.* A Security tab: a protocol with an enemy, a firewall, ways in, and what a password is worth. Numbers the course states carry their sources in `docs/RESEARCH.md`.
+
 ## M25 DETAILS
 
 *The practice internet.* The sandbox image (version 4, `sandbox/`) has network namespaces, virtual cables and bridges, with `ip`, `ss`, `tcpdump`, `iptables`, `dnsmasq`, `traceroute`, `nslookup` and `httpd`. `lab` (`sandbox/overlay/usr/libexec/lab`) makes computers, switches, routers and wires, and `on NAME COMMAND` (`sandbox/package/on/`) runs a command on one of them. Tasks use them in `setup` and `check` like any other command.

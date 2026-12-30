@@ -821,7 +821,8 @@ pre.commands.sql { white-space: pre-wrap; overflow-wrap: anywhere; }
 details.change { margin-top: 10px; }
 details.change summary { cursor: pointer; color: var(--muted); }
 .field { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
-.field select { font: 15px var(--sans); min-height: 2.4rem; max-width: 100%; padding: 0.3rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); }
+/* The same for selects in a row. */
+.field select, .packet-try select { font: 15px var(--sans); min-height: 2.4rem; max-width: 100%; padding: 0.3rem 0.6rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); }
 .tableau { display: inline-block; min-width: 100%; box-sizing: border-box; }
 .tableau ol { list-style: none; margin: 0; padding: 0; width: fit-content; min-width: 8.5rem; margin-inline: auto; }
 .tableau .row, .way .row { display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 4px 8px; white-space: nowrap; font-size: 15px; text-align: left; color: var(--ink); }
@@ -1062,3 +1063,32 @@ table.believes td.changed { color: var(--gold); }
 .ask-name .field { flex: 1; }
 b.good { color: var(--good); }
 .ask-name .field input, .field input.wide { width: 100%; flex: 1 1 14rem; }
+/* Course 18 */
+.overrun { margin: 10px 0; }
+.overrun .slot { padding: 6px 0; border-bottom: 1px solid var(--line-soft); }
+.overrun .slot p { margin: 0 0 4px; }
+.overrun .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 3px; max-width: 460px; }
+.overrun .cell { display: flex; flex-direction: column; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 2px 0; font-size: 13px; line-height: 1.3; }
+.overrun .cell small { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.overrun .cell.hit { border-color: var(--gold); }
+.overrun .spoiled .cell.hit { border-color: var(--warm); }
+.tokens { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 6px; }
+.person { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+.person p { margin: 0 0 6px; }
+.gives { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.gives button { min-height: 38px; text-align: left; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.gives button.link { min-height: 0; }
+.packet-try { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 6px 0 10px; }
+.packet-try label { display: inline-flex; align-items: center; gap: 6px; }
+.packet-try input[type='number'], .packet-try input.source { width: 5.5rem; }
+.wall-rules { margin: 8px 0; padding-left: 1.8rem; }
+.wall-rules li { padding: 2px 6px; border-radius: 6px; }
+.wall-rules li.on { background: var(--line-soft); }
+.threats, .threats ul { list-style: none; margin: 0; padding-left: 1.1rem; }
+.threats { padding-left: 0; margin: 10px 0; }
+.threats li { padding: 3px 0; }
+.threats ul { border-left: 1px solid var(--line); }
+.threats .cheap { text-decoration: underline; text-decoration-color: var(--warm); text-underline-offset: 4px; }
+.worth ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.worth li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 3px 0; border-bottom: 1px solid var(--line-soft); }
+.said-field { display: block; }

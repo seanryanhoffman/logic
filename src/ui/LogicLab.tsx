@@ -16,14 +16,15 @@ import type { TypesDraft } from './hol/TypesLab';
 import type { SystemsDraft } from './os/SystemsLab';
 import type { RattleDraft } from './rattle/RattleLab';
 import type { NetDraft } from './net/NetLab';
+import type { SecDraft } from './sec/SecLab';
 import type { SprigDraft } from './sprig/SprigLab';
 import type { ModalDraft } from './modal/ModalLab';
 import { KeyboardProvider, LogicInput } from './logic/keyboard';
 import { ProofEditor } from './logic/ProofEditor';
 import { describeModel, describeRow, MAX_TABLE_LETTERS, TruthTable } from './logic/TruthTable';
 
-type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'javascript' | 'sql' | 'computer' | 'machines' | 'metalogic' | 'worlds' | 'types' | 'systems' | 'rattle' | 'compiler' | 'network' | 'probability' | 'linux';
-const ALL_TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['javascript', 'JavaScript'], ['sql', 'SQL'], ['computer', 'Computer'], ['machines', 'Machines'], ['metalogic', 'Metalogic'], ['worlds', 'Worlds'], ['types', 'Types'], ['systems', 'Systems'], ['rattle', 'Rattle'], ['compiler', 'Compiler'], ['network', 'Network'], ['probability', 'Probability'], ['linux', 'Linux']];
+type Tab = 'sentence' | 'argument' | 'proof' | 'lojban' | 'prolog' | 'python' | 'javascript' | 'sql' | 'computer' | 'machines' | 'metalogic' | 'worlds' | 'types' | 'systems' | 'rattle' | 'compiler' | 'network' | 'security' | 'probability' | 'linux';
+const ALL_TABS: [Tab, string][] = [['sentence', 'Sentence'], ['argument', 'Argument'], ['proof', 'Proof'], ['lojban', 'Lojban'], ['prolog', 'Prolog'], ['python', 'Python'], ['javascript', 'JavaScript'], ['sql', 'SQL'], ['computer', 'Computer'], ['machines', 'Machines'], ['metalogic', 'Metalogic'], ['worlds', 'Worlds'], ['types', 'Types'], ['systems', 'Systems'], ['rattle', 'Rattle'], ['compiler', 'Compiler'], ['network', 'Network'], ['security', 'Security'], ['probability', 'Probability'], ['linux', 'Linux']];
 // A course that's still a draft has no tab yet.
 const TABS = ALL_TABS.filter(([t]) => t !== 'rattle' || COURSES.some((c) => c.id === 'rattle'));
 
@@ -37,6 +38,7 @@ const MetaLab = lazy(() => import('./meta/MetaLab').then((m) => ({ default: m.Me
 const ModalLab = lazy(() => import('./modal/ModalLab').then((m) => ({ default: m.ModalLab })));
 const TypesLab = lazy(() => import('./hol/TypesLab').then((m) => ({ default: m.TypesLab })));
 const SystemsLab = lazy(() => import('./os/SystemsLab').then((m) => ({ default: m.SystemsLab })));
+const SecLab = lazy(() => import('./sec/SecLab').then((m) => ({ default: m.SecLab })));
 const NetLab = lazy(() => import('./net/NetLab').then((m) => ({ default: m.NetLab })));
 const SprigLab = lazy(() => import('./sprig/SprigLab').then((m) => ({ default: m.SprigLab })));
 const RattleLab = lazy(() => import('./rattle/RattleLab').then((m) => ({ default: m.RattleLab })));
@@ -63,6 +65,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
   const [types, setTypes] = useState<TypesDraft | null>(null);
   const [systems, setSystems] = useState<SystemsDraft | null>(null);
   const [rattle, setRattle] = useState<RattleDraft | null>(null);
+  const [sec, setSec] = useState<SecDraft | null>(null);
   const [net, setNet] = useState<NetDraft | null>(null);
   const [sprig, setSprig] = useState<SprigDraft | null>(null);
   const [query, setQuery] = useState<SqlDraft | null>(null);
@@ -78,7 +81,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
     <KeyboardProvider>
       <main className="page lab">
         <h1>Lab</h1>
-        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, machines and grammars, calculate with sets, let a prover work, draw worlds and ask what’s true in them, work out λ-terms and prove things in AnTT, work with chances, write C and look inside an operating system{TABS.some(([t]) => t === 'rattle') && ', write contracts and prove them'}, take a compiler apart, look into packets and protocols, or try things on the practice Linux computer.</p>
+        <p className="lede">Check a sentence and its truth table, test an argument, write a proof, write Lojban, run Prolog, Python, JavaScript or SQL, make a web page, build chips, machines and grammars, calculate with sets, let a prover work, draw worlds and ask what’s true in them, work out λ-terms and prove things in AnTT, work with chances, write C and look inside an operating system{TABS.some(([t]) => t === 'rattle') && ', write contracts and prove them'}, take a compiler apart, look into packets and protocols, play the enemy and keep one out, or try things on the practice Linux computer.</p>
         <div className="tabs" role="tablist" aria-label="Tools">
           {TABS.map(([t, name]) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
@@ -135,6 +138,7 @@ export function LogicLab({ records, courses }: { records: readonly ReviewRecord[
         {tab === 'types' && <Suspense fallback={<p className="muted small">Loading…</p>}><TypesLab value={types} onChange={setTypes} /></Suspense>}
         {tab === 'systems' && <Suspense fallback={<p className="muted small">Loading…</p>}><SystemsLab value={systems} onChange={setSystems} /></Suspense>}
         {tab === 'rattle' && <Suspense fallback={<p className="muted small">Loading…</p>}><RattleLab value={rattle} onChange={setRattle} /></Suspense>}
+        {tab === 'security' && <Suspense fallback={<p className="muted small">Loading…</p>}><SecLab value={sec} onChange={setSec} /></Suspense>}
         {tab === 'network' && <Suspense fallback={<p className="muted small">Loading…</p>}><NetLab value={net} onChange={setNet} /></Suspense>}
         {tab === 'compiler' && <Suspense fallback={<p className="muted small">Loading…</p>}><SprigLab value={sprig} onChange={setSprig} /></Suspense>}
         {tab === 'javascript' && <Suspense fallback={<p className="muted small">Loading…</p>}><JsLab value={web} onChange={setWeb} /></Suspense>}

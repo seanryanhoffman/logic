@@ -27,6 +27,7 @@ import { crateBlockErrors, rattleErrors, runsErrors } from '../rattle/cards';
 import { promiseErrors } from '../rattle/promise';
 import { spotsErrors } from '../rattle/spots';
 import { forwardProblems, isNetBlock, mishapErrors, netBlockErrors, packetErrors, protocolCardErrors, roundsErrors, talkErrors, windowErrors } from '../net/cards';
+import { crackErrors, defendErrors, fillErrors, intruderErrors, isSecBlock, secBlockErrors, secureErrors, wallErrors } from '../sec/cards';
 import { diskErrors, evictErrors, raceErrors, scheduleErrors, syncErrors, translateErrors, wrongRun } from '../os/cards';
 import { copyOf, format, halfway, perform } from '../os/disk';
 import { translate, visits } from '../os/pages';
@@ -202,6 +203,8 @@ function checkBlock(b: LessonBlock, where: string): string[] {
     if ('parsed' in b) return at(tried(() => { parseExpr(b.parsed); }));
     if ('three' in b) return at(readThree(b.three.join('\n')).bad.map((n) => `can’t read line ${n}`));
     if ('heap' in b) return at(tried(() => { for (const x of heapErrors({ id: '', kind: 'heap', prompt: '', heap: b.heap, ask: b.show === 'moved' ? 'moved' : 'swept' })) if (b.show === 'moved' || b.show === 'swept' || x !== 'nothing is to be tapped') throw new Error(x); }));
+    // Course 18.
+    if (isSecBlock(b)) return at(tried(() => { for (const x of secBlockErrors(b)) throw new Error(x); }));
     // Course 17.
     if (isNetBlock(b)) return at(tried(() => { for (const x of netBlockErrors(b)) throw new Error(x); }));
     if ('table' in b) {
@@ -674,6 +677,11 @@ function checkCard(card: CardDef): string[] {
       case 'rounds': e.push(...tried(() => { for (const x of roundsErrors(card)) throw new Error(x); })); break;
       case 'talk': e.push(...tried(() => { for (const x of talkErrors(card)) throw new Error(x); })); break;
       case 'window': e.push(...tried(() => { for (const x of windowErrors(card)) throw new Error(x); })); break;
+      // Course 18. Everything but `crack` is worked out by src/sec/; what's to be broken into is run by the course's own tests.
+      case 'crack': case 'fill': case 'intruder': case 'secure': case 'wall': case 'defend':
+        if (!text(card.prompt)) e.push('needs a prompt');
+        e.push(...tried(() => { for (const x of card.kind === 'crack' ? crackErrors(card) : card.kind === 'fill' ? fillErrors(card) : card.kind === 'intruder' ? intruderErrors(card) : card.kind === 'secure' ? secureErrors(card) : card.kind === 'wall' ? wallErrors(card) : defendErrors(card)) throw new Error(x); }));
+        break;
       case 'worlds':
         e.push(...worldsCardErrors(card));
         break;

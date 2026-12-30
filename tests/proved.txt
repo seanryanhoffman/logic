@@ -212,6 +212,10 @@ ee19dbe484ca799f6a122a2f c pipes, block 8
 77c6e754e6159df5585aa701 c redirecting, block 2
 c31bac5f1fe787aabd562746 c redirecting, block 5
 cae78f2b7ae808c6d0fd3978 c saved-when, block 2
+097bcf4d9cd7ffdadc92c499 c security/become-commands/no-shell
+6e696ada1826fea2a99f4b8c c security/next-door/read-past
+fb90b23b1fdc62c0f3370180 c security/paths-out/safe-name
+d8190e37ac230e83c093804e c security/wrap-round/checked-mul
 6cada9562d7e9039889860ab c shell-run, block 6
 08f5201dfd7aa35e91bd4f91 c shell-words, block 6
 4b8276412bd069e8dd25f88e c signals, block 5
@@ -293,6 +297,10 @@ d77d260f53764b4b9b75a290 computers two-passes: everything holds
 c5cdae799b7e522746070678 computers whole-machine: everything holds
 b1108ceaf54cde40bba6ec88 computers wire-by-wire: everything holds
 fc13de15b0ab30810412dffd computers xor: everything holds
+1328de097435908d0bf5bc66 crack security/sql-injection/get-in: the break works, nothing else does
+16c4a47e3e1db1a7c83e80e8 crack security/sql-injection/get-in: the break works, nothing else does
+934d1d00075ce4a6dff8065c crack security/xss/pop: the break works, nothing else does
+bdc3cd33f44e83fdaf55c56a crack security/xss/pop: the break works, nothing else does
 53b3b8a220a47aedd75a8fcf javascript arrays: lesson and cards
 17da97a5d322ad7002ed9784 javascript arrows: lesson and cards
 ccc9db5cbacfba7459c728ea javascript attributes: lesson and cards
@@ -396,6 +404,8 @@ d14e8cbf46bdbd16c50ffec9 prolog variables: every program and reply is what Prolo
 781ead94154f06f57d191ca9 python accumulate: lesson and cards
 b46fc97eb49cbbdeac7587b3 python addresses: lesson and cards
 3e2c76ff2915a6344dec6b46 python against-the-app: lesson and cards
+34092102db73086cc054065d python agree-a-key: lesson and cards
+505255b11c6de1e2d9b75364 python agree-a-key: lesson and cards
 bc7eaeb243ef1fb53dc40b1c python aimd: lesson and cards
 627252be853ecc555a0277e9 python all-computing: lesson and cards
 bd9031d6167752027ac152fd python all-exists: lesson and cards
@@ -421,10 +431,13 @@ e8d2b27eaa416b30bb7309b5 python antt-spec: lesson and cards
 e3e35fb7580181e2033eab46 python arithmetic: lesson and cards
 857ab28e6c761ea38026a70a python arp: lesson and cards
 dfa63b5273431be06d5d8a70 python asking: lesson and cards
+b22e5fb32fefe0b04a19963e python attack-trees: lesson and cards
 46aee9f532be625fd9a43320 python back-forth: lesson and cards
 0fced1d587d9a197adebefbb python backtracking: lesson and cards
 397c715f048ccacfee1b180f python bad-news: lesson and cards
 3234d8edc912b9487ae493c8 python balance: lesson and cards
+2a271a6f3d3b9f555407882f python base-rates: lesson and cards
+49c96494e5c73ca37e8b6381 python become-commands: lesson and cards
 7f5ac5eab94d910ef351af73 python being-called: lesson and cards
 208c68b0739159fcbdd47ede python belief: lesson and cards
 c486f91d55e08686e49c359f python belongs: lesson and cards
@@ -477,6 +490,7 @@ cc91750aa341510a583ecc90 python cost: lesson and cards
 adc19491581cc94a8616a40c python counting: lesson and cards
 de5c242191d94a895065eb06 python counting: lesson and cards
 844919636aef55796fac4b5e python crc: lesson and cards
+9d374c6519581ba26010a171 python csrf: lesson and cards
 6ef3df6b1d68bd07d139ea39 python dataclasses: lesson and cards
 e9ee43ae2c866220d401122b python datagrams: lesson and cards
 7a8e5e15a96f5e45dd619672 python de-re: lesson and cards
@@ -494,8 +508,10 @@ e41faf9fa95f61355e1802d0 python diamond-rules: lesson and cards
 57b0cd3bb1bb0ef25eb72192 python dns-bytes: lesson and cards
 3d10c281dc2330adc6bc7c0f python doing: lesson and cards
 2f7f18cb95b014ce49fc2e2e python doors: lesson and cards
+ad807f7f170d2ff68973e9c4 python downgrade: lesson and cards
 361d1dd29635c73d4ed31aa7 python duals: lesson and cards
 1ee205bec8a897bf4e626891 python duty: lesson and cards
+5c9ec51a8fafbd821032d5e4 python ecb-shines: lesson and cards
 aa3c516c1262626c1f4c9249 python edges: lesson and cards
 ac4f53f149c8b2bcdba47330 python edit-distance: lesson and cards
 5b624b588f7e10018a7db5a9 python empty-moves: lesson and cards
@@ -520,6 +536,8 @@ c9db7177222eb524823179c8 python fast: lesson and cards
 e4f6f45c79b89bfea528ff10 python find-type: lesson and cards
 ab7c8fc9c3687b9c6de12547 python first-theorem: lesson and cards
 3d6fe69a6a80b7d2ff74f882 python first: lesson and cards
+0143659f7817188f12f97769 python floods: lesson and cards
+d5250a3f130e4160507d0bba python floods: lesson and cards
 93393c860b9c0f9fe750e74b python flow: lesson and cards
 bcb235c6e17390eacc879a11 python following: lesson and cards
 e310ddad9dd62170b2b97013 python for-ever: lesson and cards
@@ -527,18 +545,23 @@ e310ddad9dd62170b2b97013 python for-ever: lesson and cards
 ef4a6ee22eb37744ae415989 python formula-numbers: lesson and cards
 adf9fe25e98117934483f42e python formulas: lesson and cards
 b34af7845620cb7a983adf9f python forwarding: lesson and cards
+710b9341a0d0774b3cd915e9 python four-machines: lesson and cards
 9a267db3b9ff6106b319977f python four: lesson and cards
 25dbdc3e24c94394274f5acf python frames: lesson and cards
 20a8ba1c4682097bc8bbd549 python framing: lesson and cards
+49462fd44c226cf8a784dfab python fresh-enough: lesson and cards
+8230e21b870eb3b0944388c7 python fresh-enough: lesson and cards
 742d84004dc16a351abdca68 python from-nothing: lesson and cards
 17ec15d85e5d4dfd696f1dc8 python full-prover: lesson and cards
 d2e554c5a599b0acae7d7549 python functions-as-values: lesson and cards
 b96b1a8908711bec02571691 python functions: lesson and cards
+9a25f6e577fea07c0d9e544f python fuzzing: lesson and cards
 ac0742595a403659a0bb8f2e python game: lesson and cards
 c5973c45b51b9f2b5909aa13 python garbage: lesson and cards
 ae2882a1c5438159d1b6caf1 python generator-read: lesson and cards
 ae308e331183a7be9fd9d99b python generator-run: lesson and cards
 30a17f74325647d267d3b63e python generators: lesson and cards
+a68d40f35c29e5fa6fafc965 python give-away: lesson and cards
 d6b5e8b48766291adbd4e5ce python gives-costs: lesson and cards
 b93d1f2b1a07a3a6982d6e2f python glosser-data: lesson and cards
 0e4780ec2f768462346b0e0e python glosser-shapes: lesson and cards
@@ -553,6 +576,10 @@ ae0e7c9a678bf9eff4b66b1d python greedy-fails: lesson and cards
 bcad8f8713bb94dc3a74ac07 python growing: lesson and cards
 bdee64932d3188e9c2bb75cb python growing: lesson and cards
 666681bc6b72f6daad75359d python growth: lesson and cards
+2243c3291f15e0f0abf90ea5 python guards: lesson and cards
+bee9fc6c05c5e6ef67a61368 python guards: lesson and cards
+3d1c7a8e8e50f0c3f3142a64 python guessable: lesson and cards
+4c63944399f6165a2ec6b7ad python guessing: lesson and cards
 877a83a218f394ee98baf4fc python guessing: lesson and cards
 8152198fe26f2b0ccc671d33 python halting: lesson and cards
 fe1fe06235f93194d89d56f8 python halving: lesson and cards
@@ -562,6 +589,7 @@ e43cb36381fb6f9b57438c98 python hanoi: lesson and cards
 cbb0dc8bd3744917dcae4a65 python hashing: lesson and cards
 e45cdfa0f948f870afccd351 python heaps: lesson and cards
 1e8bc300364cbb4bbfdf960d python henkin: lesson and cards
+edf7d8679b4e9fc290b75f49 python hidden-sealed: lesson and cards
 54b13208eaab938a2032389b python hidden: lesson and cards
 71418ee30d73920165f69998 python hostile: lesson and cards
 e16c64ba06d1807f69aa1da4 python how-long: lesson and cards
@@ -586,9 +614,12 @@ becfd3fa1a8033b806132ce1 python inside: lesson and cards
 3448b433caff6ebbe012f788 python jbo-suppose: lesson and cards
 f272a6d9e9892c10232fe92f python jbo-tenses: lesson and cards
 37c7fa6458e120ee89513f05 python jumps: lesson and cards
+09f2d5b998a16cf5fd9a30a6 python keys-not-passwords: lesson and cards
+c7a106a169befd6d79c22e94 python keys-not-passwords: lesson and cards
 764197542e94de8046e7bc8f python kinds-of-relation: lesson and cards
 fed43efe19d451992d5cfbe0 python kinds: lesson and cards
 ae6c0e7c91d125c69e2bf551 python knapsack: lesson and cards
+6f7bd53c2a99cf27a3169a15 python know-the-beasts: lesson and cards
 a98a848df49cd0c1e4f03899 python knowing: lesson and cards
 6d37e4f20cb4963f1510a449 python knowledge-solver: lesson and cards
 3aa26bb0271bfac53332ce0c python known: lesson and cards
@@ -613,6 +644,8 @@ fd784c3cf812122fe4f4e93f python lojban-first: lesson and cards
 1a56f7dfbf9ddcbddf973ea1 python lojban-last: lesson and cards
 1715b8643c340e2340063b05 python lojban-protocol: lesson and cards
 a7fbafff1e1b3c0f0938240d python looking: lesson and cards
+8094f78a04b8ccd138cf223d python lying-wire: lesson and cards
+d4ec9228aaee2e942d4d0b2f python lying-wire: lesson and cards
 ef1a64559e6548be91a30e4a python machine-in-python: lesson and cards
 d95ad53f926f964a31c70190 python machine-to-expression: lesson and cards
 83e2eb63d685486afd4519a3 python machines: lesson and cards
@@ -639,6 +672,7 @@ a6825ca681a34586665ae40a python more-ways: lesson and cards
 1dbb6b1724786b1c3504a954 python moving: lesson and cards
 4d90ee84bc119bf1759de6b4 python muddy: lesson and cards
 c6cfc2e9427fe3a47dc94cbc python multiply: lesson and cards
+48543be0bb5c64469959e562 python name-the-middle: lesson and cards
 2ff209755bc7cbb0fa0ec66e python name-tree: lesson and cards
 a825a932b2a0f8c261ab3166 python names: lesson and cards
 e037bee511ff2e77e1e2373a python nat: lesson and cards
@@ -648,19 +682,24 @@ d37d63cc12b35ddd7f4f3dc5 python neighbours: lesson and cards
 c9ce103c6cfc8eab615766d1 python nested: lesson and cards
 19ea2094b9a34774ece589fb python new-worlds: lesson and cards
 6ee88d88e5c9b27f157673a7 python newer: lesson and cards
+e0824dccbc87f9186f257de5 python next-door: lesson and cards
 a46a4272434f7b7087a3e172 python no-box-says: lesson and cards
 d7024366b01b664f3d88c472 python no-machine: lesson and cards
 eeec6102e59555005a6fdb0e python no-messages: lesson and cards
 f98190b6fe9a2bb603d0c396 python no-method: lesson and cards
 fb509081200f9bce6ae92150 python no-name: lesson and cards
+22a31de7035402853d7ecb9d python no-overflow: lesson and cards
 1e823e0726332b763aaa0f82 python no-system: lesson and cards
 f98dbc8258bf7053f219af14 python no-third: lesson and cards
 0c0d028f4576a716262662a4 python nobody-in-particular: lesson and cards
+27dd1afba1c86672905f12c6 python non-interference: lesson and cards
+4f2792b6e8dbebcf98bdf7a6 python non-interference: lesson and cards
 6dd78959bda80d0e6e515a10 python not: lesson and cards
 bcbe1c4c1aed96ee392cb834 python numbers-in-words: lesson and cards
 892c29d32e479619fa58d9c9 python numbers: lesson and cards
 cfae82556777921125615b48 python numbers: lesson and cards
 bee145b2925e5402275549b3 python odd-if: lesson and cards
+59782e4d7cdfee67d31a3440 python old-rules: lesson and cards
 6207c3d7ac162b86f4e20eb1 python on-formulas: lesson and cards
 1664e04cf7507c364bd0dc97 python one-at-a-time: lesson and cards
 4dfd5bc6dd26d0597925302e python one-at-a-time: lesson and cards
@@ -684,6 +723,7 @@ de02597b1aa9e631f9f8314e python pairs-choices: lesson and cards
 5e2bb627f4b2d43537e5c152 python pairs: lesson and cards
 fae16a89a47afc927ad08fe2 python paradox: lesson and cards
 ce642c89a90f64a7f23582d7 python parts: lesson and cards
+f86121c766316a922fdff977 python paths-out: lesson and cards
 137172157f9fd99ecac23afe python patterns: lesson and cards
 a01d4191022d8d30bfa7af6a python pieces: lesson and cards
 9154de051e9a59c7f885189d python pinned: lesson and cards
@@ -722,6 +762,7 @@ b651226908aca50b50089e5b python random: lesson and cards
 b5fe09063cbcde1beb29222d python read-off: lesson and cards
 63ee6bc40079b2145bb45755 python read-worlds: lesson and cards
 2b82be73fa690b2b6ff5ff53 python reading-files: lesson and cards
+6f2665e0dbaece7d3bfeb6fe python reading-logs: lesson and cards
 5e6d365fbd78170f1c77db7a python readings: lesson and cards
 081b6b2e905d9b8b37dd1dcd python recipes: lesson and cards
 4e37302d41dd5393b5409dfa python records: lesson and cards
@@ -733,6 +774,7 @@ b20cdf51290093bb254d4e09 python remembering: lesson and cards
 c3857f6a1baf51e5756fb879 python remembering: lesson and cards
 b09795b107bcb3a9e904272d python resolution: lesson and cards
 82eedbca893594feb37f16d1 python resolver: lesson and cards
+d5f6221f294ec2028e9d2424 python return-to: lesson and cards
 86c8f84f1d8f02a4f1c6c2cd python returning: lesson and cards
 c3bad53a14836c811ce4ecc9 python returning: lesson and cards
 50d98f0f71635c4e39e5bfc3 python right: lesson and cards
@@ -743,22 +785,30 @@ c3bad53a14836c811ce4ecc9 python returning: lesson and cards
 35bb77eb03814e03d291a851 python rule-t: lesson and cards
 62942ea5508318c5e11d587e python rules-right: lesson and cards
 0c6ebd177e7206d5d758d598 python rules: lesson and cards
+1fefd7636e0d6485cfe98499 python run-as: lesson and cards
+2ae5b841c870fd12baff1bf0 python run-as: lesson and cards
 9d4e73fb05c5477265ae74c4 python run-checker: lesson and cards
 9a1a9109a86db124825fcd8f python running: lesson and cards
 224418a65198be2f1b9fb7cc python russell: lesson and cards
 778003b8e328b6122681f8ee python same-list: lesson and cards
 a99d1e041e929b89e5f66624 python same-members: lesson and cards
+f2d4af73d8a4df8d4ab625bd python same-origin: lesson and cards
 1a15276ba12c8c71a763ed53 python same-shape: lesson and cards
 1459e7dc9d1ca8aee4a8d476 python same-size: lesson and cards
 0d571cc36a1e52db2099bac6 python same-tree: lesson and cards
 9776bf57616ee09e00378b39 python sat: lesson and cards
 31058f4f77ea70cfc9a09e2b python savings: lesson and cards
+aa13f291fa1055504fe9029b python say-whos-it: lesson and cards
+cb98ff45e390981c859b1a54 python say-whos-it: lesson and cards
 d5b2ffad54fa1a1f6590a432 python say-wrong: lesson and cards
+3afded2d3e43f1382224fd64 python says-too-much: lesson and cards
 6a3d7912bbd43555469dd7f3 python scheduling: lesson and cards
 673aa0630ee4c0b085370d63 python scope: lesson and cards
 cbab73898a16ef249e1c7b74 python scopes: lesson and cards
 43f40dfad6c5880b3e3e057e python search-trees: lesson and cards
 d1d37b8fc0fb8c1f0290a08b python searching: lesson and cards
+9a58a1423392806f3ac92e6f python second-factor: lesson and cards
+af9c0bc601c39594c12d92d3 python second-factor: lesson and cards
 c8a5824972d134a29d8a24c3 python second-theorem: lesson and cards
 ce1ca72ad79a139c849b9e7b python self-sentence: lesson and cards
 d299daebb374932006cfa1d9 python send-wait: lesson and cards
@@ -789,6 +839,10 @@ faac3d6099908f234525a968 python sorting-limit: lesson and cards
 991ff48870cedc049fe70b21 python spanning: lesson and cards
 6ac4af28b5d3dc879cdffe59 python splitting: lesson and cards
 1f4156a9d814c5b82e414a7b python sql-gaps: lesson and cards
+75969e23b19e99cac66afcc4 python sql-injection: lesson and cards
+b50dea48512e98016f78fc6d python sql-injection: lesson and cards
+32e7ee9306b34cb433e51b97 python ssrf: lesson and cards
+d83f3664e2c27a46b0268c9c python stack-again: lesson and cards
 04598445827168873a8d9f48 python stack-in-memory: lesson and cards
 307c81a41f121b490770fc4f python stack-machine: lesson and cards
 532883838e34e3d9cabcb610 python stack: lesson and cards
@@ -796,13 +850,17 @@ cfef564734b665b9221a36c2 python stacks: lesson and cards
 58747825d5a358e00d167ce4 python stages: lesson and cards
 246135f18413545a6b2d156a python standard: lesson and cards
 c0908ecf8b7542959a1c2fee python statements: lesson and cards
+66bb90845155c30111901389 python staying-in: lesson and cards
 25a060e4a7ae54ab5d43f7ee python stem-calls: lesson and cards
 c50436719f8a61d116fed9d6 python stem-machine: lesson and cards
 c0d3743fe93c662abdee785e python steps: lesson and cards
 c51299ec59783df48b2a6f36 python still-logic: lesson and cards
 8d73d57d2a8159e0c271d599 python still-needed: lesson and cards
 528aa4ca3c941af165275c30 python still-seen: lesson and cards
+21b43ba44ca1eb1644fbfd85 python storing: lesson and cards
+5e3fffa90aa51c34dafdeecf python stream-twice: lesson and cards
 792f1d8c0cf4e19396f9d497 python strength: lesson and cards
+6674fd8905103582d75e49b7 python stretched: lesson and cards
 eecdbeb5d3a57e7378f5e4e1 python strict-if: lesson and cards
 14f8241c0bc93992a38b4396 python strict: lesson and cards
 385fc226c903e3c17e97348b python strong: lesson and cards
@@ -816,8 +874,13 @@ a5c0ba1917e27a3fa6fdd4a1 python tape: lesson and cards
 0b99d8cfcfc5aa51ad46b522 python tcp-bytes: lesson and cards
 0fcaad1754a4415a44d4d1ad python text-tools: lesson and cards
 6099ad28622fe4912e998051 python text: lesson and cards
+241c5b3e5c8c8554438e4008 python the-enemy: lesson and cards
 2b3c8c8c834ba6faa888bec5 python the-plan: lesson and cards
 d16a450eb6f8896b51819134 python the-same: lesson and cards
+075076d372e723d3ac743b38 python the-through-lines: lesson and cards
+400ff46033b5f8269c109296 python the-through-lines: lesson and cards
+06853b8c96a0645501b5f1bd python the-wall: lesson and cards
+bb435612fb0f4c08c97de69a python then-changed: lesson and cards
 3290a6d876b453bb9654c061 python theories: lesson and cards
 92d4ce0c1c1080391538390e python theory-q: lesson and cards
 330bc140b8728af2edd50310 python there-is-property: lesson and cards
@@ -839,6 +902,7 @@ ebaa0568c766edcba008f220 python tree-systems: lesson and cards
 a89a3c6fb7af6401caf30fef python trees: lesson and cards
 946fb0c2ee5059b61ae2eb7e python tries: lesson and cards
 14615f9c5ef9626f4b71a13d python trust: lesson and cards
+84cb881fa41f79a4a34e8d16 python trust: lesson and cards
 472c36baa0ff2ad93584eefe python truth-at: lesson and cards
 2930c00d2dcc7cf83082a2c3 python truth-undefinable: lesson and cards
 7029fb7181120bca67dbe7f8 python truth: lesson and cards
@@ -860,11 +924,14 @@ b0fde40c4a00887ec102b3c9 python type-of-types: lesson and cards
 9ed1752e8fe3d1c1e21ea9c6 python values: lesson and cards
 3b4c930d1c350caeaac8b3fd python walks: lesson and cards
 7346921bc1b8f7039fc0eb66 python was-will: lesson and cards
+19ba3d0460882c5f4f0a466c python watching-wire: lesson and cards
 e6e8ac0ad645fab7e4344cb6 python watching: lesson and cards
 ad3ff06507dce772e49754c6 python what-a-line-says: lesson and cards
 34ef978824e48d3d49f0c633 python what-fails: lesson and cards
+f453d9a072f295ef6a584499 python what-for: lesson and cards
 0e49eb324cd86f2b27ecb9a9 python what-soundness-gives: lesson and cards
 0cc71afbdcc47d10bd2c5b91 python what: lesson and cards
+1c499164cf0aa531537d26cb python whats-allowed: lesson and cards
 70c010830746de4cf690c840 python whats-lost: lesson and cards
 93c02d47b06857591e3cc35b python which-copy: lesson and cards
 4dc484a8e2decec461b7e790 python which-first: lesson and cards
@@ -874,6 +941,7 @@ ad3ff06507dce772e49754c6 python what-a-line-says: lesson and cards
 3ce9d8bf8268796487923637 python while: lesson and cards
 f538c902e6eef6c5b6d9e31f python who-exists: lesson and cards
 cfd3ef8a3bcd74da1d474255 python who-says: lesson and cards
+5e3da591ac52dc03722214a9 python who-vouches: lesson and cards
 cf69c8585bd992c8e9006069 python whole: lesson and cards
 a1fee4e46773803ec934594b python why-types: lesson and cards
 cd74461ef39c1cdd83969335 python window: lesson and cards
@@ -885,12 +953,17 @@ db41747c4d37b23464e8f8fb python witnesses: lesson and cards
 45d271b52375a7b125fa07d6 python working-out: lesson and cards
 291976d89076b475974b8aeb python worlds-checker: lesson and cards
 e526d53ac776c8ccf72877c2 python worlds: lesson and cards
+1729d06bc364e2a641b9bb2b python wrap-round: lesson and cards
+72f68b85e7ae3134d952edd6 python wrap-round: lesson and cards
 ca383f1be7a551b11ba14a05 python wrapping: lesson and cards
 12a5db418efd8f210f36cfcf python writing-files: lesson and cards
 75e46c3254d0e7cf111fd6d6 python writing-types: lesson and cards
 676f106588cd9b840e6a8a1f python writing: lesson and cards
+3f2b5914be920b4db09d4f67 python wrong-name: lesson and cards
+4516748cdbd94c867098d151 python xss: lesson and cards
 e3dfeda27172be0fdf55b9a1 python yes-and-no: lesson and cards
 fbf14222b755c05ea9b429d9 python your-computer: lesson and cards
+940d6fa88d20de640dfaaf4f python your-plan: lesson and cards
 80bce6dee0e169df46802692 python zigzag: lesson and cards
 69f115f1b790772fd9c1a024 sql all: lesson and cards
 33e0a7740a343f3e6d5db235 sql case: lesson and cards

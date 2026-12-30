@@ -2197,6 +2197,111 @@ section('Networking (phone)', async () => {
   await c.close();
 });
 
+section('Security (phone)', async () => {
+  const ids = ['attack-trees/mailbox', 'next-door/flip-ok', 'sql-injection/get-in', 'the-wall/open-web', 'the-enemy/be-enemy', 'say-whos-it/name-it'].map((x) => `security/${x}`);
+  const { c, p } = await seededPhone('security', ids, scale);
+  await p.evaluate(() => navigator.serviceWorker.ready);
+  // The SQL-injection card needs SQLite, which loads from the network the first time (like the SQL course), so the cards run online; the Lab, all plain JavaScript, is tried offline below.
+  await p.getByRole('button', { name: /Start today's session/ }).click();
+  const front = p.getByTestId('card-front');
+  const problem = p.getByTestId('test-problem');
+  const press = (name) => p.getByRole('button', { name, exact: true }).first().click();
+  const solved = () => p.getByRole('button', { name: /Good|Hard|Again/ }).first().waitFor({ timeout: 30_000 });
+  const next = async () => { await p.getByRole('button', { name: /Good|Hard|Again/ }).first().click(); await p.waitForTimeout(150); };
+  const fits = async (what) => check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} fits the width of a phone`);
+  const cards = JSON.parse(readFileSync('content/security/course.json', 'utf8')).decks.flatMap((d) => d.cards);
+  const sol = (id) => cards.find((k) => k.id === `security/${id}`).solution;
+
+  // 1. An attack tree: too little spent leaves a way in; the cheapest safe set closes it.
+  await front.waitFor();
+  await press('Check');
+  await problem.waitFor();
+  for (const n of [/updates every week/, /a password manager/, /never send the list/]) await p.getByRole('checkbox', { name: n }).check();
+  await shot(p, '177-defend-card-phone');
+  await fits('an attack tree');
+  await press('Check');
+  await solved();
+  await next();
+
+  // 2. Memory: too few bytes don't reach the flag; the right line flips it.
+  await p.getByTestId('fill-input').fill('AAAA');
+  await press('Run it');
+  await problem.waitFor();
+  await p.getByTestId('fill-input').fill(sol('next-door/flip-ok'));
+  await press('Run it');
+  await solved();
+  await shot(p, '178-fill-card-phone');
+  await fits('a memory to fill');
+  await next();
+
+  // 3. SQL injection: a real login fails, a comment gets in.
+  await p.getByTestId('field-name').fill('admin');
+  await p.getByTestId('field-pw').fill('x');
+  await press('Try it');
+  await problem.waitFor({ timeout: 30_000 });
+  const inj = sol('sql-injection/get-in');
+  await p.getByTestId('field-name').fill(inj[0]);
+  await p.getByTestId('field-pw').fill(inj[1]);
+  await press('Try it');
+  await solved();
+  await shot(p, '179-crack-card-phone');
+  await fits('a database to break into');
+  await next();
+
+  // 4. A firewall: a bare deny stops the web; the right rules let it through and nothing else.
+  await p.getByTestId('wall-input').fill('otherwise deny');
+  await press('Try every packet');
+  await problem.waitFor();
+  await p.getByTestId('wall-input').fill(sol('the-wall/open-web').join('\n'));
+  await press('Try every packet');
+  await solved();
+  await shot(p, '180-wall-card-phone');
+  await fits('a firewall to finish');
+  await next();
+
+  // 5. Playing the enemy: the worked attack is shown.
+  await press('Show the answer');
+  await solved();
+  await shot(p, '181-intruder-card-phone');
+  await fits('a protocol to break');
+  await next();
+
+  // 6. Fixing a protocol: the reflection stays open until the name is named.
+  await press('Let the enemy try');
+  await p.getByTestId('found').waitFor({ timeout: 30_000 });
+  await p.getByTestId('proto-input').fill(sol('say-whos-it/name-it').join('\n'));
+  await press('Let the enemy try');
+  await solved();
+  await shot(p, '182-secure-card-phone');
+  await fits('a protocol to mend');
+  check(true, 'all six card kinds of Course 18 tell wrong from right');
+  await p.getByRole('button', { name: /Again/ }).first().click();
+  await p.waitForTimeout(200);
+
+  // The Lab, offline: a protocol with an enemy, a firewall, ways in, and what a password is worth — all plain JavaScript.
+  await c.setOffline(true);
+  await p.goto(URL);
+  await p.getByRole('navigation', { name: 'Sections' }).getByRole('button', { name: 'Lab' }).click();
+  await p.getByRole('tab', { name: 'Security', exact: true }).click();
+  await press('Look for an attack');
+  await p.getByTestId('found').waitFor({ timeout: 30_000 });
+  await fits('the Lab with a protocol');
+  await shot(p, '183-lab-protocol-phone');
+  await p.getByRole('tab', { name: 'A firewall', exact: true }).click();
+  await p.getByTestId('verdict').waitFor();
+  await fits('the Lab with a firewall');
+  await p.getByRole('tab', { name: 'Ways in', exact: true }).click();
+  await p.getByTestId('cheapest').waitFor();
+  await fits('the Lab with ways in');
+  await p.getByRole('tab', { name: 'A password', exact: true }).click();
+  await p.getByTestId('worth-long').fill('8');
+  await p.getByTestId('worth').waitFor();
+  await fits('the Lab with a password');
+  await shot(p, '184-lab-password-phone');
+  check(true, 'the Lab runs the enemy, a firewall, attack trees and password strength, offline');
+  await c.close();
+});
+
 section('Operating systems (phone)', async () => {
   const { c, p } = await seededPhone('os', ['cutting-in/rr-two', 'not-a-place/fork-address', 'pages/page-1', 'full/fifo-1', 'races/lose-one', 'locks/count-lock', 'finding/read-top', 'own-heap/round'].map((x) => `os/${x}`), scale);
   await p.evaluate(() => navigator.serviceWorker.ready);

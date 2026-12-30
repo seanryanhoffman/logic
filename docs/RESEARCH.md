@@ -283,3 +283,29 @@ All of these parsed in sample sentences (for example `la'a carvi`, `ti'e carvi`,
 camxes is generated from a grammar file: ilmentufa keeps the grammar as a PEG file (`camxes.peg`) and builds the JavaScript parser from it with a parser generator (`build-camxes.js`, using PEG.js). So a new language can arrive as a grammar file in the same format. The build turns it into a parser, and every check the Lojban course uses (every shipped sentence parses, a known-good and known-bad suite, a gloss for every word) runs on it unchanged. The dictionary format is the lensisku export's: word, word type, selma'o, definition, notes.
 
 *SQL in the app (for the databases course).* SQLite is public domain, and its official WebAssembly build (`@sqlite.org/sqlite-wasm`) and the older sql.js (MIT) both run it entirely in the browser. Not yet tested here; to test in that course's milestone.
+
+# SECURITY (2026-12-30)
+
+This is the source list for every hard number Course 18 states to a learner. The rule (CLAUDE.md) is that a number in the course carries its source here; anything not here doesn't get quoted. The guessing speeds live in `src/ui/sec/Worth.tsx` (the password tool) and in the `guessing` lesson; the rest are in `content/security/course.json`.
+
+## HOW FAST A PASSWORD FALLS (the Worth tool, TESTED HERE)
+
+*The three guessing speeds.* `Worth.tsx` uses three rates, each an order-of-magnitude figure, not a precise benchmark. *Ten guesses a second* at a live sign-in page: this is generous to the attacker (a real server rate-limits, locks out, or adds a second factor long before this), and being generous is the safe direction for a defender's estimate. *A hundred thousand a second (1e5)* against a stolen file protected by a deliberately slow hash (bcrypt, scrypt, Argon2): this matches high-end bcrypt cracking on a multi-GPU rig; it somewhat overstates how fast memory-hard Argon2id at recommended parameters can be cracked (typically ten to a hundred times slower), but again that errs toward the attacker being faster, which is safe. *A hundred billion a second (1e11)* against a stolen file under a plain fast hash (SHA-256, unsalted): a single modern GPU does roughly 2e10 SHA-256 guesses a second (an RTX 4090 is in that range), so a small eight-GPU rig reaches about 1.6e11. Sources: the ordering and the slow-vs-fast gap follow OWASP's Password Storage Cheat Sheet and the hashcat project's published benchmark tables; the "slow on purpose" design of bcrypt/scrypt/Argon2 is Provos and Mazières (1999, bcrypt), Percival (2009, scrypt) and the Password Hashing Competition (2015, Argon2).
+
+*A deliberate inconsistency, documented.* The `guessing` lesson's worked Python uses 1e4 (slow) and 1e10 (fast) — a single-GPU picture — while the Worth tool uses 1e5 and 1e11 — a small rig. Both pairs are within an order of magnitude of real hardware and both are labelled as rough, so neither is wrong; they are left as two honest snapshots of different hardware rather than forced to match. Flagged by the M26 correctness review.
+
+*The alphabet sizes.* `Worth.tsx` SIGNS: 10 digits, 26 small letters, 52 with capitals, 62 letters-and-digits, 94 for every printable key on a US keyboard (95 printable ASCII minus the space). All correct by counting.
+
+*Diceware, 7,776 words.* A passphrase built from a word list draws from 7,776 words, which is 6^5 — the size of the EFF/Arnold Reinhold Diceware list (five dice, six faces). Source: the EFF Dice-Generated Passphrases list (2016) and Reinhold's original Diceware (1995). The tool's bits-of-entropy sum is `length × log2(alphabet)` and its time is `(alphabet^length)/2/speed` (average is half the space) — both standard.
+
+## FLOODS AND AMPLIFICATION
+
+*The amplification example (~50×).* The `floods` unit's worked number sends 1,000 requests of 60 bytes (60,000 bytes of the attacker's own traffic) to servers that each reply with 3,000 bytes aimed at the forged victim, for 3,000,000 bytes at the victim — about a fiftyfold amplification. That factor is representative of a DNS `ANY` reflection. Real published factors (US-CERT alert TA14-017A, "UDP-Based Amplification Attacks"): DNS roughly 28–54×, NTP `monlist` about 557×, and memcached as high as ~51,000× (observed in the 2018 GitHub attack, Akamai/Cloudflare write-ups). The course uses a modest DNS-scale figure on purpose so the arithmetic stays simple; the lesson says real factors run much higher. The number card's answer is checked by the tests.
+
+## THE BASE-RATE TRAP (the false-alarm arithmetic)
+
+*Why a 99%-accurate detector still cries wolf.* The `base-rates` unit's numbers: in 10,000 events, 1 is a real attack and 9,999 are harmless; a detector that flags 1% of harmless events raises about 100 false alarms, against at most 1 true one, so a flag is right about 1 time in 101 — under 1%. This is Bayes' theorem / the base-rate fallacy applied to intrusion detection, and the point (that a rare event plus an imperfect test drowns the true positives) is Stuart Axelsson's "The Base-Rate Fallacy and the Difficulty of Intrusion Detection" (ACM TISSEC, 2000). The sums themselves are the course's own and are checked by the `number` cards' `check` expressions in the content tests.
+
+## FACTS THAT AREN'T NUMBERS (dates and names, CHECKED in the M26 review)
+
+Kerckhoffs's principle 1883; Saltzer and Schroeder's design principles 1975; the US Computer Fraud and Abuse Act 1986 and the UK Computer Misuse Act 1990; `security.txt` is RFC 9116; Needham–Schroeder 1978 and Lowe's attack on it 1995 (the seventeen-year gap the lesson names); TOTP is RFC 6238, HOTP RFC 4226. All confirmed by the correctness review.

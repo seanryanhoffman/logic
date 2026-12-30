@@ -274,6 +274,24 @@ describe('content validator', () => {
     ] as const) expect(withCard(bad), JSON.stringify(bad)).toMatch(says);
     for (const good of [{ packet: PK.packet, start: 'ip', find: 'ip.src' }, { routes: WAY.routes, address: '10.0.0.7' }, { links: 'A-B 1, B-C 2' }, { talk: TALK.script }, { protocol: SURE, line: { lose: true } }, { windows: 9, limit: 4 }, { sharing: [2, 14], room: 20, turns: 9 }, { zones: [{ server: 'root.', zone: '.', lines: ['a. 300 A 10.0.0.1'] }], name: 'a' }]) expect(block(good), JSON.stringify(good)).toBe('');
     for (const bad of [{ packet: PK.packet, start: 'ip', find: 'tcp.src' }, { routes: [], address: '10.0.0.7' }, { links: 'A B' }, { talk: ['A SYN'] }, { protocol: ['x'], line: {} }]) expect(block(bad), JSON.stringify(bad)).not.toBe('');
+    // Course 18.
+    const MEM = { stack: [{ name: 'name', size: 8 }, { name: 'ok', size: 4, kind: 'number', holds: 0 }, { name: 'after', size: 4, kind: 'number', holds: 1234 }], copy: { into: 'name', how: 'line' } };
+    const FILL = { kind: 'fill', prompt: 'Overwrite `ok`.', memory: MEM, want: [{ slot: 'ok', not: 0 }], solution: 'AAAAAAAAB', keep: ['after'], others: ['AAAAAAAA', 'hi'] };
+    const SQLDB = "CREATE TABLE users (name TEXT, pw TEXT, token TEXT);\nINSERT INTO users VALUES ('admin', 's3cr3t', 'FLAG-9'), ('kim', 'kimpw', 'x');";
+    const CRACK = { kind: 'crack', prompt: 'Get in.', target: { lang: 'sql', program: ["SELECT name, token FROM users WHERE name = '{{name}}' AND pw = '{{pw}}'"], fields: [{ name: 'name', label: 'Name' }, { name: 'pw', label: 'Password' }], wins: 'FLAG-9', db: SQLDB }, done: 'When the token comes back.', solution: ["admin' --", 'x'], others: [['admin', 'x'], ['kim', 'kimpw']] };
+    const PAGECRACK = { kind: 'crack', prompt: 'Pop it.', target: { lang: 'page', program: ['<div>{{c}}</div>'], fields: [{ name: 'c', label: 'Comment' }], test: ['ok(window.pwned === 1, "ran");'] }, done: 'When the script runs.', solution: ['<img src=x onerror="window.pwned = 1">'], others: [['plain'], ['']] };
+    const INTR = { kind: 'intruder', prompt: 'Be the enemy.', protocol: ['A -> B: {A, Na}pk(B)', 'B -> A: {Na, Nb}pk(A)', 'A -> B: {Nb}pk(B)', 'B knows A on Na, Nb'], only: ['A a e', 'B b'] };
+    const SECURE = { kind: 'secure', prompt: 'Name the recipient.', goals: ['B knows A on M'], start: ['A -> B: {M}sk(A)'], solution: ['A -> B: {B, M}sk(A)'], others: [['A -> B: M'], ['A -> B: {A, M}sk(A)']] };
+    const WALL = { kind: 'wall', prompt: 'Finish the wall.', names: { office: '10.0.1.0/24', web: '10.0.3.80', db: '10.0.3.5' }, solution: ['allow tcp from internet to web port 443', 'allow answers', 'otherwise deny'], starter: ['otherwise deny'], others: [['allow all'], ['allow tcp from internet to web port 443', 'otherwise deny']] };
+    const DEFEND = { kind: 'defend', prompt: 'Spend well.', tree: ['get in: any', '  guess it: 20', '  phish it: 15', '  break the wire: 60'], measures: [{ name: 'password rules', cost: 1, makes: { 'guess it': 60 } }, { name: 'phishing training', cost: 2, makes: { 'phish it': 40 } }, { name: 'a key', cost: 5, makes: { 'guess it': null, 'phish it': null } }], atLeast: 30 };
+    for (const good of [FILL, CRACK, PAGECRACK, INTR, SECURE, WALL, DEFEND]) expect(withCard(good), JSON.stringify(good)).toBe('');
+    for (const [bad, says] of [
+      [{ ...FILL, solution: 'AAAAAAAA' }, /doesn’t do it/], [{ ...FILL, want: [{ slot: 'nope', not: 0 }] }, /there’s no nope/],
+      [{ ...CRACK, done: '' }, /needs done/], [{ ...CRACK, target: { ...CRACK.target, wins: undefined } }, /when it’s broken/],
+      [{ ...INTR, only: [] }, /needs only/], [{ ...SECURE, start: ['A -> B: {B, M}sk(A)'] }, /already safe/], [{ ...SECURE, solution: ['A -> B: {M}sk(A)'] }, /the solution fails/],
+      [{ ...WALL, starter: WALL.solution }, /already right/], [{ ...WALL, others: [WALL.solution] }, /passes/],
+      [{ ...DEFEND, atLeast: 1 }, /nothing has to be done/], [{ ...DEFEND, tree: ['get in: any', '  guess it: 20', '  phish it: 15', '  phish it: 99'] }, /same name/],
+    ] as const) expect(withCard(bad), JSON.stringify(bad)).toMatch(says);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: [] })).toMatch(/needs a solution/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], others: ['DELETE FROM a'] })).toMatch(/lists of lines/);
     expect(withCard({ kind: 'sql', prompt: 'x', solution: ['a'], checks: [{}] })).toMatch(/something to do/);
