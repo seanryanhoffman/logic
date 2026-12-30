@@ -2,9 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setFlagsFromString } from 'node:v8';
 import { V86 } from 'v86';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect } from 'vitest';
 import type { CourseDef, TaskCard } from '../src/engine/types';
 import { Machine } from '../src/sandbox/machine';
+import { proving } from './proved';
 
 // Boots the real sandbox (the kernel in public/sandbox, built by sandbox/build.sh) and proves that
 // every bundled shell task works: its check fails on a fresh machine, and passes once its model
@@ -80,11 +81,12 @@ export function useSandbox(): void {
 /** The tasks are split over several test files, which run side by side. */
 export const PARTS = 6;
 
+const prove = proving('task', ['tests/sandboxTasks.ts'], ['public/sandbox']);
 /** Proves every PARTS-th task, starting from `part`. */
 export function proveTasks(part: number): void {
   useSandbox();
-  describe.each(tasks.filter((_, i) => i % PARTS === part).map((t) => [t.id, t] as const))('task %s', (_id, task) => {
-    it('fails untouched, then passes on its model answer', async () => {
+  for (const task of tasks.filter((_, i) => i % PARTS === part)) {
+    prove(`${task.id}: fails untouched, then passes on its model answer`, [task.setup, task.check, task.solution], async () => {
       await m.restore(clean);
       if (task.setup) await m.setup(task.setup);
       const before = await m.check(task.check);
@@ -94,5 +96,5 @@ export function proveTasks(part: number): void {
       const after = await m.check(task.check);
       expect(after, 'the check fails on the model answer').toEqual({ passed: true, output: expect.any(String) });
     }, 30_000);
-  });
+  }
 }

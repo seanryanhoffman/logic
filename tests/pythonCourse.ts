@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect } from 'vitest';
 import type { Board, BoardState } from '../src/algo/board';
 import type { CardDef, CourseDef, DeckDef, PythonTest } from '../src/engine/types';
 import { asked, jobFor, judge, outputJob, outputOf, screenOf } from '../src/python/explain';
 import { numberAnswer } from '../src/prob/cards';
+import { proving } from './proved';
 import { python } from './pyodide';
 import prelude from '../src/algo/prelude.py?raw';
 
@@ -78,11 +79,12 @@ export async function lessonHolds(d: DeckDef): Promise<void> {
   }
 }
 
+const prove = proving('python', ['tests/pythonCourse.ts'], ['content/python/files', 'public/problog']);
 /** Runs every program of one part of the course in the real Python. The parts run side by side. */
 export function provePart(part: number, of: number, course = pythonCourse): void {
   for (const [i, d] of course.decks.entries()) {
     if (i % of !== part - 1) continue;
-    it(`${d.id}: lesson and cards`, async () => {
+    prove(`${d.id}: lesson and cards`, [d.lesson, d.cards], async () => {
       await lessonHolds(d);
       for (const c of d.cards) await cardHolds(c);
     }, 60_000);

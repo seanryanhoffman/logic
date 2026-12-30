@@ -6,3 +6,4 @@ screenshots/
 .DS_Store
 sandbox/.work/
 __pycache__/
+tests/.proved-now.txt

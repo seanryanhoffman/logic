@@ -1,19 +1,21 @@
-import { expect, it } from 'vitest';
+import { expect } from 'vitest';
 import { judgeAntt } from '../src/antt/explain';
 import type { AnttRun } from '../src/antt/engine';
 import type { AnttCard, PromiseCard } from '../src/engine/types';
 import { judgePromise } from '../src/rattle/promise';
 import { antt } from './antt';
+import { proving } from './proved';
 import { courseOf } from './pythonCourse';
 
 const said = (r: AnttRun) => [r.stopped ?? '', ...[...r.errors, ...r.holes].map((e) => `${e.kind}: ${e.text}`)].join('\n');
 
+const prove = proving('antt', ['tests/anttCourse.ts'], ['public/antt']);
 /** Every AnTT file of a third of the lessons: lessons say what they claim, solutions pass, and what a card starts with doesn't. */
 export function proveAntt(part: number, of: number, course = 'hol'): void {
   const decks = courseOf(course).decks.filter((d) => [...(d.lesson ?? []), ...d.cards].some((x) => typeof x === 'object' && 'antt' in x || ['antt', 'promise'].includes((x as { kind?: string }).kind ?? '')));
   decks.forEach((d, i) => {
     if (i % of !== part - 1) return;
-    it(d.title, async () => {
+    prove(`${d.id}: ${d.title}`, [d.lesson, d.cards], async () => {
       const a = await antt();
       const check = (file: string) => a.check(file);
       for (const b of d.lesson ?? []) {

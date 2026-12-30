@@ -1,10 +1,11 @@
-import { expect, it } from 'vitest';
+import { expect } from 'vitest';
 import { judgeAsm, judgeChip, LIMIT, load, traceOf } from '../src/chips/judge';
 import { readBits } from '../src/chips/bits';
 import { make } from '../src/chips/hdl';
 import { LIBRARY, known } from '../src/chips/library';
 import { assemble } from '../src/chips/twig';
 import type { BitsAs, CardDef, DeckDef } from '../src/engine/types';
+import { proving } from './proved';
 import { cardHolds, courseOf, lessonHolds } from './pythonCourse';
 
 export const course = courseOf('computers');
@@ -49,9 +50,10 @@ function blocksHold(d: DeckDef): void {
   }
 }
 
+const prove = proving('computers', ['tests/computersCourse.ts'], ['content/python/files']);
 export function provePart(from: number, to: number) {
   for (const d of course.decks.filter((x) => (x.unit ?? 0) >= from && (x.unit ?? 0) <= to)) {
-    it(`${d.id}: everything holds`, async () => {
+    prove(`${d.id}: everything holds`, [d.lesson, d.cards], async () => {
       await blocksHold(d);
       await lessonHolds(d);
       for (const c of d.cards) await holds(c);

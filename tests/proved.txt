@@ -1,0 +1,1055 @@
+72f69c34a47a9ff2aacef34f antt a-stack: A stack
+09e5d7482a1c028ca13c3624 antt antt-cases: Data and cases
+43841ef3b8a15f17b45f92de antt antt-chains: Changing one side into the other
+8ab0d2c08733a169928225b1 antt antt-down: Going down a number
+7b1fa8f65f21c5e53bd235c9 antt antt-first: A first file
+a04659e42bc9c0237ce90f26 antt antt-funext: Functions that agree
+2778a7b1a661de7c9796c6a4 antt antt-holes: Holes and goals
+467a5bef509c6032baedfc19 antt antt-induction: The first induction
+0fd3b354c44015bbaf551825 antt antt-lists: Lists
+0380d56be79b63402f424f97 antt antt-paths: Equality as a path
+1bc3ce34ba758a060c68a870 antt antt-search: Letting it do the work
+5492da1f831b5ebc36332ae6 antt antt-spec: Saying what a program should do
+0237451ebe025345c1d0ae42 antt antt-trust: How far to trust it
+d6499b79d723f67d95cad10f antt before-after: Before and after
+e0c6811fb3d391fc752bf0d4 antt binary-search: Searching by halves, proved
+9dddf54954798f09ddc46b6e antt branches: One case for each branch
+e00088ded042425737ed84d7 antt calls-itself: Functions that call themselves
+1340b5fa55f29902aec1d676 antt cannot-keep: Promises about nothing
+211dbd7584cf4aa541e94e28 antt clause-values: What a clause sees
+b544ade8a87190e6dfc16df7 antt counterexample: When it finds a counterexample
+677d067e491a2cf5cca7ce3c antt dep-functions: Functions whose type depends
+53289b96fdd1854364da291c antt ensures: What a function promises
+e03aa74f572177e42c94f7cd antt equality-type: Being equal, as a type
+4649e9b2a1d9c201e3362a61 antt fact-field: A field for a fact
+25bd6719f876d27dac1ea2a6 antt finding: Finding an invariant
+dc22532eab4aced706452711 antt getting-there: Getting to the end
+928e0eba85e935913c34e458 antt goal-known: A goal and what’s known
+16f31a84190658bd511b1409 antt its-proof: The proof
+b58e5ee89f96bf2ccba4da4e antt lemmas: Lemmas by induction
+d3a314e9a5fc244e03186c8f antt meaning: An interpreter that can’t go wrong
+de151028cc1dee749c4627be antt never-crashes: A program that never crashes
+a96f93bb20dd3a998aabaa17 antt own-words: Words of your own
+10232359318e6f49b3120767 antt owning-a-place: Owning a place
+055b45776da6c63fbe3b40d6 antt promise-any: Promises for any type
+2d95e0ae729756d94e033b64 antt proof-about-roots: The proof about root words
+085557a64b045b0cac70485d antt requires: What a function asks for
+c1bf8b430918236db2417a6e antt searches: Letting the machine search
+06cd28dc31625ef663b5489c antt seen-from-outside: What others see
+b756eed250cbe56dc04f0dd7 antt shapes-in-antt: The shapes in AnTT
+63851250a2b3d97bd2adf47f antt small-compiler: A compiler in AnTT
+e92b67d5c6da85c36487119f antt sorted-all: Closing the gap
+205daad73c565e159c9e327c antt sorted: A sort that can’t be out of order
+84bed59e8fd2c7bc60278de5 antt start-keep-end: Start, keep, end
+9be650e1c8d3a3918e1c359b antt swap-by-hand: A swap by hand
+338e90b449f704fb4b4ef952 antt the-star: The star
+619f3f3b0011e3bfde5f26fe antt through-list: Going through a list
+429c24803c5c0cd7ca612b0f antt too-little: Promises that say too little
+988ff28341f7fec5960a1c36 antt trait-laws: Traits with laws
+cb005e7e2827ec91508a1281 antt type-of-types: A type of types
+669d13ebad14f6fed9da581e antt types-mention: Types that mention things
+9a67068d7d0da2d10c8019e8 antt what-next: What comes next
+3cd9ea17cbabec036e24bca0 c addresses, block 2
+8de929a102b3a18d6314556a c addresses, block 4
+6ab408ae784eb72e015dff28 c addresses, block 7
+b8f6f683443457aaf4d73ca0 c addresses, block 12
+90f02e0c915729712ceae65b c all-files, block 3
+4e0372ea879e1ea2422de561 c arrays-memory, block 2
+a94462c19bd3c3d724a19ec7 c arrays-memory, block 5
+aadc13e44c93b98a23288ff5 c arrays-memory, block 9
+1c7f1a59f0c9ec2d92cf7fc2 c being-called, block 4
+ec62ac807fee58dff73c9651 c calling, block 3
+39cc8527ed75dba037fae346 c choices-loops, block 2
+24220f1833394ff916302555 c choices-loops, block 4
+61718042c316d61a24bf9fb5 c choices-loops, block 9
+37d0ef1b19c8574a7744672f c compiler-says, block 2
+ba317fae83840c8068f6b0af c compiler-says, block 6
+6efe87e7aabfa4eea05ed071 c compiler-says, block 10
+bd28ff141ad555e2ee28d50c c conditions, block 8
+b0cad0d57d123c13c46fbb98 c datagrams, block 2
+267f17d2252cfb48701538f2 c exec, block 2
+6a5f394398dabfb7ed6c6907 c exec, block 7
+b55507b21b4fe6ddab6cdba2 c files-in-c, block 2
+bed51bac8fada1bc58ddc4f1 c files-in-c, block 4
+7c8119596d31eb3b9a101283 c first-c, block 2
+2ddd6372248e4b316eced9c4 c first-c, block 7
+0ec0d708583088b18798343b c five-mistakes, block 3
+5dae0f9f91d1e096378e6140 c five-mistakes, block 5
+e666d5ef34db3740cf2f4e70 c five-mistakes, block 7
+927a826ff45ad391cd118f99 c five-mistakes, block 9
+3feb9946252d621c890ddb5b c fork, block 3
+0b21b7586a93b526c343d1fa c fork, block 6
+aae08cf8de4189fbd37624c1 c from-outside, block 4
+381b45efd726fc3bbf915146 c from-outside, block 8
+b3de77614be4b5734160627f c from-outside, block 12
+6656f1838da15dd0224686ed c functions-c, block 2
+0afe5c1a7b0e156666af9023 c functions-c, block 7
+7fd3ba18e71eb7f48eeb7fd0 c gaps, block 5
+ad6d3f5827ff448dc9016b24 c getting-lost, block 9
+7764abf86c0484886e63d82c c handing-over, block 2
+ea88bf9b8bd2c679e756d0ba c handing-over, block 3
+6e0362144372eb96e3d77295 c handing-over, block 7
+aaedc8e0ae90aeb8b00e6eea c hostile, block 4
+f097e88e29fa87d250a12d88 c joining, block 4
+0f14428edd5d12db0d90c89f c linked-list, block 2
+e82e1c7c2c26d6f0921b3062 c linked-list, block 6
+7a2bdd434eccf582fcf85445 c linux-shows, block 8
+de14faa66d69d3faf7a1231d c lock-inside, block 8
+30d62ffc55f79f40c16a724e c locks, block 4
+58581642a32431ac88d37c1b c many, block 4
+37ee9446cdd74bebced73d67 c many, block 9
+d1956b50b4332ee384529b97 c networking/being-called/echo
+f653cb503060fe50cc2c6cca c networking/being-called/wait-at
+64a2d528a9c0b84639f9dfcf c networking/calling/call
+1506f6c5badc4be828ba64a1 c networking/datagrams/ask
+cbb5756fde0fd364a9303a42 c networking/datagrams/cut
+b6efb1980ae98e66a5c8b863 c networking/hostile/read-message
+e0a565cd27683e12ac2afc6d c networking/many/first
+92822b7b822bc6e060f911e5 c networking/no-messages/read-all
+a7027670454de4d823e274b5 c networking/no-messages/read-line
+75da9823ddae117046792581 c networking/own-resolver/put-name
+4f84e6a7d7c0a2827874856c c networking/wire-numbers/put32
+1a364f23e49fafa3d7b80053 c networking/wire-numbers/send-message
+34c7c48cc864d993a12f8100 c networking/wire-numbers/wrong-way
+66892b0fe5292983e96ae61a c nice, block 4
+b0d3031993df0ab5f5172072 c no-messages, block 2
+dce3d049090fdaeaae98282d c no-messages, block 7
+b150c3cdbc4976317ef110fd c not-a-place, block 2
+6943dd8f4e5add1de6d1d300 c on-touch, block 2
+70479cbbbc6f99b097f39d88 c os/addresses/bigger-pointer
+09cc591b633ffc25d5b6997c c os/addresses/follow
+8fd1047f6f436095327bc5a0 c os/addresses/two-pointers
+953caf5e4cc82cac23cf8fd0 c os/all-files/is-ended
+0a142d42158f590a74f7eb10 c os/arrays-memory/find
+b9e837ce3f138e758b7cd648 c os/arrays-memory/pointer-plus
+c9b9bca1a15d32319c89afd7 c os/arrays-memory/reverse
+dd38a3de1f32dcdafa8bba71 c os/choices-loops/assign
+d9f56e665cc61731f1f26ccb c os/choices-loops/countdown
+7848c51cd2c54e9814161be9 c os/choices-loops/evens
+6bc1a59d224744162f1d38c5 c os/choices-loops/sum-to
+5e8c5d542a8610e24f4c0780 c os/compiler-says/fix-loop
+72ee83590a833eb7883f1c79 c os/exec/run-it
+138f89391b24fca2297ef6c5 c os/files-in-c/longest
+0fe5d8e1a9cbcaa8282d2611 c os/files-in-c/lseek-out
+d40633738ffe0772d0ede619 c os/files-in-c/record
+7e686ebae55a70facc798b80 c os/first-c/minutes
+6a541b414713387f9156abba c os/first-c/no-newline
+fd4e90e824f6268e326d3c47 c os/first-c/two-lines
+9a43a3db73c3878a9683c27a c os/five-mistakes/repair
+2742cf3aa4a572f2801b7c2c c os/five-mistakes/replace-name
+754a4cff539a6618fc8b9d94 c os/fork/child-square
+6adb982039fdb98d04fabf35 c os/fork/fork-twice
+d3f437ccbd572c0f25608553 c os/fork/fork-x
+6c05e6109d394243892d75d5 c os/from-outside/add-args
+5513fa641edbb0c57fc14c43 c os/from-outside/exit-code
+19d1ed8f55c609fed2b0b787 c os/from-outside/largest-input
+98d0c276456af5685da9102a c os/functions-c/collatz
+088db580061c3a80830c30b2 c os/functions-c/copy
+d5ad78e7fad9e0dc51753d3b c os/functions-c/is-prime
+46f017af25c086c61d2b5731 c os/gaps/size-of
+60c2cc7a9709062bb044719f c os/gaps/sum-free
+5e8a25aa0c284ad26c13effc c os/getting-lost/buddy-number
+1d8e353e82eaf2e0d9aad1b4 c os/handing-over/min-max
+ea170148a1884a616aa77cc4 c os/handing-over/no-star
+5be28ca6fea44fe2c18f6ff5 c os/handing-over/split-time
+6281d876f2d3488e8cf5d748 c os/joining/merge
+cdec920aa1a83e0905d3a103 c os/joining/touching
+3a5f047b95f290cc23a9f82d c os/linked-list/free-list
+e7bb8678aad238e13e44dead c os/linked-list/length-list
+c4c8fa246cad85a1f16e6c46 c os/linked-list/push
+a9ebc3ab5e12cb1517231f8f c os/locks/mutex-c
+aab04d206c3fb47bcfe06c66 c os/no-deadlock/transfer-order
+9a268a10c3cb12e8f810a0c2 c os/not-a-place/fork-address
+f7164eb844f3f2b74afff9e4 c os/own-free/free
+4213e0db4da2cd64e5dda1b5 c os/own-heap/cut
+298789731ed88c2c70f64c8e c os/own-heap/round
+ad56c4f608bb7211f95aa97a c os/own-malloc/malloc
+f0dce3e28dad250fee0f7903 c os/own-tested/sound
+99106c39e35dec204a5241d9 c os/own-tested/whole-allocator
+9675dfba7ae16a2f89414038 c os/pipes/pipe-back
+2e79c6d4c92db9aa813c1e55 c os/pipes/pipe-count
+eebbf1b2fbffee72a4d1aaf5 c os/producers/ring
+cdff9aea3a11ce9aef319def c os/redirecting/redirect
+e5e1aa13799ba6271755632e c os/redirecting/smallest-fd
+a24f5d63e1ad1b58532fca6d c os/saved-when/save-safe
+9a7b78ba2125a823789d5a92 c os/shell-inside/built-in
+ce36bbec28143962792a4355 c os/shell-pipe/run-pipe
+9e4ab6175dca7fda3b12d6cc c os/shell-redirect/redirect
+adc47ee1e92c61fe6dee847c c os/shell-run/run
+109ad57a88f33d741b354583 c os/shell-whole/find
+a0b6f9d39212f70475ba43f4 c os/shell-whole/whole-shell
+4d4ed60d25904cc09f8b824c c os/shell-words/split
+84e95659cf7d7574d83a8ca5 c os/signals/child-signal
+a8378dac655748cf72a0a1c2 c os/signals/handler
+e6d1db2cbea135da2899ccab c os/sizes/clock
+0d12a737dff850bba0a21969 c os/sizes/division
+3afec0d508d5b1422df3eeee c os/sizes/half
+45368472d04b41961eb8cd9d c os/sizes/wrap
+6e8bca19fd23ce642f087984 c os/structs/copy-struct
+cffa806c995f47b82ca66467 c os/structs/move
+2c52098b80012e7bd3b8a1ab c os/structs/oldest
+9c644936a7fffceb1a40b921 c os/structs/padding
+a00f0a220f1ab06e58e8d231 c os/system-calls/open-check
+6db59fda3709b56b46ea017e c os/system-calls/write-call
+9af4d021110bee0d5896d333 c os/table-entries/literal
+76a21e7d1bb156288db95a00 c os/text-bytes/count-letter
+55cdeba9abf55dec50bda2a8 c os/text-bytes/cut-short
+d5adb1f91416d7f70993f4c0 c os/text-bytes/sizeof-text
+5b93babaf7433683c257a918 c os/text-bytes/upper
+10d262d1f73fbf87fa5298bf c os/the-heap/join
+7f457c0152f23afa81ef5e2b c os/the-heap/range
+002f77b555bed8f83ef23b4f c os/the-stack/recursion
+3de1030f4e32370e6b2d32a3 c os/threads/two-halves
+bc3838963eb2cf5c75cb78d6 c os/waiting/exit-of
+2bdfaed4802ab42c915e60fa c os/waiting/three-wait
+5fd21aa37c933cb17560c898 c os/which-gap/find-best
+a2ca9abb1809f78fad3a5bfc c os/which-gap/find-first
+d589355c387ce2258cffecd0 c os/who-may/uid-c
+30f20b4faf1576388602770f c pipes, block 2
+ee19dbe484ca799f6a122a2f c pipes, block 8
+8946454f8d7acc04144f5c97 c producers, block 9
+7ce3c7388ed89f6f66b2b69f c races, block 5
+77c6e754e6159df5585aa701 c redirecting, block 2
+c31bac5f1fe787aabd562746 c redirecting, block 5
+cae78f2b7ae808c6d0fd3978 c saved-when, block 2
+6cada9562d7e9039889860ab c shell-run, block 6
+08f5201dfd7aa35e91bd4f91 c shell-words, block 6
+4b8276412bd069e8dd25f88e c signals, block 5
+7f3dd8a8ae19de2e8ee69ddf c sizes, block 2
+3e23a775b297094de39bbba7 c sizes, block 5
+2c1d2143075dde35e9b01158 c sizes, block 10
+3596b0a7dc4c680085626c7d c structs, block 2
+d763871e7cec6e2a34e5b15f c structs, block 3
+1a80cfae3d88d259b8bc7632 c structs, block 6
+232caed0f3d1ecdec3d5b898 c system-calls, block 2
+a9759eb4c9f6f72aec3ac22b c system-calls, block 11
+99e57e7d7d9844d1abf9c68a c table-entries, block 5
+a9aec4128fec326dea13da09 c taking-back, block 9
+7beed427ff5704548750f307 c text-bytes, block 2
+567f85899664fa81001af611 c text-bytes, block 6
+2462a0dfabbac870a8140680 c text-bytes, block 10
+7be73966c3cb5b3913412faf c the-heap, block 2
+de44e8389cb15e5942510bca c the-heap, block 4
+f709c8c8601fd21943bb960f c the-stack, block 2
+db1368953777bbd089937d88 c the-stack, block 6
+fdc0c540c21b287f8400b828 c threads, block 3
+6a64809c09ac17664cc41d01 c tlb, block 5
+6ccce3a4a7b50e17d4310bed c waiting, block 2
+7f9a3c29a0117226c1b95430 c waiting, block 9
+7a69640d62e32d59428d30af c wire-numbers, block 4
+d05adad7cb2c2c1e14c4dd0e c wire-numbers, block 7
+eebcab7bcc011e8a2732f9eb computers adding: everything holds
+0549acc021cca2d327cae513 computers alu: everything holds
+0fad30610bb5841085e38cb8 computers any-table: everything holds
+4054e339e2368b70920f9e96 computers assembler: everything holds
+ceacdfd0b6471f5ad1b58df3 computers binary: everything holds
+38cb91ca830f75ae6160e50a computers bundles: everything holds
+afa90497d867339860aa8c9a computers caches: everything holds
+3f55314d154e596d2218b6f3 computers calling: everything holds
+ffa3cad4beb2e84ee640bf0e computers choices: everything holds
+0f50aa47125accbef1c27d81 computers choosing: everything holds
+b0095cbd057d293c1452cfd7 computers clock: everything holds
+5d0385a54edc4ef55031a13c computers comparing: everything holds
+ab9859af93e92ba5660344e1 computers counter: everything holds
+2eef05e936f029148677f949 computers data-path: everything holds
+26ccc640802c6061fdd7c586 computers decoding: everything holds
+95bb11b27b9b01306cc1e965 computers encoding: everything holds
+1421534576bb995c660d1a86 computers from-python: everything holds
+d414e357f26f48df775ba288 computers good-errors: everything holds
+c338dc3e9570cbf9cdfd5e56 computers hex: everything holds
+883cf4449d6695a6899f414b computers instruction-bits: everything holds
+7804968e1cae47f01fe1ea7b computers instructions: everything holds
+a7ee2edf6d4aa3ae6ceb68ad computers jump-path: everything holds
+b496c63b717f5dfdd645ffd7 computers jumps: everything holds
+23712aa44f2cbd244e7ebe22 computers last-chips: everything holds
+f7d6051b844190d15a50877a computers last-programs: everything holds
+d748385ef46861a85769117e computers letters: everything holds
+eb3f3b89a68bd240da86d583 computers lists: everything holds
+6d8b4ef48d39af552e645ea1 computers machine-in-python: everything holds
+de56379d6bfb31b3b9e42161 computers many-cores: everything holds
+0d8dc0b0833448779d997117 computers memory-path: everything holds
+d5d2705022ba17cda7e6d838 computers memory-use: everything holds
+81f0df7532d9f5b86aec27fa computers memory: everything holds
+68a7b03547efc14f8c517441 computers nand: everything holds
+8f9234b43636d6736091a088 computers negative: everything holds
+f2b7fd7b74e32ecdc26555eb computers on-off: everything holds
+b01975f17cf94426defe62a5 computers one-bit: everything holds
+5188c2c0f536fe80dfbdceaf computers packing: everything holds
+5501420d3b8e226466fe645c computers pipelines: everything holds
+2ea23b23908946eaceae03e4 computers reading-lines: everything holds
+f8d77c20a032e1af7b397e77 computers reading-numbers: everything holds
+af01ced77b37a069ebf2ae2b computers real-processors: everything holds
+e35320ed6fe0676cd41c80e4 computers register-file: everything holds
+02cd7ae94b59d722c12ad6d4 computers registers: everything holds
+d31a16b031b9de8c78307aaf computers same-chip: everything holds
+92eb4fcf774e1cdc03a391f5 computers screen: everything holds
+7b2abc7c17c2c44d2eee5558 computers sharing: everything holds
+fd29d0d39f7d4b0f2c653c6b computers sixteen: everything holds
+94e248b6eaa94fa19324b9a2 computers speed: everything holds
+120c88aebf2f4a55bd9c0310 computers stack-use: everything holds
+18f51f8d3d131862e51c6a4e computers subtracting: everything holds
+b622867a269f39bf69cc8e82 computers three: everything holds
+d77d260f53764b4b9b75a290 computers two-passes: everything holds
+c5cdae799b7e522746070678 computers whole-machine: everything holds
+b1108ceaf54cde40bba6ec88 computers wire-by-wire: everything holds
+fc13de15b0ab30810412dffd computers xor: everything holds
+53b3b8a220a47aedd75a8fcf javascript arrays: lesson and cards
+17da97a5d322ad7002ed9784 javascript arrows: lesson and cards
+ccc9db5cbacfba7459c728ea javascript attributes: lesson and cards
+cbf5ee692f235e5d22a5c5bc javascript blocks: lesson and cards
+9f8c8d533e48669e0b4da32b javascript box: lesson and cards
+69ea11abfbb118e3911c614d javascript cascade: lesson and cards
+e9c1369fd719d6180bac688e javascript changing: lesson and cards
+bc8d0751f8564c0240c3b731 javascript citing: lesson and cards
+419b292df9c71f76abaae4d4 javascript classes: lesson and cards
+1c636c43d2ce0dc4b9aa1ca8 javascript closures: lesson and cards
+56e833609bf22013ef91df03 javascript components: lesson and cards
+d00d151d3a50a71adacc5023 javascript copies: lesson and cards
+ce34861d2aaded21e977e0ce javascript css: lesson and cards
+f5969f3bcf4d233ade74abb5 javascript dom: lesson and cards
+9febfda93d51b6ba19489472 javascript equal: lesson and cards
+ce45157ce42e2c01994fae4b javascript events: lesson and cards
+2cb1ac4ecf192eeddfa82fd8 javascript fetching: lesson and cards
+9b45e5d539524bb0d67701e4 javascript first: lesson and cards
+81d9e03ec35ec7a624face39 javascript flex: lesson and cards
+8a29c4d26bebec070c7ca2b6 javascript forms: lesson and cards
+f65d1fced47128a7e218fd87 javascript formula-pieces: lesson and cards
+741ae49dfcc5b7a441be5670 javascript formula-same: lesson and cards
+5fa54f1e68dea62815c49862 javascript formula-tree: lesson and cards
+89de392d4e6a9d0decd8304c javascript functions: lesson and cards
+7be084db7381a6868cf02213 javascript html: lesson and cards
+cc6a07f6c07332d14326caac javascript json: lesson and cards
+0acc1b44c7725ee42013a24b javascript kinds: lesson and cards
+02ca2d091201873d50c623d4 javascript later: lesson and cards
+113ca63133512c53067bee8e javascript making: lesson and cards
+625dfd275ba5dec716bb55cc javascript map-filter: lesson and cards
+37c0ef6eb07d274bc44e3c97 javascript map-set: lesson and cards
+25c9c009144358f00e8f3b44 javascript modules: lesson and cards
+6a372bb2a339b62c8853d34c javascript numbers-text: lesson and cards
+511751d4d9de68a588744d9e javascript objects: lesson and cards
+674f57d5065819f908570a89 javascript offline: lesson and cards
+73056cb02e4753a10743611c javascript opening: lesson and cards
+acf931c2fba191661addc610 javascript promises: lesson and cards
+ad3c90232052249b99da13be javascript proof-checker: lesson and cards
+557524f5302c62614a211ad0 javascript proof-data: lesson and cards
+7596adb58911ed7b64ea0f8e javascript reduce-sort: lesson and cards
+d72daa9f429b48fc8fb17405 javascript regex: lesson and cards
+ed627267c4dd61cdf2c47c77 javascript review-page: lesson and cards
+b4624633c67d9373cc159dfc javascript rule-table: lesson and cards
+ee3bf4b424cc3aac0f97ef8f javascript screens: lesson and cards
+aae017e8aed1757ad846cc07 javascript sending: lesson and cards
+e7735b2559d3a041e4df510b javascript state: lesson and cards
+b51e7a707766b135af9baa1a javascript storing: lesson and cards
+07bcdec1500ca298878032da javascript testing: lesson and cards
+46c402936d3aee86b068eae3 javascript together: lesson and cards
+d3d4d0cbefdb2cd99667a111 javascript tour: lesson and cards
+9f6af7101cde096d88c9a6f1 javascript trouble: lesson and cards
+27d4104a60ff151240326c6e javascript types: lesson and cards
+2df2514d290b8d4325f5e8e6 prolog accumulators: every program and reply is what Prolog says
+a672875a2942e2df7a59bab1 prolog agreement: every program and reply is what Prolog says
+f72230e9005c60348bf21dba prolog all-answers: every program and reply is what Prolog says
+321fcbc35d273ed9b3d55070 prolog and: every program and reply is what Prolog says
+b1054595fc9fba4d4c529328 prolog append: every program and reply is what Prolog says
+377d12e2d8dc59e7ddc4b560 prolog arithmetic: every program and reply is what Prolog says
+f511c3031ff5e975ee843efc prolog better-prolog: every program and reply is what Prolog says
+c2d8378ad87e09019d4916e5 prolog building: every program and reply is what Prolog says
+2eb73aca3ba8e6b265044c63 prolog choosing: every program and reply is what Prolog says
+01032c11c442be9035273cda prolog constraints: every program and reply is what Prolog says
+9bd5c037c753b7af6cb1a512 prolog counting: every program and reply is what Prolog says
+841458712930390fd77f5ba5 prolog different: every program and reply is what Prolog says
+970de2ad8595b5aba34bda5d prolog errors: every program and reply is what Prolog says
+68397f64b073b9cfc54dd847 prolog family-project: every program and reply is what Prolog says
+1bc2fb714045f2ed245fb28a prolog grammar-inside: every program and reply is what Prolog says
+065c425c921447936bd3617f prolog grammars: every program and reply is what Prolog says
+4faac0532f6786fdd23c9454 prolog letter-grammars: every program and reply is what Prolog says
+980f6696c2fb8615761ff568 prolog list-library: every program and reply is what Prolog says
+9a3ea50d4d676a5981ea7a98 prolog lists: every program and reply is what Prolog says
+8151ab1b501efef0b6eb169d prolog lojban-grammar: every program and reply is what Prolog says
+c8cd3d1468c03284037c5b0c prolog lojban-quantifiers: every program and reply is what Prolog says
+35cb466ee616e39a20de5c9d prolog lojban-to-logic: every program and reply is what Prolog says
+badb42a05effb1453c139593 prolog matching: every program and reply is what Prolog says
+f19a0850b43bb76a07f79d20 prolog member: every program and reply is what Prolog says
+a6be898a444db783868a788c prolog modelling: every program and reply is what Prolog says
+f7ec0bf23b2411403c439b47 prolog more-rules: every program and reply is what Prolog says
+82cccc856d9fe47388537326 prolog not: every program and reply is what Prolog says
+2a9d5b7396c19f020c867175 prolog numbers-from-nothing: every program and reply is what Prolog says
+3862e0ac717e11f7515c5cf2 prolog order: every program and reply is what Prolog says
+60186849ee5f401e1a5716ca prolog output: every program and reply is what Prolog says
+3ebf66e45d32289718243ac8 prolog parse-trees: every program and reply is what Prolog says
+0b37ef7a4bce1b03e03b9523 prolog programs: every program and reply is what Prolog says
+efb835a20dfdc1b735369054 prolog prolog-in-prolog: every program and reply is what Prolog says
+c92937a66e22fb5742ccd9f8 prolog prolog-inside: every program and reply is what Prolog says
+5c373231235effee2ade9b04 prolog puzzles: every program and reply is what Prolog says
+102dfce9f3d690506b16e9e8 prolog questions: every program and reply is what Prolog says
+3be5b39310edd26df63add99 prolog recursion: every program and reply is what Prolog says
+28bdce31c2bde8cb85a1604a prolog remembering: every program and reply is what Prolog says
+3b4b8b3b9cf13099c6052a57 prolog rules: every program and reply is what Prolog says
+09987ee1ac3c5e9b35efb0e6 prolog search: every program and reply is what Prolog says
+6723ce9f876ed0cfee9e277a prolog sentence-meaning: every program and reply is what Prolog says
+1a95be13aaf399dff77755a7 prolog stopping: every program and reply is what Prolog says
+3ad9a00761cf9148dac07d76 prolog terms: every program and reply is what Prolog says
+4d5fd8fce1239a66113b8fd6 prolog text: every program and reply is what Prolog says
+4ad0de7959c952fec849b717 prolog trees: every program and reply is what Prolog says
+d14e8cbf46bdbd16c50ffec9 prolog variables: every program and reply is what Prolog says
+3e98a4f641819e6ca9098e01 prolog word-relations: every program and reply is what Prolog says
+2e15c1d5325c7d9e0bbf35fe python about-numbers: lesson and cards
+781ead94154f06f57d191ca9 python accumulate: lesson and cards
+b46fc97eb49cbbdeac7587b3 python addresses: lesson and cards
+3e2c76ff2915a6344dec6b46 python against-the-app: lesson and cards
+bc7eaeb243ef1fb53dc40b1c python aimd: lesson and cards
+627252be853ecc555a0277e9 python all-computing: lesson and cards
+bd9031d6167752027ac152fd python all-exists: lesson and cards
+33bf17efe9a335c3731db8a0 python always-found: lesson and cards
+b5fb65fffbb80eacc46df0ad python and-or: lesson and cards
+14ceb909ac9ee3b1d40f8ae7 python announce: lesson and cards
+7c248e50d861f1a0cde7f96d python another: lesson and cards
+b1ad2e56d5cbf8b505938c99 python answers-everything: lesson and cards
+6a48702be56211c724580646 python antt-cases: lesson and cards
+0dc0922726fc4c8f335d3859 python antt-chains: lesson and cards
+82d3e3fa8c4f2c7cd7a098af python antt-down: lesson and cards
+6f9f6900d6bbb1123e1ea1f6 python antt-first: lesson and cards
+a3c4e333541f634ac3dbd933 python antt-funext: lesson and cards
+a8617de713d9950a305dcd13 python antt-holes: lesson and cards
+11f49f5675e30b21fe88426d python antt-induction: lesson and cards
+e16372a9806fac29e7f88d49 python antt-lists: lesson and cards
+584faa20931629d24c71865e python antt-paths: lesson and cards
+d621159be85bc27052714270 python antt-search: lesson and cards
+e8d2b27eaa416b30bb7309b5 python antt-spec: lesson and cards
+402e14a839e704057d808480 python antt-trust: lesson and cards
+3ee2aed06119c1d765af3361 python any-tables: lesson and cards
+98715cc0ccc7b17c7ffef337 python apart: lesson and cards
+e3e35fb7580181e2033eab46 python arithmetic: lesson and cards
+857ab28e6c761ea38026a70a python arp: lesson and cards
+dfa63b5273431be06d5d8a70 python asking: lesson and cards
+46aee9f532be625fd9a43320 python back-forth: lesson and cards
+0fced1d587d9a197adebefbb python backtracking: lesson and cards
+397c715f048ccacfee1b180f python bad-news: lesson and cards
+3234d8edc912b9487ae493c8 python balance: lesson and cards
+7f5ac5eab94d910ef351af73 python being-called: lesson and cards
+208c68b0739159fcbdd47ede python belief: lesson and cards
+c486f91d55e08686e49c359f python belongs: lesson and cards
+0fe741623629dce50c6e17f8 python beta-line: lesson and cards
+2e9af837f0cd25a6543a6036 python better-prolog: lesson and cards
+524efd524b14e340e218d7f4 python beyond-numbers: lesson and cards
+c5c98b283ca1ea42606ca411 python beyond-stack: lesson and cards
+7103d363413f17b65ab1059b python bfs: lesson and cards
+e0ad1395619d53e83de83e24 python big-o: lesson and cards
+9f2196ae0e755d541ae770f5 python bigger: lesson and cards
+4496699ec3148f7163f46eee python binding: lesson and cards
+fa724a8a93d9189e6a63d73e python bits: lesson and cards
+7b46fdf5e7fa0a9985c748aa python box-strategy: lesson and cards
+93ae3fd46a83f8157bc4ae1d python branching: lesson and cards
+300f93c66c9e74d5c9faa934 python broken: lesson and cards
+fc9c9fd86004f6aff8a3df1a python building-tm: lesson and cards
+d44dfd14e7cbc96ffe8b43ee python building: lesson and cards
+dd99137a2e7d3454ef147e0d python busy: lesson and cards
+21ab6e2cedd04ef866cc8411 python calling: lesson and cards
+ce1956ce1db99e92155dbbb4 python calling: lesson and cards
+ed00d6682e6e21572b761bf8 python calls: lesson and cards
+cea570045c60f110e597e953 python camxes: lesson and cards
+1bc8ea5a0c2898d8b83de4ef python cannot-say: lesson and cards
+5fe01afc751a711a4ec4a3c7 python cantor: lesson and cards
+ca1aeb8d72292a44826824df python cases: lesson and cards
+70d23e19efe6321bacead3d6 python caught: lesson and cards
+dd1dde576014f47c0c4bdad9 python chance: lesson and cards
+1e5bdaac8b17162e5fa6fd28 python checked-output: lesson and cards
+4ba97042fc6e8f8d3e1bd1a1 python checking: lesson and cards
+a636e4b9edc0edbb883f51ea python checking: lesson and cards
+d967b73b8d8ff94231784669 python checking: lesson and cards
+3268be7d997205229d2170d9 python choices: lesson and cards
+e13381ff480d815ad54d2631 python choosing-data: lesson and cards
+d146439660cb6871cddd4220 python circles: lesson and cards
+cc1c3de43819665b83257aad python classes: lesson and cards
+f4908cae2c63fe2beeacf5a1 python classical: lesson and cards
+f318867b6eeabc358bb32010 python clause-machine: lesson and cards
+50f4f4acca66e32f9f9ae4d9 python clauses: lesson and cards
+d358a385bdab5d1cf7902505 python collapse: lesson and cards
+8358276d7e288dea3dc333a6 python combining: lesson and cards
+8bdae9868c648003acdd0a6a python combining: lesson and cards
+33fab6f00683d3cc2cb0bbf2 python common: lesson and cards
+2667c05fc5fe942793363719 python compactness: lesson and cards
+11e62004a30eb5dba6bd3e91 python comprehensions: lesson and cards
+1e44fe0f31f925d0d58ecd8a python consistent-sets: lesson and cards
+dc817bf3db681bf072d1ac4b python copies: lesson and cards
+cc91750aa341510a583ecc90 python cost: lesson and cards
+7a5fe21a1e3160d559757c2f python counter-worlds: lesson and cards
+654b4cfadabb938f800d3156 python counterexamples: lesson and cards
+adc19491581cc94a8616a40c python counting: lesson and cards
+de5c242191d94a895065eb06 python counting: lesson and cards
+844919636aef55796fac4b5e python crc: lesson and cards
+6ef3df6b1d68bd07d139ea39 python dataclasses: lesson and cards
+e9ee43ae2c866220d401122b python datagrams: lesson and cards
+7a8e5e15a96f5e45dd619672 python de-re: lesson and cards
+80b7384c4f3e9dfeaadf4b69 python debugging: lesson and cards
+b5a85ca39fbfa44fbe2847fb python defining: lesson and cards
+a92e86184d4fa2ca9f8f687b python definitions: lesson and cards
+f7e38b694a1f29afa345643a python degrees: lesson and cards
+7082e3074464420f2ea434e0 python dep-functions: lesson and cards
+8d103aa372b5bf8d390e3656 python dfs: lesson and cards
+4c065fadcbc08eec7fa1d27a python dhcp: lesson and cards
+33814d10231cb728a97de83b python diagonal: lesson and cards
+e41faf9fa95f61355e1802d0 python diamond-rules: lesson and cards
+6e691ac52fd2e04e21f6d32b python dictionaries: lesson and cards
+8740130a6fb232f418c9b5fb python dijkstra: lesson and cards
+57b0cd3bb1bb0ef25eb72192 python dns-bytes: lesson and cards
+3d10c281dc2330adc6bc7c0f python doing: lesson and cards
+2f7f18cb95b014ce49fc2e2e python doors: lesson and cards
+361d1dd29635c73d4ed31aa7 python duals: lesson and cards
+1ee205bec8a897bf4e626891 python duty: lesson and cards
+aa3c516c1262626c1f4c9249 python edges: lesson and cards
+ac4f53f149c8b2bcdba47330 python edit-distance: lesson and cards
+5b624b588f7e10018a7db5a9 python empty-moves: lesson and cards
+0ef436deea03aa661f7b419c python endings: lesson and cards
+275f6d32261ca60b2022e1eb python endless: lesson and cards
+775a784eddc05aff67a220f3 python engine-build: lesson and cards
+1ae2f1543ce5a5e212a1bbd7 python engine-read: lesson and cards
+5dd4e94a2191a6f7d34447b2 python engine-run: lesson and cards
+5699ea9c04759756c485922c python enough: lesson and cards
+99466e50afb4ec330d411c5e python equality-type: lesson and cards
+420850ef79a92f509f6dab7e python ethernet: lesson and cards
+352e0a665290f0ff8001dbb2 python every-way: lesson and cards
+9debdc0a1dbc05556c0d7f9f python everywhere: lesson and cards
+38ed40ae817132f6b954c5cc python exceptions: lesson and cards
+2c90231200fabc27908e739d python expressing: lesson and cards
+adba39bd08b5704ede055906 python expression-to-machine: lesson and cards
+1090d4cf25cd9f2e7ba4fc1f python expressions: lesson and cards
+48e486cf58967ebf9579808d python fair: lesson and cards
+c9db7177222eb524823179c8 python fast: lesson and cards
+001ef43391f9183e1879af97 python fewer-trips: lesson and cards
+9254339befedda64c7ab9cbe python fill-type: lesson and cards
+e4f6f45c79b89bfea528ff10 python find-type: lesson and cards
+ab7c8fc9c3687b9c6de12547 python first-theorem: lesson and cards
+3d6fe69a6a80b7d2ff74f882 python first: lesson and cards
+93393c860b9c0f9fe750e74b python flow: lesson and cards
+bcb235c6e17390eacc879a11 python following: lesson and cards
+e310ddad9dd62170b2b97013 python for-ever: lesson and cards
+91bf38df3e9a8995f1aecba4 python for: lesson and cards
+ef4a6ee22eb37744ae415989 python formula-numbers: lesson and cards
+adf9fe25e98117934483f42e python formulas: lesson and cards
+b34af7845620cb7a983adf9f python forwarding: lesson and cards
+9a267db3b9ff6106b319977f python four: lesson and cards
+25dbdc3e24c94394274f5acf python frames: lesson and cards
+20a8ba1c4682097bc8bbd549 python framing: lesson and cards
+742d84004dc16a351abdca68 python from-nothing: lesson and cards
+17ec15d85e5d4dfd696f1dc8 python full-prover: lesson and cards
+d2e554c5a599b0acae7d7549 python functions-as-values: lesson and cards
+b96b1a8908711bec02571691 python functions: lesson and cards
+ac0742595a403659a0bb8f2e python game: lesson and cards
+c5973c45b51b9f2b5909aa13 python garbage: lesson and cards
+ae2882a1c5438159d1b6caf1 python generator-read: lesson and cards
+ae308e331183a7be9fd9d99b python generator-run: lesson and cards
+30a17f74325647d267d3b63e python generators: lesson and cards
+d6b5e8b48766291adbd4e5ce python gives-costs: lesson and cards
+b93d1f2b1a07a3a6982d6e2f python glosser-data: lesson and cards
+0e4780ec2f768462346b0e0e python glosser-shapes: lesson and cards
+1e940f65cbc723436d09d785 python glosser: lesson and cards
+935bb4f3be2968e2ae903101 python go-on: lesson and cards
+9269397c0f1732029005b5e7 python goes-wrong: lesson and cards
+f1ca1accb1176c004d1e6055 python goodbye: lesson and cards
+cd0699bb107930741d1f4ca2 python grammar-stack: lesson and cards
+e8641eb1d4e8553cff891408 python graphs: lesson and cards
+ae0e7c9a678bf9eff4b66b1d python greedy-fails: lesson and cards
+00549db62c3bda919e58c94a python groups: lesson and cards
+bcad8f8713bb94dc3a74ac07 python growing: lesson and cards
+bdee64932d3188e9c2bb75cb python growing: lesson and cards
+666681bc6b72f6daad75359d python growth: lesson and cards
+877a83a218f394ee98baf4fc python guessing: lesson and cards
+8152198fe26f2b0ccc671d33 python halting: lesson and cards
+fe1fe06235f93194d89d56f8 python halving: lesson and cards
+86243e2b32b7434ea05a9ec0 python handshake: lesson and cards
+e43cb36381fb6f9b57438c98 python hanoi: lesson and cards
+2f1d45bced5eb6e27bf23e71 python hard: lesson and cards
+cbb0dc8bd3744917dcae4a65 python hashing: lesson and cards
+e45cdfa0f948f870afccd351 python heaps: lesson and cards
+1e8bc300364cbb4bbfdf960d python henkin: lesson and cards
+54b13208eaab938a2032389b python hidden: lesson and cards
+71418ee30d73920165f69998 python hostile: lesson and cards
+e16c64ba06d1807f69aa1da4 python how-long: lesson and cards
+28bb44b622d79aa61d3d3425 python how-much: lesson and cards
+135b12a637c5f667fbb32daf python http: lesson and cards
+e57760dd1086acae9e8f73a7 python huffman: lesson and cards
+4419129f7597e767dc49aa8f python hunting: lesson and cards
+a106b3e1c189603effb0b787 python if: lesson and cards
+3f31b557bcaade25bb5d89e7 python impossible: lesson and cards
+d3565d2262ecc342c6ce2df6 python in-public: lesson and cards
+db15f0d59405c8f95ae93f3e python induction-one: lesson and cards
+98e3d415a24a4f365b5c358b python induction: lesson and cards
+313368901a0e1a669d49c755 python input: lesson and cards
+efc84fe843362606b85cc6fa python insertion: lesson and cards
+becfd3fa1a8033b806132ce1 python inside: lesson and cards
+65954ccec6ca29785dba8fd9 python invariants: lesson and cards
+0eaf9475ddd4831e73dc4140 python ip-header: lesson and cards
+62f0a84d3c89b6afe93bec0d python ipv6: lesson and cards
+56a6026f703b6cc13eb0e84d python its-proof: lesson and cards
+7806e17559a2f2cc043955ec python itself: lesson and cards
+07880a3fe900245d131d7103 python jbo-properties: lesson and cards
+3448b433caff6ebbe012f788 python jbo-suppose: lesson and cards
+f272a6d9e9892c10232fe92f python jbo-tenses: lesson and cards
+37c7fa6458e120ee89513f05 python jumps: lesson and cards
+764197542e94de8046e7bc8f python kinds-of-relation: lesson and cards
+fed43efe19d451992d5cfbe0 python kinds: lesson and cards
+ae6c0e7c91d125c69e2bf551 python knapsack: lesson and cards
+a98a848df49cd0c1e4f03899 python knowing: lesson and cards
+6d37e4f20cb4963f1510a449 python knowledge-solver: lesson and cards
+3aa26bb0271bfac53332ce0c python known: lesson and cards
+26a48b70b4b7325a949c107e python ladder: lesson and cards
+9dd340b40d3a40081733b507 python ladder: lesson and cards
+25e2f6ab8f933f284a2f39d6 python languages: lesson and cards
+65d90a1b5ec80b6b4d03ee17 python laptop: lesson and cards
+4fe7b753ddbffe20aaea3da8 python last-round: lesson and cards
+d279354b25b7ab4fc2b20beb python last-round: lesson and cards
+8f846f993b513123eddac417 python layers: lesson and cards
+a17a846708148c00a289d824 python left: lesson and cards
+3073da2a1ca9a85d80699a7e python leibniz-proofs: lesson and cards
+b0c3820323b83666c73c767d python library: lesson and cards
+39096bbedaccc548bdaa1f0d python linked: lesson and cards
+349737f87d36dbb7a4988194 python list-tools: lesson and cards
+7e10f9013b010de6c54520d3 python listable-sets: lesson and cards
+19bcf07df28fe15f228b3647 python lists-in-memory: lesson and cards
+723ec933d382040abf75e257 python lists: lesson and cards
+802515d741bbf4dfad79f072 python lists: lesson and cards
+0442f9cb780f88b79fafbf3e python living: lesson and cards
+fd784c3cf812122fe4f4e93f python lojban-first: lesson and cards
+1a56f7dfbf9ddcbddf973ea1 python lojban-last: lesson and cards
+1715b8643c340e2340063b05 python lojban-protocol: lesson and cards
+a7fbafff1e1b3c0f0938240d python looking: lesson and cards
+ef1a64559e6548be91a30e4a python machine-in-python: lesson and cards
+d95ad53f926f964a31c70190 python machine-to-expression: lesson and cards
+83e2eb63d685486afd4519a3 python machines: lesson and cards
+4b963105fa22be075da9bd6f python many: lesson and cards
+eca148332febe5583e69aafa python map: lesson and cards
+16e638dff7aea2c0fc4015d5 python mark-sweep: lesson and cards
+c81fe0d4282a2cd9e2a1792f python matching-terms: lesson and cards
+31cf75ed8ec7c637b134af50 python meaning: lesson and cards
+963159ce2436f542053e60eb python members: lesson and cards
+775563358e1411671147f7fb python memo: lesson and cards
+19f69d81d585bea21a9ae537 python merge-sort: lesson and cards
+3f159a809ef3a7a6516a7ed6 python merging: lesson and cards
+7f14b2a05a1ad4caab347720 python minds: lesson and cards
+5133034d467bd943ddfb64ba python mistakes: lesson and cards
+a0e5c9d8a17b64c002c807d0 python mistakes: lesson and cards
+92f60d3f514cdbea0db53fd8 python model-checker: lesson and cards
+de03a03239f893d4a4ea11ff python model-hunter: lesson and cards
+6d80fa4cab73ecf92ec29ff7 python model-of-names: lesson and cards
+30de0d1d889d10d288e3c561 python modules: lesson and cards
+39073023158602c5c8010e09 python more-impossible: lesson and cards
+3a407c88c26b9914f5800450 python more-inputs: lesson and cards
+7837338f0a5b57d576413a4c python more-questions: lesson and cards
+a6825ca681a34586665ae40a python more-ways: lesson and cards
+1dbb6b1724786b1c3504a954 python moving: lesson and cards
+4d90ee84bc119bf1759de6b4 python muddy: lesson and cards
+c6cfc2e9427fe3a47dc94cbc python multiply: lesson and cards
+2ff209755bc7cbb0fa0ec66e python name-tree: lesson and cards
+a825a932b2a0f8c261ab3166 python names: lesson and cards
+e037bee511ff2e77e1e2373a python nat: lesson and cards
+4a66bae4cb9feb8c01f74aad python nearest: lesson and cards
+d37d63cc12b35ddd7f4f3dc5 python neighbours: lesson and cards
+6d9f07fd6e58e371507adca2 python nested: lesson and cards
+c9ce103c6cfc8eab615766d1 python nested: lesson and cards
+19ea2094b9a34774ece589fb python new-worlds: lesson and cards
+6ee88d88e5c9b27f157673a7 python newer: lesson and cards
+a46a4272434f7b7087a3e172 python no-box-says: lesson and cards
+d7024366b01b664f3d88c472 python no-machine: lesson and cards
+eeec6102e59555005a6fdb0e python no-messages: lesson and cards
+f98190b6fe9a2bb603d0c396 python no-method: lesson and cards
+fb509081200f9bce6ae92150 python no-name: lesson and cards
+1e823e0726332b763aaa0f82 python no-system: lesson and cards
+f98dbc8258bf7053f219af14 python no-third: lesson and cards
+0c0d028f4576a716262662a4 python nobody-in-particular: lesson and cards
+6dd78959bda80d0e6e515a10 python not: lesson and cards
+bcbe1c4c1aed96ee392cb834 python numbers-in-words: lesson and cards
+892c29d32e479619fa58d9c9 python numbers: lesson and cards
+cfae82556777921125615b48 python numbers: lesson and cards
+bee145b2925e5402275549b3 python odd-if: lesson and cards
+6207c3d7ac162b86f4e20eb1 python on-formulas: lesson and cards
+1664e04cf7507c364bd0dc97 python one-at-a-time: lesson and cards
+4dfd5bc6dd26d0597925302e python one-at-a-time: lesson and cards
+b55c718920c4ed61aef9cc36 python one-less: lesson and cards
+270167f8e7461f8222678d05 python one-per-rule: lesson and cards
+72ef32b3ce0cfbd795f4f80d python only-here: lesson and cards
+4b73b82452744c0b6d7eb2e4 python only-letters: lesson and cards
+dc04cf590db05125ba971f3e python open-future: lesson and cards
+5e0a80cd090a5fc84ae5560b python open-page: lesson and cards
+92abe990d075b9171101110d python operations: lesson and cards
+2515133eafdf8505b1c0fbe2 python order: lesson and cards
+848886c5073385e7692617ff python ordered: lesson and cards
+ab3d65c7abfd6ba269936a2b python orders: lesson and cards
+dd16cd1666e65df72755a115 python own-resolver: lesson and cards
+37f8f325b359ca4c976708a8 python own-router: lesson and cards
+97c343397743fdd163dda20e python own-text: lesson and cards
+61c4ff2bff5eb81f2ddd5949 python owners: lesson and cards
+721b6d6d6326bb13f1550584 python packets: lesson and cards
+de02597b1aa9e631f9f8314e python pairs-choices: lesson and cards
+03f7d66a85a871518f9af1b0 python pairs: lesson and cards
+5e2bb627f4b2d43537e5c152 python pairs: lesson and cards
+fae16a89a47afc927ad08fe2 python paradox: lesson and cards
+ce642c89a90f64a7f23582d7 python parts: lesson and cards
+137172157f9fd99ecac23afe python patterns: lesson and cards
+a01d4191022d8d30bfa7af6a python pieces: lesson and cards
+9154de051e9a59c7f885189d python pinned: lesson and cards
+3629d0551544315b313fdb21 python planner-map: lesson and cards
+367adaa32060e2fa48c1b33a python planner-order: lesson and cards
+144bbdb3c24fc4fcec0d2636 python planner: lesson and cards
+c5ef89adefb9c6661d0d3546 python plus-times: lesson and cards
+0f18df7bef4243c8e67e25d0 python politics: lesson and cards
+517f8cd8c3f63802b1b6cf59 python positions: lesson and cards
+4da78fc0a401bf9cab4b07f6 python practice-net: lesson and cards
+52aa046b87eeaae518261ae3 python prefixes: lesson and cards
+171875dfaf5572360dcc9bfb python prolog-in-prolog: lesson and cards
+859a4b146d3a02fcd5c77b5b python prolog-inside: lesson and cards
+272615875eca5268e6b7cc20 python promise: lesson and cards
+463ed57c46e171842c24624e python proof-in-hand: lesson and cards
+a361139f69dc0ae1d1f3a81b python proofs-programs: lesson and cards
+af7f674b509bea632f9e717a python property-variables: lesson and cards
+4f6dc546107aba31eac7eb68 python provable: lesson and cards
+8679fdcf11e1488551b03b39 python pumping: lesson and cards
+b23512713e0516ccacb82c99 python put-in: lesson and cards
+9ea809b0de84487a87709351 python putting-in: lesson and cards
+d795c7c85c8f9ca8025f1197 python py-run: lesson and cards
+549ecfea003a9957e57f16f7 python py-terms: lesson and cards
+fa654d73ea18ed6210265d84 python py-types: lesson and cards
+8d63accdfcdf34a7d3003fe0 python python-re: lesson and cards
+3d60ab38e8ef68cbbf7545ad python q-knows: lesson and cards
+d86d33106563e7269b6ce4e3 python quantities: lesson and cards
+59a71d59586c407b0322ff22 python queues: lesson and cards
+fb81e4220b212e68e6693fcc python queues: lesson and cards
+7d4daf373dc328aed33b4b95 python quicksort: lesson and cards
+0f872a7a4f350f0f1e602fd1 python quiz-places: lesson and cards
+cb8fc06d58795a7084df7f0b python quiz-questions: lesson and cards
+31de0353fe8c178cfa568ae3 python quiz: lesson and cards
+4c77ba365a6369efcd4e9737 python radio: lesson and cards
+b651226908aca50b50089e5b python random: lesson and cards
+b5fe09063cbcde1beb29222d python read-off: lesson and cards
+63ee6bc40079b2145bb45755 python read-worlds: lesson and cards
+2b82be73fa690b2b6ff5ff53 python reading-files: lesson and cards
+5e6d365fbd78170f1c77db7a python readings: lesson and cards
+081b6b2e905d9b8b37dd1dcd python recipes: lesson and cards
+4e37302d41dd5393b5409dfa python records: lesson and cards
+21ab0a528903d7b9d5548963 python recursion: lesson and cards
+3353a755859a0f3c36148913 python reductions: lesson and cards
+62bfc01dba99c236988027e4 python reflexive: lesson and cards
+7ab34224ebe696710df92671 python remembering: lesson and cards
+b20cdf51290093bb254d4e09 python remembering: lesson and cards
+c3857f6a1baf51e5756fb879 python remembering: lesson and cards
+b09795b107bcb3a9e904272d python resolution: lesson and cards
+82eedbca893594feb37f16d1 python resolver: lesson and cards
+86c8f84f1d8f02a4f1c6c2cd python returning: lesson and cards
+c3bad53a14836c811ce4ecc9 python returning: lesson and cards
+50d98f0f71635c4e39e5bfc3 python right: lesson and cards
+63df9f9f7e126da373b7d440 python rigid: lesson and cards
+63e863ed37035116ac7e9a7f python rule-4: lesson and cards
+6267236323039a21a6519132 python rule-5: lesson and cards
+0502f7444fc2b27ab20b6c7f python rule-by-rule: lesson and cards
+35bb77eb03814e03d291a851 python rule-t: lesson and cards
+62942ea5508318c5e11d587e python rules-right: lesson and cards
+0c6ebd177e7206d5d758d598 python rules: lesson and cards
+9d4e73fb05c5477265ae74c4 python run-checker: lesson and cards
+9a1a9109a86db124825fcd8f python running: lesson and cards
+224418a65198be2f1b9fb7cc python russell: lesson and cards
+778003b8e328b6122681f8ee python same-list: lesson and cards
+a99d1e041e929b89e5f66624 python same-members: lesson and cards
+1a15276ba12c8c71a763ed53 python same-shape: lesson and cards
+1459e7dc9d1ca8aee4a8d476 python same-size: lesson and cards
+0d571cc36a1e52db2099bac6 python same-tree: lesson and cards
+9776bf57616ee09e00378b39 python sat: lesson and cards
+31058f4f77ea70cfc9a09e2b python savings: lesson and cards
+d5b2ffad54fa1a1f6590a432 python say-wrong: lesson and cards
+6a3d7912bbd43555469dd7f3 python scheduling: lesson and cards
+673aa0630ee4c0b085370d63 python scope: lesson and cards
+cbab73898a16ef249e1c7b74 python scopes: lesson and cards
+43f40dfad6c5880b3e3e057e python search-trees: lesson and cards
+d1d37b8fc0fb8c1f0290a08b python searching: lesson and cards
+c8a5824972d134a29d8a24c3 python second-theorem: lesson and cards
+ce1ca72ad79a139c849b9e7b python self-sentence: lesson and cards
+d299daebb374932006cfa1d9 python send-wait: lesson and cards
+5907abbde3974812711aa3de python sentences-types: lesson and cards
+6089c194d615c7ae21f33686 python sentences: lesson and cards
+e336944ee956ee8c51d2d815 python sentences: lesson and cards
+3dd9cf8fbcdd6e6c5b37d1a0 python sets-as-states: lesson and cards
+1b92eb8fbd8ebebf9c2430df python sets: lesson and cards
+fbfe6327daa28160094e119c python sets: lesson and cards
+4e783773b7ce90c02c81a27c python several: lesson and cards
+a8d98d64939f9523f8e0ba95 python shape-of-time: lesson and cards
+56d9d98c71e0716ec0ec7f87 python shared-secret: lesson and cards
+9d12820e828dc26a1c95c86f python sharing: lesson and cards
+0df30ee5f97a54251c5f045f python signing: lesson and cards
+090a4778ce420dd9f7fec751 python skolem-functions: lesson and cards
+3208f8c59ae31423d7affeeb python skolem: lesson and cards
+9de8416be8adcf9184158b2d python slots: lesson and cards
+5c225e42a9b70da41fe73720 python slow-start: lesson and cards
+e45abae330d80c5adbfcfdff python slow: lesson and cards
+a2ffd2b0e658775ab2d1ca75 python small-compiler: lesson and cards
+79bcdd88d4eefde5246c0f41 python small-internet: lesson and cards
+21544b299770e47751df3b20 python small-window: lesson and cards
+d527cebffdc054c9980192fe python smallest: lesson and cards
+5980ea6d35505caf0fadd0c1 python sort-first: lesson and cards
+e75ff6f9d72bd57512341a78 python sorted-all: lesson and cards
+4b66f464e37528f2b413efb2 python sorted: lesson and cards
+faac3d6099908f234525a968 python sorting-limit: lesson and cards
+991ff48870cedc049fe70b21 python spanning: lesson and cards
+6ac4af28b5d3dc879cdffe59 python splitting: lesson and cards
+1f4156a9d814c5b82e414a7b python sql-gaps: lesson and cards
+04598445827168873a8d9f48 python stack-in-memory: lesson and cards
+307c81a41f121b490770fc4f python stack-machine: lesson and cards
+532883838e34e3d9cabcb610 python stack: lesson and cards
+cfef564734b665b9221a36c2 python stacks: lesson and cards
+58747825d5a358e00d167ce4 python stages: lesson and cards
+246135f18413545a6b2d156a python standard: lesson and cards
+c0908ecf8b7542959a1c2fee python statements: lesson and cards
+25a060e4a7ae54ab5d43f7ee python stem-calls: lesson and cards
+c50436719f8a61d116fed9d6 python stem-machine: lesson and cards
+c0d3743fe93c662abdee785e python steps: lesson and cards
+c51299ec59783df48b2a6f36 python still-logic: lesson and cards
+8d73d57d2a8159e0c271d599 python still-needed: lesson and cards
+528aa4ca3c941af165275c30 python still-seen: lesson and cards
+792f1d8c0cf4e19396f9d497 python strength: lesson and cards
+eecdbeb5d3a57e7378f5e4e1 python strict-if: lesson and cards
+14f8241c0bc93992a38b4396 python strict: lesson and cards
+385fc226c903e3c17e97348b python strong: lesson and cards
+ab99b2430b08282e6daa5c52 python structure: lesson and cards
+7207f540b2f6268ea1f64f60 python survives: lesson and cards
+0e66871408eedd680dcdee44 python switches: lesson and cards
+228adb141146c9f1130ad827 python table-parser: lesson and cards
+301eed5e96a19a1766ef4bd0 python tables: lesson and cards
+4030d7457b543ebf95496869 python tables: lesson and cards
+a5c0ba1917e27a3fa6fdd4a1 python tape: lesson and cards
+0b99d8cfcfc5aa51ad46b522 python tcp-bytes: lesson and cards
+0fcaad1754a4415a44d4d1ad python text-tools: lesson and cards
+6099ad28622fe4912e998051 python text: lesson and cards
+2b3c8c8c834ba6faa888bec5 python the-plan: lesson and cards
+d16a450eb6f8896b51819134 python the-same: lesson and cards
+3290a6d876b453bb9654c061 python theories: lesson and cards
+92d4ce0c1c1080391538390e python theory-q: lesson and cards
+330bc140b8728af2edd50310 python there-is-property: lesson and cards
+dae143ae232d6dfe5058bd96 python third: lesson and cards
+8e73d1c8881d385f8a69ed17 python three-more: lesson and cards
+c4b4738c7dacf1b6181ba27c python three-rules: lesson and cards
+25fa3dd5bc8c8d85eb156e50 python tls: lesson and cards
+18e95d3e3456948dc8a491b6 python tokens: lesson and cards
+22cbfa8f5161d50900729e68 python tonk: lesson and cards
+192582583f275085e14da571 python too-big: lesson and cards
+53acefd0c0433b8dcb9b6a7f python too-fast: lesson and cards
+ee5a55f008fc1120d303d619 python too-few: lesson and cards
+65a6ba4dd5050aeb422a604c python tour-lists: lesson and cards
+be5af6968149d2df49fe7757 python tour: lesson and cards
+8dc2ac728501e298c0745448 python transitive: lesson and cards
+c7f0b3be7d1f7221e7847da4 python tree-prover: lesson and cards
+ebaa0568c766edcba008f220 python tree-systems: lesson and cards
+8a192da9d41c43691af10501 python trees: lesson and cards
+a89a3c6fb7af6401caf30fef python trees: lesson and cards
+946fb0c2ee5059b61ae2eb7e python tries: lesson and cards
+14615f9c5ef9626f4b71a13d python trust: lesson and cards
+472c36baa0ff2ad93584eefe python truth-at: lesson and cards
+2930c00d2dcc7cf83082a2c3 python truth-undefinable: lesson and cards
+7029fb7181120bca67dbe7f8 python truth: lesson and cards
+87caae643d4945b99e0c8491 python truth: lesson and cards
+de6e565b5ab475c301027a89 python truth: lesson and cards
+48239482303a39eb9607c82c python ttl: lesson and cards
+3428abd3608220e4f240e525 python tuples: lesson and cards
+1d0a2f787c7b3648f183e428 python two-at-once: lesson and cards
+88f5240943cfbeb755cbb57b python two-judges: lesson and cards
+9aecc78d753f9bb5b896655f python two-signs: lesson and cards
+61e2b7bb8556b1ae05a9aaf8 python two-trees: lesson and cards
+092fd8ae8d51f796397a16ee python two-ways: lesson and cards
+04d0fc77586ef145dd87ec09 python type-hints: lesson and cards
+b0fde40c4a00887ec102b3c9 python type-of-types: lesson and cards
+350f9f7225ab7782e8d84c7b python types-mention: lesson and cards
+2f67dea68b8c1ceabc3a63f8 python universal: lesson and cards
+8a339574db993beb90835380 python until: lesson and cards
+52d84b95460dc6eb2d59ba75 python uses-itself: lesson and cards
+9ed1752e8fe3d1c1e21ea9c6 python values: lesson and cards
+3b4c930d1c350caeaac8b3fd python walks: lesson and cards
+7346921bc1b8f7039fc0eb66 python was-will: lesson and cards
+e6e8ac0ad645fab7e4344cb6 python watching: lesson and cards
+ad3ff06507dce772e49754c6 python what-a-line-says: lesson and cards
+34ef978824e48d3d49f0c633 python what-fails: lesson and cards
+0e49eb324cd86f2b27ecb9a9 python what-soundness-gives: lesson and cards
+0cc71afbdcc47d10bd2c5b91 python what: lesson and cards
+70c010830746de4cf690c840 python whats-lost: lesson and cards
+93c02d47b06857591e3cc35b python which-copy: lesson and cards
+4dc484a8e2decec461b7e790 python which-first: lesson and cards
+7e627724510fecc82e8cd747 python which-logic: lesson and cards
+5a5c79697204a88effa4184c python which-name: lesson and cards
+3ad1c6f482a2de08dee08a3a python while-running: lesson and cards
+3ce9d8bf8268796487923637 python while: lesson and cards
+f538c902e6eef6c5b6d9e31f python who-exists: lesson and cards
+cfd3ef8a3bcd74da1d474255 python who-says: lesson and cards
+cf69c8585bd992c8e9006069 python whole: lesson and cards
+a1fee4e46773803ec934594b python why-types: lesson and cards
+cd74461ef39c1cdd83969335 python window: lesson and cards
+3a8afecbe85db15c2280cef1 python wire-numbers: lesson and cards
+f18bda83e8372da3f2a45131 python with-induction: lesson and cards
+b634c133f1e120ab6ff57cc1 python without: lesson and cards
+db41747c4d37b23464e8f8fb python witnesses: lesson and cards
+701b26665eca0a0e1bd37a80 python words: lesson and cards
+45d271b52375a7b125fa07d6 python working-out: lesson and cards
+291976d89076b475974b8aeb python worlds-checker: lesson and cards
+e526d53ac776c8ccf72877c2 python worlds: lesson and cards
+ca383f1be7a551b11ba14a05 python wrapping: lesson and cards
+12a5db418efd8f210f36cfcf python writing-files: lesson and cards
+75e46c3254d0e7cf111fd6d6 python writing-types: lesson and cards
+676f106588cd9b840e6a8a1f python writing: lesson and cards
+e3dfeda27172be0fdf55b9a1 python yes-and-no: lesson and cards
+fbf14222b755c05ea9b429d9 python your-computer: lesson and cards
+80bce6dee0e169df46802692 python zigzag: lesson and cards
+69f115f1b790772fd9c1a024 sql all: lesson and cards
+33e0a7740a343f3e6d5db235 sql case: lesson and cards
+94597caa14ca71e48455af0c sql changing-design: lesson and cards
+57f05d49e5f0f2cdf503cd9f sql columns: lesson and cards
+2069ae5bbf6789e466a54192 sql constraints: lesson and cards
+5167f31944f96c10368cf458 sql counting-traps: lesson and cards
+544e46c227a983b441e05b74 sql create: lesson and cards
+dd1fde611cd7dcf17ea0b8e6 sql dependencies: lesson and cards
+6174c0cd2ee4a2678c10a66f sql dictionary-project: lesson and cards
+85214fa60e20e43daa2e2f2e sql dictionary: lesson and cards
+e4f291c9bc3cc01c0820bf39 sql exists: lesson and cards
+33437b2f9b90c8e3891ee7e5 sql families: lesson and cards
+f6259de0e858f85a1e838bd6 sql from-python: lesson and cards
+2da06655ff6a1605e013f638 sql groups: lesson and cards
+31fdf973f5143fcdb60bc305 sql having: lesson and cards
+19f572bbe61eaf9b4dc161f1 sql indexes: lesson and cards
+6117e1ad2a5086bc936e8fd4 sql injection: lesson and cards
+7a94f54a6dea11c41e28b7e2 sql join: lesson and cards
+5792fb7a6b371df8e98d6fd8 sql keys: lesson and cards
+39318c28c6afbff0395d6903 sql left-join: lesson and cards
+f063b666716c1d08ef44f012 sql many-to-many: lesson and cards
+bf1e4a1d60de18eb1f16157e sql null: lesson and cards
+d4085c0ad19aa1d3d0080db6 sql one-place: lesson and cards
+e19d76398dfe0efd21eb9b83 sql places: lesson and cards
+ca97822a4af4060b986d7e82 sql recursion: lesson and cards
+00ef7756a5a513d46c420bba sql rows: lesson and cards
+e2f0b83206e11fafa11e0e9b sql searching: lesson and cards
+a89724ed0e7bec9786579503 sql self-join: lesson and cards
+0f46ede035ea36cd86992472 sql sets: lesson and cards
+9cdf716f68ecf7bd444689d0 sql sorting: lesson and cards
+7a840e383f9c9069045959e9 sql story: lesson and cards
+90da3b5e3b40e05889200e35 sql subqueries: lesson and cards
+c3cc4ad68c4abb9139fce264 sql tables: lesson and cards
+77a66a2dd84211ac5f7807b8 sql text: lesson and cards
+50103670ee933f0538890a10 sql three-tables: lesson and cards
+3880f915407488c66088d9cd sql totals: lesson and cards
+38e66c861ba008d8becf6785 sql transactions: lesson and cards
+02a66e07676946fddceadd1e sql two-ways: lesson and cards
+5b2a2a7d55d408f306b6d64d sql update: lesson and cards
+87b862cc93a256fafdd33614 sql windows: lesson and cards
+f4f22dd164c6e451de45496d sql with: lesson and cards
+e0acdb593eb348ef6363f830 task networking/arp/find-card: fails untouched, then passes on its model answer
+4355faf078b673bad0489a18 task networking/asking/look-up: fails untouched, then passes on its model answer
+892cf19bff0ae0317f1ea1fc task networking/broken/fault-1: fails untouched, then passes on its model answer
+746cc5b1991ad34824248297 task networking/broken/fault-2: fails untouched, then passes on its model answer
+ea06b71649cf2e93506c5055 task networking/broken/fault-3: fails untouched, then passes on its model answer
+453333fdf8b058ef6a216296 task networking/broken/fault-4: fails untouched, then passes on its model answer
+ae2518bb88cde0b480322038 task networking/broken/fault-5: fails untouched, then passes on its model answer
+372d0e91d6425faafac968d8 task networking/broken/fault-6: fails untouched, then passes on its model answer
+7586bd079870b1c810064651 task networking/circles/blocked-task: fails untouched, then passes on its model answer
+6a804cd4d58fe70935bdb7d5 task networking/dhcp/get-one: fails untouched, then passes on its model answer
+42ec94b0e47f6bd5b3f11da0 task networking/doors/find-door: fails untouched, then passes on its model answer
+f888a49b0f07052e97f973f7 task networking/forwarding/add-route: fails untouched, then passes on its model answer
+8966c94e5f1317b27ffcf0fd task networking/goes-wrong/wrong-route: fails untouched, then passes on its model answer
+1568424150df716b72d29a9f task networking/goodbye/who-waits: fails untouched, then passes on its model answer
+0d6608c40b2ed852798b0c75 task networking/handshake/knock: fails untouched, then passes on its model answer
+80ae2671044fd9b7faccb27d task networking/hostile/fragile: fails untouched, then passes on its model answer
+cd77496a70468013d0fa73fb task networking/http/by-hand: fails untouched, then passes on its model answer
+9547bd79f73d029643c2f912 task networking/ipv6/ping6: fails untouched, then passes on its model answer
+14d5a86a99e8832ce415f464 task networking/nat/masquerade: fails untouched, then passes on its model answer
+e8876335da4c6230b76b2e05 task networking/newer/lossy: fails untouched, then passes on its model answer
+f72132a43479236c85e6838a task networking/newer/which-cc: fails untouched, then passes on its model answer
+dac494f66cd290adf0e91f77 task networking/own-resolver/real: fails untouched, then passes on its model answer
+69c73d0ce1e85ca1fdbd7ea3 task networking/own-router/build: fails untouched, then passes on its model answer
+c2334942840da7bc8ea00010 task networking/own-router/no-way-back: fails untouched, then passes on its model answer
+a9403f2acbbf1d18ba1ed801 task networking/practice-net/first-ping: fails untouched, then passes on its model answer
+ba71a0ea89f132a631fca0d7 task networking/practice-net/who-answers: fails untouched, then passes on its model answer
+7cc7a1331e28bec6c7d9dec6 task networking/practice-net/who-is: fails untouched, then passes on its model answer
+7f7d9ffe3b29b7602336388b task networking/records/mail-server: fails untouched, then passes on its model answer
+82666d311ff4d19bce73f959 task networking/records/own-server: fails untouched, then passes on its model answer
+43fcfc0cfa1d0da2636e16f4 task networking/shared-secret/read-along: fails untouched, then passes on its model answer
+2eb79480e4aab0ac26c607a0 task networking/small-internet/names: fails untouched, then passes on its model answer
+8f887d0e09505722879f4a7c task networking/small-internet/wires: fails untouched, then passes on its model answer
+31f51cd12dc46851c55e4076 task networking/switches/which-socket: fails untouched, then passes on its model answer
+88f4a14de8f4fa4a4dcd2b19 task networking/too-big/small-pipe: fails untouched, then passes on its model answer
+83120c98b7968de9a0b2b9e6 task networking/ttl/loop: fails untouched, then passes on its model answer
+1b28ceb900906303deb808e3 task networking/ttl/trace: fails untouched, then passes on its model answer
+3d00f1317037b4836a13edd6 task networking/watching/overheard: fails untouched, then passes on its model answer
+bbe8f0860e9e8f88aa822772 task networking/watching/read-capture: fails untouched, then passes on its model answer
+2831a91a940dcc2b89a70e7a task os/all-files/random-key: fails untouched, then passes on its model answer
+87f1f369fe362e9b93d8c314 task os/containers/own-world: fails untouched, then passes on its model answer
+640cf353efbdf7dc23385e66 task os/first-c/compile: fails untouched, then passes on its model answer
+c79f0da933f86f06842dfbf6 task os/folders/two-names: fails untouched, then passes on its model answer
+da026bd784b09923a0ab2e5f task os/from-outside/exit-shell: fails untouched, then passes on its model answer
+735076fb993a910a80a69387 task os/linux-shows/stack-task: fails untouched, then passes on its model answer
+a627219e953203462974ac17 task os/nice/nice-task: fails untouched, then passes on its model answer
+cbc8bd01c9ce7e2def1eee46 task os/process/proc-task: fails untouched, then passes on its model answer
+716205aae60c7ab4c74470df task os/signals/ctrl-c: fails untouched, then passes on its model answer
+61b4ddabdbef806394dcd2f4 task os/system-calls/strace: fails untouched, then passes on its model answer
+c37fc5593389e107b5e6ca1b task skills/copy-move-delete/do-cp-r: fails untouched, then passes on its model answer
+2dcce3e5d05eaaaab8ba8c07 task skills/copy-move-delete/do-cp: fails untouched, then passes on its model answer
+6c88304c6c3ae21eab89a71a task skills/copy-move-delete/do-move-into: fails untouched, then passes on its model answer
+0d814f386db44a735de81fe2 task skills/copy-move-delete/do-rename: fails untouched, then passes on its model answer
+77cde8448d9513036398cd9c task skills/copy-move-delete/do-rm-r: fails untouched, then passes on its model answer
+0c1195ad3def08c2846e8970 task skills/copy-move-delete/do-wildcard: fails untouched, then passes on its model answer
+4a06a0f883b44d513b45dcb3 task skills/decisions-loops/do-if: fails untouched, then passes on its model answer
+461c69343e0229a86e6c5b8e task skills/decisions-loops/do-loop: fails untouched, then passes on its model answer
+5e90257fd4bfeb583bde4f55 task skills/editing/do-change: fails untouched, then passes on its model answer
+c26319adacb785247e48e217 task skills/editing/do-new: fails untouched, then passes on its model answer
+6f1af7b4fa023cfd9fbd46d2 task skills/git-branches/do-branch: fails untouched, then passes on its model answer
+d0448c84610e296bf4eda28f task skills/git-branches/do-merge: fails untouched, then passes on its model answer
+c0d82287d86b91232c175619 task skills/git-conflicts/do-abort: fails untouched, then passes on its model answer
+562e743a936e240f809fd424 task skills/git-conflicts/do-conflict: fails untouched, then passes on its model answer
+d7c1e777d29c906c05619498 task skills/git-history/do-count: fails untouched, then passes on its model answer
+4536b8a0b95dc7212ecc7386 task skills/git-history/do-find: fails untouched, then passes on its model answer
+63fee995fc152a3d10b33407 task skills/git-remotes/do-clone: fails untouched, then passes on its model answer
+e0199bde356b4879c1285de2 task skills/git-remotes/do-pull: fails untouched, then passes on its model answer
+de765358acaaeb36fff01fed task skills/git-remotes/do-push: fails untouched, then passes on its model answer
+25b86c03d6642bcf7db9456a task skills/git-remotes/do-remote-add: fails untouched, then passes on its model answer
+f0305b213afd5c6c37a3d3bd task skills/git-saving/do-commit: fails untouched, then passes on its model answer
+3f285bab5de573c3250aa4ba task skills/git-saving/do-identity: fails untouched, then passes on its model answer
+fd43c155f84903e1dde7eb3a task skills/git-saving/do-init: fails untouched, then passes on its model answer
+4da8f87b3c123143de8b3d50 task skills/git-saving/do-one-of-two: fails untouched, then passes on its model answer
+2a6fe637cbb1e459a0debc85 task skills/git-undo/do-old-file: fails untouched, then passes on its model answer
+6fdf3318d38ab0aecbb7dd0e task skills/git-undo/do-restore: fails untouched, then passes on its model answer
+e5304c38cdbb408ec4d20082 task skills/git-undo/do-revert: fails untouched, then passes on its model answer
+dc44d35469a3c21d2bc3bb93 task skills/github/do-ignore: fails untouched, then passes on its model answer
+28f1895a8913d430d0f8313a task skills/looking-around/do-ls-hidden: fails untouched, then passes on its model answer
+ed47180999afd4317ff0723b task skills/looking-around/do-ls-long: fails untouched, then passes on its model answer
+eaf89a5d204087fd3cccc43d task skills/looking-around/do-tree: fails untouched, then passes on its model answer
+d5ebc772c1dea89360da004f task skills/making-things/do-mkdir-many: fails untouched, then passes on its model answer
+3b604f97382ec473795d1518 task skills/making-things/do-mkdir-p: fails untouched, then passes on its model answer
+9dfb7346401243aa870c6497 task skills/making-things/do-mkdir: fails untouched, then passes on its model answer
+fd86307b13022ff015c2f0dd task skills/making-things/do-quotes: fails untouched, then passes on its model answer
+d5571d6c827cce5d2b526231 task skills/making-things/do-touch: fails untouched, then passes on its model answer
+911181741793cc82a4917385 task skills/moving-around/do-cd-absolute: fails untouched, then passes on its model answer
+8011f56a651111eb0f811530 task skills/moving-around/do-cd-deep: fails untouched, then passes on its model answer
+ee87e92f2a89ffa5167c3e2b task skills/moving-around/do-cd-home: fails untouched, then passes on its model answer
+a85d31f3c4d33bcc7509b2ba task skills/moving-around/do-cd-projects: fails untouched, then passes on its model answer
+9e60f27d06d4d756797a39dd task skills/moving-around/do-cd-up: fails untouched, then passes on its model answer
+a1022026be584193551f873b task skills/permissions/do-private: fails untouched, then passes on its model answer
+ba10521a1ec2d73f0641ab63 task skills/permissions/do-readonly: fails untouched, then passes on its model answer
+d95838ef8b6563140479aa19 task skills/permissions/do-run: fails untouched, then passes on its model answer
+972057ee466e1b7b388d7649 task skills/pipes/do-count: fails untouched, then passes on its model answer
+140fbae83d57ded55572f5b0 task skills/pipes/do-sort: fails untouched, then passes on its model answer
+6207c52ca7524c8d183fca80 task skills/pipes/do-top: fails untouched, then passes on its model answer
+eeafba6133f4fcdc68da347e task skills/pipes/do-unique: fails untouched, then passes on its model answer
+086a8119c3ebec244cb49f7d task skills/processes/do-background: fails untouched, then passes on its model answer
+9840a34d60978ada233bd2d6 task skills/processes/do-jobs: fails untouched, then passes on its model answer
+996230138856c2cbaf781fad task skills/processes/do-kill: fails untouched, then passes on its model answer
+fc88c25decf617a6a43d3688 task skills/reading-files/do-append: fails untouched, then passes on its model answer
+e8fb24325971fb1d69285030 task skills/reading-files/do-concat: fails untouched, then passes on its model answer
+0d954eea46ea2bb81361c9b0 task skills/reading-files/do-count: fails untouched, then passes on its model answer
+09ea802e55084f192d2ecd98 task skills/reading-files/do-head-save: fails untouched, then passes on its model answer
+7be3c0cbb1ca83680b5431f0 task skills/reading-files/do-tail-save: fails untouched, then passes on its model answer
+d3fb6919fd3b7d2560c8b528 task skills/scripts/do-arg: fails untouched, then passes on its model answer
+f663d6c06852d0ee6033393c task skills/scripts/do-hello: fails untouched, then passes on its model answer
+638fcdda832b0f38f861b269 task skills/searching/do-count: fails untouched, then passes on its model answer
+1ca75dfebbb4491b31702a75 task skills/searching/do-find: fails untouched, then passes on its model answer
+e407032ca71cef1aabd6e15f task skills/searching/do-grep: fails untouched, then passes on its model answer
+a96f4cd56468d6347a2c4158 task skills/searching/do-which-file: fails untouched, then passes on its model answer
+20e7213cd61f50391e90d661 task skills/shortcuts-and-help/do-help-cd: fails untouched, then passes on its model answer
+0626d0bcc832378ab50eb806 task skills/shortcuts-and-help/do-help-sort: fails untouched, then passes on its model answer
+94881b2455896731be365810 task skills/shortcuts-and-help/do-tab: fails untouched, then passes on its model answer
+d04600907fcb323bae49137d task skills/text-tools/do-cities: fails untouched, then passes on its model answer
+9a1e0ec6e83e67f5af111766 task skills/text-tools/do-cut: fails untouched, then passes on its model answer
+388ae3a69e275ea0d471fceb task skills/text-tools/do-sed: fails untouched, then passes on its model answer
+69331c9cb830cf4470d2a628 task skills/text-tools/do-upper: fails untouched, then passes on its model answer
+4a18002f84cee4269950e438 task skills/the-terminal/do-run-echo: fails untouched, then passes on its model answer
+ecf948e15f0e7fa1d7fdc0ff task skills/the-terminal/do-run-ls: fails untouched, then passes on its model answer
+9ec196163501e39d2951aae0 task skills/the-terminal/do-run-pwd: fails untouched, then passes on its model answer

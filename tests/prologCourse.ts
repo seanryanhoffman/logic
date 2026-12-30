@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect } from 'vitest';
 import type { CardDef, CourseDef, DeckDef } from '../src/engine/types';
 import type { PrologEngine } from '../src/prolog/engine';
 import { askFor, changesItself, judge, notesOf, sameReply, summary } from '../src/prolog/explain';
+import { proving } from './proved';
 import { freshProlog } from './swipl';
 
 export const prologCourse = JSON.parse(readFileSync('content/prolog/course.json', 'utf8')) as CourseDef;
@@ -58,10 +59,11 @@ async function lessonHolds(d: DeckDef): Promise<void> {
 }
 
 /** Runs every program of one part of the course in the real Prolog. The parts run side by side. */
+const prove = proving('prolog', ['tests/prologCourse.ts'], ['public/prolog']);
 export function provePart(part: number, of: number, course = prologCourse): void {
   for (const d of course.decks.filter((_, i) => i % of === part - 1)) {
     if (course !== prologCourse && !d.lesson?.some((b) => typeof b !== 'string' && 'prolog' in b) && !d.cards.some((c) => ['program', 'predict', 'query'].includes(c.kind))) continue;
-    it(`${d.id}: every program and reply is what Prolog says`, async () => {
+    prove(`${d.id}: every program and reply is what Prolog says`, [d.lesson, d.cards], async () => {
       await lessonHolds(d);
       for (const c of d.cards) await cardHolds(c);
     }, 60_000);

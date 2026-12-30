@@ -21,7 +21,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Nothing is taken as proved before here: every program of every course runs (see tests/proved.ts).
       - run: bash scripts/check.sh
+        env:
+          PROVE: all
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

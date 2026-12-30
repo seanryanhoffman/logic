@@ -2,12 +2,13 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { expect, it } from 'vitest';
+import { expect } from 'vitest';
 import type { CardDef, DeckDef, PythonTest } from '../src/engine/types';
 import { asked, jobFor, judge, outputJob, outputOf, screenOf } from '../src/js/explain';
 import { scriptProblem } from '../src/js/page';
 import { pageOf } from '../src/ui/js/LessonPage';
 import { openPage, pageProblem } from './pages';
+import { proving } from './proved';
 import { courseOf } from './pythonCourse';
 import { javascript } from './quickjs';
 
@@ -74,10 +75,11 @@ export async function jsLessonHolds(d: DeckDef): Promise<void> {
 }
 
 /** Runs every program and opens every page of one part of the course. The parts run side by side. */
+const prove = proving('javascript', ['tests/javascriptCourse.ts'], ['content/python/files']);
 export function provePart(part: number, of: number): void {
   for (const [i, d] of jsCourse.decks.entries()) {
     if (i % of !== part - 1) continue;
-    it(`${d.id}: lesson and cards`, async () => {
+    prove(`${d.id}: lesson and cards`, [d.lesson, d.cards], async () => {
       await jsLessonHolds(d);
       for (const c of d.cards) await jsCardHolds(c);
     }, 90_000);

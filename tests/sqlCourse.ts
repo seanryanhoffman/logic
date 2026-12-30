@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs';
-import { expect, it } from 'vitest';
+import { expect } from 'vitest';
 import type { CardDef, CourseDef, DeckDef, SqlCard } from '../src/engine/types';
 import type { SqlEngine, SqlRun } from '../src/sql/engine';
 import { jobFor, judge, keptRows, resultOf, versions, wording } from '../src/sql/explain';
 import { ANSWERS, factsOf, rowsOf, sameRows, tablesIn, variablesOf } from '../src/sql/twin';
 import { cardHolds as pythonHolds, lessonHolds as pythonLessonHolds } from './pythonCourse';
+import { proving } from './proved';
 import { sqlite } from './sqlite';
 import { freshProlog } from './swipl';
 
@@ -89,11 +90,12 @@ export function lessonHolds(engine: SqlEngine, d: DeckDef): void {
   }
 }
 
+const prove = proving('sql', ['tests/sqlCourse.ts'], ['content/sql/files', 'content/python/files', 'public/prolog']);
 /** Runs every query of one part of the course in the real SQLite. The parts run side by side. */
 export function provePart(part: number, of: number): void {
   for (const [i, d] of sqlCourse.decks.entries()) {
     if (i % of !== part - 1) continue;
-    it(`${d.id}: lesson and cards`, async () => {
+    prove(`${d.id}: lesson and cards`, [d.lesson, d.cards], async () => {
       const engine = await sqlite();
       lessonHolds(engine, d);
       if (d.lesson?.some((b) => typeof b !== 'string' && 'python' in b)) await pythonLessonHolds(d);
