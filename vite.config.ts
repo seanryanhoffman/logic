@@ -76,6 +76,8 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // One for each processor. Vitest would leave one of GitHub's four idle, and the check may take ten minutes there.
+    maxWorkers: '100%',
     // Many tests go through every card or sentence, which can take over 5 s on GitHub's slower, busier machines.
     testTimeout: 60_000,
   },
